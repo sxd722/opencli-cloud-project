@@ -195,6 +195,11 @@ $('#plannerForm').addEventListener('submit',async event=>{
         const outputs=(c.bindableOutputs||c.outputs).map(arg=>typeof arg==='string'?arg:arg.name).join('、');
         lines.push(c.id+'（输入：'+(inputs||'无')+'；输出：'+outputs+'）');
       }
+      if(result.expression){
+        lines.push('模型选择：'+result.expression.name+' '+JSON.stringify(result.expression.args),'宿主展开：');
+        for(const n of result.graph.nodes)lines.push(n.id);
+        for(const n of result.graph.nodes)for(const input of n.inputs)lines.push(JSON.stringify(input.value)+' → '+n.id+'.'+input.param);
+      }
       for(const e of result.graph?.links||[])lines.push(e.from+'.'+e.field+' → '+e.to+'.'+e.param);
       const phases=[['召回',t.retrievalMs],['选工具',t.disclosureMs],['规划',t.modelMs],['复核',t.reviewMs]];
       lines.push(phases.filter(([,ms])=>ms!=null).map(([label,ms])=>label+' '+ms+' ms').join(' · '));

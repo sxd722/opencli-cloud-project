@@ -17,7 +17,7 @@ export async function ask(system,input,tools,signal,maxTokens=320){
   const response=await fetch(gateway+'/chat/completions',{method:'POST',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(45000)]),
     headers:{Authorization:'Bearer '+await gatewayKey(),'Content-Type':'application/json'},
     body:JSON.stringify({model:'volcengine/deepseek-v4.1-flash',thinking:{type:'disabled'},temperature:0,max_tokens:maxTokens,
-      messages:[{role:'system',content:system},{role:'user',content:JSON.stringify(input)}],tools,tool_choice:'required'})});
+      messages:[{role:'system',content:system},{role:'user',content:JSON.stringify(input)}],tools,tool_choice:'required',parallel_tool_calls:false})});
   if(!response.ok)throw Error('DeepSeek 网关返回 HTTP '+response.status);
   const data=await response.json(),calls=data.choices?.[0]?.message?.tool_calls;
   if(calls?.length!==1)throw Error('模型未返回单一决策');

@@ -2,13 +2,13 @@ import '../dist/atomic-protocol.js';
 import {ask,tool} from './gateway.mjs';
 import {bestEffort,reviewInstruction,reviewTool,reviewDecision} from './coverage.mjs';
 import {discover} from './discovery.mjs';
+import {expressionMenu,expandExpression} from './card-expressions.mjs';
 
 const protocol=globalThis.AtomicProtocol;
 const catalog=protocol.manifest();
 const byId=new Map(catalog.map(c=>[c.id,c]));
 const obj=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
 const list=items=>({type:'array',items});
-const str={type:'string'};
 const fn=(name,description,parameters)=>({type:'function',function:{name,description,strict:true,parameters}});
 const stops=[tool('clarify','缺少必要信息',{reason:'需要用户补充什么'}),tool('unsupported','核心需求无法读取或请求写入',{reason:'说明原因'})];
 
@@ -38,14 +38,7 @@ export function compileGraph({nodes,links},disclosed){
   // The browser uses the same codec to check field types, ports and acyclicity.
   return protocol.encode({nodes:hostNodes,links:hostLinks,group:'all'},catalog);
 }
-const describeTool=ids=>fn('describe','选择完成用户目标需要展开的 1 到 4 个命令，必要时可包含备选',obj({ids:list({type:'string',enum:ids})}));
-function graphTool(ids){
-  const id={type:'string',enum:ids};
-  return fn('compose','设计只读组件及选择联动。inputs 只填字面量，动态输入通过 links 提供。',obj({
-    nodes:list(obj({id,inputs:list(obj({param:str,value:str}))})),
-    links:list(obj({from:id,field:str,to:id,param:str}))
-  }));
-}
+const describeTool=ids=>fn('describe','选择完成用户目标需要展开的 1 到 4 个命令，先选上游再选下游，可包含备选',obj({ids:list({type:'string',enum:ids})}));
 export async function composeRequest(request,signal){
   const start=performance.now(),timings={retrievalMs:0,disclosureMs:0,modelMs:0,reviewMs:0};
   async function timed(key,fn){
@@ -61,7 +54,7 @@ export async function composeRequest(request,signal){
   let model;
   function finish(data){return {...data,mode:'compose',model,discovery,timings:{...timings,totalMs:Math.round(performance.now()-start)}}}
   const choose=()=>timed('disclosureMs',()=>ask(
-    bestEffort+' 你负责按需披露真实只读工具。仅依据原句选需要的搜索、列表和下游详情或统计。初步候选缺能力时可重新语义检索一个具体子目标。不要把某一站的实体当成另一站的 ID。优先披露可完成主要目标的工具。',
+    bestEffort+' 你负责按需披露真实只读工具。仅依据原句选需要的搜索、列表和下游详情或统计。初步候选缺能力时可重新语义检索一个具体子目标。不要把某一站的实体当成另一站的 ID。按数据流顺序披露，上游搜索在详情之前。用户问当前的比较或排名时，优先选择能按主题搜索近期评测报道或讨论的工具；这类比较请求的首批候选如果没有主题新闻搜索或技术讨论搜索，必须先用 discover_more 补检索这种能力；检索词描述工具用途，如“按关键词搜新闻报道”。参考报道不能当作榜单。',
     {...context,candidates:[...hits.values()].map(({id,label})=>({id,label}))},
     [describeTool([...hits.keys()]),...(discovery.queries.length===1?[tool('discover_more','用另一条描述补充检索缺失能力',{query:'具体子目标和来源'})]:[]),...stops],signal));
   let selection=await choose();model=selection.model;
@@ -82,13 +75,18 @@ export async function composeRequest(request,signal){
   });
   const planInput={...context,contracts:discovery.contracts,
     interaction:'上游列表默认选中第一条，选择变更后自动重读下游。IMDb 详情等待用户明确选片。'};
-  const create=()=>ask(bestEffort+' 依据真实契约自行设计节点与选择联动，最多四个。只保留对主要目标或可实现的附加需求有用的节点；允许并列列表和分支。每项输入必须由一个字面值或一条绑定提供。引用字段只能来自 bindableOutputs；应随选择变化的输入严禁写死。业务 ID 不可猜，示例值不是用户输入。查询词、日期、语言和时间窗保留用户意图。局部缺项交给复核说明。',planInput,[graphTool(ids),...stops],signal,1200);
-  const draft=await timed('modelMs',create);
-  if(draft.name!=='compose')return finish({status:draft.name,reason:draft.args.reason});
-  let plan;
-  try{plan=compileGraph(draft.args,new Set(ids))}
-  catch(e){return finish({status:'invalid',reason:e.message})}
+  const menu=expressionMenu(ids);
+  const instruction=bestEffort+' 选择一个卡片构造器，只填用户需要的字面值。每个字母代表一个组件，on 选择跟随哪个上游；独立读取省略 on。以函数描述和各槽位说明为准。比如 a 搜电影、b 看选中影片，只需 a={v1:"片名"}、b={on:"a"}。禁止编造业务 ID。能关联就选对应的 on；用户只要并列资料时分别读取。没有权威排名时可提供相关评测线索，交复核指出局限。';
+  const choices=discovery.contracts.map(c=>({id:c.id,purpose:c.label,availableData:c.nativeColumns}));
+  const draft=await timed('modelMs',()=>ask(instruction,{...context,choices},[...Array.from(menu.values(),e=>e.tool),...stops],signal,650));
+  if(!menu.has(draft.name))return finish({status:draft.name,reason:draft.args.reason});
+  let plan,graph;
+  try{
+    graph=expandExpression(menu.get(draft.name),draft.args);
+    plan=compileGraph(graph,new Set(ids));
+  }catch(e){return finish({status:'invalid',reason:e.message})}
+  const expression={name:draft.name,args:draft.args};
   const review=await timed('reviewMs',()=>ask(reviewInstruction+' 检查需要随所选记录变化的输入是否绑定，逐日和汇总不可混称。',
-    {...planInput,graph:draft.args},[reviewTool],signal));
-  return finish({...reviewDecision(review.args,plan),graph:draft.args});
+    {...planInput,graph},[reviewTool],signal));
+  return finish({...reviewDecision(review.args,plan),graph,expression});
 }
