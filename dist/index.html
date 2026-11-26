@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="把 28 个 OpenCLI 能力装配成 50px 原子网格上的融合卡片。透光材质、深浅主题、二维布局和可重放的精简模型计划。">
+  <title>OpenCLI · Glass Composer</title>
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('opencli-atomic-appearance')||'{}').theme||'dark'}catch(e){}</script>
+  <link rel="stylesheet" href="atomic-base.css">
+  <link rel="stylesheet" href="atomic-material.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>OpenCLI <span class="brand-caption">/ Glass Composer</span></span></div>
+    <div class="topactions">
+      <span class="muted optional runtime-label">模拟运行</span>
+      <button id="themeBtn" aria-label="切换浅色模式" title="切换深浅主题"></button>
+      <button id="modeBtn">预览模式</button>
+      <button id="exportBtn">导出计划</button>
+      <button id="importBtn">导入</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <main class="app">
+    <aside class="catalog">
+      <div class="eyebrow">Capability library</div>
+      <div class="sectiontitle">能力目录 <small id="count"></small></div>
+      <input id="search" class="search" placeholder="搜索 CLI 或领域" aria-label="搜索 CLI">
+      <div class="filters" id="filters"></div>
+      <div class="catalog-scroll" id="catalog"></div>
+      <div class="catalog-note">选择能力，宿主完成排布。<br>每种能力都有自己的呈现方式。</div>
+    </aside>
+    <section class="stage">
+      <div class="stage-top">
+        <div><div class="eyebrow">Liquid glass / Atomic assembly</div><h1>一张卡，多个能力</h1><p>内容彼此连接，界面自然融合。</p></div>
+        <div class="actions"><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="boardframe">
+        <div class="boardbar">
+          <div class="meta mono" id="boardMeta"></div>
+          <div class="actions">
+            <label class="toggle"><input id="gridToggle" type="checkbox">网格</label>
+            <button id="zoomBtn">放大 2×</button>
+            <select id="groupMode" aria-label="卡片归属"><option value="all">全部融合</option><option value="links">按连接融合</option><option value="separate">独立卡片</option><option value="manual">手动分卡</option></select>
+          </div>
+        </div>
+        <div class="boardstage" id="boards"></div>
+        <div class="layout-toolbar">
+          <div class="layout-stats" id="layoutStats"></div>
+          <div class="actions"><select id="layoutPolicy" aria-label="布局策略"><option value="balanced">联动优先</option><option value="stable">稳定优先</option><option value="compact">紧凑优先</option></select><button id="reflowBtn" title="丢弃历史位置，重新优化">重新排布</button></div>
+        </div>
+      </div>
+      <div class="stage-foot"><span>点击内容查看详情，选择记录触发联动。</span><span id="packInfo" class="mono"></span></div>
+      <section class="model-panel" aria-label="端侧模型输出">
+        <div class="model-panel-head"><div><div class="eyebrow">On-device model / Output</div><h2>模型只需给出这一段</h2></div><div class="model-actions"><button id="editModelBtn">编辑并重放</button><button id="copyModelBtn">复制</button></div></div>
+        <p class="model-scenario" id="modelScenario"></p>
+        <pre class="model-code" id="modelCode" tabindex="0" aria-label="精简模型计划"></pre>
+        <div class="model-meta" id="modelMeta"></div>
+        <div class="model-note">共享词表 v1 · 默认参数和尺寸省略；<code>@节点.字段</code> 读取当前选中记录。主题、坐标、分页由宿主决定。</div>
+        <details class="protocol-details"><summary>查看协议与本场景词表</summary><div id="protocolHelp"></div></details>
+      </section>
+      <details class="layout-details"><summary>宿主如何排布这张卡</summary><div class="layout-explainer"><p><b>先合法，再紧凑，再优化关系。</b>在最多 6×4 格中精确寻找最小可行包络，再用有界优化让联动组件靠近，并减少已有组件移动。</p><p>组件尺寸固定、不旋转。数据刷新只更新内容；增删、改尺寸或改连接才触发布局。放不下时，尽量把相关组件保留在同页，再分页。</p><p class="muted">最小包络可精确求解；关系优化与分页采用启发式，不宣称全局最优。</p></div></details>
+      <div class="plan-section"><div class="eyebrow">Typed connections</div><div class="sectiontitle">当前装配计划 <small id="planCount"></small></div><div class="nodes" id="nodes"></div><div class="edges" id="edges"></div><div class="notice" id="notice" role="status" aria-live="polite"></div></div>
+      <div id="gallery" class="hide"><div class="sectiontitle">当前 CLI 的全部尺寸变体</div><div class="gallery" id="galleryItems"></div></div>
+    </section>
+    <aside class="inspector" id="inspector"></aside>
+  </main>
+  <div id="dialogRoot"></div>
+  <script src="atomic-layout.js"></script>
+  <script src="atomic-protocol.js"></script>
+  <script src="atomic-app.js"></script>
+  <script src="atomic-host.js"></script>
+</body>
+</html>

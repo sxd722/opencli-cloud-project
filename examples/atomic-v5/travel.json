@@ -1,0 +1,1 @@
+{"v":1,"n":{"rail.search":{},"rail.price":{"train-no":"@rail.search.train_no","from":"@rail.search.from","to":"@rail.search.to","date":"@rail.search.date"},"weather":{"location":"@rail.search.to"},"forecast":{"location":"@rail.search.to"}}}

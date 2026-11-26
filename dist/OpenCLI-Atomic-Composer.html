@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="把 28 个 OpenCLI 能力装配成 50px 原子网格上的融合卡片。透光材质、深浅主题、二维布局和可重放的精简模型计划。">
+  <title>OpenCLI · Glass Composer</title>
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('opencli-atomic-appearance')||'{}').theme||'dark'}catch(e){}</script>
+  <style>
+
+:root{color-scheme:light;--ink:#15243a;--muted:#687a90;--line:#dce5ef;--blue:#355cbd;--green:#087f65;--bg:#f5f7fc;--white:#fff;--cell:50px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4b7ce0;outline-offset:2px}button{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px}button:hover{background:#e9f0fa}button:disabled{opacity:.45;cursor:default}button.active,.primary{background:#172c46;color:#fff;border-color:#172c46}button.active:hover,.primary:hover{background:#2e4968}input,select{min-width:0;border:1px solid var(--line);background:white;border-radius:7px;padding:8px}input[type=checkbox]{accent-color:#087f65}small,.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:750;letter-spacing:-.3px}.brandmark{display:grid;grid-template-columns:repeat(2,6px);grid-template-rows:repeat(2,6px);gap:2px;padding:9px;border-radius:8px;background:#e2eef5}.brandmark i{background:#0c8467;border-radius:1px}.brandmark i:nth-child(3){opacity:.45}.topactions,.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.status-dot{display:inline-block;width:7px;height:7px;background:#0b9373;border-radius:50%;margin-right:5px}.app{display:grid;grid-template-columns:240px minmax(340px,1fr) 310px;min-height:calc(100vh - 58px)}aside{background:#fff;min-width:0}.catalog{border-right:1px solid var(--line);padding:19px 14px}.inspector{border-left:1px solid var(--line);padding:19px 15px}.eyebrow{font-size:10px;letter-spacing:1.35px;font-weight:750;color:#70829a;text-transform:uppercase}.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 12px;font-weight:720;font-size:15px}.search{width:100%;margin-bottom:9px}.filters{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.filters button{font-size:10px;padding:4px 7px;border-radius:5px}.catalog-scroll{max-height:calc(100vh - 210px);overflow:auto;padding-right:4px}.category{font-size:10px;color:#78889d;font-weight:700;margin:15px 0 5px;letter-spacing:.35px}.cli{width:100%;display:flex;align-items:center;gap:8px;border:0;border-radius:7px;background:transparent;padding:7px 5px;text-align:left;min-height:44px}.cli:hover{background:#eef3fa}.cli.chosen{background:#eaf5f2}.cli .cli-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:var(--wash);color:var(--accent);font-weight:800;flex:none}.cli .cli-text{flex:1;overflow:hidden}.cli b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cli small{font-size:10px}.check{display:grid;place-items:center;width:15px;height:15px;border:1px solid #c6d4df;border-radius:4px;font-size:10px;flex:none}.chosen .check{background:#0d876d;color:white;border-color:#0d876d}.stage{padding:22px 24px;min-width:0}.stage-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.stage h1{font-size:26px;letter-spacing:-1px;margin:5px 0 5px}.stage p{margin:0;line-height:1.6;color:var(--muted);font-size:12px}.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}.preset{min-width:0;text-align:left;padding:10px 8px;display:flex;align-items:center;gap:7px}.preset strong{display:block;font-size:11px}.preset small{display:block;font-size:9px;white-space:nowrap}.preset .glyph{font-size:19px}.preset.active small{color:#c4d0e2}.boardframe{border:1px solid #dbe4f0;border-radius:14px;background:#edf2f9;overflow:hidden;position:relative}.boardbar{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.9);padding:9px 12px;border-bottom:1px solid #dbe4f0;gap:6px;flex-wrap:wrap}.boardbar button{font-size:10px;padding:5px 7px}.boardbar .meta{font-size:10px;color:#536b84}.boardstage{min-height:320px;padding:24px 14px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:24px;background:radial-gradient(ellipse at 25% 15%,#fafcff 0,transparent 50%),radial-gradient(ellipse at 90% 90%,#e0e9fc 0,transparent 60%),radial-gradient(#b9cce2 0.7px,transparent .7px);background-size:auto,auto,12px 12px;overflow:auto}.boarditem{display:flex;flex-direction:column;gap:7px;align-items:center;flex:none}.board-caption{font:10px ui-monospace,monospace;color:#53677e;display:flex;align-items:center;gap:6px}.board-caption button{font-size:10px;padding:3px 6px}.scale-wrap{position:relative;flex:none}.host{position:relative;display:grid;grid-auto-rows:50px;grid-auto-columns:50px;gap:0;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#fff 1%,#f4f8ff 65%,#eaf1fa);box-shadow:0 15px 35px #4e6b9a20,0 2px 5px #4d6c991b,inset 0 0 0 1px #fff;isolation:isolate;transform-origin:top left;outline:1px solid #a9bed66a}.host::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px #ffffffb0;z-index:4}.host.gridlines{background-image:linear-gradient(to right,#aabed335 1px,transparent 1px),linear-gradient(to bottom,#aabed335 1px,transparent 1px),linear-gradient(145deg,#fff,#edf3fb);background-size:50px 50px,50px 50px,auto}.tile{min-width:0;min-height:0;position:relative;overflow:hidden;isolation:isolate;color:#172942;padding:4px;cursor:pointer;border-right:1px solid #aabed326;border-bottom:1px solid #aabed326;background:linear-gradient(145deg,var(--wash),#ffffff06 90%);display:flex;flex-direction:column;justify-content:space-between;gap:1px;transition:background .12s;outline:none}.tile:hover{background:linear-gradient(145deg,var(--wash),#fff9);box-shadow:inset 0 0 0 1px var(--accent);z-index:2}.tile.focused{box-shadow:inset 0 0 0 1.5px var(--accent);z-index:3}.tile[data-size="1x1"]{padding:4px;justify-content:center}.tile[data-size="1x2"]{padding:5px;justify-content:center}.tile[data-size="2x1"]{padding:5px}.tile[data-size="2x2"]{padding:6px}.tile-top{display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:7px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;line-height:1.1;letter-spacing:-.12px}.tile-top .pip{display:inline-block;width:3px;height:3px;border-radius:1px;background:var(--accent);margin-right:2px;vertical-align:middle}.tile-label{font-size:8px;line-height:1.1;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile-headline{font-weight:650;font-size:10px;line-height:1.16;letter-spacing:-.15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.tile[data-size="1x1"] .tile-headline{font-size:8px;-webkit-line-clamp:2}.tile[data-size="2x2"] .tile-headline{font-size:11px;-webkit-line-clamp:2}.metric{font-size:15px;font-weight:800;line-height:1.02;letter-spacing:-.65px;font-variant-numeric:tabular-nums;white-space:nowrap}.tile[data-size="1x1"] .metric{font-size:11px;letter-spacing:-.35px}.tile[data-size="2x2"] .metric{font-size:19px}.tile[data-size="2x1"] .metric{font-size:10px;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis}.delta{font-size:8px;font-weight:720;letter-spacing:-.1px}.positive{color:#087d5b}.negative{color:#c13c60}.tile-line{display:flex;gap:4px;align-items:center;min-width:0}.tile-line>div{min-width:0}.tile-fill{flex:1;min-width:0;min-height:0}.tile-footer{font-size:7px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#63758d}.tile-minirow{border:0;background:#fff6;border-top:1px solid #adbed325;border-radius:0;padding:2px 0;font-size:8px;line-height:1.1;display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;min-width:0;white-space:nowrap}.tile-minirow span{overflow:hidden;text-overflow:ellipsis}.tile-minirow:hover{background:#fff}.tile-minirow.current{color:var(--accent);font-weight:800}.spark{width:100%;height:100%;min-height:11px;overflow:visible}.weather-icon{width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 2px #5a87a82b)}.tile[data-size="1x1"] .weather-icon{width:23px;height:23px;align-self:center}.tile[data-size="2x2"] .weather-icon{width:39px;height:39px}.tile[data-size="2x2"] .weatherdays{display:flex;justify-content:space-between;gap:3px}.weatherday{display:flex;flex-direction:column;align-items:center;font-size:8px;line-height:1.1}.weatherday .weather-icon{width:17px!important;height:17px!important}.poster{position:relative;overflow:hidden;background:#112337;flex:none;border-radius:3px;isolation:isolate}.poster svg{display:block;width:100%;height:100%}.poster .poster-badge{position:absolute;right:2px;bottom:2px;border-radius:2px;padding:1px 2px;background:#0f1d2dc9;color:#fff;font-size:7px;line-height:1;white-space:nowrap}.poster .playmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdf0d9;color:#142f47;border-radius:50%;width:15px;height:15px;display:grid;place-items:center;font-size:8px;padding-left:1px}.tile[data-size="1x1"] .poster{position:absolute;inset:0;border-radius:0}.tile[data-size="1x1"] .overlay-caption{position:absolute;bottom:0;left:0;right:0;padding:3px;font-size:7px;line-height:1.15;color:white;background:linear-gradient(transparent,#142238db);z-index:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.film-poster{width:26px;height:39px}.news-poster{width:31px;height:32px}.video-poster{width:44px;height:32px}.tile[data-size="2x2"] .wide-poster{width:100%;height:43px}.tile[data-size="2x2"] .film-poster{width:35px;height:55px}.tile[data-size="2x1"] .film-poster,.tile[data-size="2x1"] .video-poster,.tile[data-size="2x1"] .news-poster{width:100%;height:51px}.tile[data-size="2x1"] .tile-line{flex-direction:column;align-items:stretch}.tile[data-size="2x1"] .tile-headline{font-size:8px}.state-tile{display:grid;place-items:center;text-align:center;gap:3px;font-size:9px;line-height:1.15;color:#63758d}.state-tile .state-symbol{font-size:17px}.state-tile.error{color:#b5354a}.shimmer{width:75%;height:7px;border-radius:2px;background:linear-gradient(90deg,#dce5f2,#fafdff,#dce5f2);background-size:200% 100%;animation:shimmer 1.3s linear infinite}@keyframes shimmer{to{background-position:-200% 0}}.empty-board{color:var(--muted);padding:30px;text-align:center}.stage-foot{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}.plan-section{margin-top:22px}.nodes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.node-chip{display:flex;align-items:center;gap:6px;font-size:11px;padding:7px 8px;border-color:#d8e3ed;max-width:100%;min-width:0;background:#fff}.node-chip .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex:none}.node-chip.active{color:#15243a;background:#e5edf8;border-color:#92a8c3}.node-chip span{font-size:9px;opacity:.75}.edges{display:grid;gap:6px}.edge{display:flex;gap:6px;align-items:center;padding:7px 8px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:10px;min-width:0;flex-wrap:wrap}.edge b{font-weight:650}.edge .arrow{color:#087f65;font-weight:bold}.edge button{margin-left:auto;padding:3px 6px;font-size:10px}.inspector h3{font-size:14px;margin:5px 0 10px}.inspector .field{margin:11px 0}.field label{display:block;font-size:11px;color:#63758d;margin-bottom:4px}.field input,.field select{width:100%;font-size:12px}.sizebuttons{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.sizebuttons button{font-size:10px;padding:7px 1px;display:flex;flex-direction:column;align-items:center;gap:5px}.sizeicon{display:grid;height:20px;width:24px;place-items:center}.sizeicon i{display:block;background:currentColor;opacity:.55;border-radius:2px}.sizebuttons button.active i{opacity:.9}.inspector hr{border:0;border-top:1px solid var(--line);margin:17px 0}.infobox{font-size:11px;line-height:1.6;color:#63758d;background:#f3f6fb;border:1px solid #e4eaf2;border-radius:8px;padding:9px;overflow-wrap:anywhere}.source-code{font:10px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.preview-only .catalog,.preview-only .inspector,.preview-only .plan-section,.preview-only .presets,.preview-only .stage-top{display:none}.preview-only .app{display:block}.preview-only .stage{max-width:1000px;margin:auto}.preview-only .boardstage{min-height:480px}.dialog-backdrop{position:fixed;inset:0;background:#13273c6c;display:grid;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(5px)}.dialog{max-width:440px;width:100%;max-height:85vh;overflow:auto;background:#f8fbff;border:1px solid #c2d4e9;border-radius:16px;padding:18px;box-shadow:0 25px 70px #0b24473b}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:7px}.dialog h2{font-size:18px;line-height:1.2;margin:4px 0 12px}.dialog .row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:10px;cursor:pointer}.dialog .row.selected{border-color:#61a893;background:#ebf7f3}.dialog .row b{font-size:13px;display:block}.dialog .row small{font-size:11px}.dialog .row>div{flex:1;min-width:0}.dialog .row .poster{height:43px;width:56px;flex:none}.dialog .detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:12px 0}.detail-grid>div{background:white;border:1px solid var(--line);border-radius:6px;padding:7px;min-width:0;overflow-wrap:anywhere}.detail-grid label{display:block;color:var(--muted);font-size:9px}.detail-grid b{font-size:12px}.detail-media{height:155px;width:100%;margin:8px 0;border-radius:10px;position:relative;overflow:hidden;background:#172938}.detail-media svg{height:100%;width:100%}.dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}.notice{min-height:19px;font-size:11px;color:#0a7962;margin:7px 0}.notice.error{color:#b5354a}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:10px}.galleryitem{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:135px}.galleryitem small{font-size:10px;text-align:center}.gallery .host{flex:none}.hide{display:none!important}.semantic-finance{--accent:#087f65;--wash:#def4eabf}.semantic-news{--accent:#315e9f;--wash:#e4edffc7}.semantic-research{--accent:#5e5bc1;--wash:#edeaffca}.semantic-travel{--accent:#ae690b;--wash:#fcf0d4c4}.semantic-weather{--accent:#087dab;--wash:#dff4ffca}.semantic-dev{--accent:#405a78;--wash:#e8eef5c4}.semantic-media{--accent:#b74e64;--wash:#ffe7edbd}.semantic-life{--accent:#2b855f;--wash:#e0f5e9c5}.semantic-film{--accent:#9d680e;--wash:#faeddbca}.debug{font-size:10px}.toggle{display:inline-flex;align-items:center;gap:4px;font-size:10px;white-space:nowrap}.topbar .topactions button{font-size:11px}@media(max-width:1100px){.app{grid-template-columns:210px minmax(330px,1fr) 270px}.stage{padding:18px 13px}.inspector{padding:15px 11px}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.app{grid-template-columns:180px minmax(0,1fr)}.inspector{grid-column:1/-1;border-top:1px solid var(--line);border-left:0;display:block}.catalog-scroll{max-height:530px}.topbar{padding:0 12px}.stage h1{font-size:22px}.topactions .optional{display:none}.boardstage{min-height:270px}.stage-top{display:block}.stage-top .actions{margin-top:9px}}@media(max-width:520px){.app{display:flex;flex-direction:column}.catalog{border-right:0;border-bottom:1px solid var(--line);padding:12px}.catalog-scroll{max-height:220px}.stage{padding:13px 10px}.topbar{height:auto;min-height:52px;flex-wrap:wrap;padding:8px 10px}.brand{font-size:13px}.boardstage{padding:14px 8px}.preview-only .boardstage{min-height:300px}.presets{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+  <style>
+/* Atomic Material v5 — porcelain and refractive obsidian.
+   This layer changes surfaces only: every atomic cell remains exactly 50px. */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #152334;
+  --muted: #607287;
+  --line: #b8c9d84d;
+  --blue: #2858ad;
+  --green: #08745b;
+  --bg: #edf2f7;
+  --white: #ffffff;
+  --shell: #f6f9fcdd;
+  --surface: #ffffffbd;
+  --surface-solid: #f7faff;
+  --surface-raised: #ffffffeb;
+  --surface-soft: #eaf1f8a8;
+  --field: #edf3f9c7;
+  --field-line: #b6c8d87a;
+  --hover: #e0ecf3c4;
+  --active: #e1f2ec;
+  --accent-ui: #097c65;
+  --accent-ink: #ffffff;
+  --accent-soft: #1c987a15;
+  --keyline: #ffffffed;
+  --shadow: #24465a14;
+  --shadow-strong: #173d5f22;
+  --deck: #e4edf6;
+  --deck-dot: #718ca53b;
+  --deck-beam: #c3dfdf9e;
+  --glass-base: #f5faffc9;
+  --glass-low: #dfe9f2a6;
+  --glass-top: #ffffffd4;
+  --glass-highlight: #ffffffd9;
+  --glass-rim: #ffffffeb;
+  --glass-dark-rim: #61798b46;
+  --glass-caustic: #ffffffc7;
+  --tile-line: #8ba1b21b;
+  --tile-foot: #586f80;
+  --code-bg: #eaf1f6;
+  --code-ink: #104c46;
+  --positive: #087956;
+  --negative: #b62e53;
+  --error: #b1324e;
+  font-size: 14px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e7edf5;
+  --muted: #9aaabd;
+  --line: #90a7bf23;
+  --blue: #91b9ff;
+  --green: #74e4bd;
+  --bg: #080d12;
+  --white: #131d28;
+  --shell: #0e161ee8;
+  --surface: #131e29bd;
+  --surface-solid: #15212d;
+  --surface-raised: #1a2835e8;
+  --surface-soft: #172531b3;
+  --field: #0b141de0;
+  --field-line: #617a9347;
+  --hover: #213443c4;
+  --active: #173a35;
+  --accent-ui: #7be3c3;
+  --accent-ink: #0a2823;
+  --accent-soft: #7be3c317;
+  --keyline: #b1c9e31c;
+  --shadow: #0000003b;
+  --shadow-strong: #00000070;
+  --deck: #091119;
+  --deck-dot: #8bacc82b;
+  --deck-beam: #328b8230;
+  --glass-base: #13222dd9;
+  --glass-low: #08121bdc;
+  --glass-top: #a0bfce1c;
+  --glass-highlight: #e7fbff16;
+  --glass-rim: #d4f5ff55;
+  --glass-dark-rim: #000000e6;
+  --glass-caustic: #b8f5ed24;
+  --tile-line: #9cc2c61b;
+  --tile-foot: #a0b3c2;
+  --code-bg: #09151c;
+  --code-ink: #b2e9d8;
+  --positive: #7eeac2;
+  --negative: #ff9cb2;
+  --error: #ff9caf;
+}
+body {
+  background: radial-gradient(ellipse at 62% 0%, var(--accent-soft), transparent 52%), var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { color: var(--ink); background: #67bcaa55; }
+button, input, select, textarea { color: var(--ink); font-family: inherit; }
+button {
+  background: linear-gradient(155deg, var(--surface-raised), var(--surface));
+  border: 1px solid var(--field-line);
+  box-shadow: inset 0 1px 0 var(--keyline), 0 1px 2px var(--shadow);
+  border-radius: 8px;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+button:hover { background: var(--hover); border-color: #658da977; }
+button:active { box-shadow: inset 0 1px 3px var(--shadow-strong); }
+button:disabled { opacity: .42; }
+button.active, .primary {
+  color: var(--accent-ink);
+  background: var(--accent-ui);
+  border-color: var(--accent-ui);
+  box-shadow: inset 0 1px 0 #ffffff25, 0 2px 9px var(--accent-soft);
+}
+button.active:hover, .primary:hover { background: var(--accent-ui); filter: brightness(1.06); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent-ui);
+  outline-offset: 3px;
+}
+input, select, textarea {
+  background-color: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 2px var(--shadow);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23829baa' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 14px;
+  padding-right: 29px !important;
+}
+option { color: var(--ink); background: var(--surface-solid); }
+input[type="checkbox"] { accent-color: var(--accent-ui); }
+small, .muted { color: var(--muted); }
+.topbar {
+  height: 64px;
+  padding: 0 25px;
+  background: var(--shell);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--keyline);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.brand { font-size: 16px; letter-spacing: -.4px; }
+.brand > span:last-child > span { color: var(--muted) !important; }
+.brandmark {
+  background: linear-gradient(145deg, var(--surface-raised), var(--active));
+  border: 1px solid var(--field-line);
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 var(--keyline), 0 2px 5px var(--shadow);
+}
+.brandmark i { background: var(--accent-ui); }
+.topbar .topactions button { font-size: 12px; padding: 8px 11px; }
+.topbar .topactions .muted { font-size: 12px !important; }
+.status-dot { background: var(--accent-ui); width: 6px; height: 6px; }
+#themeBtn { min-width: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+#themeBtn svg { width: 16px; height: 16px; stroke: currentColor; }
+.app { grid-template-columns: 236px minmax(340px,1fr) 304px; min-height: calc(100vh - 64px); }
+aside { background: var(--shell); }
+.catalog, .inspector { border-color: var(--line); }
+.catalog { padding: 22px 14px 16px; }
+.inspector { padding: 22px 17px; }
+.eyebrow {
+  font: 600 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--muted);
+  letter-spacing: 1.15px;
+}
+.sectiontitle { font-size: 15px; letter-spacing: -.2px; margin: 8px 0 14px; }
+.sectiontitle small { font: 500 11px ui-monospace, monospace; }
+.search { font-size: 13px; padding: 10px; margin-top: 2px; margin-bottom: 10px; }
+.filters { gap: 5px; margin-bottom: 17px; }
+.filters button { font-size: 11px; padding: 5px 8px; border-radius: 6px; box-shadow: none; }
+.filters button:not(.active) { background: transparent; border-color: var(--line); color: var(--muted); }
+.catalog-scroll { max-height: calc(100vh - 244px); scrollbar-width: thin; scrollbar-color: var(--field-line) transparent; }
+.category { color: var(--muted); font-size: 11px; margin-top: 19px; margin-bottom: 6px; }
+.cli {
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  padding: 8px 5px;
+  margin: 2px 0;
+  min-height: 49px;
+  gap: 8px;
+}
+.cli:hover { background: var(--surface-soft); border-color: var(--line); }
+.cli.chosen { background: var(--accent-soft); border-color: #4f9a8525; }
+.cli .cli-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+  background: linear-gradient(140deg, var(--wash), var(--surface));
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--keyline);
+  border-radius: 8px;
+}
+.cli b { font-size: 12px; font-weight: 600; line-height: 1.5; }
+.cli small { font-size: 11px; }
+.check { border-color: var(--field-line); background: var(--field); }
+.chosen .check { background: var(--accent-ui); border-color: var(--accent-ui); color: var(--accent-ink); }
+.stage { padding: 27px 25px 36px; }
+.stage-top { margin-bottom: 22px; align-items: center; }
+.stage h1 { font-size: 27px; letter-spacing: -.9px; font-weight: 680; margin-top: 7px; margin-bottom: 8px; }
+.stage p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.stage-top .actions button { font-size: 12px; }
+.presets { gap: 8px; margin-bottom: 18px; }
+.preset { padding: 12px 10px; gap: 8px; border-radius: 10px; }
+.preset .glyph { width: 27px; height: 27px; display: grid; place-items: center; color: var(--accent-ui); background: var(--accent-soft); border-radius: 6px; font-size: 18px; }
+.preset strong { font-size: 12px; font-weight: 650; line-height: 1.5; }
+.preset small { font-size: 10px; line-height: 1.5; color: var(--muted); }
+.preset.active { background: var(--active); border-color: #61b09b70; color: var(--ink); box-shadow: inset 0 1px 0 var(--keyline), 0 3px 12px var(--shadow); }
+.preset.active small { color: var(--muted); }
+.preset.active .glyph { background: var(--accent-ui); color: var(--accent-ink); }
+.boardframe {
+  border: 1px solid var(--field-line);
+  border-radius: 15px;
+  background: var(--deck);
+  box-shadow: inset 0 1px 0 var(--keyline), 0 9px 28px var(--shadow);
+}
+.boardbar {
+  background: var(--shell);
+  border-bottom: 1px solid var(--line);
+  padding: 11px 13px;
+  gap: 10px;
+}
+.boardbar .meta { font-size: 11px; color: var(--muted); }
+.boardbar button, .boardbar select, .boardbar .toggle { font-size: 11px !important; }
+.boardbar .actions { gap: 7px; }
+.boardbar select { max-width: 147px; padding-top: 6px !important; padding-bottom: 6px !important; }
+.boardstage {
+  position: relative;
+  min-height: 350px;
+  padding: 36px 18px 28px;
+  gap: 32px;
+  background-color: var(--deck);
+  background-image:
+    radial-gradient(ellipse at 40% 4%, var(--deck-beam), transparent 63%),
+    radial-gradient(ellipse at 96% 96%, #6486ae11, transparent 58%),
+    radial-gradient(var(--deck-dot) .7px, transparent .7px);
+  background-size: auto, auto, 12px 12px;
+  box-shadow: inset 0 3px 12px var(--shadow);
+}
+.boarditem { gap: 18px; }
+.board-caption { color: var(--muted); font-size: 11px; letter-spacing: -.1px; gap: 7px; }
+.board-caption button { min-width: 24px; padding: 3px 7px; }
+.scale-wrap { isolation: isolate; }
+.host {
+  --material: 85 165 166;
+  --light-x: 30%;
+  --light-y: 4%;
+  border-radius: 13px;
+  outline: 1px solid var(--glass-dark-rim);
+  background-color: var(--glass-base);
+  background-image:
+    linear-gradient(147deg, var(--glass-top) 0%, transparent 33%, transparent 65%, rgb(var(--material) / .08)),
+    linear-gradient(175deg, var(--glass-base), var(--glass-low));
+  box-shadow:
+    0 20px 32px -16px var(--shadow-strong),
+    0 5px 12px -5px var(--shadow-strong),
+    0 1px 2px var(--shadow),
+    inset 0 1px 0 var(--glass-rim),
+    inset 1px 0 0 var(--glass-rim),
+    inset -1px -1px 0 rgb(var(--material) / .24);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+.host:has(.semantic-research) { --material: 125 142 238; }
+.host:has(.semantic-travel) { --material: 102 179 212; }
+.host:has(.semantic-film) { --material: 210 143 154; }
+.host:has(.semantic-finance) { --material: 68 196 157; }
+.host::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 87% 63% at var(--light-x) var(--light-y), var(--glass-caustic), transparent 74%),
+    linear-gradient(124deg, transparent 25%, var(--glass-highlight) 25.5%, transparent 48%);
+  mix-blend-mode: soft-light;
+}
+.host::after {
+  content: "";
+  pointer-events: none;
+  z-index: 4;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 1px 0 0 var(--glass-highlight),
+    inset 0 -1px 0 rgb(var(--material) / .35),
+    inset -1px 0 0 rgb(var(--material) / .13),
+    inset 0 0 0 1px var(--glass-highlight);
+  background: linear-gradient(90deg, transparent, rgb(var(--material) / .22), transparent) bottom / 80% 1px no-repeat;
+}
+.host.gridlines {
+  background-color: var(--glass-base);
+  background-image:
+    linear-gradient(to right, var(--field-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--field-line) 1px, transparent 1px),
+    linear-gradient(175deg, var(--glass-base), var(--glass-low));
+  background-size: 50px 50px, 50px 50px, auto;
+}
+.tile {
+  color: var(--ink);
+  border: 0;
+  background: linear-gradient(150deg, var(--wash), transparent 83%);
+  box-shadow: inset -1px -1px 0 var(--tile-line);
+  transition: box-shadow .15s, background .15s;
+}
+.tile:hover {
+  background: linear-gradient(145deg, var(--wash), var(--glass-highlight));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.tile.focused { box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 12px var(--wash); }
+.tile:focus-visible { outline: 1.5px solid var(--accent); outline-offset: -2px; }
+.tile-top { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.tile-top .pip { width: 2px; height: 2px; }
+.tile-label { color: var(--tile-foot); }
+.tile-headline { font-weight: 650; }
+.metric { text-shadow: 0 1px 0 var(--glass-highlight); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.positive { color: var(--positive); }
+.negative { color: var(--negative); }
+.tile-footer { color: var(--tile-foot); }
+.tile-minirow {
+  color: var(--tile-foot);
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--tile-line);
+}
+.tile-minirow:hover { color: var(--ink); background: var(--glass-highlight); border-color: var(--tile-line); }
+.tile-minirow.current { color: var(--accent); }
+.spark { color: var(--accent); filter: drop-shadow(0 1px 3px var(--wash)); }
+.poster { box-shadow: inset 0 0 0 1px var(--keyline); }
+.poster svg { filter: saturate(.83) contrast(1.04); }
+.poster .playmark { background: #effaffdb; color: #123b45; border: 1px solid #ffffff94; box-shadow: 0 2px 5px #061e3940, inset 0 1px 0 white; }
+.weather-icon { filter: drop-shadow(0 3px 2px #0a3b6330); }
+.state-tile { color: var(--muted); }
+.state-tile.error { color: var(--error); }
+.state-tile small { color: inherit; }
+.shimmer { background: linear-gradient(90deg, var(--field), var(--field-line), var(--field)); background-size: 200% 100%; }
+.semantic-finance { --accent: #067550; --wash: #7acfb52b; }
+.semantic-news { --accent: #2b60a6; --wash: #8bb1f22c; }
+.semantic-research { --accent: #5a52ad; --wash: #a89ae52a; }
+.semantic-travel { --accent: #925c11; --wash: #e9c98f2e; }
+.semantic-weather { --accent: #087d9c; --wash: #8fd2ed33; }
+.semantic-dev { --accent: #486779; --wash: #a7c0cf25; }
+.semantic-media { --accent: #aa3e5b; --wash: #e7a0ba2c; }
+.semantic-life { --accent: #26714f; --wash: #9bcea52e; }
+.semantic-film { --accent: #996619; --wash: #ddbf882b; }
+html[data-theme="dark"] .semantic-finance { --accent: #77ecc0; --wash: #2fb28720; }
+html[data-theme="dark"] .semantic-news { --accent: #99c2ff; --wash: #498fe121; }
+html[data-theme="dark"] .semantic-research { --accent: #bab7ff; --wash: #7f71d126; }
+html[data-theme="dark"] .semantic-travel { --accent: #ffcd88; --wash: #c38a3d1e; }
+html[data-theme="dark"] .semantic-weather { --accent: #8cdef2; --wash: #4aafd82b; }
+html[data-theme="dark"] .semantic-dev { --accent: #a9cbdc; --wash: #779aae19; }
+html[data-theme="dark"] .semantic-media { --accent: #ffacbf; --wash: #c963861e; }
+html[data-theme="dark"] .semantic-life { --accent: #a0deba; --wash: #589a6b1f; }
+html[data-theme="dark"] .semantic-film { --accent: #f3d396; --wash: #bf955c1e; }
+html[data-theme="dark"] .poster svg { filter: saturate(.8) brightness(.86); }
+html[data-theme="dark"] .host { box-shadow: 0 20px 30px -12px #000000a1, 0 4px 10px #00000055, 0 0 30px -8px rgb(var(--material) / .14), inset 0 1px 0 var(--glass-rim), inset 1px 0 0 var(--glass-highlight), inset -1px -1px 0 rgb(var(--material) / .25); }
+.stage-foot { margin-top: 13px; gap: 7px; font-size: 11px; line-height: 1.6; }
+.plan-section { margin-top: 26px; padding-top: 21px; border-top: 1px solid var(--line); }
+.nodes { gap: 7px; margin-top: 12px; }
+.node-chip { font-size: 11px; color: var(--ink); background: var(--surface); border-color: var(--field-line); padding: 8px 9px; border-radius: 7px; }
+.node-chip .dot { width: 5px; height: 5px; border-radius: 2px; }
+.node-chip.active { background: var(--wash); color: var(--ink); border-color: var(--accent); box-shadow: none; }
+.node-chip span { font: 10px ui-monospace, monospace; opacity: 1; color: var(--muted); }
+.edge { background: var(--surface); border-color: var(--line); border-radius: 7px; padding: 9px 10px; font-size: 11px; }
+.edge .arrow { color: var(--accent-ui); }
+.edge .mono { color: var(--muted); font-size: 10px; }
+.edge button { background: transparent; box-shadow: none; border-color: var(--line); }
+.inspector h3 { font-size: 14px; font-weight: 650; }
+.inspector > .mono { color: var(--muted); font-size: 12px !important; overflow-wrap: anywhere; }
+.field label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.field input, .field select { font-size: 13px; padding: 10px; }
+.field small { font-size: 11px; line-height: 1.6; }
+.inspector .field { margin: 14px 0; }
+.inspector hr { border-color: var(--line); margin: 21px 0; }
+.sizebuttons { gap: 6px; }
+.sizebuttons button { font-size: 11px; padding: 10px 2px; }
+.sizebuttons button.active { background: var(--active); border-color: var(--accent-ui); color: var(--ink); }
+.sizebuttons .sizeicon i { color: var(--accent-ui); opacity: .7; }
+.infobox { font-size: 11px; color: var(--muted); border-color: var(--line); background: var(--surface-soft); line-height: 1.75; padding: 11px; }
+.source-code { color: var(--code-ink); background: var(--code-bg); font-size: 11px; line-height: 1.75; }
+.notice { color: var(--accent-ui); font-size: 12px; }
+.notice.error { color: var(--error); }
+.galleryitem { color: var(--ink); background: var(--surface); border-color: var(--field-line); box-shadow: inset 0 1px 0 var(--keyline); gap: 13px; padding: 16px 10px; min-height: 165px; }
+.galleryitem small { font-size: 11px; }
+.galleryitem button { font-size: 11px !important; }
+.dialog-backdrop { background: #0717237a; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.dialog { color: var(--ink); background: var(--surface-solid); border-color: var(--field-line); box-shadow: 0 24px 70px #00000055, inset 0 1px 0 var(--keyline); border-radius: 17px; padding: 22px; }
+.dialog .row { color: var(--ink); background: var(--surface); border-color: var(--line); box-shadow: inset 0 1px 0 var(--keyline); }
+.dialog .row.selected { background: var(--active); border-color: #61ac956e; }
+.dialog .row b { font-size: 14px; line-height: 1.45; }
+.dialog .row small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.detail-grid > div { color: var(--ink); background: var(--surface); border-color: var(--line); padding: 9px; }
+.detail-grid label { font-size: 10px; }
+.detail-grid b { font-size: 13px; }
+.dialog pre { color: var(--code-ink); background: var(--code-bg); padding: 12px; border-radius: 7px; font-size: 11px; line-height: 1.7; }
+.dialog summary { color: var(--muted); font-size: 12px; cursor: pointer; padding: 8px 0; }
+.dialog .detail-media button { background: var(--surface-raised) !important; color: var(--ink); }
+.dialog h2 { font-size: 20px; letter-spacing: -.3px; }
+.model-panel {
+  margin-top: 22px;
+  padding: 17px 18px 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+  background: linear-gradient(132deg, var(--surface-raised), var(--surface));
+  box-shadow: inset 0 1px 0 var(--keyline), 0 4px 14px var(--shadow);
+}
+.model-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.model-panel-head h2, .model-panel-head h3 { font-size: 15px; font-weight: 650; margin: 0; letter-spacing: -.2px; }
+.model-panel-head .eyebrow { font-size: 10px; margin-bottom: 5px; }
+.model-meta { display: flex; gap: 6px; flex-wrap: wrap; color: var(--muted); font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.model-meta span { padding: 2px 7px; border-radius: 4px; background: var(--surface-soft); border: 1px solid var(--line); }
+.model-tabs { display: flex; gap: 3px; flex-wrap: wrap; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--field); width: fit-content; margin-top: 14px; }
+.model-tabs button { font-size: 11px; padding: 5px 8px; border-radius: 4px; border-color: transparent; box-shadow: none; background: transparent; color: var(--muted); }
+.model-tabs button.active { background: var(--surface-raised); border-color: var(--line); color: var(--ink); }
+.model-code { display: block; width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 13px 0 10px; padding: 14px; border: 1px solid var(--line); border-radius: 7px; color: var(--code-ink); background: var(--code-bg); font: 12px/1.85 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; scrollbar-width: thin; }
+textarea.model-code { resize: vertical; min-height: 106px; }
+.model-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.model-actions button { font-size: 11px; padding: 7px 10px; }
+.model-note { color: var(--muted); font-size: 11px !important; line-height: 1.65; margin-top: 10px !important; }
+.model-note code { color: var(--code-ink); }
+.layout-stats { display: flex; gap: 7px 14px; flex-wrap: wrap; align-items: center; font-size: 11px; line-height: 1.6; color: var(--muted); padding: 12px 13px; background: var(--shell); border-top: 1px solid var(--line); }
+.layout-stats strong, .layout-stats b { color: var(--ink); font-weight: 650; }
+.layout-stats .mono { font-size: 11px; }
+.layout-stats button { font-size: 11px; padding: 4px 7px; }
+.brand-caption { font-weight: 450; color: var(--muted); }
+.runtime-label { font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; }
+.catalog-note { color: var(--muted); border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; font-size: 11px; line-height: 1.8; }
+.layout-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 13px; border-top: 1px solid var(--line); padding: 10px 13px; background: var(--shell); }
+.layout-toolbar .layout-stats { padding: 0; border: 0; background: transparent; flex: 1 1 170px; gap: 4px 12px; }
+.layout-toolbar .actions { gap: 7px; flex: 0 0 auto; }
+.layout-toolbar button, .layout-toolbar select { font-size: 11px; padding: 6px 8px; }
+.layout-toolbar select { max-width: 126px; }
+.model-scenario { color: var(--muted); font-size: 12px !important; line-height: 1.65 !important; margin: 13px 0 0 !important; }
+.model-scenario strong, .model-scenario b { color: var(--ink); font-weight: 600; }
+.model-error { color: var(--error); background: color-mix(in srgb, var(--error) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--error) 28%, transparent); border-radius: 7px; padding: 10px 12px; margin: 12px 0 0; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.model-error:empty { display: none; }
+.protocol-details { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); }
+.protocol-details summary, .layout-details summary { cursor: pointer; color: var(--muted); font-size: 12px; line-height: 1.6; padding: 5px 0; }
+.protocol-details summary:hover, .layout-details summary:hover { color: var(--ink); }
+.protocol-details[open] > summary, .layout-details[open] > summary { color: var(--ink); margin-bottom: 10px; }
+.protocol-details p, .protocol-details li { color: var(--muted); font-size: 12px; line-height: 1.75; margin: 8px 0; }
+.protocol-details ul, .protocol-details ol { margin: 8px 0; padding-left: 20px; }
+.protocol-details code, .layout-explainer code { color: var(--code-ink); font-size: .94em; }
+.protocol-details pre { color: var(--code-ink); background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.protocol-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 12px 0; color: var(--ink); font-size: 11px; line-height: 1.55; }
+.protocol-table th { color: var(--muted); font-weight: 500; background: var(--surface-soft); text-align: left; }
+.protocol-table th, .protocol-table td { padding: 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+.protocol-table th:first-child, .protocol-table td:first-child { width: 25%; color: var(--code-ink); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.protocol-table th:last-child, .protocol-table td:last-child { width: 24%; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.layout-details { margin-top: 16px; padding: 0 2px; }
+.layout-explainer { padding: 1px 12px 1px 14px; border-left: 2px solid var(--field-line); }
+.layout-explainer p { font-size: 12px; line-height: 1.8; margin: 10px 0; }
+.layout-explainer b { color: var(--ink); font-weight: 600; }
+.plan-editor-dialog { max-width: 650px; }
+.plan-editor-dialog textarea { width: 100%; min-height: 160px; resize: vertical; color: var(--code-ink); background: var(--code-bg); padding: 13px; font: 12px/1.85 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; overflow: auto; }
+.plan-editor-dialog .model-actions { margin-top: 14px; }
+.plan-editor-dialog .model-note { margin-top: 12px; }
+/* Alignment must never scale or clip the leading edge of an oversized 2× card. */
+.boardframe { min-width: 0; }
+.boardstage { justify-content: safe center; scrollbar-width: thin; scrollbar-color: var(--field-line) transparent; }
+.scale-wrap, .host { flex-shrink: 0; max-width: none; max-height: none; }
+.preview-only .stage { padding-top: 34px; }
+.preview-only .boardstage { min-height: 480px; }
+.preview-only .model-panel { max-width: 720px; margin-left: auto; margin-right: auto; }
+@media (min-width: 1600px) {
+  .app { grid-template-columns: 258px minmax(0,1fr) 330px; }
+  .stage { padding: 30px 38px 40px; }
+  .catalog, .inspector { padding-left: 20px; padding-right: 20px; }
+  .cli b { font-size: 13px; }
+}
+@media (max-width: 1180px) {
+  .app { grid-template-columns: 210px minmax(320px,1fr) 270px; }
+  .stage { padding: 23px 17px 30px; }
+  .inspector { padding: 22px 13px; }
+  .presets { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .preset { padding: 10px; }
+  .topbar { padding-left: 17px; padding-right: 17px; }
+}
+@media (max-width: 900px) {
+  .app { grid-template-columns: 190px minmax(0,1fr); }
+  .inspector { grid-column: 1/-1; border-top: 1px solid var(--line); border-left: 0; }
+  .catalog-scroll { max-height: 650px; }
+  .stage { padding: 22px 16px 28px; }
+  .stage-top { display: block; }
+  .stage-top .actions { margin-top: 14px; }
+  .topbar .optional { display: none; }
+  .topbar { padding: 10px 16px; height: auto; min-height: 64px; }
+  .stage h1 { font-size: 24px; }
+}
+@media (max-width: 600px) {
+  .app { display: flex; flex-direction: column; }
+  .catalog { border-right: 0; border-bottom: 1px solid var(--line); padding: 17px 15px; }
+  .catalog-scroll { max-height: 235px; }
+  .stage { padding: 22px 12px 26px; }
+  .stage h1 { font-size: 24px; }
+  .topbar { align-items: center; flex-wrap: wrap; padding: 12px; gap: 12px; }
+  .brand { font-size: 15px; }
+  .topbar .topactions { gap: 5px; }
+  .topbar .topactions button { padding: 7px 9px; font-size: 11px; }
+  .boardstage { min-height: 300px; padding: 27px 10px; }
+  .boardbar { padding: 11px 10px; }
+  .boardbar .actions { gap: 5px; }
+  .layout-toolbar { padding: 10px; }
+  .layout-toolbar .layout-stats { flex-basis: 100%; }
+  .layout-toolbar .actions { width: 100%; justify-content: space-between; }
+  .catalog-note { margin-top: 12px; padding-top: 11px; }
+  .model-panel { padding: 15px 13px 12px; }
+  .model-code { padding: 12px 10px; font-size: 11px; }
+  .model-panel-head { align-items: flex-start; }
+  .stage-foot { font-size: 11px; }
+  .preview-only .boardstage { min-height: 350px; }
+}
+@supports not (justify-content: safe center) {
+  .boardstage { justify-content: flex-start; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, aside, .boardbar, .dialog { background: var(--surface-solid); }
+  .host { background-color: var(--surface-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar, aside, .boardbar, .dialog, .host { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--surface-solid); }
+  .host::before { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+/* Fixed-width times must never wrap and squeeze the remaining train rows. */
+.train-times{display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.train-times i{font-size:8px;font-style:normal;color:var(--accent)}
+.train-times.vertical{flex-direction:column;align-items:flex-start;font-size:10px;gap:0}
+[data-tile="12306.trains"] .tile-top,[data-tile="12306.trains"] .tile-footer{flex-shrink:0}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>OpenCLI <span class="brand-caption">/ Glass Composer</span></span></div>
+    <div class="topactions">
+      <span class="muted optional runtime-label">模拟运行</span>
+      <button id="themeBtn" aria-label="切换浅色模式" title="切换深浅主题"></button>
+      <button id="modeBtn">预览模式</button>
+      <button id="exportBtn">导出计划</button>
+      <button id="importBtn">导入</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <main class="app">
+    <aside class="catalog">
+      <div class="eyebrow">Capability library</div>
+      <div class="sectiontitle">能力目录 <small id="count"></small></div>
+      <input id="search" class="search" placeholder="搜索 CLI 或领域" aria-label="搜索 CLI">
+      <div class="filters" id="filters"></div>
+      <div class="catalog-scroll" id="catalog"></div>
+      <div class="catalog-note">选择能力，宿主完成排布。<br>每种能力都有自己的呈现方式。</div>
+    </aside>
+    <section class="stage">
+      <div class="stage-top">
+        <div><div class="eyebrow">Liquid glass / Atomic assembly</div><h1>一张卡，多个能力</h1><p>内容彼此连接，界面自然融合。</p></div>
+        <div class="actions"><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="boardframe">
+        <div class="boardbar">
+          <div class="meta mono" id="boardMeta"></div>
+          <div class="actions">
+            <label class="toggle"><input id="gridToggle" type="checkbox">网格</label>
+            <button id="zoomBtn">放大 2×</button>
+            <select id="groupMode" aria-label="卡片归属"><option value="all">全部融合</option><option value="links">按连接融合</option><option value="separate">独立卡片</option><option value="manual">手动分卡</option></select>
+          </div>
+        </div>
+        <div class="boardstage" id="boards"></div>
+        <div class="layout-toolbar">
+          <div class="layout-stats" id="layoutStats"></div>
+          <div class="actions"><select id="layoutPolicy" aria-label="布局策略"><option value="balanced">联动优先</option><option value="stable">稳定优先</option><option value="compact">紧凑优先</option></select><button id="reflowBtn" title="丢弃历史位置，重新优化">重新排布</button></div>
+        </div>
+      </div>
+      <div class="stage-foot"><span>点击内容查看详情，选择记录触发联动。</span><span id="packInfo" class="mono"></span></div>
+      <section class="model-panel" aria-label="端侧模型输出">
+        <div class="model-panel-head"><div><div class="eyebrow">On-device model / Output</div><h2>模型只需给出这一段</h2></div><div class="model-actions"><button id="editModelBtn">编辑并重放</button><button id="copyModelBtn">复制</button></div></div>
+        <p class="model-scenario" id="modelScenario"></p>
+        <pre class="model-code" id="modelCode" tabindex="0" aria-label="精简模型计划"></pre>
+        <div class="model-meta" id="modelMeta"></div>
+        <div class="model-note">共享词表 v1 · 默认参数和尺寸省略；<code>@节点.字段</code> 读取当前选中记录。主题、坐标、分页由宿主决定。</div>
+        <details class="protocol-details"><summary>查看协议与本场景词表</summary><div id="protocolHelp"></div></details>
+      </section>
+      <details class="layout-details"><summary>宿主如何排布这张卡</summary><div class="layout-explainer"><p><b>先合法，再紧凑，再优化关系。</b>在最多 6×4 格中精确寻找最小可行包络，再用有界优化让联动组件靠近，并减少已有组件移动。</p><p>组件尺寸固定、不旋转。数据刷新只更新内容；增删、改尺寸或改连接才触发布局。放不下时，尽量把相关组件保留在同页，再分页。</p><p class="muted">最小包络可精确求解；关系优化与分页采用启发式，不宣称全局最优。</p></div></details>
+      <div class="plan-section"><div class="eyebrow">Typed connections</div><div class="sectiontitle">当前装配计划 <small id="planCount"></small></div><div class="nodes" id="nodes"></div><div class="edges" id="edges"></div><div class="notice" id="notice" role="status" aria-live="polite"></div></div>
+      <div id="gallery" class="hide"><div class="sectiontitle">当前 CLI 的全部尺寸变体</div><div class="gallery" id="galleryItems"></div></div>
+    </section>
+    <aside class="inspector" id="inspector"></aside>
+  </main>
+  <div id="dialogRoot"></div>
+  <script>
+/* AtomicLayout: exact small-grid envelopes, bounded semantic placement.
+ * Labels use rows × columns: 1x2 is 100 px wide and 50 px high.
+ * No dependencies, no rotation, no generated coordinates from the model.
+ * Browser: globalThis.AtomicLayout. Node ESM: import, then globalThis.AtomicLayout.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.AtomicLayout = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const SIZE = Object.freeze({ '1x1': [1, 1], '1x2': [2, 1], '2x1': [1, 2], '2x2': [2, 2] });
+  const KINDS = ['2x2', '1x2', '2x1', '1x1'];
+  const MAX_W = 6, MAX_H = 4, MAX_AREA = 24;
+  const POLICIES = {
+    balanced: { graph: 5, history: 2, aspect: 7, order: .025, holes: .4 },
+    stable: { graph: 2, history: 12, aspect: 5, order: .02, holes: .4 },
+    compact: { graph: .5, history: .25, aspect: 12, order: .08, holes: 1 }
+  };
+  const shapeCache = new Map();
+  const templateCache = new Map();
+  const cache = (map, key, value) => {
+    if (map.size >= 512) map.delete(map.keys().next().value);
+    map.set(key, value); return value;
+  };
+  const areaOf = item => SIZE[item.size][0] * SIZE[item.size][1];
+  const areaOfItems = items => items.reduce((n, item) => n + areaOf(item), 0);
+  const countShapes = items => KINDS.map(k => items.reduce((n, x) => n + (x.size === k), 0));
+  const readOrder = (a, b) => a.y - b.y || a.x - b.x;
+  const aspectCost = (w, h) => Math.abs(Math.log((w / h) / 1.5));
+  const almostLess = (a, b) => a < b - 1e-8;
+
+  function validateItems(items) {
+    if (!Array.isArray(items)) throw new TypeError('Layout items must be an array');
+    const ids = new Set();
+    for (const item of items) {
+      if (!item || typeof item.id !== 'string' || !item.id) throw new TypeError('Every layout item needs an id');
+      if (ids.has(item.id)) throw new Error('Duplicate layout id: ' + item.id);
+      if (typeof item.size !== 'string' || !Object.prototype.hasOwnProperty.call(SIZE, item.size))
+        throw new Error('Unsupported atomic size: ' + String(item.size));
+      ids.add(item.id);
+    }
+  }
+
+  // A 24-cell board fits safely in a signed 32-bit JS bitmask.
+  function cellMask(x, y, w, h, columns) {
+    let mask = 0;
+    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++)
+      mask |= 1 << ((y + dy) * columns + x + dx);
+    return mask;
+  }
+
+  /* Exact feasibility uses shape counts, not CLI identities. At the first free
+   * cell, a legal final tiling either starts a rectangle there or leaves a hole.
+   * Earlier cells are already covered or explicitly skipped, so these branches
+   * are complete. Memoizing only failed states avoids same-size permutations.
+   */
+  function solveShapes(initial, w, h, limit = 1, stateBudget = Infinity) {
+    const counts = initial.slice(), slots = [], solutions = [], failed = new Set();
+    const used = counts.reduce((n, c, i) => n + c * areaOf({ size: KINDS[i] }), 0);
+    const full = (1 << (w * h)) - 1;
+    let states = 0, truncated = false;
+    function visit(mask, holes, left) {
+      if (solutions.length >= limit) return true;
+      if (++states > stateBudget) { truncated = true; return false; }
+      if (!left) { solutions.push(slots.map(s => ({ ...s }))); return true; }
+      let p = 0;
+      while ((mask & (1 << p)) && p < w * h) p++;
+      if (p === w * h) return false;
+      const x = p % w, y = Math.floor(p / w);
+      const key = mask + ':' + counts.join(',');
+      if (failed.has(key)) return false;
+      const before = solutions.length;
+      // Singleton completion has no geometric constraint and needs no branching.
+      if (!counts[0] && !counts[1] && !counts[2]) {
+        let available = full ^ mask, added = 0;
+        for (let q = p; q < w * h && added < counts[3]; q++) if (available & (1 << q)) {
+          slots.push({ size: '1x1', x: q % w, y: Math.floor(q / w), w: 1, h: 1 }); added++;
+        }
+        if (added === counts[3]) solutions.push(slots.map(s => ({ ...s })));
+        slots.splice(slots.length - added, added);
+        return added === counts[3];
+      }
+      for (let k = 0; k < KINDS.length; k++) {
+        if (!counts[k]) continue;
+        const size = KINDS[k], [tw, th] = SIZE[size];
+        if (x + tw > w || y + th > h) continue;
+        const bits = cellMask(x, y, tw, th, w);
+        if (mask & bits) continue;
+        counts[k]--; slots.push({ size, x, y, w: tw, h: th });
+        visit(mask | bits, holes, left - 1);
+        slots.pop(); counts[k]++;
+        if (solutions.length >= limit || truncated) return solutions.length > before;
+      }
+      if (holes > 0) visit(mask | (1 << p), holes - 1, left);
+      if (solutions.length === before && !truncated) failed.add(key);
+      return solutions.length > before;
+    }
+    if (used <= w * h) visit(0, w * h - used, counts.reduce((a, b) => a + b, 0));
+    return { solutions, states, truncated };
+  }
+
+  function exactShapes(counts, w, h) {
+    const key = w + 'x' + h + ':' + counts.join(',');
+    if (shapeCache.has(key)) return shapeCache.get(key);
+    const solved = solveShapes(counts, w, h);
+    return cache(shapeCache, key, { slots: solved.solutions[0] || null, states: solved.states });
+  }
+
+  function feasibleEnvelopes(items) {
+    const area = areaOfItems(items), counts = countShapes(items), feasible = [];
+    if (!items.length || area > MAX_AREA) return { area, feasible, states: 0 };
+    const candidates = [];
+    for (let w = 1; w <= MAX_W; w++) for (let h = 1; h <= MAX_H; h++)
+      if (w * h >= area) candidates.push({ w, h });
+    candidates.sort((a, b) => a.w * a.h - b.w * b.h || aspectCost(a.w, a.h) - aspectCost(b.w, b.h) || b.w - a.w);
+    let minArea = Infinity, states = 0;
+    for (const box of candidates) {
+      if (box.w * box.h > minArea) break;
+      const exact = exactShapes(counts, box.w, box.h); states += exact.states;
+      if (!exact.slots) continue;
+      minArea = box.w * box.h; feasible.push({ ...box, slots: exact.slots, counts });
+    }
+    return { area, feasible, states };
+  }
+
+  function previousMap(previous) {
+    const out = new Map();
+    if (!previous) return out;
+    function put(item, page) {
+      if (!item || !Number.isInteger(item.x) || !Number.isInteger(item.y)) return;
+      const dimensions = SIZE[item.size];
+      out.set(item.id, { ...item, w: item.w ?? dimensions?.[0], h: item.h ?? dimensions?.[1], page: item.page ?? page });
+    }
+    if (previous instanceof Map) for (const [id, v] of previous) put({ ...v, id }, v.page);
+    else if (Array.isArray(previous)) previous.forEach((x, i) => {
+      if (Array.isArray(x?.items)) x.items.forEach(item => put(item, i));
+      else put(x, x?.page);
+    });
+    else if (Array.isArray(previous.items)) previous.items.forEach(x => put(x, previous.page));
+    else for (const [id, v] of Object.entries(previous)) put({ ...v, id }, v?.page);
+    return out;
+  }
+
+  function normalLinks(links, items) {
+    const ids = new Set(items.map(x => x.id)), pairs = new Map(), raw = [];
+    for (const e of links || []) {
+      const from = e.from ?? e.fromNode, to = e.to ?? e.toNode;
+      if (from === to || !ids.has(from) || !ids.has(to)) continue;
+      raw.push({ from, to });
+      const key = JSON.stringify([from, to]);
+      if (!pairs.has(key)) pairs.set(key, { from, to, count: 0 });
+      pairs.get(key).count++;
+    }
+    return { raw, pairs: [...pairs.values()].map(e => ({ ...e, weight: 1 + .2 * Math.min(4, e.count - 1) })) };
+  }
+
+  function graphOrder(items, edges) {
+    const index = new Map(items.map((x, i) => [x.id, i]));
+    const neighbors = new Map(items.map(x => [x.id, []])), indegree = new Map(items.map(x => [x.id, 0]));
+    for (const e of edges) {
+      neighbors.get(e.from).push(e.to); neighbors.get(e.to).push(e.from);
+      indegree.set(e.to, indegree.get(e.to) + 1);
+    }
+    const seeds = [...items].sort((a, b) => (indegree.get(a.id) > 0) - (indegree.get(b.id) > 0) || index.get(a.id) - index.get(b.id));
+    const visited = new Set(), result = [];
+    for (const seed of seeds) {
+      if (visited.has(seed.id)) continue;
+      const queue = [seed.id]; visited.add(seed.id);
+      while (queue.length) {
+        const id = queue.shift(); result.push(items[index.get(id)]);
+        for (const to of neighbors.get(id).sort((a, b) => index.get(a) - index.get(b))) if (!visited.has(to)) {
+          visited.add(to); queue.push(to);
+        }
+      }
+    }
+    return result;
+  }
+
+  function templatesFor(box, limit, budget) {
+    const key = box.w + 'x' + box.h + ':' + box.counts.join(',') + ':' + limit + ':' + budget;
+    if (templateCache.has(key)) return templateCache.get(key);
+    const solved = solveShapes(box.counts, box.w, box.h, limit, budget);
+    const unique = new Map();
+    for (const template of [box.slots, ...solved.solutions]) for (const flip of [0, 1, 2, 3]) {
+      const t = template.map(s => ({ ...s,
+        x: flip & 1 ? box.w - s.x - s.w : s.x,
+        y: flip & 2 ? box.h - s.y - s.h : s.y
+      })).sort(readOrder);
+      const k = t.map(s => [s.size, s.x, s.y].join(',')).join(';');
+      if (!unique.has(k)) unique.set(k, t);
+    }
+    return cache(templateCache, key, { templates: [...unique.values()].slice(0, limit * 2), states: solved.states, truncated: solved.truncated });
+  }
+
+  function assignment(slots, order, previous, useHistory) {
+    const free = slots.map(s => ({ ...s })), out = [];
+    for (const item of order) {
+      let candidates = free.map((s, i) => ({ s, i })).filter(x => x.s.size === item.size);
+      const p = previous.get(item.id);
+      if (useHistory && p) candidates.sort((a, b) =>
+        Math.abs(a.s.x - p.x) + Math.abs(a.s.y - p.y) - Math.abs(b.s.x - p.x) - Math.abs(b.s.y - p.y) || readOrder(a.s, b.s));
+      const pick = candidates[0];
+      out.push({ ...item, ...pick.s }); free.splice(pick.i, 1);
+    }
+    return out;
+  }
+
+  function distance(a, b) {
+    return Math.abs(a.x + a.w / 2 - b.x - b.w / 2) + Math.abs(a.y + a.h / 2 - b.y - b.h / 2);
+  }
+  function adjacent(a, b) {
+    const yOverlap = Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y);
+    const xOverlap = Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x);
+    return (yOverlap && (a.x + a.w === b.x || b.x + b.w === a.x)) ||
+      (xOverlap && (a.y + a.h === b.y || b.y + b.h === a.y));
+  }
+
+  function evaluate(placed, box, ctx) {
+    const byId = new Map(placed.map(x => [x.id, x]));
+    let graph = 0, movement = 0, order = 0, neighboring = 0, linkDistance = 0, occupancy = 0;
+    for (const e of ctx.edges) {
+      const a = byId.get(e.from), b = byId.get(e.to), dist = distance(a, b);
+      linkDistance += dist; neighboring += adjacent(a, b) ? 1 : 0;
+      graph += e.weight * (dist + .35 * Math.max(0, a.y - b.y) + .2 * (a.y === b.y ? Math.max(0, a.x - b.x) : 0));
+    }
+    for (const item of placed) {
+      const p = ctx.previous.get(item.id);
+      if (p) movement += Math.abs(item.x - p.x) + Math.abs(item.y - p.y);
+      order += Math.abs(ctx.index.get(item.id) / placed.length - (item.y * box.w + item.x) / (box.w * box.h));
+      occupancy |= cellMask(item.x, item.y, item.w, item.h, box.w);
+    }
+    let holes = 0;
+    for (let y = 0; y < box.h; y++) for (let x = 0; x < box.w; x++) if (!(occupancy & (1 << (y * box.w + x)))) {
+      const filled = (xx, yy) => xx >= 0 && xx < box.w && yy >= 0 && yy < box.h && (occupancy & (1 << (yy * box.w + xx)));
+      holes += .015 * (box.w * box.h - y * box.w - x);
+      if ((filled(x - 1, y) && filled(x + 1, y)) || (filled(x, y - 1) && filled(x, y + 1))) holes += 1;
+    }
+    const p = ctx.policy;
+    const score = p.graph * graph + p.history * movement + p.aspect * aspectCost(box.w, box.h) + p.order * order + p.holes * holes;
+    return { score, neighboring, linkDistance, movement };
+  }
+
+  function improve(placed, box, ctx) {
+    let best = evaluate(placed, box, ctx);
+    // Exchange identities only inside equal shapes; geometry remains legal.
+    for (let pass = 0; pass < 4; pass++) {
+      let choice = null, score = best.score;
+      for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
+        const a = placed[i], b = placed[j];
+        if (a.size !== b.size) continue;
+        [a.x, b.x] = [b.x, a.x]; [a.y, b.y] = [b.y, a.y];
+        const candidate = evaluate(placed, box, ctx);
+        if (almostLess(candidate.score, score)) { score = candidate.score; choice = [i, j, candidate]; }
+        [a.x, b.x] = [b.x, a.x]; [a.y, b.y] = [b.y, a.y];
+      }
+      if (!choice) break;
+      const [i, j, result] = choice, a = placed[i], b = placed[j];
+      [a.x, b.x] = [b.x, a.x]; [a.y, b.y] = [b.y, a.y]; best = result;
+    }
+    return { placed, ...best };
+  }
+
+  function validPrevious(items, previous, box) {
+    let mask = 0;
+    const placed = [];
+    for (const item of items) {
+      const p = previous.get(item.id), [w, h] = SIZE[item.size];
+      if (!p || p.w !== w || p.h !== h || p.x < 0 || p.y < 0 || p.x + w > box.w || p.y + h > box.h) return null;
+      const bits = cellMask(p.x, p.y, w, h, box.w);
+      if (mask & bits) return null;
+      mask |= bits; placed.push({ ...item, x: p.x, y: p.y, w, h });
+    }
+    return placed;
+  }
+
+  function pack(items, options = {}) {
+    validateItems(items);
+    const feasible = feasibleEnvelopes(items);
+    if (!feasible.feasible.length) return null;
+    const policyName = typeof options.policy === 'string' && Object.prototype.hasOwnProperty.call(POLICIES, options.policy)
+      ? options.policy : 'balanced';
+    const previous = previousMap(options.previous), edges = normalLinks(options.links, items).pairs;
+    const ctx = { policy: POLICIES[policyName], previous, edges, index: new Map(items.map((x, i) => [x.id, i])) };
+    const ordered = graphOrder(items, edges);
+    const limit = Math.max(1, Math.min(24, options.templateLimit || 10));
+    const budget = Math.max(100, Math.min(20000, options.searchBudget || 2500));
+    let best = null, candidates = 0, boundedStates = 0, truncated = false;
+    function consider(placed, box) {
+      const candidate = improve(placed, box, ctx); candidates++;
+      if (!best || almostLess(candidate.score, best.score)) best = { ...candidate, box };
+    }
+    for (const box of feasible.feasible) {
+      const old = validPrevious(items, previous, box);
+      if (old) consider(old, box);
+      const templates = templatesFor(box, limit, budget);
+      boundedStates += templates.states; truncated ||= templates.truncated;
+      for (const slots of templates.templates) {
+        consider(assignment(slots, ordered, previous, false), box);
+        if (previous.size) consider(assignment(slots, ordered, previous, true), box);
+      }
+    }
+    const w = best.box.w, h = best.box.h;
+    return {
+      w, h, area: feasible.area,
+      items: best.placed.sort(readOrder),
+      metrics: {
+        policy: policyName, usedCells: feasible.area, envelopeCells: w * h,
+        emptyCells: w * h - feasible.area, fillRatio: feasible.area / (w * h),
+        connectedPairs: edges.length, adjacentPairs: best.neighboring,
+        linkDistance: best.linkDistance, movement: best.movement,
+        exactMinimumArea: true, globallyOptimalPlacement: false,
+        boundedOptimization: true, candidateCount: candidates,
+        shapeSearchStates: feasible.states, optimizationStates: boundedStates,
+        searchBudgetReached: truncated, score: best.score
+      }
+    };
+  }
+
+  // The cheap feasibility oracle is reused while deciding page membership.
+  function fitsPage(items) { return feasibleEnvelopes(items).feasible.length > 0; }
+
+  function paginate(items, options = {}) {
+    validateItems(items);
+    const out = [];
+    if (!items.length) {
+      out.metrics = { pageCount: 0, usedCells: 0, envelopeCells: 0, fillRatio: 0, crossPageLinks: 0, paginationOptimal: false };
+      return out;
+    }
+    const { raw, pairs } = normalLinks(options.links, items), previous = previousMap(options.previous);
+    const index = new Map(items.map((x, i) => [x.id, i])), ids = new Set(items.map(x => x.id));
+    const bins = [], assigned = new Set();
+    // Stable policy first preserves established page membership when possible.
+    if (options.policy === 'stable') {
+      const oldPages = new Map();
+      for (const item of items) {
+        const p = previous.get(item.id);
+        if (p && Number.isInteger(p.page)) {
+          if (!oldPages.has(p.page)) oldPages.set(p.page, []);
+          oldPages.get(p.page).push(item);
+        }
+      }
+      for (const [, batch] of [...oldPages].sort((a, b) => a[0] - b[0])) if (fitsPage(batch)) {
+        bins.push(batch); batch.forEach(x => assigned.add(x.id));
+      }
+    }
+    const neighbors = new Map(items.map(x => [x.id, new Set()]));
+    for (const e of pairs) { neighbors.get(e.from).add(e.to); neighbors.get(e.to).add(e.from); }
+    const remaining = items.filter(x => !assigned.has(x.id)), components = [], seen = new Set(assigned);
+    for (const seed of remaining) {
+      if (seen.has(seed.id)) continue;
+      const queue = [seed.id], component = []; seen.add(seed.id);
+      while (queue.length) {
+        const id = queue.shift(); component.push(items[index.get(id)]);
+        for (const n of neighbors.get(id)) if (ids.has(n) && !seen.has(n)) { seen.add(n); queue.push(n); }
+      }
+      components.push(component);
+    }
+    const packets = [];
+    // Small connected components stay together. Oversized ones are cut greedily
+    // by existing affinity, with exact shape feasibility at every insertion.
+    for (const component of components) {
+      if (fitsPage(component)) { packets.push(component); continue; }
+      const pending = new Map(component.map(x => [x.id, x]));
+      while (pending.size) {
+        const batch = [];
+        while (pending.size) {
+          const inside = new Set(batch.map(x => x.id));
+          const candidates = [...pending.values()].sort((a, b) => {
+            const affinity = x => [...neighbors.get(x.id)].reduce((n, id) => n + inside.has(id), 0);
+            return affinity(b) - affinity(a) || areaOf(b) - areaOf(a) || index.get(a.id) - index.get(b.id);
+          });
+          const next = candidates.find(x => fitsPage([...batch, x]));
+          if (!next) break;
+          batch.push(next); pending.delete(next.id);
+        }
+        if (!batch.length) throw new Error('A component cannot fit the atomic grid');
+        packets.push(batch);
+      }
+    }
+    packets.sort((a, b) => areaOfItems(b) - areaOfItems(a) || index.get(a[0].id) - index.get(b[0].id));
+    for (const packet of packets) {
+      let pick = -1, bestScore = -Infinity;
+      const members = new Set(packet.map(x => x.id));
+      bins.forEach((bin, i) => {
+        if (!fitsPage([...bin, ...packet])) return;
+        const existing = new Set(bin.map(x => x.id));
+        const affinity = pairs.reduce((n, e) => n + ((members.has(e.from) && existing.has(e.to)) || (members.has(e.to) && existing.has(e.from)) ? e.weight : 0), 0);
+        const score = areaOfItems(bin) + (options.policy === 'compact' ? 1 : 12) * affinity;
+        if (score > bestScore) { pick = i; bestScore = score; }
+      });
+      if (pick < 0) bins.push(packet.slice()); else bins[pick].push(...packet);
+    }
+    // Merge compatible pages after deletions or packet assignment. This is a
+    // local improvement, not a promise of globally minimal page count.
+    for (let i = 0; i < bins.length; i++) for (let j = i + 1; j < bins.length; j++)
+      if (fitsPage([...bins[i], ...bins[j]])) { bins[i].push(...bins[j]); bins.splice(j--, 1); }
+    if (options.policy !== 'stable') bins.sort((a, b) => Math.min(...a.map(x => index.get(x.id))) - Math.min(...b.map(x => index.get(x.id))));
+    for (const bin of bins) {
+      bin.sort((a, b) => index.get(a.id) - index.get(b.id));
+      out.push(pack(bin, options));
+    }
+    const pageOf = new Map(out.flatMap((page, i) => page.items.map(x => [x.id, i])));
+    const cuts = raw.filter(e => pageOf.get(e.from) !== pageOf.get(e.to));
+    out.forEach((page, i) => {
+      page.metrics.crossPageLinks = cuts.filter(e => pageOf.get(e.from) === i || pageOf.get(e.to) === i).length;
+      page.metrics.paginationOptimal = false;
+      page.metrics.page = i;
+    });
+    const usedCells = areaOfItems(items), envelopeCells = out.reduce((n, p) => n + p.w * p.h, 0);
+    out.metrics = {
+      pageCount: out.length, usedCells, envelopeCells, fillRatio: usedCells / envelopeCells,
+      crossPageLinks: cuts.length, bindingCount: raw.length,
+      exactMinimumAreaPerPage: true, paginationOptimal: false,
+      boundedOptimization: true, method: 'shape-dp + graph-affinity best-fit + bounded swaps'
+    };
+    return out;
+  }
+
+  return Object.freeze({ pack, paginate, dimensions: SIZE, maxWidth: MAX_W, maxHeight: MAX_H, unit: 50 });
+});
+
+</script>
+  <script>
+/* Atomic plan v1: immutable 28-command manifest; data and layout stay in the host. */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  root.AtomicProtocol = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const VERSION = 1;
+  const MANIFEST_NAME = 'atomic28-1';
+  const MAX_TEXT = 65536;
+  const SIZES = Object.freeze(['1x1', '1x2', '2x1', '2x2']);
+  const GROUPS = Object.freeze(['all', 'links', 'separate', 'manual']);
+  const ALIASES = Object.freeze({
+    'em.quote': 'eastmoney.quote', 'em.index': 'eastmoney.index-board',
+    'em.kline': 'eastmoney.kline', 'yf.quote': 'yahoo-finance.quote',
+    news: 'google.news', bbc: 'bbc.news', 'bbc.topic': 'bbc.topic',
+    'ax.search': 'arxiv.search', 'ax.paper': 'arxiv.paper',
+    'ax.recent': 'arxiv.recent', 'ax.author': 'arxiv.author',
+    'rail.search': '12306.trains', 'rail.price': '12306.price',
+    'rail.stations': '12306.stations', 'rail.stops': '12306.train',
+    weather: 'wttr.current', forecast: 'wttr.forecast',
+    'hn.top': 'hackernews.top', 'hn.search': 'hackernews.search',
+    'gh.trending': 'github-trending.repos',
+    'bili.search': 'bilibili.search', 'bili.video': 'bilibili.video',
+    'xhs.search': 'xiaohongshu.search', 'xhs.note': 'xiaohongshu.note',
+    'douban.search': 'douban.search', 'douban.subject': 'douban.subject',
+    'imdb.search': 'imdb.search', 'imdb.title': 'imdb.title'
+  });
+  const BY_ID = Object.freeze(Object.fromEntries(Object.entries(ALIASES).map(([alias, id]) => [id, alias])));
+  // Pinned at implementation time. Defaults/types/aliases must not silently change under v:1.
+  const CONTRACT_V1 = [{"id":"eastmoney.quote","command":"eastmoney quote","size":"2x2","args":[{"name":"symbols","type":"securityList","def":"NVDA,GOOG,AVGO"}],"fields":[{"name":"symbol","type":"security"},{"name":"company","type":"query"},{"name":"name","type":"query"},{"name":"price","type":"number"}]},{"id":"eastmoney.index-board","command":"eastmoney index-board","size":"1x2","args":[{"name":"group","type":"marketGroup","def":"us"}],"fields":[{"name":"code","type":"query"},{"name":"name","type":"query"},{"name":"price","type":"number"}]},{"id":"eastmoney.kline","command":"eastmoney kline","size":"2x2","args":[{"name":"symbol","type":"security","def":"NVDA"}],"fields":[{"name":"symbol","type":"security"},{"name":"close","type":"number"}]},{"id":"yahoo-finance.quote","command":"yahoo-finance quote","size":"1x2","args":[{"name":"symbol","type":"security","def":"NVDA"}],"fields":[{"name":"symbol","type":"security"},{"name":"company","type":"query"},{"name":"name","type":"query"},{"name":"price","type":"number"}]},{"id":"google.news","command":"google news","size":"1x2","args":[{"name":"keyword","type":"query","def":"NVIDIA"}],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"bbc.news","command":"bbc news","size":"1x2","args":[],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"bbc.topic","command":"bbc topic","size":"1x2","args":[{"name":"topic","type":"bbcTopic","def":"technology"}],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"arxiv.search","command":"arxiv search","size":"2x2","args":[{"name":"query","type":"query","def":"Generative UI"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"arxiv.paper","command":"arxiv paper","size":"2x2","args":[{"name":"id","type":"paperId","def":"demo-paper-01"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"arxiv.recent","command":"arxiv recent","size":"1x2","args":[{"name":"category","type":"category","def":"cs.HC"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"arxiv.author","command":"arxiv author","size":"1x2","args":[{"name":"author","type":"author","def":"A. Chen"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"12306.trains","command":"12306 trains","size":"2x2","args":[{"name":"from","type":"station","def":"上海虹桥"},{"name":"to","type":"station","def":"杭州东"},{"name":"date","type":"date","def":"2026-12-01"}],"fields":[{"name":"train_no","type":"trainId"},{"name":"code","type":"trainCode"},{"name":"from","type":"station"},{"name":"to","type":"station"},{"name":"date","type":"date"}]},{"id":"12306.price","command":"12306 price","size":"1x2","args":[{"name":"train-no","type":"trainId","def":"DEMO000G7351"},{"name":"from","type":"station","def":"上海虹桥"},{"name":"to","type":"station","def":"杭州东"},{"name":"date","type":"date","def":"2026-12-01"}],"fields":[{"name":"seat","type":"query"},{"name":"price","type":"number"}]},{"id":"12306.stations","command":"12306 stations","size":"1x2","args":[{"name":"query","type":"query","def":"杭州"}],"fields":[{"name":"name","type":"station"},{"name":"city","type":"location"},{"name":"code","type":"query"}]},{"id":"12306.train","command":"12306 train","size":"2x2","args":[{"name":"train-no","type":"trainId","def":"DEMO000G7351"},{"name":"from","type":"station","def":"上海虹桥"},{"name":"to","type":"station","def":"杭州东"},{"name":"date","type":"date","def":"2026-12-01"}],"fields":[{"name":"station","type":"station"},{"name":"time","type":"query"}]},{"id":"wttr.current","command":"wttr current","size":"1x2","args":[{"name":"location","type":"location","def":"杭州"}],"fields":[{"name":"location","type":"location"},{"name":"temperature","type":"number"}]},{"id":"wttr.forecast","command":"wttr forecast","size":"2x2","args":[{"name":"location","type":"location","def":"杭州"}],"fields":[{"name":"location","type":"location"},{"name":"date","type":"date"}]},{"id":"hackernews.top","command":"hackernews top","size":"1x2","args":[],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"hackernews.search","command":"hackernews search","size":"1x2","args":[{"name":"query","type":"query","def":"Generative UI"}],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"github-trending.repos","command":"github-trending repos","size":"2x2","args":[{"name":"language","type":"query","def":"TypeScript"}],"fields":[{"name":"title","type":"query"},{"name":"url","type":"url"},{"name":"stars","type":"number"}]},{"id":"bilibili.search","command":"bilibili search","size":"2x2","args":[{"name":"keyword","type":"query","def":"沙丘"}],"fields":[{"name":"id","type":"videoId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"bilibili.video","command":"bilibili video","size":"2x2","args":[{"name":"id","type":"videoId","def":"DEMO-BV-01"}],"fields":[{"name":"id","type":"videoId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"xiaohongshu.search","command":"xiaohongshu search","size":"2x2","args":[{"name":"keyword","type":"query","def":"沙丘"}],"fields":[{"name":"id","type":"noteId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"xiaohongshu.note","command":"xiaohongshu note","size":"2x2","args":[{"name":"id","type":"noteId","def":"DEMO-XHS-01"}],"fields":[{"name":"id","type":"noteId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"douban.search","command":"douban search","size":"2x2","args":[{"name":"query","type":"query","def":"沙丘"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]},{"id":"douban.subject","command":"douban subject","size":"2x2","args":[{"name":"id","type":"doubanId","def":"DEMO-DB-01"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]},{"id":"imdb.search","command":"imdb search","size":"2x2","args":[{"name":"query","type":"query","def":"Dune"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]},{"id":"imdb.title","command":"imdb title","size":"2x2","args":[{"name":"id","type":"imdbId","def":"DEMO-TT-01"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]}];
+  const CONTRACTS = new Map(CONTRACT_V1.map(c => [c.id, JSON.stringify(c)]));
+  const owns = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const fail = message => { throw new Error(message); };
+
+  function object(value, label) {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) fail(label + ' 必须是 JSON 对象');
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== null && Object.getPrototypeOf(proto) !== null) fail(label + ' 不能包含自定义原型');
+    return value;
+  }
+
+  function keys(value, allowed, label) {
+    object(value, label);
+    for (const k of Object.keys(value)) if (!allowed.includes(k)) fail(label + ' 含未知字段：' + k);
+  }
+
+  function string(value, label, max = 4096) {
+    if (typeof value !== 'string' || value.length > max) fail(label + ' 必须是长度不超过 ' + max + ' 的字符串');
+    return value;
+  }
+
+  // Reject duplicate keys before JSON.parse would silently discard an earlier value.
+  // This is a data parser only; no eval, generated functions, or shell interpretation.
+  function parseStrict(text) {
+    string(text, '模型输出', MAX_TEXT);
+    let i = 0;
+    const white = () => { while (/\s/.test(text[i] || '') && i < text.length) i++; };
+    function quoted() {
+      const m = text.slice(i).match(/^"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"/);
+      if (!m) fail('JSON 字符串格式错误（位置 ' + i + '）');
+      i += m[0].length;
+      return JSON.parse(m[0]);
+    }
+    function value(depth) {
+      if (depth > 8) fail('模型输出嵌套过深');
+      white();
+      if (text[i] === '"') return quoted();
+      if (text[i] === '{') {
+        i++; white();
+        const out = Object.create(null), seen = new Set();
+        if (text[i] === '}') { i++; return out; }
+        while (i < text.length) {
+          white();
+          if (text[i] !== '"') fail('JSON 对象的键需要双引号');
+          const k = quoted();
+          if (seen.has(k)) fail('重复字段：' + k);
+          seen.add(k); white();
+          if (text[i++] !== ':') fail('JSON 缺少冒号');
+          out[k] = value(depth + 1); white();
+          const end = text[i++];
+          if (end === '}') return out;
+          if (end !== ',') fail('JSON 对象格式错误');
+        }
+        fail('JSON 对象未结束');
+      }
+      if (text[i] === '[') fail('精简计划不使用数组；请使用命令 alias 对象');
+      const token = text.slice(i).match(/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);
+      if (!token) fail('JSON 值格式错误（位置 ' + i + '）');
+      i += token[0].length;
+      return JSON.parse(token[0]);
+    }
+    const result = value(0); white();
+    if (i !== text.length) fail('JSON 后存在多余内容');
+    return result;
+  }
+
+  function contract(c) {
+    return {id: c.id, command: c.command, size: c.size,
+      args: c.args.map(a => ({name: a.name, type: a.type, def: a.def})),
+      fields: c.fields.map(f => ({name: f.name, type: f.type}))};
+  }
+
+  function table(catalog) {
+    const rows = Array.isArray(catalog) ? catalog : Object.values(object(catalog, 'catalog'));
+    const byId = new Map();
+    for (const c of rows) {
+      if (!c || !owns(BY_ID, c.id) || byId.has(c.id)) fail('v1 manifest 命令不存在或重复：' + c?.id);
+      if (JSON.stringify(contract(c)) !== CONTRACTS.get(c.id)) fail('v1 manifest 已变化：' + c.id + '；请升级协议版本');
+      byId.set(c.id, c);
+    }
+    return byId;
+  }
+
+  function compatible(from, to) {
+    return from === to || to === 'query' && ['query', 'author', 'station', 'location', 'security', 'trainCode'].includes(from)
+      || from === 'security' && to === 'securityList' || from === 'station' && to === 'location';
+  }
+
+  function literal(value, arg, label) {
+    if (typeof arg.def === 'string') return string(value, label);
+    if (typeof arg.def === 'number' && typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof arg.def === 'boolean' && typeof value === 'boolean') return value;
+    fail(label + ' 的值类型错误');
+  }
+
+  function validatePlan(plan, byId) {
+    object(plan, '计划');
+    if (!Array.isArray(plan.nodes) || !Array.isArray(plan.links)) fail('宿主计划需要 nodes / links 数组');
+    if (plan.nodes.length > 28 || plan.links.length > 128) fail('计划超过 manifest 容量');
+    const ids = new Set(), nodes = [];
+    for (const node of plan.nodes) {
+      object(node, '节点');
+      const c = byId.get(node.id);
+      if (!c || ids.has(node.id)) fail('命令不存在或重复：' + node.id);
+      ids.add(node.id);
+      const input = node.args ?? {};
+      keys(input, c.args.map(a => a.name), c.id + ' 参数');
+      const args = Object.fromEntries(c.args.map(a => [a.name, owns(input, a.name) ? literal(input[a.name], a, c.id + '.' + a.name) : a.def]));
+      const size = node.size ?? c.size;
+      if (!SIZES.includes(size)) fail('未知尺寸：' + size);
+      const card = node.card ?? 'A';
+      string(card, '卡片分组', 64);
+      if (!card.trim()) fail('卡片分组不能为空');
+      nodes.push({id: c.id, size, args, state: 'ready', selected: 0, card});
+    }
+    const links = [], seen = new Set(), incoming = new Map(nodes.map(n => [n.id, 0])), next = new Map(nodes.map(n => [n.id, []]));
+    for (const link of plan.links) {
+      keys(link, ['from', 'field', 'to', 'param', 'prefix', 'suffix'], '连接');
+      if (!ids.has(link.from) || !ids.has(link.to)) fail('引用了未选中的上游或下游命令');
+      const source = byId.get(link.from).fields.find(f => f.name === link.field);
+      const target = byId.get(link.to).args.find(a => a.name === link.param);
+      if (!source || !target || !compatible(source.type, target.type)) fail('字段类型不兼容：' + link.from + '.' + link.field + ' → ' + link.to + '.' + link.param);
+      const key = link.to + ':' + link.param;
+      if (seen.has(key)) fail('同一参数不能有多个输入：' + key);
+      seen.add(key);
+      const prefix = link.prefix ?? '', suffix = link.suffix ?? '';
+      string(prefix, '前缀', 512); string(suffix, '后缀', 512);
+      if ((prefix || suffix) && target.type !== 'query') fail('前后缀只允许用于 query 参数');
+      links.push({from: link.from, field: link.field, to: link.to, param: link.param, prefix, suffix});
+      incoming.set(link.to, incoming.get(link.to) + 1); next.get(link.from).push(link.to);
+    }
+    const queue = nodes.filter(n => incoming.get(n.id) === 0).map(n => n.id);
+    let visited = 0;
+    while (queue.length) {
+      const id = queue.shift(); visited++;
+      for (const target of next.get(id)) {
+        incoming.set(target, incoming.get(target) - 1);
+        if (incoming.get(target) === 0) queue.push(target);
+      }
+    }
+    if (visited !== nodes.length) fail('禁止循环依赖');
+    const group = plan.group ?? 'all';
+    if (!GROUPS.includes(group)) fail('未知融合方式：' + group);
+    return {nodes, links, group, preset: ''};
+  }
+
+  function encode(plan, catalog) {
+    const byId = table(catalog), p = validatePlan(plan, byId);
+    const n = {};
+    const incoming = new Map(p.links.map(e => [e.to + ':' + e.param, e]));
+    for (const node of p.nodes) {
+      const c = byId.get(node.id), spec = {};
+      for (const arg of c.args) {
+        const e = incoming.get(node.id + ':' + arg.name);
+        if (e) {
+          const ref = '@' + BY_ID[e.from] + '.' + e.field;
+          if (e.prefix || e.suffix) {
+            const binding = {ref};
+            if (e.prefix) binding.pre = e.prefix;
+            if (e.suffix) binding.post = e.suffix;
+            spec[arg.name] = binding;
+          } else spec[arg.name] = ref;
+        } else if (node.args[arg.name] !== arg.def) {
+          const val = node.args[arg.name];
+          spec[arg.name] = typeof val === 'string' && val.startsWith('@') ? '@' + val : val;
+        }
+      }
+      if (node.size !== c.size) spec.$s = node.size;
+      if (node.card !== 'A') spec.$c = node.card;
+      n[BY_ID[node.id]] = spec;
+    }
+    const result = {v: VERSION, n};
+    if (p.group !== 'all') result.g = p.group;
+    return result;
+  }
+
+  function decode(input, catalog) {
+    const byId = table(catalog);
+    const p = typeof input === 'string' ? parseStrict(input) : input;
+    keys(p, ['v', 'n', 'g'], '模型输出');
+    if (p.v !== VERSION) fail('不支持的协议版本；本宿主接受 v:1 (' + MANIFEST_NAME + ')');
+    if (owns(p, 'g') && !GROUPS.includes(p.g)) fail('未知融合方式：' + p.g);
+    object(p.n, 'n');
+    if (Object.keys(p.n).length > 28) fail('命令数量超过 28');
+    const nodes = [], links = [];
+    for (const [alias, spec] of Object.entries(p.n)) {
+      if (!owns(ALIASES, alias) || !byId.has(ALIASES[alias])) fail('未知命令 alias：' + alias);
+      const c = byId.get(ALIASES[alias]);
+      keys(spec, ['$s', '$c', ...c.args.map(a => a.name)], alias);
+      if (owns(spec, '$s') && !SIZES.includes(spec.$s)) fail('未知尺寸：' + spec.$s);
+      if (owns(spec, '$c')) string(spec.$c, '卡片分组', 64);
+      const args = Object.fromEntries(c.args.map(a => [a.name, a.def]));
+      for (const arg of c.args) {
+        if (!owns(spec, arg.name)) continue;
+        let val = spec[arg.name], ref, prefix = '', suffix = '';
+        if (typeof val === 'string' && val.startsWith('@@')) val = val.slice(1);
+        else if (typeof val === 'string' && val.startsWith('@')) ref = val;
+        else if (val !== null && typeof val === 'object') {
+          keys(val, ['ref', 'pre', 'post'], alias + '.' + arg.name);
+          ref = string(val.ref, 'ref', 256);
+          prefix = owns(val, 'pre') ? string(val.pre, 'pre', 512) : '';
+          suffix = owns(val, 'post') ? string(val.post, 'post', 512) : '';
+        }
+        if (ref !== undefined) {
+          if (!ref.startsWith('@') || ref.startsWith('@@')) fail('引用必须是 @alias.field');
+          const dot = ref.lastIndexOf('.');
+          const upstream = ref.slice(1, dot), field = ref.slice(dot + 1);
+          if (dot < 2 || !owns(ALIASES, upstream) || !owns(p.n, upstream)) fail('引用了未选中的命令：' + ref);
+          links.push({from: ALIASES[upstream], field, to: c.id, param: arg.name, prefix, suffix});
+        } else args[arg.name] = literal(val, arg, alias + '.' + arg.name);
+      }
+      nodes.push({id: c.id, size: owns(spec, '$s') ? spec.$s : c.size, args,
+        state: 'ready', selected: 0, card: owns(spec, '$c') ? spec.$c : 'A'});
+    }
+    return validatePlan({nodes, links, group: owns(p, 'g') ? p.g : 'all'}, byId);
+  }
+
+  function dictionary(catalog) {
+    const byId = table(catalog);
+    return [...byId.values()].map(c => ({alias: BY_ID[c.id], id: c.id, command: c.command,
+      label: c.label || c.command, size: c.size, args: copy(c.args), fields: copy(c.fields)}));
+  }
+
+  function schemaText(catalog) {
+    const intro = [
+      '只输出 JSON：{"v":1,"n":{"alias":{参数:值}}}。v1 固定对应 atomic28-1 manifest；每条命令最多一个节点。',
+      '省略参数与 $s 时使用下列默认值。$s 可为 1x1/1x2/2x1/2x2（高×宽）。',
+      '参数引用上游选中记录用 "@alias.field"；字面量以 @ 开头时前加一个 @。',
+      '仅 query 可用 {"ref":"@alias.field","pre":"前缀","post":"后缀"}；省略空前后缀。',
+      '默认融合到一张卡，宿主自动排布/分页。g 可为 links/separate/manual；manual 用节点 $c 标识卡片，默认 A。',
+      '禁止环与不存在的引用；不输出坐标、CSS、响应数据、主题、运行状态或解释。',
+      '类型允许同类型；author/station/location/security/trainCode 可到 query，security 可到 securityList，station 可到 location。'
+    ].join('\n');
+    return intro + '\n\n' + dictionary(catalog).map(c => c.alias + ' = ' + c.command + ' | 默认 ' + c.size
+      + ' | 输入 ' + (c.args.map(a => a.name + ':' + a.type + '=' + JSON.stringify(a.def)).join(', ') || '无')
+      + ' | 输出 ' + c.fields.map(f => f.name + ':' + f.type).join(', ')).join('\n');
+  }
+
+  function stringify(plan, catalog, pretty = false) {
+    return JSON.stringify(encode(plan, catalog), null, pretty ? 2 : 0);
+  }
+
+  return Object.freeze({VERSION, MANIFEST_NAME, aliases: ALIASES, encode, decode, stringify, dictionary, schemaText, compatible});
+});
+
+</script>
+  <script>
+
+'use strict';
+const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])), clone=x=>JSON.parse(JSON.stringify(x));
+const dimensions={'1x1':[1,1],'1x2':[2,1],'2x1':[1,2],'2x2':[2,2]}; // labels are rows × columns
+const categories={finance:['市场','↗'],news:['新闻','▤'],research:['研究','▥'],travel:['出行','→'],weather:['天气','☀'],dev:['开发','⌘'],media:['视频','▶'],life:['生活','✳'],film:['影视','▣']};
+const a=(name,type,def)=>({name,type,def});const f=(name,type)=>({name,type});
+const quoteFields=[f('symbol','security'),f('company','query'),f('name','query'),f('price','number')], articleFields=[f('title','query'),f('source','query'),f('url','url')], paperFields=[f('id','paperId'),f('title','query'),f('author','author')], trainFields=[f('train_no','trainId'),f('code','trainCode'),f('from','station'),f('to','station'),f('date','date')], filmFields=[f('title','query'),f('id','filmId'),f('imdbId','imdbId'),f('doubanId','doubanId')];
+const catalog=[
+ ['eastmoney quote','finance','个股行情','quote',[a('symbols','securityList','NVDA,GOOG,AVGO')],quoteFields,'2x2'],['eastmoney index-board','finance','指数行情','index',[a('group','marketGroup','us')],[f('code','query'),f('name','query'),f('price','number')],'1x2'],['eastmoney kline','finance','历史走势','chart',[a('symbol','security','NVDA')],[f('symbol','security'),f('close','number')],'2x2'],['yahoo-finance quote','finance','美股行情','quote',[a('symbol','security','NVDA')],quoteFields,'1x2'],
+ ['google news','news','关键词新闻','news',[a('keyword','query','NVIDIA')],articleFields,'1x2'],['bbc news','news','国际头条','news',[],articleFields,'1x2'],['bbc topic','news','栏目新闻','news',[a('topic','bbcTopic','technology')],articleFields,'1x2'],
+ ['arxiv search','research','论文检索','papers',[a('query','query','Generative UI')],paperFields,'2x2'],['arxiv paper','research','论文详情','paper',[a('id','paperId','demo-paper-01')],paperFields,'2x2'],['arxiv recent','research','最新论文','papers',[a('category','category','cs.HC')],paperFields,'1x2'],['arxiv author','research','作者论文','papers',[a('author','author','A. Chen')],paperFields,'1x2'],
+ ['12306 trains','travel','车次与余票','trains',[a('from','station','上海虹桥'),a('to','station','杭州东'),a('date','date','2026-12-01')],trainFields,'2x2'],['12306 price','travel','席别票价','fare',[a('train-no','trainId','DEMO000G7351'),a('from','station','上海虹桥'),a('to','station','杭州东'),a('date','date','2026-12-01')],[f('seat','query'),f('price','number')],'1x2'],['12306 stations','travel','车站查询','stations',[a('query','query','杭州')],[f('name','station'),f('city','location'),f('code','query')],'1x2'],['12306 train','travel','车次经停','stops',[a('train-no','trainId','DEMO000G7351'),a('from','station','上海虹桥'),a('to','station','杭州东'),a('date','date','2026-12-01')],[f('station','station'),f('time','query')],'2x2'],
+ ['wttr current','weather','当前天气','weather',[a('location','location','杭州')],[f('location','location'),f('temperature','number')],'1x2'],['wttr forecast','weather','三日预报','forecast',[a('location','location','杭州')],[f('location','location'),f('date','date')],'2x2'],
+ ['hackernews top','dev','热门技术讨论','hn',[],articleFields,'1x2'],['hackernews search','dev','技术讨论检索','hn',[a('query','query','Generative UI')],articleFields,'1x2'],['github-trending repos','dev','热门开源项目','repo',[a('language','query','TypeScript')],[f('title','query'),f('url','url'),f('stars','number')],'2x2'],
+ ['bilibili search','media','视频搜索','videos',[a('keyword','query','沙丘')],[f('id','videoId'),f('title','query'),f('url','url')],'2x2'],['bilibili video','media','视频详情','video',[a('id','videoId','DEMO-BV-01')],[f('id','videoId'),f('title','query'),f('url','url')],'2x2'],['xiaohongshu search','life','图文笔记检索','notes',[a('keyword','query','沙丘')],[f('id','noteId'),f('title','query'),f('url','url')],'2x2'],['xiaohongshu note','life','笔记详情','note',[a('id','noteId','DEMO-XHS-01')],[f('id','noteId'),f('title','query'),f('url','url')],'2x2'],['douban search','film','豆瓣影视检索','films',[a('query','query','沙丘')],filmFields,'2x2'],['douban subject','film','豆瓣条目','film',[a('id','doubanId','DEMO-DB-01')],filmFields,'2x2'],['imdb search','film','IMDb 影视检索','films',[a('query','query','Dune')],filmFields,'2x2'],['imdb title','film','IMDb 影片详情','film',[a('id','imdbId','DEMO-TT-01')],filmFields,'2x2']
+].map((x,i)=>({id:x[0].replace(' ','.'),command:x[0],cat:x[1],label:x[2],kind:x[3],args:x[4],fields:x[5],size:x[6],nativeArgsAudited:[0,1,3,4,6,7,8,9,11,12,16].includes(i),new:i>=20}));
+const C=Object.fromEntries(catalog.map(c=>[c.id,c]));
+const defaults=c=>Object.fromEntries(c.args.map(x=>[x.name,x.def]));const n=(id,size)=>({id,size:size||C[id].size,args:defaults(C[id]),state:'ready',selected:0,card:'A'});const l=(from,field,to,param,prefix='',suffix='')=>({from,field,to,param,prefix,suffix});
+const presets={market:{title:'投资观察',sub:'行情 / 走势 / 新闻',glyph:'↗',nodes:[n('eastmoney.quote','2x2'),n('eastmoney.kline','2x2'),n('eastmoney.index-board','1x2'),n('google.news','2x2'),n('bbc.topic','1x2')],links:[l('eastmoney.quote','symbol','eastmoney.kline','symbol'),l('eastmoney.quote','company','google.news','keyword')]},research:{title:'科研速览',sub:'论文 / 详情 / 讨论',glyph:'▥',nodes:[n('arxiv.search','2x2'),n('arxiv.paper','2x2'),n('hackernews.search','1x2'),n('github-trending.repos','1x2')],links:[l('arxiv.search','id','arxiv.paper','id'),l('arxiv.search','title','hackernews.search','query')]},travel:{title:'沪杭出行',sub:'车次 / 票价 / 天气',glyph:'→',nodes:[n('12306.trains','2x2'),n('12306.price','1x2'),n('wttr.current','1x2'),n('wttr.forecast','2x2')],links:[l('12306.trains','train_no','12306.price','train-no'),l('12306.trains','from','12306.price','from'),l('12306.trains','to','12306.price','to'),l('12306.trains','date','12306.price','date'),l('12306.trains','to','wttr.current','location'),l('12306.trains','to','wttr.forecast','location')]},media:{title:'影像发现',sub:'豆瓣 / IMDb / B站 / 小红书',glyph:'▶',nodes:[n('douban.search','2x2'),n('imdb.title','1x2'),n('bilibili.search','1x2'),n('bilibili.video','2x2'),n('xiaohongshu.search','2x2')],links:[l('douban.search','imdbId','imdb.title','id'),l('douban.search','title','bilibili.search','keyword'),l('bilibili.search','id','bilibili.video','id'),l('douban.search','title','xiaohongshu.search','keyword')]}};
+let S={nodes:clone(presets.market.nodes),links:clone(presets.market.links),preset:'market',group:'all'},focus=S.nodes[0].id,zoom=1,filter='all',search='',showGrid=false,showGallery=false,pages={},results={},effective={},status={},noticeTimer=0;
+const KEY='opencli-atomic-v5';try{const prev=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('opencli-atomic-v4'));if(prev&&Array.isArray(prev.nodes)){S=validatePlan(prev);focus=S.nodes[0]?.id}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function compatible(x,y){return x===y||y==='query'&&['query','author','station','location','security','trainCode'].includes(x)||x==='security'&&y==='securityList'||x==='station'&&y==='location'}
+function topological(nodes,links){let ids=nodes.map(x=>x.id),ind=Object.fromEntries(ids.map(id=>[id,0])),out=Object.fromEntries(ids.map(id=>[id,[]]));for(let e of links){if(!ids.includes(e.from)||!ids.includes(e.to))throw Error('连接引用不存在的节点');ind[e.to]++;out[e.from].push(e.to)}let q=ids.filter(id=>!ind[id]),order=[];while(q.length){let id=q.shift();order.push(id);for(let j of out[id])if(!--ind[j])q.push(j)}if(order.length!==ids.length)throw Error('禁止循环依赖');return order}
+function validatePlan(p){if(!p||!Array.isArray(p.nodes)||!Array.isArray(p.links))throw Error('需要 nodes / links 数组');let nodes=p.nodes.map(x=>{let id=String(x.id||x.command||'').replace(' ',' .').replace(' .','.').replace('/','.');if(!Object.prototype.hasOwnProperty.call(C,id))throw Error('不支持的 CLI：'+id);if(x.size!==undefined&&!Object.prototype.hasOwnProperty.call(dimensions,x.size))throw Error('不支持的尺寸：'+String(x.size));return {...n(id),...x,id,args:{...defaults(C[id]),...x.args},size:Object.prototype.hasOwnProperty.call(dimensions,x.size)?x.size:C[id].size,state:['ready','loading','empty','error'].includes(x.state)?x.state:'ready',selected:Number.isInteger(x.selected)&&x.selected>=0?x.selected:0}});if(new Set(nodes.map(x=>x.id)).size!==nodes.length)throw Error('每条指令只能添加一次');let links=p.links.map(e=>({...e,prefix:String(e.prefix||''),suffix:String(e.suffix||'')}));let seen=new Set();for(let e of links){let sf=C[e.from]?.fields.find(f=>f.name===e.field),ta=C[e.to]?.args.find(a=>a.name===e.param);if(!sf||!ta||!compatible(sf.type,ta.type))throw Error('字段类型不兼容：'+e.from+' → '+e.to);if((e.prefix||e.suffix)&&ta.type!=='query')throw Error('仅文本查询允许前后缀');let k=e.to+':'+e.param;if(seen.has(k))throw Error('同一参数只能有一个上游');seen.add(k)}topological(nodes,links);return{nodes,links,group:['all','links','separate','manual'].includes(p.group)?p.group:'all',preset:presets[p.preset]?p.preset:''}}
+const stock={NVDA:['NVIDIA',128.42,2.84],GOOG:['Alphabet',176.52,-.64],AVGO:['Broadcom',219.60,1.37],AAPL:['Apple',224.8,.51],AMD:['AMD',158.27,-.91],'00700':['Tencent',388.2,2.84]};
+const mockStocks=s=>String(s||'').split(/[,，\s]+/).filter(Boolean).map(k=>{let sym=k.toUpperCase(),v=stock[sym]||[sym,100+(hash(sym)%10000)/100,1.25];return{symbol:sym,company:v[0],name:v[0],price:v[1],change:v[2],currency:sym==='00700'?'HKD':'USD'}});
+const hash=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,17);const short=(s,n=17)=>String(s??'').length>n?String(s).slice(0,n-1)+'…':String(s??'');
+function mock(c,p){let k=c.kind,q=p.keyword||p.query||p.author||p.category||'技术前沿',loc=String(p.location||'杭州').replace(/虹桥|东站|东$|南站|北站/g,''),v=hash(loc)%5;switch(k){case'quote':return mockStocks(p.symbols||p.symbol);case'index':return (p.group==='hk'?[['HSI','恒生指数',19842.5,.42],['HSTECH','恒生科技',4567.2,1.1]]:p.group==='main'?[['SH','上证指数',3381.2,.18],['SZ','深证成指',10657.8,-.28]]:[['SPX','S&P 500',5872.4,.46],['NDX','NASDAQ 100',20482.7,1.12],['DJI','Dow Jones',42816.3,-.21]]).map(([code,name,price,change])=>({code,name,price,change}));case'chart':{let s=mockStocks(p.symbol)[0],vals=[.934,.949,.940,.955,.953,.974,.969,.987,.982,.996,1].map((m,i)=>+(s.price*(m+((hash(s.symbol+i)%7)-3)*.001)).toFixed(2));vals[vals.length-1]=s.price;return[{symbol:s.symbol,close:s.price,values:vals,currency:s.currency}]}case'news':{let topic=c.id==='bbc.topic'?p.topic:c.id==='bbc.news'?'国际要闻':q;return['新进展与行业观察','市场反应与后续影响','值得关注的三项变化'].map((x,i)=>({title:topic+' · '+x,source:c.id.startsWith('bbc')?'BBC':['Example Wire','Market Desk','Daily Review'][i],time:['14m','1h','3h'][i],summary:'模拟新闻标题，用于验证关键词联动和内容呈现；不代表真实报道。',art:i===0?'city':'mountain'}))}case'papers':return[0,1,2].map(i=>({id:'demo-paper-0'+(i+1),title:(c.id==='arxiv.author'?'Research by '+q:q)+[': Adaptive Interfaces',': Efficient Agents',': Structured Generation'][i],author:['A. Chen','M. Li','R. Kumar'][i],category:p.category||'cs.HC',date:'2026-11-'+(20+i),abstract:'Synthetic abstract: a constrained semantic renderer assembles typed resources into a compact interactive interface. The experiment compares declarative plans with direct code generation.'}));case'paper':{let i=Math.max(0,Number(String(p.id).slice(-1))-1)||0,src=results['arxiv.search']?.find(r=>r.id===p.id)||results['arxiv.author']?.find(r=>r.id===p.id)||results['arxiv.recent']?.find(r=>r.id===p.id);return[src||{id:p.id,title:['Adaptive Interfaces','Efficient Agents','Structured Generation'][i%3],author:['A. Chen','M. Li','R. Kumar'][i%3],category:'cs.HC',abstract:'Synthetic abstract: typed tools and a deterministic host support compact interactive widgets.'}]}case'trains':return[['G7351','08:12','09:01','49m','有'],['G7505','09:34','10:21','47m','6'],['G7393','11:10','12:02','52m','有']].map((t,i)=>({train_no:'DEMO000'+t[0],code:t[0],from:p.from,to:p.to,date:p.date,departure:t[1],arrival:t[2],duration:t[3],seats:t[4]}));case'fare':return['二等座','一等座','商务座'].map((seat,i)=>({seat,price:[73,117,219][i]+(hash(p['train-no'])%9),currency:'CNY',train_no:p['train-no']}));case'stations':return[String(p.query)+'东',String(p.query)+'站',String(p.query)+'南'].map((name,i)=>({name,city:p.query,code:['HGH','HZH','HZN'][i]}));case'stops':return [{station:p.from,time:'08:12'},{station:'嘉兴南',time:'08:40'},{station:p.to,time:'09:01'}];case'weather':return[{location:loc,temperature:19+v,condition:v%2?'多云':'晴',high:23+v,low:14+v,humidity:67+v,wind:'NE 12 km/h'}];case'forecast':return[0,1,2].map(i=>({location:loc,date:'2026-12-0'+(1+i),day:['今','明','后'][i],temperature:19+v-i,high:24+v-i,low:15+v-i,condition:['晴','多云','小雨'][i]}));case'hn':return['Small models, useful apps','A better way to build tiny tools','Notes on local-first systems'].map((t,i)=>({title:(c.id==='hackernews.search'?q+' · ':'')+t,source:'HN',score:286-i*64,comments:98-i*21,time:'2h'}));case'repo':return['atomic-ui','typed-toolkit','local-runtime'].map((t,i)=>({title:'demo-labs/'+t,language:p.language,stars:[1248,823,415][i],delta:[128,71,36][i]}));case'films':return[0,1,2].map(i=>({id:'DEMO-FILM-0'+(i+1),doubanId:'DEMO-DB-0'+(i+1),imdbId:'DEMO-TT-0'+(i+1),title:(p.query||'Dune')+[' · 第一部',' · 第二部',' · 幕后'][i],rating:[8.3,8.8,7.6][i],year:2024+i,genre:'科幻 / 冒险',art:i===1?'night':'desert',summary:'示意影视条目与模拟评分，仅用于验证海报和跨平台实体联动。'}));case'film':{let i=Math.max(0,Number(String(p.id).slice(-1))-1)||0,src=results['douban.search']?.find(r=>r.imdbId===p.id||r.doubanId===p.id)||results['imdb.search']?.find(r=>r.imdbId===p.id||r.doubanId===p.id);return[src?{...src,rating:+(src.rating+.1).toFixed(1)}:{id:p.id,title:'Dune · Demo '+(i+1),rating:8.4+i*.1,year:2024,genre:'科幻',art:'desert',summary:'模拟详情'}]}case'videos':return['视效解析','幕后制作','剧情与美学'].map((t,i)=>({id:'DEMO-BV-0'+(i+1),title:q+' · '+t,creator:['光影实验室','镜头笔记','科幻档案'][i],duration:['12:38','08:21','24:10'][i],views:['18.4万','9.2万','31.6万'][i],art:i===1?'night':'desert'}));case'video':{let src=results['bilibili.search']?.find(r=>r.id===p.id);return[src||{id:p.id,title:'电影视觉解析',creator:'光影实验室',duration:'12:38',views:'18.4万',art:'desert'}]}case'notes':return['胶片色调的灵感','周末观影笔记','场景取景与穿搭'].map((t,i)=>({id:'DEMO-XHS-0'+(i+1),title:q+' · '+t,creator:['北岛','日落计划','微光'][i],likes:[842,1260,369][i],art:['cafe','desert','mountain'][i]}));case'note':return[results['xiaohongshu.search']?.find(r=>r.id===p.id)||{id:p.id,title:'周末灵感',creator:'北岛',likes:842,art:'cafe'}];default:return[]}}
+function evaluate(){const oldEffective=effective;results={};effective={};status={};const order=topological(S.nodes,S.links);for(let id of order){let node=S.nodes.find(x=>x.id===id),c=C[id],args={...node.args};let waiting=false;for(let e of S.links.filter(x=>x.to===id)){let up=S.nodes.find(x=>x.id===e.from),row=results[e.from]?.[up.selected];if(!row||row[e.field]==null){waiting=true;continue}let val=row[e.field];if(e.to.startsWith('wttr.')&&e.field==='to')val=String(val).replace(/东$|南站$|北站$|虹桥$/,'');args[e.param]=e.prefix||e.suffix?e.prefix+val+e.suffix:val}if(oldEffective[id]&&JSON.stringify(oldEffective[id])!==JSON.stringify(args))node.selected=0;effective[id]=args;status[id]=waiting?'blocked':node.state;if(status[id]!=='ready'){results[id]=[];continue}let rows;try{if(c.args.some(a=>String(args[a.name]??'').trim()===''&&!(c.id==='google.news'&&a.name==='keyword')))throw Error('缺少参数');rows=mock(c,args)}catch(err){status[id]='error';results[id]=[];continue}results[id]=rows;node.selected=Math.max(0,Math.min(node.selected,rows.length-1));if(!rows.length)status[id]='empty'}}
+// AtomicLayout owns constrained geometry; the model never provides coordinates.
+function groups(){if(S.group==='manual'){let g={};for(let x of S.nodes)(g['card:'+String(x.card||'A')]??=[]).push(x);return Object.values(g)}if(S.group==='all')return S.nodes.length?[S.nodes]:[];if(S.group==='separate')return S.nodes.map(x=>[x]);let parent=Object.fromEntries(S.nodes.map(x=>[x.id,x.id]));let root=id=>parent[id]===id?id:(parent[id]=root(parent[id]));for(let e of S.links)parent[root(e.from)]=root(e.to);let g={};for(let x of S.nodes)(g[root(x.id)]??=[]).push(x);return Object.values(g)}
+function iconWeather(condition){let sunny=condition==='晴',rain=condition.includes('雨');return `<svg class="weather-icon" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="sunlight"><stop stop-color="#ffe792"/><stop offset="1" stop-color="#f7a72b"/></radialGradient><linearGradient id="cloudlight" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ec9e6"/></linearGradient></defs>${!rain?`<g stroke="#f3b33f" stroke-width="2.4" stroke-linecap="round" transform="translate(${sunny?0:-8},${sunny?0:-7})"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3 3M35 35l3 3M10 38l3-3M35 13l3-3"/><circle cx="24" cy="24" r="11" fill="url(#sunlight)" stroke="none"/></g>`:''}${!sunny?`<path d="M12 34c-11 0-10-15 0-15 2-12 18-13 22-1 13-1 14 16 3 16z" fill="url(#cloudlight)" stroke="#93b8d4" stroke-width=".6"/>`:''}${rain?'<path d="M16 38l-2 5M24 38l-2 5M32 38l-2 5" stroke="#2d9ddd" stroke-width="2.8" stroke-linecap="round"/>':''}</svg>`}
+const artColors={desert:['#ebbd77','#9a5729','#452d2e'],night:['#1e3559','#667c9d','#182132'],city:['#a4c6d5','#547c9d','#1f4563'],mountain:['#b2d7db','#61959b','#284c55'],cafe:['#e4c9a6','#b07b58','#523b35']};
+function artSVG(kind='city'){let [sky,mid,low]=artColors[kind]||artColors.city;let scene=kind==='city'?`<path fill="${mid}" d="M0 42h13V23h17v14h10V12h14v31h10V28h13v16h12V19h21v23h14V25h16v55H0z"/><path fill="${low}" d="M0 68l23-12 26 9 24-12 27 9 40-10v28H0z"/>`:kind==='cafe'?`<rect x="10" y="7" width="42" height="38" rx="1" fill="#e7dbbe"/><path stroke="${mid}" stroke-width="2" d="M31 7v38M10 26h42"/><path fill="${mid}" d="M0 55h140v25H0z"/><ellipse cx="94" cy="56" rx="25" ry="5" fill="${low}"/><path d="M81 41h23l-2 14H83z" fill="#ffedd5"/><path d="M104 43q13-2 5 8h-6" fill="none" stroke="#ffedd5" stroke-width="3"/>`:`<circle cx="104" cy="20" r="15" fill="#fff2d3" opacity=".83"/><path fill="${mid}" d="M0 55L28 31l17 15 22-26 23 26 17-7 33 13v28H0z"/><path fill="${low}" d="M0 68L34 49l29 14 31-13 46 18v12H0z"/><path stroke="#ffecb6" stroke-width=".6" opacity=".65" fill="none" d="M0 73q40-16 75-6t65 4"/>${kind==='desert'?'<path d="M70 57l2-9 2 9-1 6h-2z" fill="#2c2221"/>':''}`;return `<svg viewBox="0 0 140 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="140" height="80" fill="${sky}"/>${scene}<rect width="140" height="80" fill="none" stroke="#ffffff33"/></svg>`}
+function poster(row,cls='news-poster',type=''){return `<div class="poster ${cls}">${artSVG(row.art)}${type==='video'?'<span class="playmark">▶</span>':''}${type==='video'&&row.duration?`<span class="poster-badge">${esc(row.duration)}</span>`:''}${type==='film'&&row.rating?`<span class="poster-badge">★ ${esc(row.rating)}</span>`:''}</div>`}
+function spark(values){let min=Math.min(...values),max=Math.max(...values),d=values.map((v,i)=>[2+i*(96/(values.length-1||1)),28-24*(v-min)/(max-min||1)]);return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-label="模拟价格走势"><path d="M${d.map(p=>p.join(',')).join(' L')} L98,30 L2,30 Z" fill="currentColor" opacity=".09"/><path d="M${d.map(p=>p.join(',')).join(' L')}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${d.at(-1)[0]}" cy="${d.at(-1)[1]}" r="1.8" fill="currentColor"/></svg>`}
+const tileTop=(label,right='')=>`<div class="tile-top"><span><i class="pip"></i>${esc(label)}</span><span>${esc(right)}</span></div>`;
+const title=(text)=>`<div class="tile-headline">${esc(text)}</div>`;const footer=t=>`<div class="tile-footer">${esc(t)}</div>`;const metric=t=>`<div class="metric">${esc(t)}</div>`;const delta=v=>`<div class="delta ${v>=0?'positive':'negative'}">${v>=0?'+':''}${Number(v).toFixed(2)}%</div>`;
+function num(v,decimal=2){return Number(v).toLocaleString('en-US',{maximumFractionDigits:decimal,minimumFractionDigits:decimal})}
+const mini=(id,i,left,right,sel)=>`<button class="tile-minirow ${sel===i?'current':''}" data-select="${esc(id)}" data-index="${i}" title="${esc(left)}"><span>${esc(left)}</span><span>${esc(right)}</span></button>`;
+function tileBody(node,sz=node.size){let c=C[node.id],rows=results[node.id]||[],r=rows[node.selected]||rows[0],k=c.kind,small=sz==='1x1',horizontal=sz==='1x2',vertical=sz==='2x1',large=sz==='2x2';let state=status[node.id];if(state!=='ready'||!r)return `<div class="state-tile ${state==='error'?'error':''}">${state==='loading'?'<span class="shimmer"></span><span class="shimmer"></span><small>读取中</small>':`<div class="state-symbol">${state==='error'?'!':state==='blocked'?'↗':'–'}</div><span>${state==='error'?'调用失败':state==='blocked'?'等待上游':'暂无结果'}</span>`}</div>`;
+if(k==='quote'){let val=small||vertical?Number(r.price).toFixed(1):num(r.price);if(small)return `${tileTop(r.symbol)}${metric(val)}${delta(r.change)}`;if(horizontal)return `${tileTop(r.symbol,r.currency)}<div class="tile-line" style="justify-content:space-between">${metric(val)}${delta(r.change)}</div>${footer(r.company)}`;return `${tileTop(r.symbol,r.currency)}${metric(val)}${delta(r.change)}${large?rows.slice(0,3).map((x,i)=>mini(node.id,i,x.symbol,(x.change>=0?'+':'')+x.change.toFixed(1)+'%',node.selected)).join(''):footer(r.company)}`}
+if(k==='index'){let val=small||vertical?Math.round(r.price).toString():num(r.price,1);return `${tileTop(r.code)}${metric(val)}${delta(r.change)}${large?rows.slice(0,3).map((x,i)=>mini(node.id,i,x.code,(x.change>=0?'+':'')+x.change.toFixed(1)+'%',node.selected)).join(''):!small?footer(r.name):''}`}
+if(k==='chart'){return `${tileTop(r.symbol,small?'':'走势')}<div class="tile-fill" style="color:var(--accent);${small?'height:19px;flex:none;':''}">${spark(r.values)}</div>${small?footer(num(r.close,1)):metric(vertical?num(r.close,1):num(r.close))}${large?footer('模拟序列 · '+r.currency):''}`}
+if(k==='weather'){return small?`${iconWeather(r.condition)}<div style="text-align:center;font-size:12px;font-weight:800;line-height:1">${r.temperature}°</div>`:horizontal?`<div class="tile-line">${iconWeather(r.condition)}<div>${tileTop(r.location)}${metric(r.temperature+'°')}${footer(r.condition+' · '+r.high+'°/'+r.low+'°')}</div></div>`:`${tileTop(r.location,'天气')}<div class="tile-line">${iconWeather(r.condition)}<div>${metric(r.temperature+'°')}${footer(r.condition)}</div></div>${footer('↑'+r.high+'° ↓'+r.low+'°')}${large?footer('湿度 '+r.humidity+'%'):''}`}
+if(k==='forecast'){if(small)return `${iconWeather(r.condition)}<div style="text-align:center;font-size:10px;font-weight:750">${r.high}°/${r.low}°</div>`;return `${tileTop(r.location,'3日')}<div class="weatherdays" style="display:flex;${vertical?'flex-direction:column;':''}justify-content:space-between;gap:1px">${rows.map(x=>`<div class="weatherday">${large?esc(x.day):''}${iconWeather(x.condition)}<b>${x.high}°</b>${large?`<span class="muted">${x.low}°</span>`:''}</div>`).join('')}</div>${large?footer('未来三日 · 模拟'):''}`}
+if(k==='trains'){return small?`${tileTop(r.code)}${metric(r.departure)}${footer('二等 '+r.seats)}`:horizontal?`${tileTop(r.code,r.duration)}<div class="train-times"><span>${r.departure}</span><i>→</i><span>${r.arrival}</span></div>${footer('二等座 '+r.seats)}`:`${tileTop(r.code,r.duration)}<div class="train-times ${vertical?'vertical':''}"><span>${r.departure}</span>${large?'<i>→</i>':''}<span>${r.arrival}</span></div>${footer(r.from+' → '+r.to)}${large?rows.map((x,i)=>mini(node.id,i,x.code,x.departure,node.selected)).join(''):footer('二等 '+r.seats)}`}
+if(k==='fare')return `${tileTop(r.seat)}${metric('¥'+r.price)}${large?rows.map((x,i)=>mini(node.id,i,x.seat,'¥'+x.price,node.selected)).join(''):!small?footer('席别票价 · 模拟'):''}`;
+if(k==='stations'||k==='stops'){let name=r.name||r.station;return `${tileTop(k==='stations'?'车站':'经停')} ${title(name)}${footer(r.code||r.time)}${large?rows.map((x,i)=>mini(node.id,i,x.name||x.station,x.code||x.time,node.selected)).join(''):''}`}
+if(k==='papers'||k==='paper'){if(small)return `${tileTop(r.category)}${title(r.title)}${footer(r.author)}`;if(horizontal)return `${tileTop('arXiv',r.category)}${title(r.title)}${footer(r.author)}`;return `${tileTop('arXiv',r.category)}${title(r.title)}${footer(r.author)}${large?(k==='papers'?rows.slice(0,3).map((x,i)=>mini(node.id,i,x.author,'›',node.selected)).join(''):`<div class="tile-headline" style="font-size:9px;font-weight:400;line-height:1.2;-webkit-line-clamp:3">${esc(r.abstract)}</div>`):''}${large?footer(k==='papers'?'选论文 → 详情':'阅读摘要 ›'):''}`}
+if(k==='news'){if(small)return `${poster(r)}<div class="overlay-caption">${esc(short(r.title,12))}</div>`;if(horizontal)return `<div class="tile-line">${poster(r)}<div>${tileTop(r.source,r.time)}${title(r.title)}</div></div>`;return `${tileTop(c.id.startsWith('bbc')?'BBC':'NEWS',r.time)}<div class="tile-line">${poster(r)}<div>${title(r.title)}</div></div>${large?rows.slice(1,3).map((x,i)=>mini(node.id,i+1,short(x.title,12),'›',node.selected)).join(''):footer(r.source)}`}
+if(k==='hn'||k==='repo'){if(small)return `${tileTop(k==='hn'?'HN':'GitHub')}${metric(k==='hn'?r.score+'▲':r.stars>=1000?(r.stars/1000).toFixed(1)+'k':r.stars)}${footer(short(r.title,9))}`;return `${tileTop(k==='hn'?'Hacker News':'GitHub',k==='hn'?r.score+'▲':'★ '+r.stars)}${title(r.title)}${large?rows.map((x,i)=>mini(node.id,i,short(x.title.replace('demo-labs/',''),13),k==='hn'?x.score:x.stars,node.selected)).join(''):footer(k==='hn'?r.comments+' comments':r.language)}`}
+if(k==='film'&&c.id==='imdb.title'&&horizontal){return `${tileTop('IMDb','评分')}<div class="tile-line" style="gap:6px"><div style="flex:none;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d49b32 0 ${r.rating*10}%,var(--field-line) 0 100%);padding:3px"><div style="width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--surface-solid);color:var(--ink);font-size:12px;font-weight:800">${r.rating}</div></div><div>${title(r.title)}${footer(r.year+' · /10')}</div></div>`}if(k==='films'||k==='film'){if(small)return `${poster(r,'film-poster','film')}<div class="overlay-caption">${esc(short(r.title,10))} ★${r.rating}</div>`;if(horizontal)return `<div class="tile-line">${poster(r,'film-poster','film')}<div>${tileTop(c.id.startsWith('imdb')?'IMDb':'豆瓣')}${title(r.title)}${footer('★ '+r.rating+' · '+r.year)}</div></div>`;return `${tileTop(c.id.startsWith('imdb')?'IMDb':'豆瓣','★ '+r.rating)}<div class="tile-line">${poster(r,'film-poster','film')}<div>${title(r.title)}${footer(r.year+' · '+r.genre)}</div></div>${large?footer(k==='films'?rows.length+' 个条目 · 查看':'模拟评分 · 查看详情'):''}`}
+if(k==='videos'||k==='video'||k==='notes'||k==='note'){let isVideo=k.startsWith('video'),label=isVideo?'BILIBILI':'小红书';if(small)return `${poster(r,'video-poster',isVideo?'video':'')}<div class="overlay-caption">${esc(short(r.title,10))}</div>`;if(horizontal)return `<div class="tile-line">${poster(r,'video-poster',isVideo?'video':'')}<div>${tileTop(label)}${title(r.title)}${footer(isVideo?r.views+' 播放':'♡ '+r.likes)}</div></div>`;return `${tileTop(label,isVideo?r.duration:'♡ '+r.likes)}${poster(r,'wide-poster '+(vertical?'video-poster':''),isVideo?'video':'')}${title(r.title)}${large?footer(isVideo?r.creator+' · '+r.views:r.creator+' · 图文'):''}`}
+return title(JSON.stringify(r))}
+function tile(node,placement,opts={}){let {x,y,w,h}=placement,c=C[node.id],selected=focus===node.id&&!opts.gallery;return `<div role="button" tabindex="0" class="tile semantic-${c.cat} ${selected&&!document.body.classList.contains('preview-only')?'focused':''}" data-tile="${esc(node.id)}" data-size="${esc(node.size)}" ${opts.gallery?'data-gallery="1"':''} aria-label="${esc(c.label+'，'+node.size+'，查看详情')}" style="grid-column:${x+1}/span ${w};grid-row:${y+1}/span ${h}">${tileBody(node)}</div>`}
+function renderCatalog(){let counts=catalog.length;$('#count').textContent=`${S.nodes.length} / ${counts}`;$('#filters').innerHTML=[['all','全部'],...Object.entries(categories).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-filter="${k}" class="${filter===k?'active':''}">${esc(v)}</button>`).join('');let html='';for(let [cat,[label,glyph]] of Object.entries(categories)){if(filter!=='all'&&filter!==cat)continue;let rows=catalog.filter(c=>c.cat===cat&&(!search||[c.command,c.label,label].join(' ').toLowerCase().includes(search.toLowerCase())));if(!rows.length)continue;html+=`<div class="category">${esc(label)} / ${rows.length}</div>`+rows.map(c=>`<button class="cli semantic-${cat} ${S.nodes.some(n=>n.id===c.id)?'chosen':''}" data-cmd="${c.id}" aria-pressed="${S.nodes.some(n=>n.id===c.id)}"><span class="cli-icon">${glyph}</span><span class="cli-text"><b class="mono">${esc(c.command)}</b><small>${esc(c.label)}${c.new?' · 新':''}</small></span><span class="check">${S.nodes.some(n=>n.id===c.id)?'✓':''}</span></button>`).join('')}$('#catalog').innerHTML=html||'<div class="muted">未找到匹配指令</div>'}
+function renderPresets(){$('#presets').innerHTML=Object.entries(presets).map(([k,p])=>`<button class="preset ${S.preset===k?'active':''}" data-preset="${k}"><span class="glyph">${p.glyph}</span><span style="min-width:0"><strong>${p.title}</strong><small>${p.sub}</small></span></button>`).join('')}
+function renderBoards(){return renderAtomicBoards()}
+function renderGraph(){$('#planCount').textContent=`${S.nodes.length} 节点 · ${S.links.length} 连接`;$('#nodes').innerHTML=S.nodes.map(n=>`<button data-focus="${n.id}" class="node-chip semantic-${C[n.id].cat} ${focus===n.id?'active':''}"><i class="dot"></i>${esc(C[n.id].command)} <span>${n.size.replace('x','×')}</span></button>`).join('');$('#edges').innerHTML=S.links.map((e,i)=>`<div class="edge"><b>${esc(C[e.from].command)}</b><span class="mono">.${esc(e.field)}</span><span class="arrow">→</span><b>${esc(C[e.to].command)}</b><span class="mono">.${esc(e.param)}</span>${e.prefix||e.suffix?`<small>「${esc(e.prefix)}…${esc(e.suffix)}」</small>`:''}<button data-unlink="${i}" aria-label="删除连接">×</button></div>`).join('')||'<small>尚无连接。选中节点后可绑定上游字段。</small>'}
+function option(value,label,sel){return `<option value="${esc(value)}" ${value===sel?'selected':''}>${esc(label)}</option>`}
+function renderInspector(){let node=S.nodes.find(n=>n.id===focus),p=$('#inspector');if(!node){p.innerHTML='<div class="eyebrow">Inspector</div><div class="sectiontitle">节点设置</div><p class="muted">从左侧选择一个 CLI 或点击当前计划中的节点。</p>';return}let c=C[node.id],incoming=S.links.filter(e=>e.to===node.id),available=c.args.filter(a=>!incoming.some(e=>e.param===a.name)),selected=available[0];p.innerHTML=`<div class="eyebrow">Inspector</div><div class="sectiontitle">${esc(c.label)}<button data-remove="${node.id}" style="font-size:10px;padding:5px">移除</button></div><div class="mono muted" style="font-size:11px">${esc(c.command)} ${c.new?' · 新增':''}</div><div class="field"><label>尺寸 · 高 × 宽（原子格）</label><div class="sizebuttons">${Object.entries(dimensions).map(([k,[w,h]])=>`<button data-size-select="${k}" class="${node.size===k?'active':''}"><span class="sizeicon"><i style="width:${w*9}px;height:${h*9}px"></i></span>${k.replace('x','×')}</button>`).join('')}</div></div><div class="field"><label>参数 · 规范化演示契约</label>${c.args.length?c.args.map(a=>{let e=incoming.find(x=>x.param===a.name);return `<div class="field"><label class="mono">${esc(a.name)} <small>${esc(a.type)}</small></label><input data-arg="${esc(a.name)}" aria-label="${esc(a.name)}" value="${esc(e?effective[node.id]?.[a.name]:node.args[a.name])}" ${e?'disabled':''}>${e?`<small>← ${esc(C[e.from].command)}.${esc(e.field)}</small>`:''}</div>`}).join(''):'<small>此指令没有必填输入。</small>'}</div><div class="field"><label>卡片归属 · 手动分卡</label><input id="cardAssignment" value="${esc(node.card||'A')}" placeholder="A / B / C"></div><div class="field"><label>模拟运行状态</label><select id="nodeState">${[['ready','正常'],['loading','加载中'],['empty','空结果'],['error','调用失败']].map(([k,v])=>option(k,v,node.state)).join('')}</select></div><hr><h3>连接上游</h3>${available.length&&S.nodes.length>1?`<div class="field"><label>当前 CLI 的输入参数</label><select id="targetParam">${available.map(a=>option(a.name,a.name+' · '+a.type,selected.name)).join('')}</select></div><div class="field"><label>上游 CLI · 输出字段</label><select id="sourceField"></select></div><div id="transforms"><div class="field"><label>查询词前缀（可空）</label><input id="prefix" placeholder="例如 latest "></div><div class="field"><label>查询词后缀（可空）</label><input id="suffix" placeholder="例如 earnings"></div></div><button id="linkBtn" class="primary" style="width:100%">添加连接</button>`:'<div class="muted" style="font-size:11px">没有可连接的空闲参数；先添加上游或移除已有连接。</div>'}<hr><h3>调用预览</h3><div class="infobox source-code" id="invoke"></div><div class="field"><button data-detail="${node.id}" style="width:100%">查看模拟响应 / 选择记录</button></div><div class="infobox">本页使用离线模拟数据和规范化适配契约，支持交互验证。尚未连接真实 OpenCLI 或端侧模型。</div>`;if($('#targetParam'))renderLinkOptions();$('#invoke').textContent=invocation(c,effective[node.id]||node.args)}
+function invocation(c,p){return 'opencli '+c.command+(Object.keys(p).length?'  '+Object.entries(p).map(([k,v])=>`${k}=${JSON.stringify(v)}`).join('  '):'')+'\n# 逻辑调用参数；非可直接执行的 shell 命令'}
+function renderLinkOptions(){let to=C[focus],ta=to.args.find(a=>a.name===$('#targetParam').value),opts=[];for(let n of S.nodes){if(n.id===focus)continue;for(let f of C[n.id].fields){if(!compatible(f.type,ta.type))continue;let e=l(n.id,f.name,focus,ta.name);try{topological(S.nodes,[...S.links,e]);opts.push(option(n.id+'|'+f.name,C[n.id].command+' · '+f.name+' ['+f.type+']'))}catch(err){}}}$('#sourceField').innerHTML=opts.join('')||'<option value="">没有类型兼容的字段</option>';$('#linkBtn').disabled=!opts.length;$('#transforms').classList.toggle('hide',ta.type!=='query')}
+function renderGallery(){let node=S.nodes.find(n=>n.id===focus);$('#gallery').classList.toggle('hide',!showGallery);if(!showGallery)return;$('#galleryItems').innerHTML=node?Object.entries(dimensions).map(([s,[w,h]])=>`<div class="galleryitem"><div class="host" style="width:${w*50}px;height:${h*50}px;grid-template-columns:repeat(${w},50px);grid-template-rows:repeat(${h},50px)">${tile({...node,size:s},{x:0,y:0,w,h},{gallery:true})}</div><small>${s.replace('x','×')} · ${w*50}×${h*50}px</small><button data-size-select="${s}" style="font-size:10px">应用尺寸</button></div>`).join(''):'<small>选择一个节点查看四种变体。</small>'}
+function render(){evaluate();renderCatalog();renderPresets();renderBoards();renderGraph();renderInspector();renderGallery();renderModelPlan();save()}
+function inform(msg,error=false){let el=$('#notice');el.textContent=msg;el.classList.toggle('error',error);clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{el.textContent=''},4500)}
+function changed(){S.preset='';pages={};render()}
+function remove(id){S.nodes=S.nodes.filter(n=>n.id!==id);S.links=S.links.filter(e=>e.from!==id&&e.to!==id);if(focus===id)focus=S.nodes[0]?.id;changed()}
+function choose(id,i,open=false){let node=S.nodes.find(n=>n.id===id);if(!node||!results[id]?.[i])return;node.selected=i;focus=id;render();inform('已选择记录；相依查询已重新计算。');if(open)showDetail(id)}
+function mainRow(r){return r.title||r.symbol||r.code||r.name||r.station||r.seat||r.location||r.date||'记录'}
+function subRow(r){return [r.company,r.author,r.source,r.time,r.departure&&r.arrival?r.departure+' → '+r.arrival:null,r.price!=null?(r.currency||'')+' '+r.price:null,r.rating?'★ '+r.rating:null,r.creator,r.views,r.likes?'♡ '+r.likes:null,r.condition].filter(Boolean).join(' · ')}
+function showDetail(id){let node=S.nodes.find(n=>n.id===id);if(!node)return;let c=C[id],rows=results[id]||[],r=rows[node.selected],isMedia=['films','film','videos','video','notes','note','news'].includes(c.kind),isVideo=c.kind==='video'||c.kind==='videos';let state=status[id];$('#dialogRoot').innerHTML=`<div class="dialog-backdrop" data-dismiss="1"><div class="dialog" role="dialog" aria-modal="true" aria-label="${esc(c.label)}"><div class="dialog-head"><div><div class="eyebrow">模拟响应 / ${esc(c.command)}</div><h2>${esc(c.label)}</h2></div><button data-close="1" aria-label="关闭详情">×</button></div>${state==='ready'?`<div class="muted" style="font-size:11px;margin-bottom:8px">选择记录可触发已配置的下游连接。</div>${rows.map((x,i)=>`<button class="row ${i===node.selected?'selected':''}" style="width:100%;text-align:left" data-detail-select="${id}" data-index="${i}">${isMedia?poster(x,'',isVideo?'video':c.cat==='film'?'film':''):''}<div><b>${esc(mainRow(x))}</b><small>${esc(subRow(x))}</small></div>${i===node.selected?'✓':'›'}</button>`).join('')}${r&&isMedia?`<div class="detail-media">${artSVG(r.art)}${isVideo?'<button data-clip="1" style="position:absolute;inset:auto auto 10px 10px;background:#fffdf2">▶ 播放演示片段</button>':''}</div><small>插画为离线占位素材；不是原始封面或新闻图片。</small>`:''}${r?.abstract?`<p style="line-height:1.6">${esc(r.abstract)}</p>`:''}${r?.summary?`<p style="line-height:1.6">${esc(r.summary)}</p>`:''}${r?`<div class="detail-grid">${Object.entries(r).filter(([k,v])=>!['summary','abstract','art','values','title'].includes(k)&&typeof v!=='object').map(([k,v])=>`<div><label class="mono">${esc(k)}</label><b>${esc(v)}</b></div>`).join('')}</div>`:''}<details><summary>查看原始模拟 JSON</summary><pre>${esc(JSON.stringify(rows,null,2))}</pre></details>`:`<div class="infobox">${state==='blocked'?'上游没有可用记录，请修复上游。':state==='error'?'模拟调用失败。':state==='loading'?'模拟加载状态。':'模拟空结果。'}</div><button data-retry="${id}" style="margin-top:12px">恢复正常 / 重试</button>`}<div style="display:flex;gap:7px;margin-top:15px"><button data-edit="${id}">编辑此节点</button><button data-close="1">返回卡片</button></div></div></div>`;$('#dialogRoot .dialog button')?.focus()}
+function closeDetail(){$('#dialogRoot').innerHTML=''}
+// UI event delegation; all rendering escapes user-supplied values. No external execution.
+document.addEventListener('click',e=>{let b=e.target.closest('button'),t=e.target.closest('[data-tile]');if(b){let d=b.dataset;if(d.cmd){if(S.nodes.some(n=>n.id===d.cmd))remove(d.cmd);else{S.nodes.push(n(d.cmd));focus=d.cmd;changed()}return}if(d.filter){filter=d.filter;renderCatalog();return}if(d.preset){let p=presets[d.preset];S={nodes:clone(p.nodes),links:clone(p.links),preset:d.preset,group:'all'};focus=S.nodes[0].id;pages={};resetLayoutMemory();render();return}if(d.sizeSelect){let node=S.nodes.find(n=>n.id===focus);if(node){node.size=d.sizeSelect;changed()}return}if(d.select){e.stopPropagation();choose(d.select,+d.index);return}if(d.focus){focus=d.focus;renderBoards();renderGraph();renderInspector();renderGallery();return}if(d.unlink!=null){S.links.splice(+d.unlink,1);changed();return}if(d.remove){remove(d.remove);return}if(d.page!=null){pages[d.page]=(pages[d.page]||0)+Number(d.step);renderBoards();return}if(d.detail){showDetail(d.detail);return}if(d.detailSelect){choose(d.detailSelect,+d.index,true);return}if(d.close){closeDetail();return}if(d.edit){focus=d.edit;closeDetail();document.body.classList.remove('preview-only');$('#modeBtn').textContent='预览模式';render();$('#inspector').scrollIntoView({block:'nearest'});return}if(d.retry){let n=S.nodes.find(x=>x.id===d.retry);n.state='ready';render();showDetail(n.id);return}if(d.clip){let holder=b.parentElement;holder.innerHTML=`<video controls autoplay playsinline muted style="width:100%;height:100%;object-fit:cover" src="${DEMO_VIDEO}"></video>`;return}if(b.id==='linkBtn'){let [from,field]=($('#sourceField').value||'').split('|');let param=$('#targetParam').value,ta=C[focus].args.find(a=>a.name===param),prefix=ta.type==='query'?$('#prefix').value:'',suffix=ta.type==='query'?$('#suffix').value:'';if(!from)return;try{S=validatePlan({...S,links:[...S.links,l(from,field,focus,param,prefix,suffix)]});changed();inform('已连接；下游读取当前记录的字段。')}catch(err){inform(err.message,true)}return}if(b.id==='modeBtn'){let active=document.body.classList.toggle('preview-only');b.textContent=active?'返回装配':'预览模式';renderBoards();return}if(b.id==='clearBtn'){S={nodes:[],links:[],group:'all',preset:''};focus=null;pages={};resetLayoutMemory();render();return}if(b.id==='zoomBtn'){zoom=zoom===1?2:1;b.textContent=zoom===1?'放大 2×':'实际尺寸 1×';renderBoards();return}if(b.id==='galleryBtn'){showGallery=!showGallery;b.textContent=showGallery?'关闭图鉴':'组件图鉴';renderGallery();return}if(b.id==='exportBtn'){let blob=new Blob([JSON.stringify({version:'atomic-v5',grid:{unit:50,maxWidth:300,maxHeight:200,sizeConvention:'rows×columns'},...S},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='opencli-atomic-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}if(b.id==='importBtn'){$('#importFile').click();return}}
+if(t){let id=t.dataset.tile;focus=id;renderGraph();renderInspector();renderBoards();renderGallery();showDetail(id);return}if(e.target.dataset.dismiss)closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-tile]')){e.preventDefault();e.target.click()}});
+$('#search').addEventListener('input',e=>{search=e.target.value;renderCatalog()});$('#gridToggle').addEventListener('change',e=>{showGrid=e.target.checked;renderBoards()});$('#groupMode').addEventListener('change',e=>{S.group=e.target.value;pages={};render()});
+$('#inspector').addEventListener('change',e=>{let node=S.nodes.find(n=>n.id===focus);if(!node)return;if(e.target.dataset.arg){node.args[e.target.dataset.arg]=e.target.value;node.selected=0;changed()}else if(e.target.id==='cardAssignment'){node.card=e.target.value.trim()||'A';S.group='manual';pages={};render()}else if(e.target.id==='nodeState'){node.state=e.target.value;render()}else if(e.target.id==='targetParam'){renderLinkOptions()}});
+$('#importFile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{S=readAnyPlan(await file.text());resetLayoutMemory();focus=S.nodes[0]?.id;pages={};render();inform('导入成功。')}catch(err){inform('导入失败：'+err.message,true)}e.target.value=''});
+const DEMO_VIDEO='data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAtHEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEkTbuMU6uEHFO7a1Osggsx7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAp3AAAAAAABZUrmvJrgEAAAAAAABA14EBc8WIAi/77FLNdhqcgQAitZyDdW5kiIEAhoVWX1ZQOYOBASPjg4QE95DV4JGwggFAuoG0moECVbCEVbmBARJUw2dAf3Nzn2PAgGfImUWjh0VOQ09ERVJEh4xMYXZmNjEuNy4xMDNzc9pjwItjxYgCL/vsUs12GmfIpUWjh0VOQ09ERVJEh5hMYXZjNjEuMTkuMTAxIGxpYnZweC12cDlnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAzLjAwMDAwMDAwMAAfQ7Z1SYLngQCjRfqBAACAgkmDQgAT8As2EDgkHBh4AAKAf9n6PHcXfm+f7vdJ9PdX31072l0brs662gr/DmY6+8xUhdKQA7sAAHexb6wAAfCTduNUsq//3wjgiXfpOOTniCDTTbJctlSPGFB8DCU8riAGQMbb2I9jQH72pY6Tz9sW0aENveLdhXlqKzfG5KNqUf5d2UeS/H71DqvjmPzdswXIk5KvoRMC4KYY/r/4szIdDhOZW+gWIjewP9UUCHfVXqaW7buuLqL9Hlcx49IRSBbR3rAieHWVtlt7Hiz9Bp0/9KDUufr7+BHu4oJLXqqrR8rBmnfqGBfihYLgLzwzLu8TIZvm2sXGoldoC9zFtAMmukIO2n+GQGhVkzRapsZ9b6UaopbG/pjC1xvGbAXodKRgaO6PDGFaM1YyLUm6jjoZt8pj9Nb/0Q8LQzPXG3MozAbGTld7P5wifyETU+lGNHjaNTCI4WoMKlnVt0NAvzBdsLiMKD8Hr2DKf/6GtDRKVBcaYZlYsGp4KnrTNuGKZeLCgiwTjbYg2CNHztNGRl5iO2hFI+qAGQirbLHM6Blj4bEzjyYTVZDwjky/c75lwTUYPO2hzMLJ70q7AYHik1ytdPj0WKl3bclE92ebIpi5m5gv7N3oQYj6SJaO/NoJSf94/9iRX4dNpkDbRNsQAg7TX0hwzanMgY/xaX6Z8DjRAxU8AgEe7rdxqRZjz/hmoU/5jWyulN6/h/LJB+eVTiyWKhmQpObTJe2cHq5z0P7tr1gyNf+O45l0+d5lsHS6fjDEZS7lYfk1wMG+JMhgjBC2c6pUwstUhTKlecswRcwhz/4WWcyiTUabjllLqnGkmFK7B0r0slXjVCgKqpHRYdty1POdlw+kW/1pmDM92mXWVtFBZ7fWpodnaVOgwdCJ8MvXUNLFZxEQ3rTlvwjwafgnFtJ2cyz74r/wZS2ldaUqEmONl4YiI58nhgslZqfF1V+flCGlIR4y4oPv0SEjA9eJH2aZcJPp+ZBxUMu1hmuNawAKY0MJlRwFDzSKcbVdjeTtYh06nS4zgxz9veHz0ujQPN6QreLK3sJ8Anoqh4b1koVTCrNqC1BOu/RtSZRGn/IDFGMhOV+24r/omYw6RIqjOlrxv0FH+X///iYf/40pixdJilm71e1u23Q8m3OY7KMo6Q7znxhyzctsDEWh1TiOtitmI7E0iHXQGohk+M7KzWi1kbEEsSlt5agApq4r3m3GqhXn7KHWvcAzQEUNz2cvtzrTwZY8o+h/XZscA7xHoeJdOfc6Zf08wRnVe0Xh+NU5q4Vt1gW54V95e2gnEIkE8mByuJMhuC9LCE9lO8z4U8ACGV5oo27md/+rxlyQ+gheCqizd+zY4M8m5LXldJCcoWLfTJj5qbDOjiRNsAdijGoHpenlcAwMKWrkXVLOOEa1q4/pWiUCKQse3H1Z+gpdmMpjtvxGQItdAdR8wrga7q31sn9JuVpQ1qp2e7DHpFK6Wn6Fg0YUrae/7u5piuoMaRqkAD2DmY5ziUMb5VrNOG7a9BSqLiYpMez13O/ilNcCSnsg8okPjvPAFNxuwe51zJMyRxl9bCThQyntmcM3zFVbu5qFgbzvsQCkA0ZUn0cllUuTGPHHZOKobPaoebF76rSbNXwTCZG8iBCkiQETj06hzeZUDgIdlarC8b/rwzEXMr1K7prY9x3Tkp2eWHAtiNKb7OQTUlPgecK6bnsfEt+fFx99Bzwjb1f7SQszJbZErZT67HPi0hDkOcuEQt/kN5BnZUtvpn//ElBp9ggHKxDM50vq3huP4BFi1WY3vQhwgfAYvtYHAwTzM2m9Q9yQMFVurD17Vcn6uyaySAinur5uiG3Fm0qyupaFNySYCkZwo7DN7lrlhAhwLhsxkgFDHjs2RpJc5C6yoJNKjJscy9TJ7s/dqQBN7vGjahKbv1NJXf4k/xR2Wx5AuKBMYZuAhV7GrhgiRbSVdcIK7bKai3Ej1RYYm128GZPtDNx4yrvZWh5vSGxc/wm+q871KqYkxp0zfhL4cQb9P+pgqCBRxkzMFzajmIEAUwCGAECSnBBTAAADIAAAWjbVcKJxgKOXgQCnAIYAQJKcEFHgAAMgAABaNliwzACjl4EA+gCGAECSnBBTAAADIAAAWjZYsMwAo5iBAU0AhgBAkpwgUIAAAyAAAFpW0a6yuYCjl4EBoQCGAECSnCBTAAADIAAAWjZw40W4o5qBAfQAhgBAkpwgUeAAAyAAAFo21ZWrDL7mQKOXgQJHAIYAQJKcIFMAAAMgAABaNXHlhACjm4ECmwCGAECSnCBN4AADYAAAWmUsGEjeBT73gKOXgQLuAIYAQJKcIFMAAAMgAABaPXl8wTCjl4EDQQCGAMCSnCBN4AADIAAAWj15fMEwo5iBA5UAhgBAkpwgUwAAAyAAAFo1qUNM8kCjmIED6ACGAECSnCBQgAADIAAAWjWpRhzyQKOXgQQ7AIYAQJKcIFMAAAMgAABaNXHlhACjmIEEjwCGAECSnABR4AADIAAAWjWpbg39gKOYgQTiAIYAQJKcAFMAAAMgAABaNalMxfkgo5mBBTUAhgBAkpwgTeAAAyAAAFo1/ZzDPRAAo5aBBYkAhgBAkpwgUwAAAyAAAFo1Cs9Qo5aBBdwAhgBAkpwgUeAAAyAAAFo1Cs9Qo5aBBi8AhgBAkpwgUwAAAyAAAFo1Cs9Qo5aBBoMAhgDAkpwgTeAAAyAAAFo1Cs9Qo5aBBtYAhgBAkpwgUwAAAyAAAFo1Cs9Qo5aBBykAhgBAkpwgUeAAAyAAAFo1Cs9Qo5aBB30AhgBAkpwgUwAAAyAAAFo1Cs9Qo5mBB9AAhgBAkpwgTeAAAyAAAFo1RS6WWFAgo5iBCCMAhgBAkpwgUwAAAyAAAFo1IsHX0oCjmYEIdwCGAECSnCBR4AADIAAAWjVH/fQhiACjmIEIygCGAECSnCBTAAADIAAAWjTne98eAKOYgQkdAIYAQJKcIFCAAAMgAABaNOeDhCyAo5iBCXEAhgBAkpwgUwAAAyAAAFo0530IiQCjmIEJxACGAMCSnCBN4AADIAAAWjTne98eAKOYgQoXAIYAQJKcIFMAAAMgAABaNOeDhCyAo5iBCmsAhgBAkpwgTeAAAyAAAFo0530IiQCjmIEKvgCGAECSnCBTAAADIAAAWjTne98eAKOYgQsRAIYAQJKcIFHgAAMgAABaNOeDhCyAo5mBC2UAhgBAkpwgUwAAAyAAAFo0530kbcAAHFO7a5G7j7OBALeK94EB8YIBqfCBAw==';
+
+
+</script>
+  <script>
+'use strict';
+
+// Host-only choices never appear in the on-device model's plan.
+const APPEARANCE_KEY = 'opencli-atomic-appearance';
+let layoutPolicy = 'balanced', layoutSignature = '', layoutPages = [], layoutPrevious = [];
+let compactPlanText = '', materialFrame = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem(APPEARANCE_KEY) || '{}');
+  if (['balanced','stable','compact'].includes(saved.layoutPolicy)) layoutPolicy = saved.layoutPolicy;
+  if ([1,2].includes(saved.zoom)) zoom = saved.zoom;
+} catch (e) {}
+
+function saveAppearance() {
+  try { localStorage.setItem(APPEARANCE_KEY, JSON.stringify({ theme: document.documentElement.dataset.theme, layoutPolicy, zoom })); } catch (e) {}
+}
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#themeBtn').innerHTML = dark
+    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5 8.6 8.6 0 1 0 20.5 13.2Z"/></svg><span>深色</span>'
+    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>浅色</span>';
+  $('#themeBtn').setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式');
+  $('#themeBtn').setAttribute('aria-pressed', String(dark));
+  saveAppearance();
+}
+function resetLayoutMemory() {
+  layoutSignature = ''; layoutPages = []; layoutPrevious = []; pages = {};
+}
+function computeLayout() {
+  const gs = groups();
+  const signature = JSON.stringify({
+    group:S.group, policy:layoutPolicy,
+    nodes:gs.map(g => g.map(x => [x.id,x.size,x.card])),
+    links:S.links.map(e => [e.from,e.to,e.field,e.param])
+  });
+  if (signature !== layoutSignature) {
+    layoutPages = gs.map(g => AtomicLayout.paginate(g, {
+      links:S.links, previous:layoutPrevious, policy:layoutPolicy
+    }));
+    layoutPrevious = layoutPages.flat();
+    layoutSignature = signature;
+  }
+  return layoutPages;
+}
+function renderAtomicBoards() {
+  const gs = groups(), all = computeLayout(), flat = all.flat();
+  const occupied = S.nodes.reduce((v,n) => v+dimensions[n.size][0]*dimensions[n.size][1],0);
+  const envelope = flat.reduce((v,p) => v+p.w*p.h,0);
+  const pageById = new Map();
+  flat.forEach((p,i)=>p.items.forEach(n=>pageById.set(n.id,i)));
+  const crossings = S.links.filter(e=>pageById.get(e.from)!==pageById.get(e.to)).length;
+  $('#boardMeta').textContent = S.nodes.length ? '50px GRID · '+S.nodes.length+' CLI' : '50px GRID · 选择能力开始';
+  $('#groupMode').value=S.group; $('#layoutPolicy').value=layoutPolicy;
+  $('#gridToggle').checked=showGrid;
+  $('#zoomBtn').textContent=zoom===1?'放大 2×':'实际尺寸 1×';
+  $('#packInfo').textContent = S.nodes.length ? '上限 300 × 200px · '+(zoom===1?'实际尺寸':'2× 观察') : '1×1 = 50px · 1×2 = 100 × 50px';
+  $('#layoutStats').innerHTML = '<span>填充 <b>'+(envelope?Math.round(occupied/envelope*100):0)+'%</b></span><span><b>'+flat.length+'</b> 页</span><span><b>'+crossings+'</b> 条跨页连接</span>';
+  $('#boards').innerHTML = gs.length ? all.map((pg,i) => {
+    const page=Math.min(pages[i]||0,pg.length-1); pages[i]=page;
+    const p=pg[page], w=p.w*50, h=p.h*50;
+    const first=C[p.items[0]?.id], semantic=first?'semantic-'+first.cat:'';
+    return '<div class="boarditem"><div class="scale-wrap" style="width:'+(w*zoom)+'px;height:'+(h*zoom)+'px"><div class="host '+semantic+' '+(showGrid?'gridlines':'')+'" style="width:'+w+'px;height:'+h+'px;grid-template-columns:repeat('+p.w+',50px);grid-template-rows:repeat('+p.h+',50px);transform:scale('+zoom+')" data-host="'+i+'" data-envelope="'+p.w+'x'+p.h+'" aria-label="组合卡，'+w+'乘'+h+'像素">'+p.items.map(x => {
+      const current = S.nodes.find(n=>n.id===x.id);
+      return tile(current,x);
+    }).join('')+'</div></div><div class="board-caption">'+w+' × '+h+'px · '+p.area+'/'+(p.w*p.h)+' 格'+
+      (pg.length>1?' <button data-page="'+i+'" data-step="-1" aria-label="上一页" '+(page===0?'disabled':'')+'>‹</button> '+(page+1)+'/'+pg.length+' <button data-page="'+i+'" data-step="1" aria-label="下一页" '+(page===pg.length-1?'disabled':'')+'>›</button>':'')+'</div></div>';
+  }).join('') : '<div class="empty-board"><div style="font-size:30px;margin-bottom:9px">▦</div>从左侧选择 CLI，宿主会自动形成紧凑的组合卡。</div>';
+  saveAppearance();
+}
+function expandedDeclaration() {
+  return {nodes:S.nodes.map(n=>({id:n.id,size:n.size,args:n.args,...(S.group==='manual'?{card:n.card}:{} )})), links:S.links, group:S.group};
+}
+function countCharacters(text) { return Array.from(text).length; }
+function sceneDescription() {
+  const scenes = {
+    market:'场景：观察行情；选中公司后，同步查看走势与相关新闻。',
+    research:'场景：发现论文；选中条目后，展示详情与相关技术讨论。',
+    travel:'场景：查看沪杭车次；选中车次后，联动票价和目的地天气。',
+    media:'场景：发现电影；选中影片后，联动评分、视频与生活笔记。'
+  };
+  if (S.preset && scenes[S.preset]) return scenes[S.preset];
+  return S.nodes.length ? '当前场景：'+S.nodes.map(n=>C[n.id].label).join('、')+'。' : '选择 CLI 或载入一个场景，即可得到相应的模型输出。';
+}
+function renderModelPlan() {
+  compactPlanText = JSON.stringify(AtomicProtocol.encode(S,catalog));
+  $('#modelCode').textContent=compactPlanText;
+  $('#modelScenario').textContent=sceneDescription();
+  const chars=countCharacters(compactPlanText), bytes=new TextEncoder().encode(compactPlanText).length;
+  const baseline=countCharacters(JSON.stringify(expandedDeclaration()));
+  const reduction=baseline?Math.max(0,Math.round((1-chars/baseline)*100)):0;
+  $('#modelMeta').innerHTML='<span>'+chars+' 字符</span><span>'+bytes+' UTF-8 字节</span><span>比展开计划少 '+reduction+'% 字符</span><span>不生成坐标或 UI 代码</span>';
+  const aliases=Object.fromEntries(AtomicProtocol.dictionary(catalog).map(c=>[c.id,c.alias]));
+  const rows=S.nodes.map(node=>'<tr><td><code>'+esc(aliases[node.id])+'</code></td><td><code>'+esc(C[node.id].command)+'</code></td><td>'+C[node.id].size.replace('x','×')+'</td></tr>').join('');
+  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
+}
+function readAnyPlan(raw) {
+  const parsed=typeof raw==='string'?JSON.parse(raw):raw;
+  return validatePlan(parsed && Object.prototype.hasOwnProperty.call(parsed,'v') && Object.prototype.hasOwnProperty.call(parsed,'n') ? AtomicProtocol.decode(raw,catalog) : parsed);
+}
+function showModelEditor() {
+  $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog plan-editor-dialog" role="dialog" aria-modal="true" aria-label="编辑模型计划"><div class="dialog-head"><div><div class="eyebrow">Declarative plan</div><h2>编辑并重放</h2></div><button data-close="1" aria-label="关闭编辑">×</button></div><p class="muted">只改能力、输入和联动。宿主会校验计划，再计算二维布局。</p><textarea class="model-code" id="modelEditor" spellcheck="false" rows="12" aria-label="模型计划 JSON"></textarea><div class="model-error notice error" id="modelError" role="alert"></div><div class="model-actions"><button class="primary" id="applyModelBtn">应用到画布</button><button id="resetModelBtn">恢复当前计划</button></div></div></div>';
+  $('#modelEditor').value=JSON.stringify(JSON.parse(compactPlanText),null,2);
+  $('#modelEditor').focus();
+}
+async function copyPlan() {
+  try { await navigator.clipboard.writeText(compactPlanText); }
+  catch (e) {
+    const field=document.createElement('textarea');
+    field.value=compactPlanText; field.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.append(field); field.select();
+    const copied=document.execCommand('copy'); field.remove();
+    if (!copied) { const selection=window.getSelection(),range=document.createRange();range.selectNodeContents($('#modelCode'));selection.removeAllRanges();selection.addRange(range);inform('已选中计划文本，请使用系统复制快捷键。');return; }
+  }
+  const button=$('#copyModelBtn'); button.textContent='已复制';
+  setTimeout(()=>{button.textContent='复制'},1600);
+}
+$('#themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('#layoutPolicy').addEventListener('change',e=>{layoutPolicy=e.target.value;layoutSignature='';renderBoards();saveAppearance()});
+$('#reflowBtn').addEventListener('click',()=>{resetLayoutMemory();renderBoards();inform('已按当前策略重新计算二维布局。')});
+$('#copyModelBtn').addEventListener('click',copyPlan);
+$('#editModelBtn').addEventListener('click',showModelEditor);
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button'); if(!button)return;
+  if(button.id==='resetModelBtn'){$('#modelEditor').value=JSON.stringify(JSON.parse(compactPlanText),null,2);$('#modelError').textContent='';}
+  if(button.id==='applyModelBtn'){
+    try {
+      const next=readAnyPlan($('#modelEditor').value);
+      S=next; focus=S.nodes[0]?.id; resetLayoutMemory(); closeDetail(); render();
+      inform('模型计划已校验并重放；宿主完成尺寸、布局和数据联动。');
+    } catch(err) { $('#modelError').textContent=err.message; }
+  }
+});
+$('#boards').addEventListener('pointermove',e=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const host=e.target.closest('.host'); if(!host)return;
+  const x=e.clientX,y=e.clientY;
+  cancelAnimationFrame(materialFrame);
+  materialFrame=requestAnimationFrame(()=>{
+    if(!host.isConnected)return;
+    const rect=host.getBoundingClientRect();
+    host.style.setProperty('--light-x',((x-rect.left)/rect.width*100).toFixed(1)+'%');
+    host.style.setProperty('--light-y',((y-rect.top)/rect.height*100).toFixed(1)+'%');
+  });
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const dialog=$('#dialogRoot [role="dialog"]');if(!dialog)return;
+  const all=[...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+  const first=all[0], last=all.at(-1);if(!first)return;
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+applyTheme(document.documentElement.dataset.theme);
+render();
+
+
+</script>
+</body>
+</html>

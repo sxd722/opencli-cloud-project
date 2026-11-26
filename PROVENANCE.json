@@ -1,0 +1,8 @@
+{
+  "project": "OpenCLI Glass Composer",
+  "version": "Atomic V5",
+  "source_commit": "0d9c3851804241491a56d46893f20d0dab18a86a",
+  "export_date": "2026-11-25",
+  "runtime": "Static HTML/CSS/JavaScript",
+  "data": "Offline fixtures; no live OpenCLI execution"
+}
