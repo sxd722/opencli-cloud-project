@@ -125,6 +125,24 @@ function liveSummary(id,r){
     default:return [r.title||r.id,r.author||r.source||r.creator||r.language||r.year,r.rating!=null?'★ '+r.rating:r.stars!=null?'★ '+r.stars:r.published||r.date||r.description];
   }
 }
+function artworkURL(row){
+  for(const value of [row?.thumbnail,row?.poster,row?.cover,row?.image]){
+    if(typeof value!=='string')continue;
+    const raw=value.trim();
+    const url=URL.parse(raw.startsWith('//')?'https:'+raw:raw);
+    if(!url||!['https:','http:'].includes(url.protocol)||url.username||url.password)continue;
+    if(url.protocol==='http:'&&/(^|\.)hdslb\.com$/i.test(url.hostname))url.protocol='https:';
+    return url.href;
+  }
+}
+function liveArtwork(id,row){
+  const own=artworkURL(row);
+  if(own||id!=='bilibili.search'||!row.id||status['bilibili.video']!=='ready')return own;
+  const video=results['bilibili.video']?.[0];
+  if(video?.id===row.id&&S.links.some(e=>e.from===id&&e.field==='id'&&e.to==='bilibili.video'&&e.param==='id')){
+    return artworkURL(video);
+  }
+}
 function liveTile(node){
   const id=node.id,rows=results[id]||[],state=status[id],entry=liveEntries.get(id);
   const label=C[id].label;
@@ -135,10 +153,18 @@ function liveTile(node){
   const r=rows[node.selected]||rows[0], [head,value,sub,more]=liveSummary(id,r);
   const numeric=['quote','index','weather','forecast','fare','trains','chart'].includes(C[id].kind);
   const lines=numeric?tileTop(head)+metric(fieldValue(value))+footer(sub||more):tileTop(label)+title(fieldValue(head))+footer(value||sub);
+  const artwork=liveArtwork(id,r);
+  if(artwork){
+    const face='<div class="live-media-face"><img class="live-media-cover" src="'+esc(artwork)+'" alt="" referrerpolicy="no-referrer" decoding="async"><div class="live-media-copy">'+lines+'</div></div>';
+    return face+(node.size==='2x2'&&rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):'');
+  }
   if(node.size!=='2x2')return lines;
   if(id==='eastmoney.kline'&&r.values?.length)return tileTop(r.symbol,'走势')+spark(r.values)+metric(r.close)+footer(r.date);
   return lines+(rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):footer(more||sub));
 }
+document.addEventListener('error',event=>{
+  if(event.target.matches?.('img.live-media-cover'))event.target.hidden=true;
+},true);
 function renderLiveDetail(id,setFocus=true){
   const node=S.nodes.find(n=>n.id===id);if(!node)return;
   liveDialog=id;const entry=liveEntries.get(id),rows=results[id]||[],selected=rows[node.selected];
