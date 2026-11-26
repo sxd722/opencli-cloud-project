@@ -542,3 +542,10 @@ textarea.model-code { resize: vertical; min-height: 106px; }
 .planner-input { display: flex; gap: 8px; margin-top: 6px; }
 .planner-input input { flex: 1; min-width: 0; margin: 0; }
 #plannerStatus { display: block; margin-top: 6px; font-size: 13px; }
+
+#plannerTrace { margin-top: 6px; font-size: 13px; }
+#plannerTrace pre { max-height: 14rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .planner-input { flex-wrap: wrap; }
+  .planner-input input { flex-basis: 100%; }
+}

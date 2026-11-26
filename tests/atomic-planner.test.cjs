@@ -25,7 +25,7 @@ test('planner rejects cross-origin and malformed requests before model invocatio
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const origin='http://127.0.0.1:'+server.address().port,url=origin+'/api/planner/plan';
   try {
-    for(const [source,body,code] of [['https://example.org','{}',403],[origin,'{"text":""}',400],[origin,'null',400],[origin,'x'.repeat(9000),413]]){
+    for(const [source,body,code] of [['https://example.org','{}',403],[origin,'{"text":""}',400],[origin,'null',400],[origin,'{"text":"test","mode":"invalid"}',400],[origin,'x'.repeat(9000),413]]){
       const response=await fetch(url,{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body});
       assert.equal(response.status,code);
     }

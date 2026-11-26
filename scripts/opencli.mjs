@@ -7,6 +7,8 @@ import {pathToFileURL} from 'node:url';
 const exec = promisify(execFile);
 const root = process.env.OPENCLI_PACKAGE_DIR || join(process.env.LOCALAPPDATA || '', 'OpenCLIApp/node_modules/@jackwener/opencli');
 const adapters = {
+  'npm.search':'query','npm.package':'name','npm.downloads':'name period',
+  'crates.search':'query','crates.crate':'name',
   'wikipedia.search':'query lang','wikipedia.summary':'title lang',
   'eastmoney.quote':'symbols', 'eastmoney.index-board':'group', 'eastmoney.kline':'symbol',
   'yahoo-finance.quote':'symbol', 'google.news':'keyword', 'bbc.news':'', 'bbc.topic':'topic',

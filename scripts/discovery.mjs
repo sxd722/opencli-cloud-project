@@ -17,6 +17,11 @@ const labels={
   'imdb.search':'电影名称 找片 同名候选 影片搜索 IMDb','imdb.title':'影片 电影评分 详情 IMDb',
   'bilibili.search':'哔哩哔哩 视频 查找','bilibili.video':'B站 视频详情',
   'xiaohongshu.search':'小红书 笔记检索','xiaohongshu.note':'小红书 笔记详情',
+  'npm.search':'npm JavaScript Node.js 软件包 关键词 检索 候选 JavaScript packages',
+  'npm.package':'npm JavaScript 包元数据 许可证 维护者 最新版本 发布日期 npm registry metadata',
+  'npm.downloads':'npm 软件包 最近一周 一个月 每日 逐日下载次数 趋势 daily download statistics',
+  'crates.search':'Rust crates.io 包注册表 关键词 搜索 crate 库 候选',
+  'crates.crate':'Rust crates.io 指定 crate 包详情 许可证 版本 下载总量 文档 仓库',
   'wikipedia.search':'维基百科 百科知识 消歧义 查找词条 Wikipedia',
   'wikipedia.summary':'百科词条 简介 摘要 概述 解释 概念 Wikipedia'
 };

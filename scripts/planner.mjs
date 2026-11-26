@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
-import {join} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {ask,tool} from './gateway.mjs';
+import {composeRequest} from './compose.mjs';
 import {discover} from './discovery.mjs';
 
 const recipes = {
@@ -12,30 +12,6 @@ const recipes = {
   wiki: {label:'搜索指定语言的维基百科词条，点选阅读简介', tools:['wikipedia.search','wikipedia.summary'], slots:{query:'词条搜索词，适配指定语言',lang:'维基百科语言代码，未指定时中文 zh'}, example:['在中文百科找太阳系并展示介绍','太阳系,zh']}
 };
 const decisionSlots={reason:'用中文说明还需要什么或超出哪项能力'};
-function tool(name,description,slots,enums={}){
-  const properties=Object.fromEntries(Object.entries(slots).map(([key,description])=>[key,{type:'string',description,...(enums[key]?{enum:enums[key]}:{})}]));
-  return {type:'function',function:{name,description,strict:true,parameters:{type:'object',properties,required:Object.keys(slots),additionalProperties:false}}};
-}
-const gateway='https://st8tp3ajl0df3n8b8l8qu.apigateway-cn-beijing.volceapi.com/v1';
-async function gatewayKey(){
-  if(process.env.PLANNER_PROVIDER!=='intelligentui'||!process.env.INTELLIGENTUI_ROOT||process.env.INTELLIGENTUI_MODEL_BASE!==gateway)throw Error('需要配置已授权的 intelligentUI 网关');
-  const {loadApiKey}=await import(pathToFileURL(join(process.env.INTELLIGENTUI_ROOT,'server/env.mjs')));
-  const key=(await loadApiKey()).value;
-  if(!key)throw Error('网关凭据未配置');
-  return key;
-}
-async function ask(system,input,tools,signal){
-  const response=await fetch(gateway+'/chat/completions',{method:'POST',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(45000)]),
-    headers:{Authorization:'Bearer '+await gatewayKey(),'Content-Type':'application/json'},
-    body:JSON.stringify({model:'volcengine/deepseek-v4.1-flash',thinking:{type:'disabled'},temperature:0,max_tokens:320,
-      messages:[{role:'system',content:system},{role:'user',content:JSON.stringify(input)}],tools,tool_choice:'required'})});
-  if(!response.ok)throw Error('DeepSeek 网关返回 HTTP '+response.status);
-  const data=await response.json(),calls=data.choices?.[0]?.message?.tool_calls;
-  if(calls?.length!==1)throw Error('模型未返回单一决策');
-  const {name,arguments:raw}=calls[0].function;
-  if(!tools.some(t=>t.function.name===name))throw Error('模型返回未披露的工具');
-  return {name,args:JSON.parse(raw),model:data.model};
-}
 export async function instantiate(name,args){
   if(!Object.hasOwn(recipes,name))throw Error('未知模板');
   const slots=Object.keys(recipes[name].slots);
@@ -89,12 +65,13 @@ export async function handlePlanner(req,res){
   if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(415,{error:'需要 JSON'});
   const chunks=[];let size=0;
   for await(const chunk of req){size+=chunk.length;if(size>8192)return send(413,{error:'需求过长'});chunks.push(chunk)}
-  let input;
-  try{input=JSON.parse(Buffer.concat(chunks)).text}catch{}
+  let input,mode;
+  try{({text:input,mode='template'}=JSON.parse(Buffer.concat(chunks)))}catch{}
+  if(!['template','compose'].includes(mode))return send(400,{error:'未知规划方式'});
   if(typeof input!=='string'||!input.trim()||input.length>1000)return send(400,{error:'请输入 1–1000 字的需求'});
   if(active>=2)return send(429,{error:'规划器忙，请稍后重试'});
   const controller=new AbortController();res.once('close',()=>controller.abort());active++;
-  try{send(200,await planRequest(input.trim(),controller.signal))}
+  try{send(200,await (mode==='compose'?composeRequest:planRequest)(input.trim(),controller.signal))}
   catch(e){send(502,{error:e.name==='TimeoutError'?'模型网关超时':e.message})}
   finally{active--}
 }

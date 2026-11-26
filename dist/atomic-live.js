@@ -11,7 +11,7 @@ function resetLive(){
 function invalidateLive(id){
   liveEntries.get(id)?.controller.abort();liveEntries.delete(id);
 }
-function recordKey(r){return r?.imdbId||r?.train_no||r?.id||r?.symbol||r?.url||r?.code||r?.date||r?.title||r?.name||r?.seat}
+function recordKey(r){return r?.imdbId||r?.train_no||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
 function selectLive(id,index){
   const r=results[id]?.[index];
   if(r)selections.set(id,{key:recordKey(r),query:liveEntries.get(id)?.key});
@@ -90,6 +90,8 @@ function presetForMode(key){
 const fieldValue=v=>v==null||v===''?'—':String(v);
 function liveSummary(id,r){
   switch(C[id].kind){
+    case 'package':return id==='npm.downloads'
+      ? [r.day,r.downloads+' 次下载',r.package] : [r.name,r.latestVersion||r.version,r.license||r.description];
     case 'wiki':return [r.title,r.extract||r.snippet||r.description];
     case 'quote':case 'index':return [r.symbol||r.code,r.price,r.changePercent==null?'':r.changePercent+'%',r.name];
     case 'chart':return [r.symbol,r.close,r.date];

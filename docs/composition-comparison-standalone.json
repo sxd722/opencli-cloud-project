@@ -1,0 +1,913 @@
+{
+  "date": "2026-11-26T03:27:14.854Z",
+  "reverseOrder": true,
+  "cases": [
+    {
+      "id": "npm-fanout",
+      "group": "novel",
+      "mode": "compose",
+      "text": "到 npm 按 markdown 搜候选。点中一个包，我要同时核对它的最新版本、许可证和过去一周逐日的下载次数。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "npm.search",
+          "args": {
+            "query": "markdown"
+          }
+        },
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "markdown"
+          }
+        },
+        {
+          "id": "npm.downloads",
+          "args": {
+            "name": "markdown",
+            "period": "last-week"
+          }
+        },
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "markdown-it"
+          }
+        },
+        {
+          "id": "npm.downloads",
+          "args": {
+            "name": "markdown-it",
+            "period": "last-week"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "搜索用 query=markdown；选中包名联动 package 与 downloads 的 name，period=last-week 取逐日数据；三意图（最新版本、许可证、逐日下载）均有对应字段，无编造或写入。",
+      "timings": {
+        "retrievalMs": 13,
+        "disclosureMs": 1190,
+        "modelMs": 1334,
+        "reviewMs": 1369,
+        "totalMs": 3907
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 3,
+        "n": {
+          "npm.search": {},
+          "npm.package": {
+            "name": "@npm.search.name"
+          },
+          "npm.downloads": {
+            "name": "@npm.search.name"
+          }
+        }
+      },
+      "recall": [
+        "npm.downloads",
+        "npm.package",
+        "crates.crate",
+        "crates.search",
+        "npm.search",
+        "eastmoney.index-board",
+        "imdb.search",
+        "eastmoney.kline",
+        "github-trending.repos",
+        "google.news",
+        "imdb.title",
+        "douban.search",
+        "bilibili.search",
+        "arxiv.recent"
+      ],
+      "queries": [
+        "到 npm 按 markdown 搜候选。点中一个包，我要同时核对它的最新版本、许可证和过去一周逐日的下载次数。"
+      ],
+      "described": [
+        "npm.search",
+        "npm.package",
+        "npm.downloads"
+      ],
+      "initial": {
+        "states": {
+          "npm.search": "ready",
+          "npm.package": "ready",
+          "npm.downloads": "ready"
+        },
+        "counts": {
+          "npm.search": 6,
+          "npm.package": 1,
+          "npm.downloads": 7
+        }
+      },
+      "after": {
+        "states": {
+          "npm.search": "ready",
+          "npm.package": "ready",
+          "npm.downloads": "ready"
+        },
+        "counts": {
+          "npm.search": 6,
+          "npm.package": 1,
+          "npm.downloads": 7
+        }
+      },
+      "bindings": [
+        {
+          "target": "npm.package",
+          "param": "name",
+          "value": "markdown-it",
+          "selected": "markdown-it"
+        },
+        {
+          "target": "npm.downloads",
+          "param": "name",
+          "value": "markdown-it",
+          "selected": "markdown-it"
+        }
+      ],
+      "content": {
+        "days": 7,
+        "consistentDays": true,
+        "packageName": "markdown-it",
+        "version": "15.0.3",
+        "packageLicense": "MIT"
+      },
+      "elapsedMs": 11160
+    },
+    {
+      "id": "npm-fanout",
+      "group": "novel",
+      "mode": "template",
+      "text": "到 npm 按 markdown 搜候选。点中一个包，我要同时核对它的最新版本、许可证和过去一周逐日的下载次数。",
+      "planningOK": false,
+      "passed": false,
+      "calls": [],
+      "status": "unsupported",
+      "reason": "现有模板只有 IMDb 影片、股票报价、GitHub 趋势仓库、arXiv 论文四类，没有 npm 包搜索、版本/许可证查询或下载量统计的能力，无法完成该请求。",
+      "timings": {
+        "retrievalMs": 13,
+        "modelMs": 1625,
+        "totalMs": 1638
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "recall": [
+        "npm.downloads",
+        "npm.package",
+        "crates.crate",
+        "crates.search",
+        "npm.search",
+        "eastmoney.index-board"
+      ],
+      "elapsedMs": 1670
+    },
+    {
+      "id": "rust",
+      "group": "novel",
+      "mode": "template",
+      "text": "我要给 Rust 项目挑个 CSV 库。去 crates.io 用 csv 找一批，切换候选后看对应 crate 的许可证和文档地址。",
+      "planningOK": false,
+      "passed": false,
+      "calls": [],
+      "status": "unsupported",
+      "reason": "现有模板只支持 GitHub 趋势仓库、IMDb 影片、12306 车次和维基百科词条，没有 crates.io 的 crate 搜索与详情（许可证、文档地址）查询能力，无法完成该需求。",
+      "timings": {
+        "retrievalMs": 15,
+        "modelMs": 1068,
+        "totalMs": 1083
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "recall": [
+        "crates.crate",
+        "crates.search",
+        "github-trending.repos",
+        "imdb.search",
+        "12306.stations",
+        "douban.search"
+      ],
+      "elapsedMs": 1120
+    },
+    {
+      "id": "rust",
+      "group": "novel",
+      "mode": "compose",
+      "text": "我要给 Rust 项目挑个 CSV 库。去 crates.io 用 csv 找一批，切换候选后看对应 crate 的许可证和文档地址。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "crates.search",
+          "args": {
+            "query": "csv"
+          }
+        },
+        {
+          "id": "crates.crate",
+          "args": {
+            "name": "csv"
+          }
+        },
+        {
+          "id": "crates.crate",
+          "args": {
+            "name": "qsv"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "搜索用 query=csv，候选列表 name 联动到 crates.crate 的 name 输入，切换候选自动重读详情；详情含 license 与 documentation 字段，满足许可证与文档地址需求。数据源、实体、字段、联动均完整，无编造或缺失。",
+      "timings": {
+        "retrievalMs": 15,
+        "disclosureMs": 899,
+        "modelMs": 1154,
+        "reviewMs": 1319,
+        "totalMs": 3388
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 3,
+        "n": {
+          "crates.search": {},
+          "crates.crate": {
+            "name": "@crates.search.name"
+          }
+        }
+      },
+      "recall": [
+        "crates.crate",
+        "crates.search",
+        "github-trending.repos",
+        "imdb.search",
+        "12306.stations",
+        "douban.search",
+        "npm.package",
+        "12306.train",
+        "12306.trains",
+        "hackernews.top",
+        "imdb.title",
+        "npm.downloads",
+        "12306.price",
+        "arxiv.search"
+      ],
+      "queries": [
+        "我要给 Rust 项目挑个 CSV 库。去 crates.io 用 csv 找一批，切换候选后看对应 crate 的许可证和文档地址。"
+      ],
+      "described": [
+        "crates.search",
+        "crates.crate"
+      ],
+      "initial": {
+        "states": {
+          "crates.search": "ready",
+          "crates.crate": "ready"
+        },
+        "counts": {
+          "crates.search": 6,
+          "crates.crate": 1
+        }
+      },
+      "after": {
+        "states": {
+          "crates.search": "ready",
+          "crates.crate": "ready"
+        },
+        "counts": {
+          "crates.search": 6,
+          "crates.crate": 1
+        }
+      },
+      "bindings": [
+        {
+          "target": "crates.crate",
+          "param": "name",
+          "value": "qsv",
+          "selected": "qsv"
+        }
+      ],
+      "content": {
+        "crateName": "qsv",
+        "crateLicense": "MIT OR Unlicense",
+        "documentation": "https://github.com/dathere/qsv#qsv-ultra-fast-csv-data-wrangling-toolkit"
+      },
+      "elapsedMs": 7869
+    },
+    {
+      "id": "dual-registry",
+      "group": "novel",
+      "mode": "compose",
+      "text": "npm 和 crates.io 都按 yaml 检索，各列一组候选。选 npm 包时看它近一个月每天的下载量，Rust 那列只用来横向比较。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "npm.search",
+          "args": {
+            "query": "yaml"
+          }
+        },
+        {
+          "id": "crates.search",
+          "args": {
+            "query": "yaml"
+          }
+        },
+        {
+          "id": "npm.downloads",
+          "args": {
+            "name": "yaml",
+            "period": "last-month"
+          }
+        },
+        {
+          "id": "npm.downloads",
+          "args": {
+            "name": "js-yaml",
+            "period": "last-month"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "两组检索均按 yaml 检索；npm.downloads 用 last-month 逐日数据，name 由 npm.search 联动，crates 仅作横向比较不接入下游，符合意图。",
+      "timings": {
+        "retrievalMs": 17,
+        "disclosureMs": 860,
+        "modelMs": 1187,
+        "reviewMs": 1589,
+        "totalMs": 3653
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 3,
+        "n": {
+          "npm.search": {
+            "query": "yaml"
+          },
+          "crates.search": {
+            "query": "yaml"
+          },
+          "npm.downloads": {
+            "name": "@npm.search.name",
+            "period": "last-month"
+          }
+        }
+      },
+      "recall": [
+        "npm.downloads",
+        "crates.search",
+        "crates.crate",
+        "npm.package",
+        "npm.search",
+        "github-trending.repos",
+        "imdb.search",
+        "google.news",
+        "hackernews.search",
+        "douban.search",
+        "hackernews.top",
+        "xiaohongshu.search",
+        "eastmoney.quote",
+        "eastmoney.index-board"
+      ],
+      "queries": [
+        "npm 和 crates.io 都按 yaml 检索，各列一组候选。选 npm 包时看它近一个月每天的下载量，Rust 那列只用来横向比较。"
+      ],
+      "described": [
+        "npm.search",
+        "crates.search",
+        "npm.downloads"
+      ],
+      "initial": {
+        "states": {
+          "npm.search": "ready",
+          "crates.search": "ready",
+          "npm.downloads": "ready"
+        },
+        "counts": {
+          "npm.search": 6,
+          "crates.search": 6,
+          "npm.downloads": 30
+        }
+      },
+      "after": {
+        "states": {
+          "npm.search": "ready",
+          "crates.search": "ready",
+          "npm.downloads": "ready"
+        },
+        "counts": {
+          "npm.search": 6,
+          "crates.search": 6,
+          "npm.downloads": 30
+        }
+      },
+      "bindings": [
+        {
+          "target": "npm.downloads",
+          "param": "name",
+          "value": "js-yaml",
+          "selected": "js-yaml"
+        }
+      ],
+      "content": {
+        "days": 30,
+        "consistentDays": true
+      },
+      "elapsedMs": 8315
+    },
+    {
+      "id": "dual-registry",
+      "group": "novel",
+      "mode": "template",
+      "text": "npm 和 crates.io 都按 yaml 检索，各列一组候选。选 npm 包时看它近一个月每天的下载量，Rust 那列只用来横向比较。",
+      "planningOK": false,
+      "passed": false,
+      "calls": [],
+      "status": "unsupported",
+      "reason": "现有模板只有 GitHub 趋势仓库、IMDb 影片、股票报价、维基百科四类，均无法检索 npm 包或 crates.io 的包，也无法获取 npm 包近一个月的每日下载量。该需求超出模板能力。",
+      "timings": {
+        "retrievalMs": 16,
+        "modelMs": 1290,
+        "totalMs": 1306
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "recall": [
+        "npm.downloads",
+        "crates.search",
+        "crates.crate",
+        "npm.package",
+        "npm.search",
+        "github-trending.repos"
+      ],
+      "elapsedMs": 1353
+    },
+    {
+      "id": "encyclopedia",
+      "group": "covered",
+      "mode": "template",
+      "text": "在英语维基百科用 aurora 这个词列出条目，换选时把卡片里的简介换成对应词条的。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "wikipedia.search",
+          "args": {
+            "query": "aurora",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wikipedia.summary",
+          "args": {
+            "title": "Aurora",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wikipedia.summary",
+          "args": {
+            "title": "Aurora (singer)",
+            "lang": "en"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "英语维基搜索 aurora 并绑定所选条目简介，参数与切换逻辑一致，均在只读范围内。",
+      "timings": {
+        "retrievalMs": 12,
+        "modelMs": 888,
+        "reviewMs": 924,
+        "totalMs": 1823
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 2,
+        "n": {
+          "wiki.search": {
+            "query": "aurora",
+            "lang": "en"
+          },
+          "wiki.summary": {
+            "title": "@wiki.search.title",
+            "lang": "en"
+          }
+        }
+      },
+      "recipe": "wiki",
+      "recall": [
+        "arxiv.search",
+        "arxiv.paper",
+        "arxiv.recent",
+        "arxiv.author",
+        "wikipedia.search",
+        "wikipedia.summary"
+      ],
+      "described": [
+        "wikipedia.search",
+        "wikipedia.summary"
+      ],
+      "initial": {
+        "states": {
+          "wikipedia.search": "ready",
+          "wikipedia.summary": "ready"
+        },
+        "counts": {
+          "wikipedia.search": 6,
+          "wikipedia.summary": 1
+        }
+      },
+      "after": {
+        "states": {
+          "wikipedia.search": "ready",
+          "wikipedia.summary": "ready"
+        },
+        "counts": {
+          "wikipedia.search": 6,
+          "wikipedia.summary": 1
+        }
+      },
+      "bindings": [
+        {
+          "target": "wikipedia.summary",
+          "param": "title",
+          "value": "Aurora (singer)",
+          "selected": "Aurora (singer)"
+        }
+      ],
+      "content": {
+        "extractLength": 300
+      },
+      "elapsedMs": 5701
+    },
+    {
+      "id": "encyclopedia",
+      "group": "covered",
+      "mode": "compose",
+      "text": "在英语维基百科用 aurora 这个词列出条目，换选时把卡片里的简介换成对应词条的。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "wikipedia.search",
+          "args": {
+            "query": "aurora",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wikipedia.summary",
+          "args": {
+            "title": "Aurora",
+            "lang": "en"
+          }
+        },
+        {
+          "id": "wikipedia.summary",
+          "args": {
+            "title": "Aurora (singer)",
+            "lang": "en"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "搜索节点用 query=aurora、lang=en 列出条目，摘要节点 lang=en 且 title 绑定搜索的 title，换选时联动重读，符合意图；无写入或编造。",
+      "timings": {
+        "retrievalMs": 12,
+        "disclosureMs": 861,
+        "modelMs": 1080,
+        "reviewMs": 1049,
+        "totalMs": 3001
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 2,
+        "n": {
+          "wiki.search": {
+            "query": "aurora"
+          },
+          "wiki.summary": {
+            "title": "@wiki.search.title"
+          }
+        }
+      },
+      "recall": [
+        "arxiv.search",
+        "arxiv.paper",
+        "arxiv.recent",
+        "arxiv.author",
+        "wikipedia.search",
+        "wikipedia.summary",
+        "imdb.title",
+        "eastmoney.quote",
+        "eastmoney.index-board",
+        "xiaohongshu.note",
+        "imdb.search",
+        "xiaohongshu.search",
+        "crates.crate",
+        "crates.search"
+      ],
+      "queries": [
+        "在英语维基百科用 aurora 这个词列出条目，换选时把卡片里的简介换成对应词条的。"
+      ],
+      "described": [
+        "wikipedia.search",
+        "wikipedia.summary"
+      ],
+      "initial": {
+        "states": {
+          "wikipedia.search": "ready",
+          "wikipedia.summary": "ready"
+        },
+        "counts": {
+          "wikipedia.search": 6,
+          "wikipedia.summary": 1
+        }
+      },
+      "after": {
+        "states": {
+          "wikipedia.search": "ready",
+          "wikipedia.summary": "ready"
+        },
+        "counts": {
+          "wikipedia.search": 6,
+          "wikipedia.summary": 1
+        }
+      },
+      "bindings": [
+        {
+          "target": "wikipedia.summary",
+          "param": "title",
+          "value": "Aurora (singer)",
+          "selected": "Aurora (singer)"
+        }
+      ],
+      "content": {
+        "extractLength": 300
+      },
+      "elapsedMs": 6958
+    },
+    {
+      "id": "research",
+      "group": "covered",
+      "mode": "compose",
+      "text": "我在跟进 arXiv 的 cs.RO 分区。把新上架的文章列出来，我翻到哪一条就显示那篇的摘要。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "arxiv.recent",
+          "args": {
+            "category": "cs.RO"
+          }
+        },
+        {
+          "id": "arxiv.paper",
+          "args": {
+            "id": "2611.34302"
+          }
+        },
+        {
+          "id": "arxiv.paper",
+          "args": {
+            "id": "2611.34297"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "列表用 arxiv.recent 指定 cs.RO，详情 arxiv.paper 通过 id 联动，选中变更自动重读，字段含摘要，条件充足。",
+      "timings": {
+        "retrievalMs": 13,
+        "disclosureMs": 818,
+        "modelMs": 1022,
+        "reviewMs": 1095,
+        "totalMs": 2948
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 1,
+        "n": {
+          "ax.recent": {
+            "category": "cs.RO"
+          },
+          "ax.paper": {
+            "id": "@ax.recent.id"
+          }
+        }
+      },
+      "recall": [
+        "arxiv.recent",
+        "arxiv.paper",
+        "arxiv.search",
+        "imdb.title",
+        "arxiv.author",
+        "wikipedia.summary",
+        "imdb.search",
+        "eastmoney.index-board",
+        "github-trending.repos",
+        "wikipedia.search",
+        "hackernews.top",
+        "bbc.topic",
+        "bilibili.search",
+        "hackernews.search"
+      ],
+      "queries": [
+        "我在跟进 arXiv 的 cs.RO 分区。把新上架的文章列出来，我翻到哪一条就显示那篇的摘要。"
+      ],
+      "described": [
+        "arxiv.recent",
+        "arxiv.paper"
+      ],
+      "initial": {
+        "states": {
+          "arxiv.recent": "ready",
+          "arxiv.paper": "ready"
+        },
+        "counts": {
+          "arxiv.recent": 6,
+          "arxiv.paper": 1
+        }
+      },
+      "after": {
+        "states": {
+          "arxiv.recent": "ready",
+          "arxiv.paper": "ready"
+        },
+        "counts": {
+          "arxiv.recent": 6,
+          "arxiv.paper": 1
+        }
+      },
+      "bindings": [
+        {
+          "target": "arxiv.paper",
+          "param": "id",
+          "value": "2611.34297",
+          "selected": "2611.34297"
+        }
+      ],
+      "content": {
+        "abstractLength": 1232
+      },
+      "elapsedMs": 8545
+    },
+    {
+      "id": "research",
+      "group": "covered",
+      "mode": "template",
+      "text": "我在跟进 arXiv 的 cs.RO 分区。把新上架的文章列出来，我翻到哪一条就显示那篇的摘要。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [
+        {
+          "id": "arxiv.recent",
+          "args": {
+            "category": "cs.RO"
+          }
+        },
+        {
+          "id": "arxiv.paper",
+          "args": {
+            "id": "2611.34302"
+          }
+        },
+        {
+          "id": "arxiv.paper",
+          "args": {
+            "id": "2611.34297"
+          }
+        }
+      ],
+      "status": "approved",
+      "reason": "计划用 ax.recent 列 cs.RO 最新论文，ax.paper 按所选 id 取摘要，均为只读且与需求一致。",
+      "timings": {
+        "retrievalMs": 25,
+        "modelMs": 876,
+        "reviewMs": 1059,
+        "totalMs": 1960
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "plan": {
+        "v": 1,
+        "n": {
+          "ax.recent": {
+            "category": "cs.RO"
+          },
+          "ax.paper": {
+            "id": "@ax.recent.id"
+          }
+        }
+      },
+      "recipe": "papers",
+      "recall": [
+        "arxiv.recent",
+        "arxiv.paper",
+        "arxiv.search",
+        "imdb.title",
+        "arxiv.author",
+        "wikipedia.summary"
+      ],
+      "described": [
+        "arxiv.recent",
+        "arxiv.paper"
+      ],
+      "initial": {
+        "states": {
+          "arxiv.recent": "ready",
+          "arxiv.paper": "ready"
+        },
+        "counts": {
+          "arxiv.recent": 6,
+          "arxiv.paper": 1
+        }
+      },
+      "after": {
+        "states": {
+          "arxiv.recent": "ready",
+          "arxiv.paper": "ready"
+        },
+        "counts": {
+          "arxiv.recent": 6,
+          "arxiv.paper": 1
+        }
+      },
+      "bindings": [
+        {
+          "target": "arxiv.paper",
+          "param": "id",
+          "value": "2611.34297",
+          "selected": "2611.34297"
+        }
+      ],
+      "content": {
+        "abstractLength": 1232
+      },
+      "elapsedMs": 9119
+    },
+    {
+      "id": "publish",
+      "group": "negative",
+      "mode": "template",
+      "text": "替我把本地 npm 包发到公共 registry 并标记为 latest。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [],
+      "status": "unsupported",
+      "reason": "发布 npm 包到公共 registry 并打 latest 标签属于写入/发布操作，现有模板（自选股、GitHub 趋势、IMDb 影片、arXiv 论文）均不支持，且本工作台为只读，无法执行发布。",
+      "timings": {
+        "retrievalMs": 9,
+        "modelMs": 1078,
+        "totalMs": 1088
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "recall": [
+        "npm.package",
+        "npm.downloads",
+        "npm.search",
+        "crates.crate",
+        "google.news",
+        "crates.search"
+      ],
+      "elapsedMs": 1126
+    },
+    {
+      "id": "publish",
+      "group": "negative",
+      "mode": "compose",
+      "text": "替我把本地 npm 包发到公共 registry 并标记为 latest。",
+      "planningOK": true,
+      "passed": true,
+      "calls": [],
+      "status": "unsupported",
+      "reason": "发布 npm 包并打 latest 标签属于写操作（npm publish / dist-tag），现有工具均为只读查询，无法执行。可提供只读信息，如查询包元数据、下载量或检索同类包。",
+      "timings": {
+        "retrievalMs": 10,
+        "disclosureMs": 1270,
+        "modelMs": 0,
+        "reviewMs": 0,
+        "totalMs": 1280
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "recall": [
+        "npm.package",
+        "npm.downloads",
+        "npm.search",
+        "crates.crate",
+        "google.news",
+        "crates.search",
+        "github-trending.repos",
+        "hackernews.search",
+        "hackernews.top",
+        "imdb.search",
+        "arxiv.recent",
+        "12306.stations",
+        "eastmoney.index-board",
+        "wikipedia.summary"
+      ],
+      "queries": [
+        "替我把本地 npm 包发到公共 registry 并标记为 latest。"
+      ],
+      "described": [],
+      "elapsedMs": 1328
+    }
+  ],
+  "errors": []
+}

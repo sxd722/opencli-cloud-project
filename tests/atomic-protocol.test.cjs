@@ -10,13 +10,14 @@ const app = fs.readFileSync(path.join(root, 'dist/atomic-app.js'), 'utf8');
 const start = app.indexOf('const dimensions='), end = app.indexOf('let S=');
 assert.ok(start >= 0 && end > start, 'fixture catalog boundaries');
 const fixture = {JSON};
+vm.runInNewContext(code,fixture);
 vm.runInNewContext('const clone=x=>JSON.parse(JSON.stringify(x));' + app.slice(start, end)
   + ';globalThis.fixtureCatalog=catalog;globalThis.fixturePresets=presets;', fixture);
 const host = {};
 vm.runInNewContext(code, host);
 const protocol = host.AtomicProtocol;
 const allCatalog = JSON.parse(JSON.stringify(fixture.fixtureCatalog));
-const catalog = allCatalog.filter(c=>!c.id.startsWith('wikipedia.'));
+const catalog = allCatalog.filter(c=>!/^wikipedia\.|^npm\.|^crates\./.test(c.id));
 const presets = JSON.parse(JSON.stringify(fixture.fixturePresets));
 const json = x => JSON.parse(JSON.stringify(x));
 const byId = Object.fromEntries(catalog.map(c => [c.id, c]));
@@ -51,7 +52,7 @@ test('defaults are omitted; manifest contract is pinned', () => {
   const copy = json(catalog);
   copy[0].args[0].def='CHANGED';
   assert.throws(()=>protocol.encode(p,copy),/manifest 已变化/);
-  assert.throws(()=>protocol.decode({v:3,n:{}},catalog),/协议版本/);
+  assert.throws(()=>protocol.decode({v:4,n:{}},catalog),/协议版本/);
 });
 
 test('literal @ values, custom sizes, manual grouping, and affixes survive round-trip', () => {
