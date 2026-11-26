@@ -1,0 +1,21 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "q = eastmoney.quote(\"NVDA\")\nk = eastmoney.kline(q)",
+  "status": "approved",
+  "market": {
+    "eastmoney.quote": "ready",
+    "eastmoney.kline": "ready"
+  },
+  "focusRestored": true,
+  "imported": true,
+  "retry": true,
+  "pagination": {
+    "pages": 2,
+    "count": 8,
+    "unique": 8
+  },
+  "pair": true,
+  "isolation": true,
+  "missingImage": true,
+  "ok": true
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "versus",
+  "calls": [
+    "eastmoney.quote",
+    "eastmoney.index-board",
+    "bbc.topic",
+    "eastmoney.quote"
+  ],
+  "errors": [],
+  "states": {
+    "eastmoney.quote": "ready"
+  },
+  "pass": true
+}

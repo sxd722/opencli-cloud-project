@@ -190,7 +190,7 @@ function liveTile(node){
   return lines+(rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):footer(more||sub));
 }
 document.addEventListener('error',event=>{
-  if(event.target.matches?.('img.live-media-cover'))event.target.hidden=true;
+  if(event.target.matches?.('img.live-media-cover,img.fu-cover'))event.target.hidden=true;
 },true);
 function renderLiveDetail(id,setFocus=true){
   const node=S.nodes.find(n=>n.id===id);if(!node)return;

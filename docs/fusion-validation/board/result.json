@@ -1,0 +1,32 @@
+{
+  "kind": "board",
+  "calls": [
+    "eastmoney.quote",
+    "eastmoney.index-board",
+    "bbc.topic",
+    "npm.search",
+    "crates.search"
+  ],
+  "errors": [],
+  "states": {
+    "npm.search": "ready",
+    "crates.search": "ready"
+  },
+  "selected": [
+    [
+      "npm.search",
+      1,
+      {
+        "query": "qrcode"
+      }
+    ],
+    [
+      "crates.search",
+      0,
+      {
+        "query": "qrcode"
+      }
+    ]
+  ],
+  "pass": true
+}

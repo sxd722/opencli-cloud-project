@@ -1,0 +1,34 @@
+{
+  "kind": "hero",
+  "calls": [
+    "eastmoney.quote",
+    "eastmoney.index-board",
+    "bbc.topic",
+    "npm.search",
+    "npm.downloads",
+    "npm.downloads"
+  ],
+  "errors": [],
+  "states": {
+    "npm.search": "ready",
+    "npm.downloads": "ready"
+  },
+  "selected": [
+    [
+      "npm.search",
+      1,
+      {
+        "query": "csv"
+      }
+    ],
+    [
+      "npm.downloads",
+      0,
+      {
+        "name": "fast-csv",
+        "period": "last-week"
+      }
+    ]
+  ],
+  "pass": true
+}

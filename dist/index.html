@@ -8,6 +8,7 @@
   <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('opencli-atomic-appearance')||'{}').theme||'dark'}catch(e){}</script>
   <link rel="stylesheet" href="atomic-base.css">
   <link rel="stylesheet" href="atomic-material.css">
+  <link rel="stylesheet" href="atomic-fusion.css">
 </head>
 <body>
   <header class="topbar">
@@ -51,6 +52,7 @@
         <div class="boardbar">
           <div class="meta mono" id="boardMeta"></div>
           <div class="actions">
+            <select id="surfaceMode" aria-label="渲染方式"><option value="fusion">融合卡片</option><option value="raw">原子对照</option></select>
             <label class="toggle"><input id="gridToggle" type="checkbox">网格</label>
             <button id="zoomBtn">放大 2×</button>
             <select id="groupMode" aria-label="卡片归属"><option value="all">全部融合</option><option value="links">按连接融合</option><option value="separate">独立卡片</option><option value="manual">手动分卡</option></select>
@@ -83,6 +85,8 @@
   <script src="atomic-app.js"></script>
   <script src="atomic-live.js"></script>
   <script src="everyday-plans.js"></script>
+  <dialog id="fusionPanel" aria-label="展开阅读"><button class="fu-close" data-fu-close aria-label="关闭阅读">×</button><div class="fu-slot"></div></dialog>
+  <script src="atomic-fusion.js"></script>
   <script src="atomic-host.js"></script>
 </body>
 </html>

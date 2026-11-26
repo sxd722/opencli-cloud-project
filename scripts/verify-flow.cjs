@@ -47,7 +47,7 @@ async function capture(locator,file){
 }
 async function exercise(p,c,r){
   await p.goto(process.env.COMPOSER_URL||'http://127.0.0.1:8083/');
-  await p.waitForFunction(()=>liveMode);await p.locator('#clearBtn').click();
+  await p.waitForFunction(()=>liveMode);await p.locator('#surfaceMode').selectOption('raw');await p.locator('#clearBtn').click();
   await p.locator('#plannerMode').selectOption('flow');
   await p.locator('#plannerText').fill(c.q);
   const calls=[];p.on('request',req=>{if(req.url().endsWith('/api/opencli/run'))calls.push(req.postDataJSON().id)});

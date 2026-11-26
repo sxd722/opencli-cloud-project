@@ -1,0 +1,33 @@
+{
+  "kind": "reader",
+  "calls": [
+    "eastmoney.quote",
+    "eastmoney.index-board",
+    "bbc.topic",
+    "arxiv.recent",
+    "arxiv.paper",
+    "arxiv.paper"
+  ],
+  "errors": [],
+  "states": {
+    "arxiv.recent": "ready",
+    "arxiv.paper": "ready"
+  },
+  "selected": [
+    [
+      "arxiv.recent",
+      1,
+      {
+        "category": "cs.RO"
+      }
+    ],
+    [
+      "arxiv.paper",
+      0,
+      {
+        "id": "2611.34932"
+      }
+    ]
+  ],
+  "pass": true
+}

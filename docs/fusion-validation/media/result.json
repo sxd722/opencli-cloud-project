@@ -1,0 +1,33 @@
+{
+  "kind": "media",
+  "calls": [
+    "eastmoney.quote",
+    "eastmoney.index-board",
+    "bbc.topic",
+    "bilibili.search",
+    "bilibili.video",
+    "bilibili.video"
+  ],
+  "errors": [],
+  "states": {
+    "bilibili.search": "ready",
+    "bilibili.video": "ready"
+  },
+  "selected": [
+    [
+      "bilibili.search",
+      1,
+      {
+        "keyword": "雨夜散步"
+      }
+    ],
+    [
+      "bilibili.video",
+      0,
+      {
+        "id": "BV1o44y117fc"
+      }
+    ]
+  ],
+  "pass": true
+}
