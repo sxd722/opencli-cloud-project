@@ -97,6 +97,15 @@ function readAnyPlan(raw) {
   const parsed=typeof raw==='string'?JSON.parse(raw):raw;
   return validatePlan(parsed && Object.prototype.hasOwnProperty.call(parsed,'v') && Object.prototype.hasOwnProperty.call(parsed,'n') ? AtomicProtocol.decode(raw,catalog) : parsed);
 }
+function loadPlan(raw) {
+  S = readAnyPlan(raw);
+  // Previous query arguments belong to the old composition.
+  effective = {};
+  focus = S.nodes[0]?.id;
+  resetLayoutMemory();
+  closeDetail();
+  render();
+}
 function showModelEditor() {
   $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog plan-editor-dialog" role="dialog" aria-modal="true" aria-label="编辑模型计划"><div class="dialog-head"><div><div class="eyebrow">Declarative plan</div><h2>编辑并重放</h2></div><button data-close="1" aria-label="关闭编辑">×</button></div><p class="muted">只改能力、输入和联动。宿主会校验计划，再计算二维布局。</p><textarea class="model-code" id="modelEditor" spellcheck="false" rows="12" aria-label="模型计划 JSON"></textarea><div class="model-error notice error" id="modelError" role="alert"></div><div class="model-actions"><button class="primary" id="applyModelBtn">应用到画布</button><button id="resetModelBtn">恢复当前计划</button></div></div></div>';
   $('#modelEditor').value=JSON.stringify(JSON.parse(compactPlanText),null,2);
@@ -124,8 +133,7 @@ document.addEventListener('click',e=>{
   if(button.id==='resetModelBtn'){$('#modelEditor').value=JSON.stringify(JSON.parse(compactPlanText),null,2);$('#modelError').textContent='';}
   if(button.id==='applyModelBtn'){
     try {
-      const next=readAnyPlan($('#modelEditor').value);
-      S=next; focus=S.nodes[0]?.id; resetLayoutMemory(); closeDetail(); render();
+      loadPlan($('#modelEditor').value);
       inform('模型计划已校验并重放；宿主完成尺寸、布局和数据联动。');
     } catch(err) { $('#modelError').textContent=err.message; }
   }
