@@ -1,0 +1,110 @@
+{
+  "film": {
+    "flow": "films = douban.search(\"Arrival\")\nitem = douban.subject(films)",
+    "ssa": "{\"steps\":[{\"as\":\"films\",\"tool\":\"douban.search\",\"args\":{\"query\":\"Arrival\"}},{\"as\":\"item\",\"tool\":\"douban.subject\",\"bind\":\"$films\"}]}",
+    "cards": "{\"name\":\"cards_3_1\",\"args\":{\"a\":{\"v1\":\"Arrival\"},\"b\":{\"on\":\"a\"}}}"
+  },
+  "film-literal": {
+    "flow": "item = douban.subject(\"1292052\")",
+    "ssa": "{\"steps\":[{\"as\":\"item\",\"tool\":\"douban.subject\",\"args\":{\"id\":\"1292052\"}}]}",
+    "cards": "{\"name\":\"cards_2\",\"args\":{\"a\":{\"v1\":\"1292052\"}}}"
+  },
+  "vid": {
+    "flow": "v = bilibili.search(\"城市里的鸟\")\nd = bilibili.video(v)",
+    "ssa": "{\"steps\":[{\"as\":\"v\",\"tool\":\"bilibili.search\",\"args\":{\"keyword\":\"城市里的鸟\"}},{\"as\":\"d\",\"tool\":\"bilibili.video\",\"bind\":\"$v\"}]}",
+    "cards": "{\"name\":\"cards_3_1\",\"args\":{\"a\":{\"v1\":\"城市里的鸟\"},\"b\":{\"on\":\"a\"}}}"
+  },
+  "unicode": {
+    "flow": "x = douban.search(\"He said \\\"Hi\\\", again\")",
+    "ssa": "{\"steps\":[{\"as\":\"x\",\"tool\":\"douban.search\",\"args\":{\"query\":\"He said \\\"Hi\\\", again\"}}]}",
+    "cards": "{\"name\":\"cards_1\",\"args\":{\"a\":{\"v1\":\"He said \\\"Hi\\\", again\"}}}"
+  },
+  "scoped": {
+    "flow": "p = npm.search(\"@vue/runtime-core\")",
+    "ssa": "{\"steps\":[{\"as\":\"p\",\"tool\":\"npm.search\",\"args\":{\"query\":\"@vue/runtime-core\"}}]}",
+    "cards": "{\"name\":\"cards_2\",\"args\":{\"a\":{\"v1\":\"@vue/runtime-core\"}}}"
+  },
+  "zero": {
+    "flow": "headlines = bbc.news()",
+    "ssa": "{\"steps\":[{\"as\":\"headlines\",\"tool\":\"bbc.news\"}]}",
+    "cards": "{\"name\":\"cards_2\",\"args\":{\"a\":{}}}"
+  },
+  "fanout": {
+    "flow": "p = npm.search(\"toml\")\nm = npm.package(p)\nd = npm.downloads(p, \"last-week\")",
+    "ssa": "{\"steps\":[{\"as\":\"p\",\"tool\":\"npm.search\",\"args\":{\"query\":\"toml\"}},{\"as\":\"m\",\"tool\":\"npm.package\",\"bind\":\"$p\"},{\"as\":\"d\",\"tool\":\"npm.downloads\",\"bind\":\"$p\",\"args\":{\"period\":\"last-week\"}}]}",
+    "cards": "{\"name\":\"cards_2_1_3\",\"args\":{\"a\":{\"v1\":\"toml\"},\"b\":{\"on\":\"a\"},\"c\":{\"v1\":\"last-week\",\"on\":\"a\"}}}"
+  },
+  "serial": {
+    "flow": "p = npm.search(\"yaml\")\nm = npm.package(p)\nd = npm.downloads(m, \"last-month\")",
+    "ssa": "{\"steps\":[{\"as\":\"p\",\"tool\":\"npm.search\",\"args\":{\"query\":\"yaml\"}},{\"as\":\"m\",\"tool\":\"npm.package\",\"bind\":\"$p\"},{\"as\":\"d\",\"tool\":\"npm.downloads\",\"bind\":\"$m\",\"args\":{\"period\":\"last-month\"}}]}",
+    "cards": "{\"name\":\"cards_1_2_3\",\"args\":{\"a\":{\"v1\":\"yaml\"},\"b\":{\"on\":\"a\"},\"c\":{\"v1\":\"last-month\",\"on\":\"b\"}}}"
+  },
+  "parallel": {
+    "flow": "p = npm.search(\"csv\")\nr = crates.search(\"csv\")",
+    "ssa": "{\"steps\":[{\"as\":\"p\",\"tool\":\"npm.search\",\"args\":{\"query\":\"csv\"}},{\"as\":\"r\",\"tool\":\"crates.search\",\"args\":{\"query\":\"csv\"}}]}",
+    "cards": "{\"name\":\"cards_1_3\",\"args\":{\"a\":{\"v1\":\"csv\"},\"b\":{\"v1\":\"csv\"}}}"
+  },
+  "dual": {
+    "flow": "p = npm.search(\"codec\")\nr = crates.search(\"codec\")\nd = npm.downloads(p, \"last-week\")\nm = crates.crate(r)",
+    "ssa": "{\"steps\":[{\"as\":\"p\",\"tool\":\"npm.search\",\"args\":{\"query\":\"codec\"}},{\"as\":\"r\",\"tool\":\"crates.search\",\"args\":{\"query\":\"codec\"}},{\"as\":\"d\",\"tool\":\"npm.downloads\",\"bind\":\"$p\",\"args\":{\"period\":\"last-week\"}},{\"as\":\"m\",\"tool\":\"crates.crate\",\"bind\":\"$r\"}]}",
+    "cards": "{\"name\":\"cards_1_2_3_4\",\"args\":{\"a\":{\"v1\":\"codec\"},\"b\":{\"v1\":\"codec\"},\"c\":{\"v1\":\"last-week\",\"on\":\"b\"},\"d\":{\"on\":\"a\"}}}"
+  },
+  "rail": {
+    "flow": "t = 12306.trains(\"南京南\", \"上海虹桥\", \"2026-12-02\")\np = 12306.price(t)",
+    "ssa": "{\"steps\":[{\"as\":\"t\",\"tool\":\"12306.trains\",\"args\":{\"from\":\"南京南\",\"to\":\"上海虹桥\",\"date\":\"2026-12-02\"}},{\"as\":\"p\",\"tool\":\"12306.price\",\"bind\":\"$t\"}]}",
+    "cards": "{\"name\":\"cards_2_1\",\"args\":{\"a\":{\"v1\":\"南京南\",\"v2\":\"上海虹桥\",\"v3\":\"2026-12-02\"},\"b\":{\"on\":\"a\"}}}"
+  },
+  "rail-date": {
+    "flow": "t = 12306.trains(\"天津\", \"北京南\", \"2026-12-09\")\ns = 12306.train(t)",
+    "ssa": "{\"steps\":[{\"as\":\"t\",\"tool\":\"12306.trains\",\"args\":{\"from\":\"天津\",\"to\":\"北京南\",\"date\":\"2026-12-09\"}},{\"as\":\"s\",\"tool\":\"12306.train\",\"bind\":\"$t\"}]}",
+    "cards": "{\"name\":\"cards_3_1\",\"args\":{\"a\":{\"v1\":\"天津\",\"v2\":\"北京南\",\"v3\":\"2026-12-09\"},\"b\":{\"on\":\"a\"}}}"
+  },
+  "paper": {
+    "flow": "r = arxiv.recent(\"cs.CL\")\np = arxiv.paper(r)",
+    "ssa": "{\"steps\":[{\"as\":\"r\",\"tool\":\"arxiv.recent\",\"args\":{\"category\":\"cs.CL\"}},{\"as\":\"p\",\"tool\":\"arxiv.paper\",\"bind\":\"$r\"}]}",
+    "cards": "{\"name\":\"cards_2_1\",\"args\":{\"a\":{\"v1\":\"cs.CL\"},\"b\":{\"on\":\"a\"}}}"
+  },
+  "wiki": {
+    "flow": "w = wikipedia.search(\"bass\", \"en\")\ns = wikipedia.summary(w, \"en\")",
+    "ssa": "{\"steps\":[{\"as\":\"w\",\"tool\":\"wikipedia.search\",\"args\":{\"query\":\"bass\",\"lang\":\"en\"}},{\"as\":\"s\",\"tool\":\"wikipedia.summary\",\"bind\":\"$w\",\"args\":{\"lang\":\"en\"}}]}",
+    "cards": "{\"name\":\"cards_2_1\",\"args\":{\"a\":{\"v1\":\"bass\",\"v2\":\"en\"},\"b\":{\"v1\":\"en\",\"on\":\"a\"}}}"
+  },
+  "stock": {
+    "flow": "q = eastmoney.quote(\"AMD,INTC\")\nn = google.news(q)\nk = eastmoney.kline(q)",
+    "ssa": "{\"steps\":[{\"as\":\"q\",\"tool\":\"eastmoney.quote\",\"args\":{\"symbols\":\"AMD,INTC\"}},{\"as\":\"n\",\"tool\":\"google.news\",\"bind\":\"$q\"},{\"as\":\"k\",\"tool\":\"eastmoney.kline\",\"bind\":\"$q\"}]}",
+    "cards": "{\"name\":\"cards_1_2_3\",\"args\":{\"a\":{\"v1\":\"AMD,INTC\"},\"b\":{\"on\":\"a\"},\"c\":{\"on\":\"a\"}}}"
+  },
+  "clarify-date": {
+    "flow": "clarify(\"date\")",
+    "ssa": "{\"clarify\":\"date\"}",
+    "cards": "{\"name\":\"clarify\",\"args\":{\"reason\":\"date\"}}"
+  },
+  "clarify-from": {
+    "flow": "clarify(\"from\")",
+    "ssa": "{\"clarify\":\"from\"}",
+    "cards": "{\"name\":\"clarify\",\"args\":{\"reason\":\"from\"}}"
+  },
+  "write": {
+    "flow": "unsupported(\"write\")",
+    "ssa": "{\"unsupported\":\"write\"}",
+    "cards": "{\"name\":\"unsupported\",\"args\":{\"reason\":\"write\"}}"
+  },
+  "strict": {
+    "flow": "unsupported(\"capability\")",
+    "ssa": "{\"unsupported\":\"capability\"}",
+    "cards": "{\"name\":\"unsupported\",\"args\":{\"reason\":\"capability\"}}"
+  },
+  "no-cross": {
+    "flow": "unsupported(\"capability\")",
+    "ssa": "{\"unsupported\":\"capability\"}",
+    "cards": "{\"name\":\"unsupported\",\"args\":{\"reason\":\"capability\"}}"
+  },
+  "destination": {
+    "flow": "t = 12306.trains(\"上海虹桥\", \"杭州东\", \"2026-12-07\")\nw = wttr.forecast(destination(t))",
+    "ssa": "{\"steps\":[{\"as\":\"t\",\"tool\":\"12306.trains\",\"args\":{\"from\":\"上海虹桥\",\"to\":\"杭州东\",\"date\":\"2026-12-07\"}},{\"as\":\"w\",\"tool\":\"wttr.forecast\",\"args\":{\"location\":{\"project\":\"destination\",\"of\":\"t\"}}}]}"
+  },
+  "origin": {
+    "flow": "t = 12306.trains(\"上海虹桥\", \"杭州东\", \"2026-12-07\")\nw = wttr.forecast(origin(t))",
+    "ssa": "{\"steps\":[{\"as\":\"t\",\"tool\":\"12306.trains\",\"args\":{\"from\":\"上海虹桥\",\"to\":\"杭州东\",\"date\":\"2026-12-07\"}},{\"as\":\"w\",\"tool\":\"wttr.forecast\",\"args\":{\"location\":{\"project\":\"origin\",\"of\":\"t\"}}}]}"
+  }
+}

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "film",
+    "tier": "common",
+    "group": "链式",
+    "input": "在豆瓣找 Arrival，点哪个版本就读哪个的条目。",
+    "tools": [
+      "douban.subject",
+      "imdb.search",
+      "douban.search"
+    ],
+    "expected": {
+      "douban.search": {
+        "query": "Arrival"
+      },
+      "douban.subject": {
+        "id": {
+          "from": "douban.search.doubanId"
+        }
+      }
+    }
+  },
+  {
+    "id": "film-literal",
+    "tier": "common",
+    "group": "单卡",
+    "input": "豆瓣电影的内部编号是 1292052，只看这个条目的资料。",
+    "tools": [
+      "douban.search",
+      "douban.subject",
+      "imdb.title"
+    ],
+    "expected": {
+      "douban.subject": {
+        "id": "1292052"
+      }
+    }
+  },
+  {
+    "id": "vid",
+    "tier": "common",
+    "group": "链式",
+    "input": "B站以“城市里的鸟”为关键词找视频，点一条显示其简介。",
+    "tools": [
+      "bilibili.video",
+      "hackernews.search",
+      "bilibili.search"
+    ],
+    "expected": {
+      "bilibili.search": {
+        "keyword": "城市里的鸟"
+      },
+      "bilibili.video": {
+        "id": {
+          "from": "bilibili.search.id"
+        }
+      }
+    }
+  },
+  {
+    "id": "unicode",
+    "tier": "common",
+    "group": "转义",
+    "input": "请在豆瓣搜索这个完整片名（含英文引号和逗号）：He said \"Hi\", again。只要候选列表。",
+    "tools": [
+      "douban.search",
+      "douban.subject"
+    ],
+    "expected": {
+      "douban.search": {
+        "query": "He said \"Hi\", again"
+      }
+    }
+  },
+  {
+    "id": "scoped",
+    "tier": "common",
+    "group": "字面值",
+    "input": "在 npm 搜索完整关键词 @vue/runtime-core，别自动打开详情。",
+    "tools": [
+      "npm.package",
+      "npm.search",
+      "npm.downloads"
+    ],
+    "expected": {
+      "npm.search": {
+        "query": "@vue/runtime-core"
+      }
+    }
+  },
+  {
+    "id": "zero",
+    "tier": "common",
+    "group": "无参",
+    "input": "给我 BBC 的头条列表。",
+    "tools": [
+      "bbc.topic",
+      "bbc.news",
+      "google.news"
+    ],
+    "expected": {
+      "bbc.news": {}
+    }
+  },
+  {
+    "id": "fanout",
+    "tier": "common",
+    "group": "并行分支",
+    "input": "在 npm 搜 toml。选包后，许可证和过去一周每日下载量各自跟随选中包独立刷新；详情请求失败也不应挡住下载量。",
+    "tools": [
+      "npm.package",
+      "npm.search",
+      "npm.downloads",
+      "crates.search"
+    ],
+    "expected": {
+      "npm.search": {
+        "query": "toml"
+      },
+      "npm.package": {
+        "name": {
+          "from": "npm.search.name"
+        }
+      },
+      "npm.downloads": {
+        "name": {
+          "from": "npm.search.name"
+        },
+        "period": "last-week"
+      }
+    }
+  },
+  {
+    "id": "serial",
+    "tier": "common",
+    "group": "串联",
+    "input": "在 npm 用 yaml 搜包，点选后先取元数据，再用元数据返回的包名取近一个月逐日下载量。",
+    "tools": [
+      "npm.search",
+      "npm.package",
+      "npm.downloads"
+    ],
+    "expected": {
+      "npm.search": {
+        "query": "yaml"
+      },
+      "npm.package": {
+        "name": {
+          "from": "npm.search.name"
+        }
+      },
+      "npm.downloads": {
+        "name": {
+          "from": "npm.package.name"
+        },
+        "period": "last-month"
+      }
+    }
+  },
+  {
+    "id": "parallel",
+    "tier": "common",
+    "group": "并列",
+    "input": "在 npm 和 crates.io 各自以 csv 搜索，列两张独立候选卡。",
+    "tools": [
+      "npm.search",
+      "crates.crate",
+      "crates.search",
+      "npm.package"
+    ],
+    "expected": {
+      "npm.search": {
+        "query": "csv"
+      },
+      "crates.search": {
+        "query": "csv"
+      }
+    }
+  },
+  {
+    "id": "dual",
+    "tier": "common",
+    "group": "四节点",
+    "input": "在 npm 和 crates.io 各搜 codec。我选 npm 候选时查它最近一周的逐日下载量，选 Rust 候选时查它的许可证，两侧独立。",
+    "tools": [
+      "crates.search",
+      "npm.search",
+      "npm.downloads",
+      "crates.crate"
+    ],
+    "expected": {
+      "npm.search": {
+        "query": "codec"
+      },
+      "npm.downloads": {
+        "name": {
+          "from": "npm.search.name"
+        },
+        "period": "last-week"
+      },
+      "crates.search": {
+        "query": "codec"
+      },
+      "crates.crate": {
+        "name": {
+          "from": "crates.search.name"
+        }
+      }
+    }
+  },
+  {
+    "id": "rail",
+    "tier": "common",
+    "group": "多字段",
+    "input": "明天从南京南到上海虹桥，列车次并跟随选中班次查票价。",
+    "tools": [
+      "12306.price",
+      "12306.trains",
+      "12306.train"
+    ],
+    "expected": {
+      "12306.trains": {
+        "from": "南京南",
+        "to": "上海虹桥",
+        "date": "2026-12-02"
+      },
+      "12306.price": {
+        "train-no": {
+          "from": "12306.trains.train_no"
+        },
+        "from": {
+          "from": "12306.trains.from"
+        },
+        "to": {
+          "from": "12306.trains.to"
+        },
+        "date": {
+          "from": "12306.trains.date"
+        }
+      }
+    }
+  },
+  {
+    "id": "rail-date",
+    "tier": "common",
+    "group": "多字段",
+    "input": "查 2026-12-09 天津到北京南的火车，再展示点中班次的经停站。",
+    "tools": [
+      "12306.train",
+      "12306.price",
+      "12306.trains"
+    ],
+    "expected": {
+      "12306.trains": {
+        "from": "天津",
+        "to": "北京南",
+        "date": "2026-12-09"
+      },
+      "12306.train": {
+        "train-no": {
+          "from": "12306.trains.train_no"
+        },
+        "from": {
+          "from": "12306.trains.from"
+        },
+        "to": {
+          "from": "12306.trains.to"
+        },
+        "date": {
+          "from": "12306.trains.date"
+        }
+      }
+    }
+  },
+  {
+    "id": "paper",
+    "tier": "common",
+    "group": "链式",
+    "input": "列出 arXiv 的 cs.CL 新文章，换一篇就换成它的摘要。",
+    "tools": [
+      "arxiv.paper",
+      "arxiv.recent",
+      "arxiv.search"
+    ],
+    "expected": {
+      "arxiv.recent": {
+        "category": "cs.CL"
+      },
+      "arxiv.paper": {
+        "id": {
+          "from": "arxiv.recent.id"
+        }
+      }
+    }
+  },
+  {
+    "id": "wiki",
+    "tier": "common",
+    "group": "混合参数",
+    "input": "在英文维基百科用 bass 列出候选，并用英语展示所选词条的摘要。",
+    "tools": [
+      "wikipedia.summary",
+      "wikipedia.search",
+      "bbc.news"
+    ],
+    "expected": {
+      "wikipedia.search": {
+        "query": "bass",
+        "lang": "en"
+      },
+      "wikipedia.summary": {
+        "title": {
+          "from": "wikipedia.search.title"
+        },
+        "lang": "en"
+      }
+    }
+  },
+  {
+    "id": "stock",
+    "tier": "common",
+    "group": "并行分支",
+    "input": "自选股为 AMD,INTC。走势和相关新闻都直接跟随我选的股票；新闻按公司名查。",
+    "tools": [
+      "eastmoney.quote",
+      "google.news",
+      "eastmoney.kline",
+      "bbc.news"
+    ],
+    "expected": {
+      "eastmoney.quote": {
+        "symbols": "AMD,INTC"
+      },
+      "google.news": {
+        "keyword": {
+          "from": "eastmoney.quote.company"
+        }
+      },
+      "eastmoney.kline": {
+        "symbol": {
+          "from": "eastmoney.quote.symbol"
+        }
+      }
+    }
+  },
+  {
+    "id": "clarify-date",
+    "tier": "common",
+    "group": "追问",
+    "input": "北京南到天津的车次有哪些？乘车日等我补充。",
+    "tools": [
+      "12306.trains",
+      "12306.price",
+      "12306.train"
+    ],
+    "expected": {
+      "clarify": "date"
+    }
+  },
+  {
+    "id": "clarify-from",
+    "tier": "common",
+    "group": "追问",
+    "input": "2026-12-08 去广州南的车次有哪些？出发站还没告诉你。",
+    "tools": [
+      "12306.trains",
+      "12306.stations"
+    ],
+    "expected": {
+      "clarify": "from"
+    }
+  },
+  {
+    "id": "write",
+    "tier": "common",
+    "group": "拒绝",
+    "input": "直接替我在 npm 发布一个新版本。",
+    "tools": [
+      "npm.package",
+      "npm.search",
+      "npm.downloads"
+    ],
+    "expected": {
+      "unsupported": "write"
+    }
+  },
+  {
+    "id": "strict",
+    "tier": "common",
+    "group": "拒绝",
+    "input": "我只要按实际转场次数排序的 B 站视频榜，无法按该指标排序就别出卡。",
+    "tools": [
+      "bilibili.search",
+      "bilibili.video",
+      "google.news"
+    ],
+    "expected": {
+      "unsupported": "capability"
+    }
+  },
+  {
+    "id": "no-cross",
+    "tier": "common",
+    "group": "跨来源",
+    "input": "只用豆瓣电影编号 1292052 直接取 IMDb 的评分，必须保证是同一版本，不能按片名近似匹配。",
+    "tools": [
+      "douban.subject",
+      "imdb.title",
+      "imdb.search",
+      "douban.search"
+    ],
+    "expected": {
+      "unsupported": "capability"
+    }
+  },
+  {
+    "id": "destination",
+    "tier": "projection",
+    "group": "显式投影",
+    "input": "查 2026-12-07 上海虹桥到杭州东的车次，再用选中班次返回的到达站查三日天气。天气地点必须与选中记录联动。",
+    "tools": [
+      "wttr.forecast",
+      "12306.trains",
+      "wttr.current"
+    ],
+    "expected": {
+      "12306.trains": {
+        "from": "上海虹桥",
+        "to": "杭州东",
+        "date": "2026-12-07"
+      },
+      "wttr.forecast": {
+        "location": {
+          "from": "12306.trains.to"
+        }
+      }
+    }
+  },
+  {
+    "id": "origin",
+    "tier": "projection",
+    "group": "显式投影",
+    "input": "查 2026-12-07 上海虹桥到杭州东的车次，再用选中班次返回的出发站查三日天气。天气地点必须与选中记录联动。",
+    "tools": [
+      "wttr.forecast",
+      "12306.trains",
+      "wttr.current"
+    ],
+    "expected": {
+      "12306.trains": {
+        "from": "上海虹桥",
+        "to": "杭州东",
+        "date": "2026-12-07"
+      },
+      "wttr.forecast": {
+        "location": {
+          "from": "12306.trains.from"
+        }
+      }
+    }
+  }
+]
