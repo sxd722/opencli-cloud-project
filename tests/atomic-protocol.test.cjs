@@ -17,7 +17,7 @@ const host = {};
 vm.runInNewContext(code, host);
 const protocol = host.AtomicProtocol;
 const allCatalog = JSON.parse(JSON.stringify(fixture.fixtureCatalog));
-const catalog = allCatalog.filter(c=>!/^wikipedia\.|^npm\.|^crates\./.test(c.id));
+const catalog = allCatalog.filter(c=>c.kind!=='public'&&!/^wikipedia\.|^npm\.|^crates\./.test(c.id));
 const presets = JSON.parse(JSON.stringify(fixture.fixturePresets));
 const json = x => JSON.parse(JSON.stringify(x));
 const byId = Object.fromEntries(catalog.map(c => [c.id, c]));
@@ -52,7 +52,7 @@ test('defaults are omitted; manifest contract is pinned', () => {
   const copy = json(catalog);
   copy[0].args[0].def='CHANGED';
   assert.throws(()=>protocol.encode(p,copy),/manifest 已变化/);
-  assert.throws(()=>protocol.decode({v:4,n:{}},catalog),/协议版本/);
+  assert.throws(()=>protocol.decode({v:5,n:{}},catalog),/协议版本/);
 });
 
 test('literal @ values, custom sizes, manual grouping, and affixes survive round-trip', () => {
@@ -180,4 +180,15 @@ test('Wikipedia recipes use v2 and old plans still encode as v1', () => {
   assert.deepEqual(json(protocol.encode(protocol.decode(raw,allCatalog),allCatalog)),raw);
   assert.throws(()=>protocol.decode({...raw,v:1},allCatalog),/v:2/);
   assert.equal(protocol.encode(protocol.decode({v:1,n:{news:{}}},allCatalog),allCatalog).v,1);
+});
+
+test('v4 public tools round-trip independently and bind IDs only within a compatible source',()=>{
+  for(const c of json(protocol.publicTools())){
+    const raw={v:4,n:{[c.id]:{}}};
+    assert.deepEqual(json(protocol.encode(protocol.decode(raw,allCatalog),allCatalog)),raw);
+    assert.throws(()=>protocol.decode({...raw,v:3},allCatalog),/v:4/);
+  }
+  const nodes={'tvmaze.search':{},'tvmaze.show':{id:'@tvmaze.search.id'}};
+  assert.equal(protocol.decode({v:4,n:nodes},allCatalog).links[0].field,'id');
+  assert.throws(()=>protocol.decode({v:4,n:{'tvmaze.search':{},'nuget.package':{id:'@tvmaze.search.id'}}},allCatalog),/不兼容/);
 });

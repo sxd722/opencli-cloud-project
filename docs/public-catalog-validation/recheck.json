@@ -1,0 +1,106 @@
+{
+  "version": "1.8.6",
+  "registered": 136,
+  "reads": [
+    {
+      "id": "apple-podcasts.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1503,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:36.362Z",
+      "cache": "miss",
+      "firstTitle": "The Daily"
+    },
+    {
+      "id": "stackoverflow.hot",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1499,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:36.361Z",
+      "cache": "miss",
+      "firstTitle": "PrimeNG -v20 close accordion from button doesn&#39;t close"
+    },
+    {
+      "id": "stackoverflow.read",
+      "args": {
+        "id": "80018805"
+      },
+      "status": 200,
+      "elapsedMs": 2254,
+      "rows": 2,
+      "fetchedAt": "2026-11-26T11:28:38.615Z",
+      "cache": "miss",
+      "firstTitle": "PrimeNG -v20 close accordion from button doesn&#39;t close\n\nI am upgrading from earlier version of A"
+    },
+    {
+      "id": "tvmaze.show",
+      "args": {
+        "id": "82"
+      },
+      "status": 200,
+      "elapsedMs": 2216,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:28:38.579Z",
+      "cache": "miss",
+      "firstTitle": "Game of Thrones"
+    },
+    {
+      "id": "v2ex.latest",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1503,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:40.083Z",
+      "cache": "miss",
+      "firstTitle": "我把整座香港做成了 590 億像素的 16-bit 互動微縮沙盤（649 MB 稀疏瓦片＋實時車流渡輪）"
+    },
+    {
+      "id": "v2ex.nodes",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 7627,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:47.710Z",
+      "cache": "miss",
+      "firstTitle": "问与答"
+    },
+    {
+      "id": "wikidata.entity",
+      "args": {
+        "id": "Q42"
+      },
+      "status": 200,
+      "elapsedMs": 1995,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:28:40.610Z",
+      "cache": "miss",
+      "firstTitle": "Douglas Adams"
+    },
+    {
+      "id": "wikidata.search",
+      "args": {
+        "query": "Mars"
+      },
+      "status": 200,
+      "elapsedMs": 3347,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:43.957Z",
+      "cache": "miss",
+      "firstTitle": "Mars"
+    },
+    {
+      "id": "wikipedia.page",
+      "args": {
+        "title": "Moon"
+      },
+      "status": 200,
+      "elapsedMs": 2539,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:28:46.495Z",
+      "cache": "miss",
+      "firstTitle": "Moon"
+    }
+  ]
+}

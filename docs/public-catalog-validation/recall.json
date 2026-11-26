@@ -1,0 +1,224 @@
+[
+  {
+    "prompt": "想查 macOS 上用 brew 装的命令行软件 jq 的版本和许可证",
+    "expected": [
+      "homebrew.formula"
+    ],
+    "ranks": [
+      2
+    ],
+    "allAt14": true,
+    "candidates": [
+      "homebrew.cask",
+      "homebrew.formula",
+      "homebrew.popular",
+      "maven.search",
+      "mdn.search",
+      "npm.package",
+      "imdb.search",
+      "nuget.package",
+      "imdb.title",
+      "apple-podcasts.search",
+      "lichess.user",
+      "openalex.work",
+      "v2ex.latest",
+      "crates.crate"
+    ]
+  },
+  {
+    "prompt": "找一部叫 Sherlock 的电视剧，读剧情简介",
+    "expected": [
+      "tvmaze.search",
+      "tvmaze.show"
+    ],
+    "ranks": [
+      2,
+      4
+    ],
+    "allAt14": true,
+    "candidates": [
+      "bbc.topic",
+      "tvmaze.search",
+      "hackernews.show",
+      "tvmaze.show",
+      "hackernews.best",
+      "36kr.search",
+      "hackernews.read",
+      "hackernews.jobs",
+      "apple-podcasts.episodes",
+      "apple-podcasts.search",
+      "hackernews.top",
+      "bbc.news",
+      "hackernews.new",
+      "hackernews.ask"
+    ]
+  },
+  {
+    "prompt": "找一份英文单词 light 的释义和例句",
+    "expected": [
+      "dictionary.search",
+      "dictionary.examples"
+    ],
+    "ranks": [
+      3,
+      1
+    ],
+    "allAt14": true,
+    "candidates": [
+      "dictionary.examples",
+      "dictionary.synonyms",
+      "dictionary.search",
+      "lichess.top",
+      "douban.subject",
+      "wikipedia.search",
+      "weread.search",
+      "coingecko.trending",
+      "arxiv.search",
+      "arxiv.author",
+      "wikipedia.summary",
+      "coingecko.categories",
+      "xiaohongshu.note",
+      "bloomberg.tech"
+    ]
+  },
+  {
+    "prompt": "查 Java 库 gson 的 Maven 坐标和最新版本",
+    "expected": [
+      "maven.search",
+      "maven.artifact"
+    ],
+    "ranks": [
+      1,
+      2
+    ],
+    "allAt14": true,
+    "candidates": [
+      "maven.search",
+      "maven.artifact",
+      "nuget.search",
+      "nuget.package",
+      "arxiv.recent",
+      "arxiv.search",
+      "gitee.search",
+      "arxiv.paper",
+      "hf.models",
+      "stackoverflow.hot",
+      "mdn.search",
+      "stackoverflow.search",
+      "v2ex.latest",
+      "hf.datasets"
+    ]
+  },
+  {
+    "prompt": "看看最近有什么热门播客，每档节目都有哪些单集",
+    "expected": [
+      "apple-podcasts.top",
+      "apple-podcasts.episodes"
+    ],
+    "ranks": [
+      5,
+      1
+    ],
+    "allAt14": true,
+    "candidates": [
+      "apple-podcasts.episodes",
+      "tvmaze.search",
+      "apple-podcasts.search",
+      "tvmaze.show",
+      "apple-podcasts.top",
+      "bbc.topic",
+      "gitee.trending",
+      "google.news",
+      "wikipedia.trending",
+      "hackernews.top",
+      "bilibili.search",
+      "hackernews.show",
+      "github-trending.repos",
+      "bbc.news"
+    ]
+  },
+  {
+    "prompt": "在 Linux 应用商店找音乐播放器，看看都用什么许可证",
+    "expected": [
+      "flathub.search",
+      "flathub.app"
+    ],
+    "ranks": [
+      7,
+      13
+    ],
+    "allAt14": true,
+    "candidates": [
+      "apple-podcasts.search",
+      "crates.crate",
+      "nuget.search",
+      "gitee.search",
+      "bilibili.search",
+      "homebrew.cask",
+      "flathub.search",
+      "hackernews.search",
+      "gitee.trending",
+      "crates.search",
+      "apple-podcasts.top",
+      "nuget.package",
+      "flathub.app",
+      "douban.search"
+    ]
+  },
+  {
+    "prompt": "我想看 V2EX 上最新的话题和对应的回复",
+    "expected": [
+      "v2ex.latest",
+      "v2ex.replies"
+    ],
+    "ranks": [
+      1,
+      3
+    ],
+    "allAt14": true,
+    "candidates": [
+      "v2ex.latest",
+      "v2ex.topic",
+      "v2ex.replies",
+      "v2ex.hot",
+      "v2ex.node",
+      "rfc.rfc",
+      "hackernews.new",
+      "v2ex.nodes",
+      "hackernews.read",
+      "hackernews.show",
+      "hackernews.top",
+      "archive.item",
+      "archive.search",
+      "hackernews.search"
+    ]
+  },
+  {
+    "prompt": "帮我找 Rust 的 csv 库，看一下它的包详情",
+    "expected": [
+      "crates.search",
+      "crates.crate"
+    ],
+    "ranks": [
+      1,
+      2
+    ],
+    "allAt14": true,
+    "candidates": [
+      "crates.search",
+      "crates.crate",
+      "nuget.search",
+      "nuget.package",
+      "coingecko.top",
+      "gitee.search",
+      "36kr.search",
+      "archive.search",
+      "packagist.search",
+      "v2ex.hot",
+      "wikipedia.page",
+      "coingecko.coin",
+      "coingecko.categories",
+      "archive.item"
+    ]
+  }
+]

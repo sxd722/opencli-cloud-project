@@ -1,0 +1,230 @@
+[
+  {
+    "name": "drama",
+    "text": "在 TVmaze 搜 Sherlock，我想翻不同版本，每点一部就读那部剧的剧情简介。",
+    "root": "tvmaze.search",
+    "child": "tvmaze.show",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "reason": "搜索“Sherlock”返回剧集列表，列表的 id 已绑定到详情页 id 输入，切换选中项会自动重读详情，详情含 summary 剧情简介，满足逐部查看不同版本简介的需求。",
+    "flow": "s = tvmaze.search(\"Sherlock\")\nd = tvmaze.show(s)",
+    "candidates": [
+      "tvmaze.search",
+      "tvmaze.show",
+      "bbc.topic",
+      "hackernews.show",
+      "hackernews.read",
+      "apple-podcasts.episodes",
+      "hackernews.best",
+      "v2ex.hot",
+      "hackernews.new",
+      "36kr.search",
+      "dictionary.search",
+      "hackernews.search",
+      "apple-podcasts.search",
+      "v2ex.topic"
+    ],
+    "selected": [
+      "tvmaze.search",
+      "tvmaze.show"
+    ],
+    "timings": {
+      "retrievalMs": 1894,
+      "disclosureMs": 870,
+      "modelMs": 873,
+      "reviewMs": 1420,
+      "totalMs": 5081
+    },
+    "first": {
+      "states": {
+        "tvmaze.search": "ready",
+        "tvmaze.show": "ready"
+      },
+      "edge": {
+        "from": "tvmaze.search",
+        "field": "id",
+        "to": "tvmaze.show",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      "i": 0,
+      "entity": 335,
+      "bound": "335",
+      "detail": "Sherlock",
+      "count": 1
+    },
+    "next": {
+      "states": {
+        "tvmaze.search": "ready",
+        "tvmaze.show": "ready"
+      },
+      "edge": {
+        "from": "tvmaze.search",
+        "field": "id",
+        "to": "tvmaze.show",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      "i": 1,
+      "entity": 77427,
+      "bound": "77427",
+      "detail": "Young Sherlock",
+      "count": 1
+    },
+    "pass": true
+  },
+  {
+    "name": "nuget",
+    "text": "我在做 .NET 项目。在 NuGet 找 JSON 相关包，选中不同候选时看它的版本和许可证。",
+    "root": "nuget.search",
+    "child": "nuget.package",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "reason": "搜索节点以 query=JSON 检索 NuGet 包，列表含 id/version 等列；详情节点通过 id 联动绑定，提供 version 与 licenseExpression，可随选中候选自动重读，满足查看版本和许可证的核心需求。",
+    "flow": "s = nuget.search(\"JSON\")\np = nuget.package(s)",
+    "candidates": [
+      "nuget.search",
+      "nuget.package",
+      "npm.package",
+      "npm.search",
+      "wikidata.search",
+      "wikidata.entity",
+      "mdn.search",
+      "gitee.search",
+      "packagist.search",
+      "crates.crate",
+      "maven.search",
+      "packagist.package",
+      "imdb.search",
+      "github-trending.repos"
+    ],
+    "selected": [
+      "nuget.search",
+      "nuget.package"
+    ],
+    "timings": {
+      "retrievalMs": 19,
+      "disclosureMs": 1103,
+      "modelMs": 1186,
+      "reviewMs": 1256,
+      "totalMs": 3565
+    },
+    "first": {
+      "states": {
+        "nuget.search": "ready",
+        "nuget.package": "ready"
+      },
+      "edge": {
+        "from": "nuget.search",
+        "field": "id",
+        "to": "nuget.package",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      "i": 0,
+      "entity": "Newtonsoft.Json",
+      "bound": "Newtonsoft.Json",
+      "detail": "Newtonsoft.Json",
+      "count": 60
+    },
+    "next": {
+      "states": {
+        "nuget.search": "ready",
+        "nuget.package": "ready"
+      },
+      "edge": {
+        "from": "nuget.search",
+        "field": "id",
+        "to": "nuget.package",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      "i": 1,
+      "entity": "System.Text.Json",
+      "bound": "System.Text.Json",
+      "detail": "System.Text.Json",
+      "count": 60
+    },
+    "pass": true
+  },
+  {
+    "name": "podcasts",
+    "text": "从苹果播客里找 design，点选不同的节目时把它的单集列出来。",
+    "root": "apple-podcasts.search",
+    "child": "apple-podcasts.episodes",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "reason": "搜索节点以 design 为关键词检索节目，其 id 输出绑定到单集节点的 podcastId 输入，切换节目时自动重读单集列表，符合“点选不同节目列出其单集”的要求；单集节点返回标题、时长、日期。",
+    "flow": "s = apple-podcasts.search(\"design\")\ne = apple-podcasts.episodes(s)",
+    "candidates": [
+      "apple-podcasts.episodes",
+      "apple-podcasts.search",
+      "apple-podcasts.top",
+      "tvmaze.search",
+      "tvmaze.show",
+      "homebrew.cask",
+      "aibase.news",
+      "hackernews.search",
+      "hackernews.show",
+      "bbc.topic",
+      "hackernews.top",
+      "flathub.app",
+      "oeis.search",
+      "github-trending.repos"
+    ],
+    "selected": [
+      "apple-podcasts.search",
+      "apple-podcasts.episodes"
+    ],
+    "timings": {
+      "retrievalMs": 15,
+      "disclosureMs": 1272,
+      "modelMs": 988,
+      "reviewMs": 1277,
+      "totalMs": 3553
+    },
+    "first": {
+      "states": {
+        "apple-podcasts.search": "ready",
+        "apple-podcasts.episodes": "ready"
+      },
+      "edge": {
+        "from": "apple-podcasts.search",
+        "field": "id",
+        "to": "apple-podcasts.episodes",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      "i": 0,
+      "entity": 1266839739,
+      "bound": "1266839739",
+      "detail": "Shawn Cheris: Adobe design systems leader on why craft matters more as the floor rises",
+      "count": 6
+    },
+    "next": {
+      "states": {
+        "apple-podcasts.search": "ready",
+        "apple-podcasts.episodes": "ready"
+      },
+      "edge": {
+        "from": "apple-podcasts.search",
+        "field": "id",
+        "to": "apple-podcasts.episodes",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      "i": 1,
+      "entity": 1604892683,
+      "bound": "1604892683",
+      "detail": "So, how do you… DIY an entire renovation?",
+      "count": 6
+    },
+    "pass": true
+  }
+]

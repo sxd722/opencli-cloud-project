@@ -31,3 +31,12 @@ test('a superseded video selection cancels its pending retry',async()=>{
   setImmediate(()=>controller.abort());
   await assert.rejects(pending,{name:'AbortError'});assert.equal(calls,1);
 });
+
+test('search_result note URLs yield a bindable ID and omit the signed query from the client result',async()=>{
+  const {normalize}=await import('../scripts/opencli.mjs');
+  const id='abcdef1234567890abcdef12';
+  const url='https://www.xiaohongshu.com/search_result/'+id;
+  const [row]=normalize('xiaohongshu.search',[{url:url+'?xsec_token=fixture',title:'示例'}],{});
+  assert.equal(row.id,id);
+  assert.equal(row.url,url);
+});

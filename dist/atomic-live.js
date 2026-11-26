@@ -21,7 +21,7 @@ function rememberRead(entry){
   if(!entry.rows.length||liveEntries.get(entry.id)!==entry||entry.controller.signal.aborted)return;
   recentReads.delete(entry.cacheKey);
   if(recentReads.size>=64)recentReads.delete(recentReads.keys().next().value);
-  recentReads.set(entry.cacheKey,{rows:entry.rows,at:entry.at,expires:performance.now()+Math.max(0,retentionMs(entry.id)-Math.max(0,Date.now()-(Date.parse(entry.at)||Date.now())))});
+  recentReads.set(entry.cacheKey,{rows:entry.rows,totalRows:entry.totalRows,at:entry.at,expires:performance.now()+Math.max(0,retentionMs(entry.id)-Math.max(0,Date.now()-(Date.parse(entry.at)||Date.now())))});
 }
 function resetLive(){
   for(const entry of liveEntries.values())entry.controller.abort();
@@ -32,8 +32,9 @@ function invalidateLive(id){
   liveEntries.get(id)?.controller.abort();liveEntries.delete(id);
 }
 function recordKey(r){
+  if(r?.displayTitle)return JSON.stringify([r.url,r.id||r.qid||r.identifier,r.version,r.date,r.displayTitle]);
   if(r?.train_no)return JSON.stringify([r.train_no,r.from,r.to,r.date]);
-  return r?.imdbId||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
+  return r?.imdbId||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.displayTitle||r?.name||r?.seat}
 function selectLive(id,index){
   const r=results[id]?.[index];
   if(r)selections.set(id,{key:recordKey(r),query:liveEntries.get(id)?.key});
@@ -61,7 +62,7 @@ function evaluateLive(){
       if(entry){invalidateLive(id);node.selected=0;selections.delete(id)}
       const cacheKey=id+'|'+key,saved=recallRead(cacheKey);
       entry={key,cacheKey,args,id,controller:new AbortController(),state:saved?'ready':'queued',
-        rows:saved?.rows||[],at:saved?.at,cached:!!saved,refresh:refreshReads.delete(id)};
+        rows:saved?.rows||[],totalRows:saved?.totalRows,at:saved?.at,cached:!!saved,refresh:refreshReads.delete(id)};
       liveEntries.set(id,entry);
     }
     status[id]=entry.state==='queued'?'loading':entry.state;
@@ -91,7 +92,7 @@ async function fetchLive(entry){
       if(/code:\s*BROWSER_CONNECT\b/.test(data.error))throw Error('OpenCLI 浏览器桥接未连接。请启用 Chrome 中的 OpenCLI 扩展后重新读取。');
       throw Error(data.error||'读取失败');
     }
-    entry.rows=data.rows;entry.at=data.fetchedAt;entry.cached=data.cache==='hit'||data.cache==='joined';entry.state=data.rows.length?'ready':'empty';
+    entry.rows=data.rows;entry.totalRows=data.totalRows;entry.at=data.fetchedAt;entry.cached=data.cache==='hit'||data.cache==='joined';entry.state=data.rows.length?'ready':'empty';
     rememberRead(entry);
   }catch(e){entry.error=e.message;entry.state='error'}
   finally{
@@ -116,6 +117,7 @@ function presetForMode(key){
 const fieldValue=v=>v==null||v===''?'—':String(v);
 function liveSummary(id,r){
   switch(C[id].kind){
+    case 'public':return [r.displayTitle,r.facts||r.description||r.summary||r.author||r.date,r.url];
     case 'package':return id==='npm.downloads'
       ? [r.day,r.downloads+' 次下载',r.package] : [r.name,r.latestVersion||r.version,r.license||r.description];
     case 'wiki':return [r.title,r.extract||r.snippet||r.description];
@@ -200,6 +202,7 @@ function renderLiveDetail(id,setFocus=true){
   const link=url&&['https:','http:'].includes(url.protocol)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(url.href)+'">打开来源</a>':'';
   const info=entry?.error||({blocked:id==='imdb.title'?'请先在 IMDb 搜索结果中选定影片，或绑定真实 IMDb ID。':'等待上游提供有效字段。',empty:'来源返回空结果。',loading:'正在调用 OpenCLI…'}[status[id]]||'');
   $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog live-dialog" role="dialog" aria-modal="true"><div class="dialog-head"><div>'+tileTop('OpenCLI',id)+'<h2>'+esc(C[id].label)+'</h2></div><button data-close="1">关闭</button></div><p>'+esc(entry?.at?(entry.cached?'缓存 · 采集于 ':'采集于 ')+new Date(entry.at).toLocaleString():info)+'</p>'+
+    (entry?.totalRows>rows.length?'<p>显示前 '+rows.length+' 条，共 '+entry.totalRows+' 条。</p>':'')+
     rows.map((r,i)=>'<button class="row '+(node.selected===i?'selected':'')+'" style="width:100%;text-align:left" data-detail-select="'+esc(id)+'" data-index="'+i+'">'+esc(liveSummary(id,r).filter(v=>v!=null&&v!=='').join(' · '))+'</button>').join('')+
     (selected?'<h3>选中记录</h3><pre>'+esc(JSON.stringify(selected,null,2))+'</pre>'+link:'')+'<button data-refresh-live="'+esc(id)+'">重新读取</button></div></div>';
   if(setFocus)$('#dialogRoot button')?.focus();
@@ -212,7 +215,7 @@ function updateModeButton(){
 async function initDataMode(){
   if(location.protocol==='file:'){updateModeButton();return}
   try{const r=await fetch('/api/opencli/status');if(r.ok){const api=await r.json();if(api.commands?.length){liveAvailable=true;liveMode=true}
-    const opt=$('#plannerMode option[value=flow]');if(opt&&api.flow){opt.hidden=false;opt.disabled=false}}}catch{}
+    const opt=$('#plannerMode option[value=flow]');if(opt&&api.flow){opt.hidden=false;opt.disabled=false;opt.selected=true}}}catch{}
   updateModeButton();if(liveMode)render();
 }
 $('#dataMode').addEventListener('click',()=>{

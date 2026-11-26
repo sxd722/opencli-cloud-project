@@ -4,6 +4,7 @@ import {runtime} from './opencli.mjs';
 
 // Short discovery cards. Native input schemas and columns are disclosed separately.
 const labels={
+  ...Object.fromEntries(globalThis.AtomicProtocol.publicTools().map(c=>[c.id,c.label])),
   'eastmoney.quote':'股票 行情 自选股 价格 美股 证券', 'eastmoney.kline':'股票 K线 走势 历史价格 图表',
   'eastmoney.index-board':'市场指数 大盘', 'yahoo-finance.quote':'雅虎股票报价',
   'google.news':'关键词搜索近期新闻报道 产品比较 评测 新闻进展 公司相关新闻 Google News', 'bbc.news':'国际新闻 头条', 'bbc.topic':'专题新闻栏目',
@@ -36,7 +37,11 @@ async function buildIndex(){
   module.env.localModelPath=dirname(process.env.MINILM_MODEL_DIR);
   const embed=await module.pipeline('feature-extraction',basename(process.env.MINILM_MODEL_DIR),{local_files_only:true,quantized:true});
   const ids=[...commands.keys()];
-  const vectors=(await embed(ids.map(id=>labels[id]+' '+id),{pooling:'mean',normalize:true})).tolist();
+  const vectors=[];
+  for(let i=0;i<ids.length;i+=24){
+    const texts=ids.slice(i,i+24).map(id=>labels[id]+' '+id);
+    vectors.push(...(await embed(texts,{pooling:'mean',normalize:true})).tolist());
+  }
   return {ids,embed,vectors,commands};
 }
 export async function discover(text){

@@ -1,0 +1,68 @@
+{
+  "version": "1.8.6",
+  "registered": 146,
+  "reads": [
+    {
+      "id": "apple-podcasts.episodes",
+      "args": {
+        "id": "1266839739"
+      },
+      "status": 200,
+      "elapsedMs": 938,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:17:43.608Z",
+      "cache": "miss",
+      "firstTitle": "Shawn Cheris: Adobe design systems leader on why craft matters more as the floor rises"
+    },
+    {
+      "id": "apple-podcasts.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2083,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:17:42.670Z",
+      "cache": "miss",
+      "firstTitle": "The Daily"
+    },
+    {
+      "id": "hackernews.best",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 5750,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:17:46.339Z",
+      "cache": "miss",
+      "firstTitle": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening"
+    },
+    {
+      "id": "stackoverflow.read",
+      "args": {
+        "id": "80018805"
+      },
+      "status": 200,
+      "elapsedMs": 4683,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:17:45.271Z",
+      "cache": "miss",
+      "firstTitle": "PrimeNG -v20 close accordion from button doesn&#39;t close\n\nI am upgrading from earlier version of A"
+    },
+    {
+      "id": "steam.app",
+      "args": {
+        "id": "570"
+      },
+      "status": 502,
+      "elapsedMs": 5792,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'steam app 570 request failed: fetch failed'\n  help: Check that store.steampowered.com is reachable from this network.\n  exitCode: 1"
+    },
+    {
+      "id": "steam.search",
+      "args": {
+        "query": "Portal"
+      },
+      "status": 502,
+      "elapsedMs": 5604,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'steam search request failed: fetch failed'\n  help: Check that store.steampowered.com is reachable from this network.\n  exitCode: 1"
+    }
+  ]
+}

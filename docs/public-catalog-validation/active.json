@@ -1,0 +1,1107 @@
+{
+  "version": "1.8.6",
+  "registered": 136,
+  "reads": [
+    {
+      "id": "36kr.hot",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2447,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:25:59.331Z",
+      "cache": "miss",
+      "firstTitle": "8点1氪丨英伟达市值一夜蒸发近9800亿元；福布斯中国辟谣“8万元包上榜”；斗鱼及创始人陈少杰被执行1.9亿余元"
+    },
+    {
+      "id": "36kr.news",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1059,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:00.390Z",
+      "cache": "miss",
+      "firstTitle": "始于爆款，困于爆款，北极狐不想只当「卖包的」"
+    },
+    {
+      "id": "36kr.search",
+      "args": {
+        "query": "机器人"
+      },
+      "status": 200,
+      "elapsedMs": 2112,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:02.503Z",
+      "cache": "miss",
+      "firstTitle": "抑郁症 9500 万人、仅 9.5% 就医：季灿用人形机器人问诊"
+    },
+    {
+      "id": "aibase.news",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2373,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:04.875Z",
+      "cache": "miss",
+      "firstTitle": "2026年11月26号 16:04AI 日报 AI日报：蚂蚁百灵开源Ling-3.2-air；上海AI Lab开源Sage-Interaction；知乎 CEO 周源回应间接投资 DeepSeek 查"
+    },
+    {
+      "id": "apple-podcasts.episodes",
+      "args": {
+        "id": "1266839739"
+      },
+      "status": 200,
+      "elapsedMs": 1449,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:16.446Z",
+      "cache": "miss",
+      "firstTitle": "Shawn Cheris: Adobe design systems leader on why craft matters more as the floor rises"
+    },
+    {
+      "id": "apple-podcasts.search",
+      "args": {
+        "query": "design"
+      },
+      "status": 200,
+      "elapsedMs": 1325,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:25:58.210Z",
+      "cache": "miss",
+      "firstTitle": "Design Better"
+    },
+    {
+      "id": "apple-podcasts.top",
+      "args": {},
+      "status": 502,
+      "elapsedMs": 16785,
+      "error": "ok: false\nerror:\n  code: FETCH_ERROR\n  message: Unable to reach Apple Podcasts charts for US\n  help: Apple charts may be temporarily unavailable (The operation was aborted due to timeout). Try again later.\n  exitCode: 1"
+    },
+    {
+      "id": "archive.item",
+      "args": {
+        "identifier": "prelinger"
+      },
+      "status": 200,
+      "elapsedMs": 5707,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:04.876Z",
+      "cache": "miss",
+      "firstTitle": "Prelinger Archives"
+    },
+    {
+      "id": "archive.search",
+      "args": {
+        "query": "astronomy"
+      },
+      "status": 200,
+      "elapsedMs": 2287,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:25:59.172Z",
+      "cache": "miss",
+      "firstTitle": "Islamic Studies and Cultural Collection"
+    },
+    {
+      "id": "bloomberg.businessweek",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 16249,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:35.674Z",
+      "cache": "miss",
+      "firstTitle": "The CEO Trying to Make Football Safer for Both Kids and Pros"
+    },
+    {
+      "id": "bloomberg.economics",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2287,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:15.918Z",
+      "cache": "miss",
+      "firstTitle": "UK Net Migration Drops to Lowest Since 1997 Outside Covid"
+    },
+    {
+      "id": "bloomberg.industries",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 3507,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:19.424Z",
+      "cache": "miss",
+      "firstTitle": "Norse Suspends Flights, in Talks to Avoid Bankruptcy Filing"
+    },
+    {
+      "id": "bloomberg.main",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2285,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:07.161Z",
+      "cache": "miss",
+      "firstTitle": "Inside Hong Kong's Deadly Fire"
+    },
+    {
+      "id": "bloomberg.markets",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2564,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:13.631Z",
+      "cache": "miss",
+      "firstTitle": "UniCredit Clears Final Hurdle to Take Over Commerzbank"
+    },
+    {
+      "id": "bloomberg.tech",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 3905,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:11.066Z",
+      "cache": "miss",
+      "firstTitle": "Investec Sees Opportunities in Three Key AI Buckets"
+    },
+    {
+      "id": "chess.games",
+      "args": {
+        "username": "Hikaru"
+      },
+      "status": 200,
+      "elapsedMs": 2846,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:25:59.733Z",
+      "cache": "miss",
+      "firstTitle": "Jynxzii"
+    },
+    {
+      "id": "chess.stats",
+      "args": {
+        "username": "Hikaru"
+      },
+      "status": 200,
+      "elapsedMs": 1335,
+      "rows": 5,
+      "fetchedAt": "2026-11-26T11:26:01.069Z",
+      "cache": "miss",
+      "firstTitle": "rapid"
+    },
+    {
+      "id": "coingecko.categories",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2428,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:25:59.315Z",
+      "cache": "miss",
+      "firstTitle": "Smart Contract Platform"
+    },
+    {
+      "id": "coingecko.coin",
+      "args": {
+        "id": "bitcoin"
+      },
+      "status": 200,
+      "elapsedMs": 1266,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:00.581Z",
+      "cache": "miss",
+      "firstTitle": "Bitcoin"
+    },
+    {
+      "id": "coingecko.exchanges",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1650,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:02.232Z",
+      "cache": "miss",
+      "firstTitle": "Coinbase Exchange"
+    },
+    {
+      "id": "coingecko.global",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2647,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:04.876Z",
+      "cache": "miss",
+      "firstTitle": "USD"
+    },
+    {
+      "id": "coingecko.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1652,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:06.530Z",
+      "cache": "miss",
+      "firstTitle": "Bitcoin"
+    },
+    {
+      "id": "coingecko.trending",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 5114,
+      "rows": 15,
+      "fetchedAt": "2026-11-26T11:26:11.644Z",
+      "cache": "miss",
+      "firstTitle": "Commander Vrax"
+    },
+    {
+      "id": "dblp.paper",
+      "args": {
+        "key": "journals/cacm/Knuth74"
+      },
+      "status": 200,
+      "elapsedMs": 2029,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:25:58.916Z",
+      "cache": "miss",
+      "firstTitle": "Making sure you're not a bot!"
+    },
+    {
+      "id": "devto.latest",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1715,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:00.632Z",
+      "cache": "miss",
+      "firstTitle": "A pre-publish checklist for Google Business Profile posts"
+    },
+    {
+      "id": "devto.read",
+      "args": {
+        "id": "1391"
+      },
+      "status": 200,
+      "elapsedMs": 2535,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:04.876Z",
+      "cache": "miss",
+      "firstTitle": "Hi, I'm Daniel Smith"
+    },
+    {
+      "id": "devto.tag",
+      "args": {
+        "tag": "javascript"
+      },
+      "status": 200,
+      "elapsedMs": 2178,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:07.055Z",
+      "cache": "miss",
+      "firstTitle": "Would your AI-written tests fail if the app were broken? I built Mutek to find out"
+    },
+    {
+      "id": "devto.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1710,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:02.341Z",
+      "cache": "miss",
+      "firstTitle": "The mental toll of working in tech"
+    },
+    {
+      "id": "dictionary.examples",
+      "args": {
+        "word": "light"
+      },
+      "status": 200,
+      "elapsedMs": 2259,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:04.876Z",
+      "cache": "miss",
+      "firstTitle": "As you can see, this spacious dining-room gets a lot of light in the mornings."
+    },
+    {
+      "id": "dictionary.search",
+      "args": {
+        "word": "light"
+      },
+      "status": 200,
+      "elapsedMs": 1550,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:02.618Z",
+      "cache": "miss",
+      "firstTitle": "light"
+    },
+    {
+      "id": "dictionary.synonyms",
+      "args": {
+        "word": "light"
+      },
+      "status": 200,
+      "elapsedMs": 1436,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:06.314Z",
+      "cache": "miss",
+      "firstTitle": "light"
+    },
+    {
+      "id": "dockerhub.image",
+      "args": {
+        "image": "library/redis"
+      },
+      "status": 200,
+      "elapsedMs": 1452,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:10.593Z",
+      "cache": "miss",
+      "firstTitle": "library/redis"
+    },
+    {
+      "id": "dockerhub.search",
+      "args": {
+        "query": "redis"
+      },
+      "status": 200,
+      "elapsedMs": 4261,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:09.141Z",
+      "cache": "miss",
+      "firstTitle": "mcp/redis"
+    },
+    {
+      "id": "duckduckgo.suggest",
+      "args": {
+        "keyword": "astronomy"
+      },
+      "status": 200,
+      "elapsedMs": 1388,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:07.701Z",
+      "cache": "miss",
+      "firstTitle": "astronomy"
+    },
+    {
+      "id": "flathub.app",
+      "args": {
+        "appId": "org.videolan.VLC"
+      },
+      "status": 200,
+      "elapsedMs": 1960,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:12.424Z",
+      "cache": "miss",
+      "firstTitle": "VLC"
+    },
+    {
+      "id": "flathub.search",
+      "args": {
+        "query": "music"
+      },
+      "status": 200,
+      "elapsedMs": 3409,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:10.464Z",
+      "cache": "miss",
+      "firstTitle": "Strawberry Music Player"
+    },
+    {
+      "id": "gitee.search",
+      "args": {
+        "keyword": "markdown"
+      },
+      "status": 200,
+      "elapsedMs": 3517,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:39.190Z",
+      "cache": "miss",
+      "firstTitle": "doocs/md"
+    },
+    {
+      "id": "gitee.trending",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 4116,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:43.306Z",
+      "cache": "miss",
+      "firstTitle": "Nexus/NexusERP"
+    },
+    {
+      "id": "gov-policy.recent",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 12385,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:55.692Z",
+      "cache": "miss",
+      "firstTitle": "中共中央印发《中国共产党地方委员会工作条例》"
+    },
+    {
+      "id": "gov-policy.search",
+      "args": {
+        "query": "交通"
+      },
+      "status": 200,
+      "elapsedMs": 2918,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:58.608Z",
+      "cache": "miss",
+      "firstTitle": "国务院公报中华人民共和国交通运输部令（2026年第17号） 中华人民共和国船舶及其有关作业活动污染海洋环境防治管理规定"
+    },
+    {
+      "id": "hackernews.ask",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 5242,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:12.944Z",
+      "cache": "miss",
+      "firstTitle": "Tell HN: Lots of Ask HNs again"
+    },
+    {
+      "id": "hackernews.best",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 4206,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:17.150Z",
+      "cache": "miss",
+      "firstTitle": "Holy shit holy shit holy shit holy shit: The magnitude of what’s now happening"
+    },
+    {
+      "id": "hackernews.jobs",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2608,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:19.757Z",
+      "cache": "miss",
+      "firstTitle": "Hazel (YC W24) Is Hiring a Product Designer"
+    },
+    {
+      "id": "hackernews.new",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 3143,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:22.901Z",
+      "cache": "miss",
+      "firstTitle": "Amazon ruled to have discriminated against engineer over Iranian citizenship"
+    },
+    {
+      "id": "hackernews.read",
+      "args": {
+        "id": "8863"
+      },
+      "status": 200,
+      "elapsedMs": 4990,
+      "rows": 20,
+      "fetchedAt": "2026-11-26T11:26:31.868Z",
+      "cache": "miss",
+      "firstTitle": "My YC app: Dropbox - Throw away your USB drive\nhttp://www.getdropbox.com/u/2/screencast.html"
+    },
+    {
+      "id": "hackernews.show",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 3977,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:26.877Z",
+      "cache": "miss",
+      "firstTitle": "Show HN: Synth Patch Hero"
+    },
+    {
+      "id": "hf.datasets",
+      "args": {
+        "search": "imagenet"
+      },
+      "status": 200,
+      "elapsedMs": 2683,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:17.417Z",
+      "cache": "miss",
+      "firstTitle": "helenqu/ImageNet-Paste"
+    },
+    {
+      "id": "hf.models",
+      "args": {
+        "search": "whisper"
+      },
+      "status": 200,
+      "elapsedMs": 4141,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:14.733Z",
+      "cache": "miss",
+      "firstTitle": "argmaxinc/whisperkit-coreml"
+    },
+    {
+      "id": "hf.paper",
+      "args": {
+        "id": "1706.03762"
+      },
+      "status": 200,
+      "elapsedMs": 3025,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:28.372Z",
+      "cache": "miss",
+      "firstTitle": "Attention Is All You Need"
+    },
+    {
+      "id": "hf.spaces",
+      "args": {
+        "search": "audio"
+      },
+      "status": 200,
+      "elapsedMs": 3931,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:21.348Z",
+      "cache": "miss",
+      "firstTitle": "hf-audio/open_asr_leaderboard"
+    },
+    {
+      "id": "hf.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 4000,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:25.347Z",
+      "cache": "miss",
+      "firstTitle": "Real2SimLab: A Unified Platform for Real-to-Simulation Tr..."
+    },
+    {
+      "id": "homebrew.cask",
+      "args": {
+        "token": "firefox"
+      },
+      "status": 200,
+      "elapsedMs": 1458,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:14.591Z",
+      "cache": "miss",
+      "firstTitle": "Mozilla Firefox"
+    },
+    {
+      "id": "homebrew.formula",
+      "args": {
+        "name": "jq"
+      },
+      "status": 200,
+      "elapsedMs": 1488,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:13.132Z",
+      "cache": "miss",
+      "firstTitle": "jq"
+    },
+    {
+      "id": "homebrew.popular",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 3602,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:18.193Z",
+      "cache": "miss",
+      "firstTitle": "ca-certificates"
+    },
+    {
+      "id": "imdb.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 12261,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:10.868Z",
+      "cache": "miss",
+      "firstTitle": "The Shawshank Redemption"
+    },
+    {
+      "id": "imdb.trending",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 17230,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:28.098Z",
+      "cache": "miss",
+      "firstTitle": "The Hunger Games: Sunrise on the Reaping"
+    },
+    {
+      "id": "juejin.hot",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 869,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:13.293Z",
+      "cache": "miss",
+      "firstTitle": "SpringBoot4.2正式发布，人麻了！"
+    },
+    {
+      "id": "juejin.recommend",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1134,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:14.427Z",
+      "cache": "miss",
+      "firstTitle": "面试官问你：“AI 能写 80% 的代码了，公司为什么还需要你？”"
+    },
+    {
+      "id": "lichess.top",
+      "args": {
+        "perf": "blitz"
+      },
+      "status": 200,
+      "elapsedMs": 1721,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:16.148Z",
+      "cache": "miss",
+      "firstTitle": "chxrnish"
+    },
+    {
+      "id": "lichess.user",
+      "args": {
+        "username": "DrNykterstein"
+      },
+      "status": 200,
+      "elapsedMs": 1761,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:17.909Z",
+      "cache": "miss",
+      "firstTitle": "DrNykterstein"
+    },
+    {
+      "id": "lobsters.active",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1401,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:17.847Z",
+      "cache": "miss",
+      "firstTitle": "Slow Ubuntu security response times"
+    },
+    {
+      "id": "lobsters.hot",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2716,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:20.564Z",
+      "cache": "miss",
+      "firstTitle": "Slow Ubuntu security response times"
+    },
+    {
+      "id": "lobsters.newest",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1445,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:22.009Z",
+      "cache": "miss",
+      "firstTitle": "Confiscating the Commons, part 1: The invention of proprietary software"
+    },
+    {
+      "id": "lobsters.tag",
+      "args": {
+        "tag": "programming"
+      },
+      "status": 200,
+      "elapsedMs": 2631,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:24.639Z",
+      "cache": "miss",
+      "firstTitle": "How WinHelp files work"
+    },
+    {
+      "id": "maven.artifact",
+      "args": {
+        "coordinate": "com.google.code.gson:gson"
+      },
+      "status": 200,
+      "elapsedMs": 1382,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:51.932Z",
+      "cache": "miss",
+      "firstTitle": "gson"
+    },
+    {
+      "id": "maven.search",
+      "args": {
+        "query": "gson"
+      },
+      "status": 200,
+      "elapsedMs": 32640,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:50.550Z",
+      "cache": "miss",
+      "firstTitle": "gson"
+    },
+    {
+      "id": "mdn.search",
+      "args": {
+        "query": "canvas"
+      },
+      "status": 200,
+      "elapsedMs": 1317,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:19.509Z",
+      "cache": "miss",
+      "firstTitle": "Canvas"
+    },
+    {
+      "id": "nuget.package",
+      "args": {
+        "id": "Newtonsoft.Json"
+      },
+      "status": 200,
+      "elapsedMs": 167,
+      "rows": 60,
+      "fetchedAt": "2026-11-26T11:26:21.479Z",
+      "cache": "joined",
+      "firstTitle": "Newtonsoft.Json"
+    },
+    {
+      "id": "nuget.search",
+      "args": {
+        "query": "json"
+      },
+      "status": 200,
+      "elapsedMs": 1802,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:21.312Z",
+      "cache": "miss",
+      "firstTitle": "Newtonsoft.Json"
+    },
+    {
+      "id": "oeis.search",
+      "args": {
+        "query": "Fibonacci"
+      },
+      "status": 200,
+      "elapsedMs": 2177,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:23.657Z",
+      "cache": "miss",
+      "firstTitle": "Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1."
+    },
+    {
+      "id": "oeis.sequence",
+      "args": {
+        "id": "A000045"
+      },
+      "status": 200,
+      "elapsedMs": 1812,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:25.469Z",
+      "cache": "miss",
+      "firstTitle": "Fibonacci numbers: F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1."
+    },
+    {
+      "id": "openalex.work",
+      "args": {
+        "id": "W2741809807"
+      },
+      "status": 200,
+      "elapsedMs": 2801,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:27.440Z",
+      "cache": "miss",
+      "firstTitle": "The state of OA: a large-scale analysis of the prevalence and impact of Open Access articles"
+    },
+    {
+      "id": "packagist.package",
+      "args": {
+        "name": "monolog/monolog"
+      },
+      "status": 200,
+      "elapsedMs": 1482,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:28.585Z",
+      "cache": "miss",
+      "firstTitle": "monolog/monolog"
+    },
+    {
+      "id": "packagist.search",
+      "args": {
+        "query": "logger"
+      },
+      "status": 200,
+      "elapsedMs": 1633,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:27.103Z",
+      "cache": "miss",
+      "firstTitle": "psr/log"
+    },
+    {
+      "id": "pypi.downloads",
+      "args": {
+        "name": "requests"
+      },
+      "status": 200,
+      "elapsedMs": 1454,
+      "rows": 3,
+      "fetchedAt": "2026-11-26T11:26:31.317Z",
+      "cache": "miss",
+      "firstTitle": "requests"
+    },
+    {
+      "id": "pypi.package",
+      "args": {
+        "name": "requests"
+      },
+      "status": 200,
+      "elapsedMs": 2422,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:29.863Z",
+      "cache": "miss",
+      "firstTitle": "requests"
+    },
+    {
+      "id": "rfc.rfc",
+      "args": {
+        "number": "9110"
+      },
+      "status": 200,
+      "elapsedMs": 1786,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:30.158Z",
+      "cache": "miss",
+      "firstTitle": "HTTP Semantics"
+    },
+    {
+      "id": "rubygems.gem",
+      "args": {
+        "name": "rails"
+      },
+      "status": 200,
+      "elapsedMs": 1343,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:31.347Z",
+      "cache": "miss",
+      "firstTitle": "rails"
+    },
+    {
+      "id": "rubygems.search",
+      "args": {
+        "query": "rails"
+      },
+      "status": 200,
+      "elapsedMs": 1419,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:30.003Z",
+      "cache": "miss",
+      "firstTitle": "rails"
+    },
+    {
+      "id": "stackoverflow.bounties",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2666,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:32.824Z",
+      "cache": "miss",
+      "firstTitle": "Valgrind is reporting &quot;Use of uninitialised value of size 4&quot; when using strlen"
+    },
+    {
+      "id": "stackoverflow.hot",
+      "args": {},
+      "status": 502,
+      "elapsedMs": 5721,
+      "error": "ok: false\nerror:\n  code: UNKNOWN\n  message: fetch failed\n  exitCode: 1\n  cause: Client network socket disconnected before secure TLS connection was established\n# AutoFix: re-run with --trace=retain-on-failure for trace artifact\n# opencli stackoverflow hot --trace retain-on-failure"
+    },
+    {
+      "id": "stackoverflow.read",
+      "args": {
+        "id": "80018805"
+      },
+      "status": 502,
+      "elapsedMs": 5727,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'Network failure fetching stackoverflow/80018805: fetch failed'\n  help: Check connectivity to api.stackexchange.com\n  exitCode: 1"
+    },
+    {
+      "id": "stackoverflow.related",
+      "args": {
+        "id": "80018805"
+      },
+      "status": 200,
+      "elapsedMs": 1358,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:45.630Z",
+      "cache": "miss",
+      "firstTitle": "How to trigger PrimeNG Accordion Click programmatically in Angular 2.0?"
+    },
+    {
+      "id": "stackoverflow.search",
+      "args": {
+        "query": "javascript"
+      },
+      "status": 200,
+      "elapsedMs": 1932,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:47.563Z",
+      "cache": "miss",
+      "firstTitle": "How can I remove a specific item from an array in JavaScript?"
+    },
+    {
+      "id": "stackoverflow.tag",
+      "args": {
+        "tag": "python"
+      },
+      "status": 200,
+      "elapsedMs": 1251,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:48.815Z",
+      "cache": "miss",
+      "firstTitle": "Why is reveal_type() recognised without import, but not assert_type() or assert_never()?"
+    },
+    {
+      "id": "stackoverflow.unanswered",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1690,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:50.504Z",
+      "cache": "miss",
+      "firstTitle": "Android ndk gdb loaded shared libraries are missing *.oat"
+    },
+    {
+      "id": "tvmaze.search",
+      "args": {
+        "query": "Sherlock"
+      },
+      "status": 200,
+      "elapsedMs": 2609,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:33.925Z",
+      "cache": "miss",
+      "firstTitle": "Sherlock"
+    },
+    {
+      "id": "tvmaze.show",
+      "args": {
+        "id": "82"
+      },
+      "status": 502,
+      "elapsedMs": 5728,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'tvmaze show 82 request failed: fetch failed'\n  help: Check that api.tvmaze.com is reachable from this network.\n  exitCode: 1"
+    },
+    {
+      "id": "v2ex.hot",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1927,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:33.273Z",
+      "cache": "miss",
+      "firstTitle": "美股同学看过来，需要老雷交易笔记的可以留下联系方式，私信"
+    },
+    {
+      "id": "v2ex.latest",
+      "args": {},
+      "status": 502,
+      "elapsedMs": 5777,
+      "error": "ok: false\nerror:\n  code: UNKNOWN\n  message: fetch failed\n  exitCode: 1\n  cause: Client network socket disconnected before secure TLS connection was established\n# AutoFix: re-run with --trace=retain-on-failure for trace artifact\n# opencli v2ex latest --trace retain-on-failure"
+    },
+    {
+      "id": "v2ex.node",
+      "args": {
+        "name": "python"
+      },
+      "status": 200,
+      "elapsedMs": 1513,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:46.365Z",
+      "cache": "miss",
+      "firstTitle": "前端想学后端，但是看完这段代码就已经力竭了"
+    },
+    {
+      "id": "v2ex.nodes",
+      "args": {},
+      "status": 502,
+      "elapsedMs": 5800,
+      "error": "ok: false\nerror:\n  code: UNKNOWN\n  message: fetch failed\n  exitCode: 1\n  cause: Client network socket disconnected before secure TLS connection was established\n# AutoFix: re-run with --trace=retain-on-failure for trace artifact\n# opencli v2ex nodes --trace retain-on-failure"
+    },
+    {
+      "id": "v2ex.replies",
+      "args": {
+        "id": "1000000"
+      },
+      "status": 200,
+      "elapsedMs": 9016,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:55.381Z",
+      "cache": "miss",
+      "firstTitle": "抱歉跑个题，但是本帖真的是论坛第一个 7 位数帖 /t/1000000"
+    },
+    {
+      "id": "v2ex.topic",
+      "args": {
+        "id": "1000000"
+      },
+      "status": 200,
+      "elapsedMs": 1450,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:56.831Z",
+      "cache": "miss",
+      "firstTitle": "程序员如何从公司上班转型"
+    },
+    {
+      "id": "weread.ranking",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1107,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:32.975Z",
+      "cache": "miss",
+      "firstTitle": "三体全集（全三册）"
+    },
+    {
+      "id": "weread.search",
+      "args": {
+        "query": "三体"
+      },
+      "status": 200,
+      "elapsedMs": 1001,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:33.975Z",
+      "cache": "miss",
+      "firstTitle": "三体全集（全三册）"
+    },
+    {
+      "id": "wikidata.entity",
+      "args": {
+        "id": "Q42"
+      },
+      "status": 502,
+      "elapsedMs": 5732,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'wikidata entity request failed: fetch failed'\n  help: Check that www.wikidata.org is reachable from this network.\n  exitCode: 1"
+    },
+    {
+      "id": "wikidata.search",
+      "args": {
+        "query": "Mars"
+      },
+      "status": 502,
+      "elapsedMs": 5755,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'wikidata search request failed: fetch failed'\n  help: Check that www.wikidata.org is reachable from this network.\n  exitCode: 1"
+    },
+    {
+      "id": "wikipedia.page",
+      "args": {
+        "title": "Moon"
+      },
+      "status": 502,
+      "elapsedMs": 5758,
+      "error": "ok: false\nerror:\n  code: COMMAND_EXEC\n  message: 'wikipedia page request failed: fetch failed'\n  exitCode: 1"
+    },
+    {
+      "id": "wikipedia.random",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1824,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:26:48.858Z",
+      "cache": "miss",
+      "firstTitle": "Raymond Glendenning"
+    },
+    {
+      "id": "wikipedia.trending",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 1622,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:26:47.034Z",
+      "cache": "miss",
+      "firstTitle": "Ramayana:_Part_1"
+    }
+  ]
+}

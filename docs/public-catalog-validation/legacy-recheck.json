@@ -1,0 +1,67 @@
+{
+  "version": "1.8.6",
+  "registered": 136,
+  "reads": [
+    {
+      "id": "arxiv.paper",
+      "args": {
+        "id": "2611.34945"
+      },
+      "status": 200,
+      "elapsedMs": 1338,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:30:56.339Z",
+      "cache": "miss",
+      "firstTitle": "MidasTUI: Instant Tangible User Interfaces for Wearable Displays using Everyday Objects"
+    },
+    {
+      "id": "arxiv.recent",
+      "args": {
+        "category": "cs.HC"
+      },
+      "status": 200,
+      "elapsedMs": 4844,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:30:55.001Z",
+      "cache": "miss",
+      "firstTitle": "MidasTUI: Instant Tangible User Interfaces for Wearable Displays using Everyday Objects"
+    },
+    {
+      "id": "wikipedia.summary",
+      "args": {
+        "title": "Moon",
+        "lang": "en"
+      },
+      "status": 200,
+      "elapsedMs": 1413,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:30:51.572Z",
+      "cache": "miss",
+      "firstTitle": "Moon"
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "6ad1a8f8000000001403acba"
+      },
+      "status": 200,
+      "elapsedMs": 9579,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:31:03.690Z",
+      "cache": "miss",
+      "firstTitle": "《沙丘》4K深度解析"
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "沙丘"
+      },
+      "status": 200,
+      "elapsedMs": 3954,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:30:54.110Z",
+      "cache": "miss",
+      "firstTitle": "《沙丘》4K深度解析"
+    }
+  ]
+}

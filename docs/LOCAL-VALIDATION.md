@@ -1,5 +1,9 @@
 # OpenCLI Glass Composer V5 本地验证
 
+## 扩展至 136 项真实 OpenCLI
+
+从固定版本 1.8.6 的清单选取 111 个新增候选，逐项实调后纳入 101 项，现有目录共 136 项、50 个来源。MiniLM 全目录召回和 DeepSeek Flow 的三条换选链路均已在本机运行。[逐命令清单、复测记录及截图](public-catalog-validation/README.md)
+
 ## Gemini 五种风格 × 六种语义布局
 
 用同一版本的 Chromium 对照用户提供的 Gemini HTML 与真实 OpenCLI 数据。原稿、模块页、单文件页各保留 30 张卡面截图。[逐格并排查看](multiverse-validation/index.html) · [设计适配与验收记录](multiverse-validation/README.md)

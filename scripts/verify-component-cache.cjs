@@ -85,7 +85,8 @@ const {writeFileSync}=require('node:fs');
       const select=document.querySelector('#catalogGroup');select.value='domain';select.dispatchEvent(new Event('change'));
       return [semantic,document.querySelectorAll('#catalog [data-cmd]').length];
     });
-    assert.deepEqual(catalog,[35,35]);
+    const total=await page.evaluate(()=>AtomicProtocol.manifest().length);
+    assert.deepEqual(catalog,[total,total]);
     report.pass=true;
   }finally{writeFileSync('docs/component-validation/cache.json',JSON.stringify(report,null,2)+'\n');await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

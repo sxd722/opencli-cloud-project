@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="把 35 个 OpenCLI 能力装配成 50px 原子网格上的融合卡片。透光材质、深浅主题、二维布局和可重放的精简模型计划。">
+  <meta name="description" content="把真实 OpenCLI 能力装配成 50px 原子网格上的融合卡片。透光材质、深浅主题、二维布局和可重放的精简模型计划。">
   <title>OpenCLI · Glass Composer</title>
   <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('opencli-atomic-appearance')||'{}').theme||'dark'}catch(e){}</script>
   <style>
@@ -1332,7 +1332,7 @@ button {cursor:pointer}button:focus-visible,[tabindex]:focus-visible {outline:2p
         <p class="model-scenario" id="modelScenario"></p>
         <pre class="model-code" id="modelCode" tabindex="0" aria-label="精简模型计划"></pre>
         <div class="model-meta" id="modelMeta"></div>
-        <div class="model-note">共享词表 v1 / v2 / v3 · 默认参数和尺寸省略；<code>@节点.字段</code> 读取当前选中记录。主题、坐标、分页由宿主决定。</div>
+        <div class="model-note">共享词表 v1–v4 · 默认参数和尺寸省略；<code>@节点.字段</code> 读取当前选中记录。主题、坐标、分页由宿主决定。</div>
         <details class="protocol-details"><summary>查看协议与本场景词表</summary><div id="protocolHelp"></div></details>
       </section>
       <details class="layout-details"><summary>宿主如何排布这张卡</summary><div class="layout-explainer"><p><b>先合法，再紧凑，再优化关系。</b>在最多 6×4 格中精确寻找最小可行包络，再用有界优化让联动组件靠近，并减少已有组件移动。</p><p>组件尺寸固定、不旋转。数据刷新只更新内容；增删、改尺寸或改连接才触发布局。放不下时，尽量把相关组件保留在同页，再分页。</p><p class="muted">最小包络可精确求解；关系优化与分页采用启发式，不宣称全局最优。</p></div></details>
@@ -1781,7 +1781,117 @@ button {cursor:pointer}button:focus-visible,[tabindex]:focus-visible {outline:2p
   const MAX_TEXT = 65536;
   const SIZES = Object.freeze(['1x1', '1x2', '2x1', '2x2']);
   const GROUPS = Object.freeze(['all', 'links', 'separate', 'manual']);
+  // Read-only command projections pinned to the OpenCLI 1.8.6 manifest.
+  // Argument order is also the Flow signature; entity types are scoped to their registry.
+  function publicTool(id,cat,label,role,heading,inputs,outputs){
+    return {...packageContract(id,inputs,outputs),cat,label,role,heading,kind:'public'};
+  }
+  const PUBLIC_V4=[
+    publicTool("36kr.hot", "news", "36氪 · 热榜", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("36kr.news", "news", "36氪 · 商业快讯", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("36kr.search", "news", "36氪 · 新闻检索", "feed", "title", [["query","query","机器人"]], [["title","query"],["url","url"]]),
+    publicTool("aibase.news", "news", "AIbase · 人工智能日报", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("apple-podcasts.search", "media", "苹果播客 · 播客节目搜索", "feed", "title", [["query","query","design"]], [["id","podcastId"],["title","query"],["url","url"]]),
+    publicTool("apple-podcasts.top", "media", "苹果播客 · 热门播客榜", "feed", "title", [], [["id","podcastId"],["title","query"]]),
+    publicTool("apple-podcasts.episodes", "media", "苹果播客 · 节目单集", "feed", "title", [["id","podcastId","1266839739"]], [["title","query"]]),
+    publicTool("archive.search", "research", "互联网档案馆 · 馆藏检索", "feed", "title", [["query","query","astronomy"]], [["identifier","archiveId"],["title","query"],["url","url"]]),
+    publicTool("archive.item", "research", "互联网档案馆 · 馆藏详情", "document", "title", [["identifier","archiveId","prelinger"]], [["identifier","archiveId"],["title","query"],["url","url"]]),
+    publicTool("bloomberg.main", "news", "彭博 · 全球头条", "feed", "title", [], [["title","query"]]),
+    publicTool("bloomberg.tech", "news", "彭博 · 科技新闻", "feed", "title", [], [["title","query"]]),
+    publicTool("bloomberg.markets", "news", "彭博 · 市场新闻", "feed", "title", [], [["title","query"]]),
+    publicTool("bloomberg.economics", "news", "彭博 · 经济新闻", "feed", "title", [], [["title","query"]]),
+    publicTool("bloomberg.industries", "news", "彭博 · 行业新闻", "feed", "title", [], [["title","query"]]),
+    publicTool("bloomberg.businessweek", "news", "彭博 · 商业周刊", "feed", "title", [], [["title","query"]]),
+    publicTool("chess.games", "life", "国际象棋 · 棋手对局", "feed", "opponent", [["username","chess_username","Hikaru"]], [["opponent","query"],["url","url"]]),
+    publicTool("chess.stats", "life", "国际象棋 · 棋手战绩", "metric", "kind", [["username","chess_username","Hikaru"]], [["kind","query"]]),
+    publicTool("coingecko.categories", "finance", "CoinGecko · 币种分类行情", "feed", "name", [], [["name","query"]]),
+    publicTool("coingecko.coin", "finance", "CoinGecko · 币种报价", "metric", "name", [["id","geckoCoinId","bitcoin"]], [["id","geckoCoinId"],["name","query"]]),
+    publicTool("coingecko.exchanges", "finance", "CoinGecko · 交易所排名", "feed", "name", [], [["name","query"],["url","url"]]),
+    publicTool("coingecko.global", "finance", "CoinGecko · 全球加密市场指标", "metric", "currency", [], [["currency","query"]]),
+    publicTool("coingecko.top", "finance", "CoinGecko · 市值排行榜", "feed", "name", [], [["name","query"]]),
+    publicTool("coingecko.trending", "finance", "CoinGecko · 热门币种", "feed", "name", [], [["id","geckoCoinId"],["name","query"]]),
+    publicTool("dblp.paper", "research", "DBLP · 论文书目信息", "document", "title", [["key","dblpKey","journals/cacm/Knuth74"]], [["key","dblpKey"],["title","query"]]),
+    publicTool("devto.latest", "dev", "DEV社区 · 最新开发文章", "feed", "title", [], [["id","devArticleId"],["title","query"],["url","url"]]),
+    publicTool("devto.top", "dev", "DEV社区 · 热门开发文章", "feed", "title", [], [["id","devArticleId"],["title","query"],["url","url"]]),
+    publicTool("devto.read", "dev", "DEV社区 · 文章正文", "document", "title", [["id","devArticleId","1391"]], [["id","devArticleId"],["title","query"],["url","url"]]),
+    publicTool("devto.tag", "dev", "DEV社区 · 按标签浏览文章", "feed", "title", [["tag","devto_tag","javascript"]], [["id","devArticleId"],["title","query"],["url","url"]]),
+    publicTool("dictionary.search", "life", "英语词典 · 单词释义", "feed", "word", [["word","englishWord","light"]], [["word","englishWord"]]),
+    publicTool("dictionary.examples", "life", "英语词典 · 英语例句", "feed", "example", [["word","englishWord","light"]], [["word","englishWord"],["example","query"]]),
+    publicTool("dictionary.synonyms", "life", "英语词典 · 英语同义词", "feed", "word", [["word","englishWord","light"]], [["word","englishWord"]]),
+    publicTool("dockerhub.search", "dev", "DockerHub · 容器镜像搜索", "feed", "image", [["query","query","redis"]], [["image","dockerImage"],["url","url"]]),
+    publicTool("dockerhub.image", "dev", "DockerHub · 镜像详情", "document", "image", [["image","dockerImage","library/redis"]], [["image","dockerImage"],["url","url"]]),
+    publicTool("duckduckgo.suggest", "research", "DuckDuckGo · 搜索联想", "feed", "phrase", [["keyword","query","astronomy"]], [["phrase","query"]]),
+    publicTool("flathub.search", "dev", "Flathub · Linux应用搜索", "feed", "name", [["query","query","music"]], [["appId","flathubId"],["name","query"],["url","url"]]),
+    publicTool("flathub.app", "dev", "Flathub · Linux应用详情", "document", "name", [["appId","flathubId","org.videolan.VLC"]], [["appId","flathubId"],["name","query"],["url","url"]]),
+    publicTool("gitee.search", "dev", "码云 · 开源仓库搜索", "feed", "name", [["keyword","query","markdown"]], [["name","query"],["url","url"]]),
+    publicTool("gitee.trending", "dev", "码云 · 热门开源仓库", "feed", "name", [], [["name","query"],["url","url"]]),
+    publicTool("gov-policy.recent", "news", "中国政府网 · 最新政策文件", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("gov-policy.search", "news", "中国政府网 · 政策检索", "feed", "title", [["query","query","交通"]], [["title","query"],["url","url"]]),
+    publicTool("hackernews.ask", "dev", "HackerNews · 问答讨论", "feed", "title", [], [["id","hnItemId"],["title","query"],["url","url"]]),
+    publicTool("hackernews.best", "dev", "HackerNews · 高分帖子", "feed", "title", [], [["id","hnItemId"],["title","query"],["url","url"]]),
+    publicTool("hackernews.jobs", "dev", "HackerNews · 招聘信息", "feed", "title", [], [["id","hnItemId"],["title","query"],["url","url"]]),
+    publicTool("hackernews.new", "dev", "HackerNews · 最新帖子", "feed", "title", [], [["id","hnItemId"],["title","query"],["url","url"]]),
+    publicTool("hackernews.show", "dev", "HackerNews · 项目展示", "document", "title", [], [["id","hnItemId"],["title","query"],["url","url"]]),
+    publicTool("hackernews.read", "dev", "HackerNews · 帖子与评论", "document", "text", [["id","hnItemId","8863"]], [["text","query"]]),
+    publicTool("hf.models", "dev", "HuggingFace · 机器学习模型检索", "feed", "id", [["search","query","whisper"]], [["id","query"],["url","url"]]),
+    publicTool("hf.datasets", "dev", "HuggingFace · 数据集检索", "feed", "id", [["search","query","imagenet"]], [["id","query"],["url","url"]]),
+    publicTool("hf.spaces", "dev", "HuggingFace · 在线演示检索", "feed", "id", [["search","query","audio"]], [["id","query"],["url","url"]]),
+    publicTool("hf.top", "dev", "HuggingFace · 热门研究论文", "feed", "title", [], [["id","hfPaperId"],["title","query"]]),
+    publicTool("hf.paper", "dev", "HuggingFace · 研究论文详情", "document", "title", [["id","hfPaperId","1706.03762"]], [["id","hfPaperId"],["title","query"],["url","url"]]),
+    publicTool("homebrew.formula", "dev", "Homebrew · 命令行软件包详情", "document", "formula", [["name","homebrew_name","jq"]], [["formula","query"],["url","url"]]),
+    publicTool("homebrew.cask", "dev", "Homebrew · macOS应用详情", "document", "name", [["token","homebrew_token","firefox"]], [["name","query"],["url","url"]]),
+    publicTool("homebrew.popular", "dev", "Homebrew · 热门软件包", "feed", "token", [], [["token","query"],["url","url"]]),
+    publicTool("imdb.top", "film", "IMDb · 高分电影榜", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("imdb.trending", "film", "IMDb · 热门电影榜", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("juejin.hot", "dev", "稀土掘金 · 技术文章热榜", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("juejin.recommend", "dev", "稀土掘金 · 推荐开发文章", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("lichess.top", "life", "Lichess · 快棋棋手排行", "feed", "username", [["perf","lichess_perf","blitz"]], [["username","lichessUser"],["title","query"],["url","url"]]),
+    publicTool("lichess.user", "life", "Lichess · 棋手资料", "feed", "username", [["username","lichessUser","DrNykterstein"]], [["username","lichessUser"],["title","query"],["url","url"]]),
+    publicTool("lobsters.active", "dev", "Lobsters · 活跃技术讨论", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("lobsters.hot", "dev", "Lobsters · 热门技术讨论", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("lobsters.newest", "dev", "Lobsters · 最新技术讨论", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("lobsters.tag", "dev", "Lobsters · 按技术标签浏览", "feed", "title", [["tag","lobsters_tag","programming"]], [["title","query"],["url","url"]]),
+    publicTool("maven.search", "dev", "Maven · Java软件包搜索", "feed", "artifactId", [["query","query","gson"]], [["coordinate","mavenCoordinate"],["artifactId","query"],["url","url"]]),
+    publicTool("maven.artifact", "dev", "Maven · Java构件详情", "document", "artifactId", [["coordinate","mavenCoordinate","com.google.code.gson:gson"]], [["artifactId","query"],["url","url"]]),
+    publicTool("mdn.search", "dev", "MDN · 浏览器开发文档", "feed", "title", [["query","query","canvas"]], [["title","query"],["url","url"]]),
+    publicTool("nuget.search", "dev", "NuGet · .NET软件包搜索", "feed", "id", [["query","query","json"]], [["id","nugetId"],["title","query"],["url","url"]]),
+    publicTool("nuget.package", "dev", "NuGet · .NET软件包详情", "document", "id", [["id","nugetId","Newtonsoft.Json"]], [["id","nugetId"],["title","query"],["url","url"]]),
+    publicTool("oeis.search", "research", "OEIS · 整数数列搜索", "feed", "name", [["query","query","Fibonacci"]], [["id","sequenceId"],["name","query"],["url","url"]]),
+    publicTool("oeis.sequence", "research", "OEIS · 整数数列详情", "document", "name", [["id","sequenceId","A000045"]], [["id","sequenceId"],["name","query"],["url","url"]]),
+    publicTool("openalex.work", "research", "OpenAlex · 学术文献详情", "document", "title", [["id","openalexId","W2741809807"]], [["id","openalexId"],["title","query"],["url","url"]]),
+    publicTool("packagist.search", "dev", "Packagist · PHP软件包搜索", "feed", "package", [["query","query","logger"]], [["package","phpPackage"],["url","url"]]),
+    publicTool("packagist.package", "dev", "Packagist · PHP软件包详情", "document", "package", [["name","phpPackage","monolog/monolog"]], [["package","phpPackage"],["url","url"]]),
+    publicTool("pypi.package", "dev", "PyPI · Python软件包元数据", "document", "name", [["name","pypiName","requests"]], [["name","pypiName"],["url","url"]]),
+    publicTool("pypi.downloads", "dev", "PyPI · Python包下载统计", "metric", "package", [["name","pypiName","requests"]], [["package","pypiName"]]),
+    publicTool("rfc.rfc", "dev", "RFC · 互联网技术标准", "document", "title", [["number","rfc_number","9110"]], [["title","query"],["url","url"]]),
+    publicTool("rubygems.search", "dev", "RubyGems · Ruby软件包搜索", "feed", "gem", [["query","query","rails"]], [["gem","rubyGem"],["url","url"]]),
+    publicTool("rubygems.gem", "dev", "RubyGems · Ruby软件包详情", "document", "gem", [["name","rubyGem","rails"]], [["gem","rubyGem"],["url","url"]]),
+    publicTool("stackoverflow.bounties", "dev", "StackOverflow · 悬赏问题", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("stackoverflow.hot", "dev", "StackOverflow · 热门编程问题", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("stackoverflow.read", "dev", "StackOverflow · 问答详情", "document", "text", [["id","stackoverflow_id","80018805"]], [["text","query"]]),
+    publicTool("stackoverflow.related", "dev", "StackOverflow · 相关编程问题", "feed", "title", [["id","stackoverflow_id","80018805"]], [["title","query"],["url","url"]]),
+    publicTool("stackoverflow.search", "dev", "StackOverflow · 编程问题检索", "feed", "title", [["query","query","javascript"]], [["title","query"],["url","url"]]),
+    publicTool("stackoverflow.tag", "dev", "StackOverflow · 按标签浏览问题", "feed", "title", [["tag","stackoverflow_tag","python"]], [["title","query"],["url","url"]]),
+    publicTool("stackoverflow.unanswered", "dev", "StackOverflow · 尚未解答的问题", "feed", "title", [], [["title","query"],["url","url"]]),
+    publicTool("tvmaze.search", "film", "TVmaze · 电视剧搜索", "feed", "name", [["query","query","Sherlock"]], [["id","tvmazeId"],["name","query"],["url","url"]]),
+    publicTool("tvmaze.show", "film", "TVmaze · 剧集详情", "document", "name", [["id","tvmazeId","82"]], [["id","tvmazeId"],["name","query"],["url","url"]]),
+    publicTool("v2ex.hot", "dev", "V2EX · 热门主题", "feed", "title", [], [["id","v2exTopic"],["title","query"],["url","url"]]),
+    publicTool("v2ex.latest", "dev", "V2EX · 最新讨论", "feed", "title", [], [["id","v2exTopic"],["title","query"],["url","url"]]),
+    publicTool("v2ex.nodes", "dev", "V2EX · 社区节点", "feed", "title", [], [["name","v2exNode"],["title","query"]]),
+    publicTool("v2ex.node", "dev", "V2EX · 节点内主题", "feed", "title", [["name","v2exNode","python"]], [["title","query"],["url","url"]]),
+    publicTool("v2ex.replies", "dev", "V2EX · 主题回复", "feed", "content", [["id","v2exTopic","1000000"]], [["content","query"]]),
+    publicTool("v2ex.topic", "dev", "V2EX · 主题详情", "document", "title", [["id","v2exTopic","1000000"]], [["id","v2exTopic"],["title","query"],["url","url"]]),
+    publicTool("weread.ranking", "life", "微信读书 · 图书榜单", "feed", "title", [], [["title","query"]]),
+    publicTool("weread.search", "life", "微信读书 · 图书搜索", "feed", "title", [["query","query","三体"]], [["title","query"],["url","url"]]),
+    publicTool("wikidata.entity", "research", "维基数据 · 知识实体详情", "document", "label", [["id","wikidataId","Q42"]], [["qid","wikidataId"],["label","query"],["url","url"]]),
+    publicTool("wikidata.search", "research", "维基数据 · 知识实体检索", "feed", "label", [["query","query","Mars"]], [["qid","wikidataId"],["label","query"],["url","url"]]),
+    publicTool("wikipedia.page", "research", "维基百科 · 百科全文", "document", "title", [["title","query","Moon"]], [["title","query"],["url","url"]]),
+    publicTool("wikipedia.trending", "research", "维基百科 · 热门条目", "feed", "title", [], [["title","query"]]),
+    publicTool("wikipedia.random", "research", "维基百科 · 随机条目", "feed", "title", [], [["title","query"],["url","url"]])
+  ];
+  const publicIds=new Set(PUBLIC_V4.map(c=>c.id));
   const ALIASES = Object.freeze({
+    ...Object.fromEntries(PUBLIC_V4.map(c=>[c.id,c.id])),
     'npm.search':'npm.search', 'npm.package':'npm.package', 'npm.downloads':'npm.downloads',
     'crates.search':'crates.search', 'crates.crate':'crates.crate',
     'em.quote': 'eastmoney.quote', 'em.index': 'eastmoney.index-board',
@@ -1816,12 +1926,13 @@ button {cursor:pointer}button:focus-visible,[tabindex]:focus-visible {outline:2p
     packageContract('crates.search',[['query','query','csv']],[crateName,['latestVersion','query'],['url','url']]),
     packageContract('crates.crate',[[...crateName,'csv']],[crateName,['latestVersion','query'],['license','query'],['url','url']])
   ];
-  const manifest=()=>copy([...CONTRACT_V1,...WIKI_V2,...PACKAGE_V3]);
+  const manifest=()=>copy([...CONTRACT_V1,...WIKI_V2,...PACKAGE_V3,...PUBLIC_V4.map(contract)]);
   function versionFor(id) {
+    if(publicIds.has(id))return 4;
     if(PACKAGE_V3.some(c=>c.id===id))return 3;
     return WIKI_V2.some(c=>c.id===id)?2:1;
   }
-  const CONTRACTS = new Map([...CONTRACT_V1,...WIKI_V2,...PACKAGE_V3].map(c => [c.id, JSON.stringify(c)]));
+  const CONTRACTS = new Map([...CONTRACT_V1,...WIKI_V2,...PACKAGE_V3,...PUBLIC_V4.map(contract)].map(c => [c.id, JSON.stringify(c)]));
   const owns = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const copy = value => JSON.parse(JSON.stringify(value));
   const fail = message => { throw new Error(message); };
@@ -2002,7 +2113,7 @@ button {cursor:pointer}button:focus-visible,[tabindex]:focus-visible {outline:2p
     const byId = table(catalog);
     const p = typeof input === 'string' ? parseStrict(input) : input;
     keys(p, ['v', 'n', 'g'], '模型输出');
-    if (![1,2,3].includes(p.v)) fail('不支持的协议版本；本宿主接受 v:1、v:2、v:3');
+    if (![1,2,3,4].includes(p.v)) fail('不支持的协议版本；本宿主接受 v:1 至 v:4');
     if (owns(p, 'g') && !GROUPS.includes(p.g)) fail('未知融合方式：' + p.g);
     object(p.n, 'n');
     if (Object.keys(p.n).length > ([0,28,30,CONTRACTS.size][p.v])) fail('命令数量超过此版本容量');
@@ -2048,7 +2159,7 @@ button {cursor:pointer}button:focus-visible,[tabindex]:focus-visible {outline:2p
 
   function schemaText(catalog) {
     const intro = [
-      '只输出 JSON：{"v":1,"n":{"alias":{参数:值}}}。v1 固定对应 atomic28-1 manifest；维基百科节点至少使用 v:2，包仓库节点使用 v:3；每条命令最多一个节点。',
+      '只输出 JSON：{"v":1,"n":{"alias":{参数:值}}}。v1 固定对应 atomic28-1 manifest；维基百科节点至少使用 v:2，npm 与 crates 节点使用 v:3，扩展只读目录使用 v:4；每条命令最多一个节点。',
       '省略参数与 $s 时使用下列默认值。$s 可为 1x1/1x2/2x1/2x2（高×宽）。',
       '参数引用上游选中记录用 "@alias.field"；字面量以 @ 开头时前加一个 @。',
       '仅 query 可用 {"ref":"@alias.field","pre":"前缀","post":"后缀"}；省略空前后缀。',
@@ -2065,7 +2176,7 @@ button {cursor:pointer}button:focus-visible,[tabindex]:focus-visible {outline:2p
     return JSON.stringify(encode(plan, catalog), null, pretty ? 2 : 0);
   }
 
-  return Object.freeze({VERSION, MANIFEST_NAME, manifest, aliases: ALIASES, encode, decode, stringify, dictionary, schemaText, compatible});
+  return Object.freeze({VERSION, MANIFEST_NAME, manifest,publicTools:()=>copy(PUBLIC_V4), aliases: ALIASES, encode, decode, stringify, dictionary, schemaText, compatible});
 });
 
 </script>
@@ -2091,6 +2202,7 @@ const packageLabels={'npm.search':'npm 包搜索','npm.package':'npm 包详情',
 for(const c of AtomicProtocol.manifest().filter(c=>Object.hasOwn(packageLabels,c.id))){
   catalog.push({...c,cat:'dev',label:packageLabels[c.id],kind:'package',nativeArgsAudited:true,new:true});
 }
+catalog.push(...AtomicProtocol.publicTools());
 const C=Object.fromEntries(catalog.map(c=>[c.id,c]));
 const defaults=c=>Object.fromEntries(c.args.map(x=>[x.name,x.def]));const n=(id,size)=>({id,size:size||C[id].size,args:defaults(C[id]),state:'ready',selected:0,card:'A'});const l=(from,field,to,param,prefix='',suffix='')=>({from,field,to,param,prefix,suffix});
 const presets={market:{title:'投资观察',sub:'行情 / 走势 / 新闻',glyph:'↗',nodes:[n('eastmoney.quote','2x2'),n('eastmoney.kline','2x2'),n('eastmoney.index-board','1x2'),n('google.news','2x2'),n('bbc.topic','1x2')],links:[l('eastmoney.quote','symbol','eastmoney.kline','symbol'),l('eastmoney.quote','company','google.news','keyword')]},research:{title:'科研速览',sub:'论文 / 详情 / 讨论',glyph:'▥',nodes:[n('arxiv.search','2x2'),n('arxiv.paper','2x2'),n('hackernews.search','1x2'),n('github-trending.repos','1x2')],links:[l('arxiv.search','id','arxiv.paper','id'),l('arxiv.search','title','hackernews.search','query')]},travel:{title:'沪杭出行',sub:'车次 / 票价 / 天气',glyph:'→',nodes:[n('12306.trains','2x2'),n('12306.price','1x2'),n('wttr.current','1x2'),n('wttr.forecast','2x2')],links:[l('12306.trains','train_no','12306.price','train-no'),l('12306.trains','from','12306.price','from'),l('12306.trains','to','12306.price','to'),l('12306.trains','date','12306.price','date'),l('12306.trains','to','wttr.current','location'),l('12306.trains','to','wttr.forecast','location')]},media:{title:'影像发现',sub:'豆瓣 / IMDb / B站 / 小红书',glyph:'▶',nodes:[n('douban.search','2x2'),n('imdb.title','1x2'),n('bilibili.search','1x2'),n('bilibili.video','2x2'),n('xiaohongshu.search','2x2')],links:[l('douban.search','imdbId','imdb.title','id'),l('douban.search','title','bilibili.search','keyword'),l('bilibili.search','id','bilibili.video','id'),l('douban.search','title','xiaohongshu.search','keyword')]}};
@@ -2103,7 +2215,7 @@ function validatePlan(p){if(!p||!Array.isArray(p.nodes)||!Array.isArray(p.links)
 const stock={NVDA:['NVIDIA',128.42,2.84],GOOG:['Alphabet',176.52,-.64],AVGO:['Broadcom',219.60,1.37],AAPL:['Apple',224.8,.51],AMD:['AMD',158.27,-.91],'00700':['Tencent',388.2,2.84]};
 const mockStocks=s=>String(s||'').split(/[,，\s]+/).filter(Boolean).map(k=>{let sym=k.toUpperCase(),v=stock[sym]||[sym,100+(hash(sym)%10000)/100,1.25];return{symbol:sym,company:v[0],name:v[0],price:v[1],change:v[2],currency:sym==='00700'?'HKD':'USD'}});
 const hash=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,17);const short=(s,n=17)=>String(s??'').length>n?String(s).slice(0,n-1)+'…':String(s??'');
-function mock(c,p){let k=c.kind,q=p.keyword||p.query||p.author||p.category||'技术前沿',loc=String(p.location||'杭州').replace(/虹桥|东站|东$|南站|北站/g,''),v=hash(loc)%5;switch(k){case'package':return [{name:p.name||p.query,title:p.name||p.query,description:'离线示例',package:p.name,day:'示例',downloads:0}];case'wiki':return [{title:p.title||p.query,description:'离线示例词条'}];case'quote':return mockStocks(p.symbols||p.symbol);case'index':return (p.group==='hk'?[['HSI','恒生指数',19842.5,.42],['HSTECH','恒生科技',4567.2,1.1]]:p.group==='main'?[['SH','上证指数',3381.2,.18],['SZ','深证成指',10657.8,-.28]]:[['SPX','S&P 500',5872.4,.46],['NDX','NASDAQ 100',20482.7,1.12],['DJI','Dow Jones',42816.3,-.21]]).map(([code,name,price,change])=>({code,name,price,change}));case'chart':{let s=mockStocks(p.symbol)[0],vals=[.934,.949,.940,.955,.953,.974,.969,.987,.982,.996,1].map((m,i)=>+(s.price*(m+((hash(s.symbol+i)%7)-3)*.001)).toFixed(2));vals[vals.length-1]=s.price;return[{symbol:s.symbol,close:s.price,values:vals,currency:s.currency}]}case'news':{let topic=c.id==='bbc.topic'?p.topic:c.id==='bbc.news'?'国际要闻':q;return['新进展与行业观察','市场反应与后续影响','值得关注的三项变化'].map((x,i)=>({title:topic+' · '+x,source:c.id.startsWith('bbc')?'BBC':['Example Wire','Market Desk','Daily Review'][i],time:['14m','1h','3h'][i],summary:'模拟新闻标题，用于验证关键词联动和内容呈现；不代表真实报道。',art:i===0?'city':'mountain'}))}case'papers':return[0,1,2].map(i=>({id:'demo-paper-0'+(i+1),title:(c.id==='arxiv.author'?'Research by '+q:q)+[': Adaptive Interfaces',': Efficient Agents',': Structured Generation'][i],author:['A. Chen','M. Li','R. Kumar'][i],category:p.category||'cs.HC',date:'2026-11-'+(20+i),abstract:'Synthetic abstract: a constrained semantic renderer assembles typed resources into a compact interactive interface. The experiment compares declarative plans with direct code generation.'}));case'paper':{let i=Math.max(0,Number(String(p.id).slice(-1))-1)||0,src=results['arxiv.search']?.find(r=>r.id===p.id)||results['arxiv.author']?.find(r=>r.id===p.id)||results['arxiv.recent']?.find(r=>r.id===p.id);return[src||{id:p.id,title:['Adaptive Interfaces','Efficient Agents','Structured Generation'][i%3],author:['A. Chen','M. Li','R. Kumar'][i%3],category:'cs.HC',abstract:'Synthetic abstract: typed tools and a deterministic host support compact interactive widgets.'}]}case'trains':return[['G7351','08:12','09:01','49m','有'],['G7505','09:34','10:21','47m','6'],['G7393','11:10','12:02','52m','有']].map((t,i)=>({train_no:'DEMO000'+t[0],code:t[0],from:p.from,to:p.to,date:p.date,departure:t[1],arrival:t[2],duration:t[3],seats:t[4]}));case'fare':return['二等座','一等座','商务座'].map((seat,i)=>({seat,price:[73,117,219][i]+(hash(p['train-no'])%9),currency:'CNY',train_no:p['train-no']}));case'stations':return[String(p.query)+'东',String(p.query)+'站',String(p.query)+'南'].map((name,i)=>({name,city:p.query,code:['HGH','HZH','HZN'][i]}));case'stops':return [{station:p.from,time:'08:12'},{station:'嘉兴南',time:'08:40'},{station:p.to,time:'09:01'}];case'weather':return[{location:loc,temperature:19+v,condition:v%2?'多云':'晴',high:23+v,low:14+v,humidity:67+v,wind:'NE 12 km/h'}];case'forecast':return[0,1,2].map(i=>({location:loc,date:'2026-12-0'+(1+i),day:['今','明','后'][i],temperature:19+v-i,high:24+v-i,low:15+v-i,condition:['晴','多云','小雨'][i]}));case'hn':return['Small models, useful apps','A better way to build tiny tools','Notes on local-first systems'].map((t,i)=>({title:(c.id==='hackernews.search'?q+' · ':'')+t,source:'HN',score:286-i*64,comments:98-i*21,time:'2h'}));case'repo':return['atomic-ui','typed-toolkit','local-runtime'].map((t,i)=>({title:'demo-labs/'+t,language:p.language,stars:[1248,823,415][i],delta:[128,71,36][i]}));case'films':return[0,1,2].map(i=>({id:'DEMO-FILM-0'+(i+1),doubanId:'DEMO-DB-0'+(i+1),imdbId:'DEMO-TT-0'+(i+1),title:(p.query||'Dune')+[' · 第一部',' · 第二部',' · 幕后'][i],rating:[8.3,8.8,7.6][i],year:2024+i,genre:'科幻 / 冒险',art:i===1?'night':'desert',summary:'示意影视条目与模拟评分，仅用于验证海报和跨平台实体联动。'}));case'film':{let i=Math.max(0,Number(String(p.id).slice(-1))-1)||0,src=results['douban.search']?.find(r=>r.imdbId===p.id||r.doubanId===p.id)||results['imdb.search']?.find(r=>r.imdbId===p.id||r.doubanId===p.id);return[src?{...src,rating:+(src.rating+.1).toFixed(1)}:{id:p.id,title:'Dune · Demo '+(i+1),rating:8.4+i*.1,year:2024,genre:'科幻',art:'desert',summary:'模拟详情'}]}case'videos':return['视效解析','幕后制作','剧情与美学'].map((t,i)=>({id:'DEMO-BV-0'+(i+1),title:q+' · '+t,creator:['光影实验室','镜头笔记','科幻档案'][i],duration:['12:38','08:21','24:10'][i],views:['18.4万','9.2万','31.6万'][i],art:i===1?'night':'desert'}));case'video':{let src=results['bilibili.search']?.find(r=>r.id===p.id);return[src||{id:p.id,title:'电影视觉解析',creator:'光影实验室',duration:'12:38',views:'18.4万',art:'desert'}]}case'notes':return['胶片色调的灵感','周末观影笔记','场景取景与穿搭'].map((t,i)=>({id:'DEMO-XHS-0'+(i+1),title:q+' · '+t,creator:['北岛','日落计划','微光'][i],likes:[842,1260,369][i],art:['cafe','desert','mountain'][i]}));case'note':return[results['xiaohongshu.search']?.find(r=>r.id===p.id)||{id:p.id,title:'周末灵感',creator:'北岛',likes:842,art:'cafe'}];default:return[]}}
+function mock(c,p){if(c.kind==="public")return [];let k=c.kind,q=p.keyword||p.query||p.author||p.category||'技术前沿',loc=String(p.location||'杭州').replace(/虹桥|东站|东$|南站|北站/g,''),v=hash(loc)%5;switch(k){case'package':return [{name:p.name||p.query,title:p.name||p.query,description:'离线示例',package:p.name,day:'示例',downloads:0}];case'wiki':return [{title:p.title||p.query,description:'离线示例词条'}];case'quote':return mockStocks(p.symbols||p.symbol);case'index':return (p.group==='hk'?[['HSI','恒生指数',19842.5,.42],['HSTECH','恒生科技',4567.2,1.1]]:p.group==='main'?[['SH','上证指数',3381.2,.18],['SZ','深证成指',10657.8,-.28]]:[['SPX','S&P 500',5872.4,.46],['NDX','NASDAQ 100',20482.7,1.12],['DJI','Dow Jones',42816.3,-.21]]).map(([code,name,price,change])=>({code,name,price,change}));case'chart':{let s=mockStocks(p.symbol)[0],vals=[.934,.949,.940,.955,.953,.974,.969,.987,.982,.996,1].map((m,i)=>+(s.price*(m+((hash(s.symbol+i)%7)-3)*.001)).toFixed(2));vals[vals.length-1]=s.price;return[{symbol:s.symbol,close:s.price,values:vals,currency:s.currency}]}case'news':{let topic=c.id==='bbc.topic'?p.topic:c.id==='bbc.news'?'国际要闻':q;return['新进展与行业观察','市场反应与后续影响','值得关注的三项变化'].map((x,i)=>({title:topic+' · '+x,source:c.id.startsWith('bbc')?'BBC':['Example Wire','Market Desk','Daily Review'][i],time:['14m','1h','3h'][i],summary:'模拟新闻标题，用于验证关键词联动和内容呈现；不代表真实报道。',art:i===0?'city':'mountain'}))}case'papers':return[0,1,2].map(i=>({id:'demo-paper-0'+(i+1),title:(c.id==='arxiv.author'?'Research by '+q:q)+[': Adaptive Interfaces',': Efficient Agents',': Structured Generation'][i],author:['A. Chen','M. Li','R. Kumar'][i],category:p.category||'cs.HC',date:'2026-11-'+(20+i),abstract:'Synthetic abstract: a constrained semantic renderer assembles typed resources into a compact interactive interface. The experiment compares declarative plans with direct code generation.'}));case'paper':{let i=Math.max(0,Number(String(p.id).slice(-1))-1)||0,src=results['arxiv.search']?.find(r=>r.id===p.id)||results['arxiv.author']?.find(r=>r.id===p.id)||results['arxiv.recent']?.find(r=>r.id===p.id);return[src||{id:p.id,title:['Adaptive Interfaces','Efficient Agents','Structured Generation'][i%3],author:['A. Chen','M. Li','R. Kumar'][i%3],category:'cs.HC',abstract:'Synthetic abstract: typed tools and a deterministic host support compact interactive widgets.'}]}case'trains':return[['G7351','08:12','09:01','49m','有'],['G7505','09:34','10:21','47m','6'],['G7393','11:10','12:02','52m','有']].map((t,i)=>({train_no:'DEMO000'+t[0],code:t[0],from:p.from,to:p.to,date:p.date,departure:t[1],arrival:t[2],duration:t[3],seats:t[4]}));case'fare':return['二等座','一等座','商务座'].map((seat,i)=>({seat,price:[73,117,219][i]+(hash(p['train-no'])%9),currency:'CNY',train_no:p['train-no']}));case'stations':return[String(p.query)+'东',String(p.query)+'站',String(p.query)+'南'].map((name,i)=>({name,city:p.query,code:['HGH','HZH','HZN'][i]}));case'stops':return [{station:p.from,time:'08:12'},{station:'嘉兴南',time:'08:40'},{station:p.to,time:'09:01'}];case'weather':return[{location:loc,temperature:19+v,condition:v%2?'多云':'晴',high:23+v,low:14+v,humidity:67+v,wind:'NE 12 km/h'}];case'forecast':return[0,1,2].map(i=>({location:loc,date:'2026-12-0'+(1+i),day:['今','明','后'][i],temperature:19+v-i,high:24+v-i,low:15+v-i,condition:['晴','多云','小雨'][i]}));case'hn':return['Small models, useful apps','A better way to build tiny tools','Notes on local-first systems'].map((t,i)=>({title:(c.id==='hackernews.search'?q+' · ':'')+t,source:'HN',score:286-i*64,comments:98-i*21,time:'2h'}));case'repo':return['atomic-ui','typed-toolkit','local-runtime'].map((t,i)=>({title:'demo-labs/'+t,language:p.language,stars:[1248,823,415][i],delta:[128,71,36][i]}));case'films':return[0,1,2].map(i=>({id:'DEMO-FILM-0'+(i+1),doubanId:'DEMO-DB-0'+(i+1),imdbId:'DEMO-TT-0'+(i+1),title:(p.query||'Dune')+[' · 第一部',' · 第二部',' · 幕后'][i],rating:[8.3,8.8,7.6][i],year:2024+i,genre:'科幻 / 冒险',art:i===1?'night':'desert',summary:'示意影视条目与模拟评分，仅用于验证海报和跨平台实体联动。'}));case'film':{let i=Math.max(0,Number(String(p.id).slice(-1))-1)||0,src=results['douban.search']?.find(r=>r.imdbId===p.id||r.doubanId===p.id)||results['imdb.search']?.find(r=>r.imdbId===p.id||r.doubanId===p.id);return[src?{...src,rating:+(src.rating+.1).toFixed(1)}:{id:p.id,title:'Dune · Demo '+(i+1),rating:8.4+i*.1,year:2024,genre:'科幻',art:'desert',summary:'模拟详情'}]}case'videos':return['视效解析','幕后制作','剧情与美学'].map((t,i)=>({id:'DEMO-BV-0'+(i+1),title:q+' · '+t,creator:['光影实验室','镜头笔记','科幻档案'][i],duration:['12:38','08:21','24:10'][i],views:['18.4万','9.2万','31.6万'][i],art:i===1?'night':'desert'}));case'video':{let src=results['bilibili.search']?.find(r=>r.id===p.id);return[src||{id:p.id,title:'电影视觉解析',creator:'光影实验室',duration:'12:38',views:'18.4万',art:'desert'}]}case'notes':return['胶片色调的灵感','周末观影笔记','场景取景与穿搭'].map((t,i)=>({id:'DEMO-XHS-0'+(i+1),title:q+' · '+t,creator:['北岛','日落计划','微光'][i],likes:[842,1260,369][i],art:['cafe','desert','mountain'][i]}));case'note':return[results['xiaohongshu.search']?.find(r=>r.id===p.id)||{id:p.id,title:'周末灵感',creator:'北岛',likes:842,art:'cafe'}];default:return[]}}
 function evaluate(){if(liveMode)return evaluateLive();const oldEffective=effective;results={};effective={};status={};const order=topological(S.nodes,S.links);for(let id of order){let node=S.nodes.find(x=>x.id===id),c=C[id],args={...node.args};let waiting=false;for(let e of S.links.filter(x=>x.to===id)){let up=S.nodes.find(x=>x.id===e.from),row=results[e.from]?.[up.selected];if(!row||row[e.field]==null){waiting=true;continue}let val=row[e.field];if(e.to.startsWith('wttr.')&&e.field==='to')val=String(val).replace(/东$|南站$|北站$|虹桥$/,'');args[e.param]=e.prefix||e.suffix?e.prefix+val+e.suffix:val}if(oldEffective[id]&&JSON.stringify(oldEffective[id])!==JSON.stringify(args))node.selected=0;effective[id]=args;status[id]=waiting?'blocked':node.state;if(status[id]!=='ready'){results[id]=[];continue}let rows;try{if(c.args.some(a=>String(args[a.name]??'').trim()===''&&!(c.id==='google.news'&&a.name==='keyword')))throw Error('缺少参数');rows=mock(c,args)}catch(err){status[id]='error';results[id]=[];continue}results[id]=rows;node.selected=Math.max(0,Math.min(node.selected,rows.length-1));if(!rows.length)status[id]='empty'}}
 // AtomicLayout owns constrained geometry; the model never provides coordinates.
 function groups(){if(S.group==='manual'){let g={};for(let x of S.nodes)(g['card:'+String(x.card||'A')]??=[]).push(x);return Object.values(g)}if(S.group==='all')return S.nodes.length?[S.nodes]:[];if(S.group==='separate')return S.nodes.map(x=>[x]);let parent=Object.fromEntries(S.nodes.map(x=>[x.id,x.id]));let root=id=>parent[id]===id?id:(parent[id]=root(parent[id]));for(let e of S.links)parent[root(e.from)]=root(e.to);let g={};for(let x of S.nodes)(g[root(x.id)]??=[]).push(x);return Object.values(g)}
@@ -2135,13 +2247,14 @@ function tile(node,placement,opts={}){let {x,y,w,h}=placement,c=C[node.id],selec
 function renderCatalog(){
   const semantic=$('#catalogGroup').value==='semantic';
   const groups=semantic?semanticGroups:categories;
-  $('#count').textContent=S.nodes.length+' / '+catalog.length;
+  const available=liveMode?catalog:catalog.filter(c=>c.kind!=='public');
+  $('#count').textContent=S.nodes.length+' / '+available.length;
   $('#filters').innerHTML=[['all','全部'],...Object.entries(groups).map(([key,[label]])=>[key,label])]
     .map(([key,label])=>'<button data-filter="'+key+'" class="'+(filter===key?'active':'')+'">'+esc(label)+'</button>').join('');
   const html=Object.entries(groups).map(([key,[label]])=>{
     if(filter!=='all'&&filter!==key)return '';
-    const rows=catalog.filter(c=>(semantic?componentRole(c):c.cat)===key&&
-      (!search||[c.command,c.label,label,categories[c.cat][0]].join(' ').toLowerCase().includes(search.toLowerCase())));
+    const rows=available.filter(c=>(semantic?componentRole(c):c.cat)===key&&
+      (!search||[c.id,c.command,c.label,label,categories[c.cat][0]].join(' ').toLowerCase().includes(search.toLowerCase())));
     if(!rows.length)return '';
     return '<div class="category">'+esc(label)+' / '+rows.length+'</div>'+rows.map(c=>{
       const chosen=S.nodes.some(n=>n.id===c.id);
@@ -2263,7 +2376,7 @@ function rememberRead(entry){
   if(!entry.rows.length||liveEntries.get(entry.id)!==entry||entry.controller.signal.aborted)return;
   recentReads.delete(entry.cacheKey);
   if(recentReads.size>=64)recentReads.delete(recentReads.keys().next().value);
-  recentReads.set(entry.cacheKey,{rows:entry.rows,at:entry.at,expires:performance.now()+Math.max(0,retentionMs(entry.id)-Math.max(0,Date.now()-(Date.parse(entry.at)||Date.now())))});
+  recentReads.set(entry.cacheKey,{rows:entry.rows,totalRows:entry.totalRows,at:entry.at,expires:performance.now()+Math.max(0,retentionMs(entry.id)-Math.max(0,Date.now()-(Date.parse(entry.at)||Date.now())))});
 }
 function resetLive(){
   for(const entry of liveEntries.values())entry.controller.abort();
@@ -2274,8 +2387,9 @@ function invalidateLive(id){
   liveEntries.get(id)?.controller.abort();liveEntries.delete(id);
 }
 function recordKey(r){
+  if(r?.displayTitle)return JSON.stringify([r.url,r.id||r.qid||r.identifier,r.version,r.date,r.displayTitle]);
   if(r?.train_no)return JSON.stringify([r.train_no,r.from,r.to,r.date]);
-  return r?.imdbId||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
+  return r?.imdbId||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.displayTitle||r?.name||r?.seat}
 function selectLive(id,index){
   const r=results[id]?.[index];
   if(r)selections.set(id,{key:recordKey(r),query:liveEntries.get(id)?.key});
@@ -2303,7 +2417,7 @@ function evaluateLive(){
       if(entry){invalidateLive(id);node.selected=0;selections.delete(id)}
       const cacheKey=id+'|'+key,saved=recallRead(cacheKey);
       entry={key,cacheKey,args,id,controller:new AbortController(),state:saved?'ready':'queued',
-        rows:saved?.rows||[],at:saved?.at,cached:!!saved,refresh:refreshReads.delete(id)};
+        rows:saved?.rows||[],totalRows:saved?.totalRows,at:saved?.at,cached:!!saved,refresh:refreshReads.delete(id)};
       liveEntries.set(id,entry);
     }
     status[id]=entry.state==='queued'?'loading':entry.state;
@@ -2333,7 +2447,7 @@ async function fetchLive(entry){
       if(/code:\s*BROWSER_CONNECT\b/.test(data.error))throw Error('OpenCLI 浏览器桥接未连接。请启用 Chrome 中的 OpenCLI 扩展后重新读取。');
       throw Error(data.error||'读取失败');
     }
-    entry.rows=data.rows;entry.at=data.fetchedAt;entry.cached=data.cache==='hit'||data.cache==='joined';entry.state=data.rows.length?'ready':'empty';
+    entry.rows=data.rows;entry.totalRows=data.totalRows;entry.at=data.fetchedAt;entry.cached=data.cache==='hit'||data.cache==='joined';entry.state=data.rows.length?'ready':'empty';
     rememberRead(entry);
   }catch(e){entry.error=e.message;entry.state='error'}
   finally{
@@ -2358,6 +2472,7 @@ function presetForMode(key){
 const fieldValue=v=>v==null||v===''?'—':String(v);
 function liveSummary(id,r){
   switch(C[id].kind){
+    case 'public':return [r.displayTitle,r.facts||r.description||r.summary||r.author||r.date,r.url];
     case 'package':return id==='npm.downloads'
       ? [r.day,r.downloads+' 次下载',r.package] : [r.name,r.latestVersion||r.version,r.license||r.description];
     case 'wiki':return [r.title,r.extract||r.snippet||r.description];
@@ -2442,6 +2557,7 @@ function renderLiveDetail(id,setFocus=true){
   const link=url&&['https:','http:'].includes(url.protocol)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(url.href)+'">打开来源</a>':'';
   const info=entry?.error||({blocked:id==='imdb.title'?'请先在 IMDb 搜索结果中选定影片，或绑定真实 IMDb ID。':'等待上游提供有效字段。',empty:'来源返回空结果。',loading:'正在调用 OpenCLI…'}[status[id]]||'');
   $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog live-dialog" role="dialog" aria-modal="true"><div class="dialog-head"><div>'+tileTop('OpenCLI',id)+'<h2>'+esc(C[id].label)+'</h2></div><button data-close="1">关闭</button></div><p>'+esc(entry?.at?(entry.cached?'缓存 · 采集于 ':'采集于 ')+new Date(entry.at).toLocaleString():info)+'</p>'+
+    (entry?.totalRows>rows.length?'<p>显示前 '+rows.length+' 条，共 '+entry.totalRows+' 条。</p>':'')+
     rows.map((r,i)=>'<button class="row '+(node.selected===i?'selected':'')+'" style="width:100%;text-align:left" data-detail-select="'+esc(id)+'" data-index="'+i+'">'+esc(liveSummary(id,r).filter(v=>v!=null&&v!=='').join(' · '))+'</button>').join('')+
     (selected?'<h3>选中记录</h3><pre>'+esc(JSON.stringify(selected,null,2))+'</pre>'+link:'')+'<button data-refresh-live="'+esc(id)+'">重新读取</button></div></div>';
   if(setFocus)$('#dialogRoot button')?.focus();
@@ -2454,7 +2570,7 @@ function updateModeButton(){
 async function initDataMode(){
   if(location.protocol==='file:'){updateModeButton();return}
   try{const r=await fetch('/api/opencli/status');if(r.ok){const api=await r.json();if(api.commands?.length){liveAvailable=true;liveMode=true}
-    const opt=$('#plannerMode option[value=flow]');if(opt&&api.flow){opt.hidden=false;opt.disabled=false}}}catch{}
+    const opt=$('#plannerMode option[value=flow]');if(opt&&api.flow){opt.hidden=false;opt.disabled=false;opt.selected=true}}}catch{}
   updateModeButton();if(liveMode)render();
 }
 $('#dataMode').addEventListener('click',()=>{
@@ -2566,6 +2682,7 @@ const semanticGroups={
   fare:['席别票价'],document:['文档精读'],media:['媒体记录'],feed:['资讯与讨论']
 };
 function componentRole(n){
+  if(C[n.id].role)return C[n.id].role;
   const overrides={'npm.downloads':'series','npm.package':'document','crates.crate':'document','wikipedia.summary':'document'};
   if(overrides[n.id])return overrides[n.id];
   const kinds={quote:'metric',index:'metric',weather:'metric',forecast:'metric',chart:'series',
@@ -2611,8 +2728,8 @@ function fusionModel(pack){
 const fusionRows=n=>status[n.id]==='ready'?(results[n.id]||[]):[];
 const fusionRow=n=>fusionRows(n)[n.selected]||fusionRows(n)[0]||{};
 const fusionState=n=>({error:'读取失败',blocked:'等待上游选择',loading:'正在读取',empty:'暂无结果'}[status[n.id]]||'暂未返回');
-const fusionTitle=(r,n)=>r.title||r.company||r.name||r.package||r.code||r.symbol||r.station||r.location||C[n.id].label;
-const fusionText=r=>r.abstract||r.extract||r.summary||r.description||r.snippet||'';
+const fusionTitle=(r,n)=>r.displayTitle||r.title||r.company||r.name||r.package||r.code||r.symbol||r.station||r.location||C[n.id].label;
+const fusionText=r=>r.abstract||r.extract||r.summary||r.description||r.snippet||r.facts||'';
 const fusionBtn=(n,label)=>'<button class="fu-source" data-detail="'+esc(n.id)+'">'+esc(label||C[n.id].label)+' ↗</button>';
 function fusionList(n,limit){
   return fusionRows(n).slice(0,limit).map((r,i)=>'<button data-select="'+n.id+'" data-index="'+i+'" aria-pressed="'+(i===n.selected)+'">'+esc(r.code&&r.to?r.code+' · '+r.to:fusionTitle(r,n))+'</button>').join('');
@@ -2801,7 +2918,7 @@ document.addEventListener('keydown',e=>{
 const personaRender=(()=>{
 const showXray=false;
 const activeSheetTabs=Object.create(null);
-const primaryTitle=r=>r?.title||r?.name||r?.company||r?.symbol||r?.code||r?.station||r?.package||'—';
+const primaryTitle=r=>r?.displayTitle||r?.title||r?.name||r?.company||r?.symbol||r?.code||r?.station||r?.package||'—';
 const secondaryMeta=r=>[r?.author||r?.creator,r?.license||r?.category,r?.date||r?.published].filter(Boolean).join(' · ');
 function recordArt(m){
   const n=m.nodes.find(n=>componentRole(n)==='media');
@@ -4871,7 +4988,7 @@ function renderModelPlan() {
   $('#modelMeta').innerHTML='<span>'+chars+' 字符</span><span>'+bytes+' UTF-8 字节</span><span>比展开计划少 '+reduction+'% 字符</span><span>不生成坐标或 UI 代码</span>';
   const aliases=Object.fromEntries(AtomicProtocol.dictionary(catalog).map(c=>[c.id,c.alias]));
   const rows=S.nodes.map(node=>'<tr><td><code>'+esc(aliases[node.id])+'</code></td><td><code>'+esc(C[node.id].command)+'</code></td><td>'+C[node.id].size.replace('x','×')+'</td></tr>').join('');
-  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 与百科扩展 <code>v:2</code>、包仓库扩展 <code>v:3</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
+  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 与百科扩展 <code>v:2</code>、包仓库扩展 <code>v:3</code>、只读工具扩展 <code>v:4</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
 }
 function readAnyPlan(raw) {
   const parsed=typeof raw==='string'?JSON.parse(raw):raw;

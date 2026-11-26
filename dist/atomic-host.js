@@ -91,7 +91,7 @@ function renderModelPlan() {
   $('#modelMeta').innerHTML='<span>'+chars+' 字符</span><span>'+bytes+' UTF-8 字节</span><span>比展开计划少 '+reduction+'% 字符</span><span>不生成坐标或 UI 代码</span>';
   const aliases=Object.fromEntries(AtomicProtocol.dictionary(catalog).map(c=>[c.id,c.alias]));
   const rows=S.nodes.map(node=>'<tr><td><code>'+esc(aliases[node.id])+'</code></td><td><code>'+esc(C[node.id].command)+'</code></td><td>'+C[node.id].size.replace('x','×')+'</td></tr>').join('');
-  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 与百科扩展 <code>v:2</code>、包仓库扩展 <code>v:3</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
+  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 与百科扩展 <code>v:2</code>、包仓库扩展 <code>v:3</code>、只读工具扩展 <code>v:4</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
 }
 function readAnyPlan(raw) {
   const parsed=typeof raw==='string'?JSON.parse(raw):raw;

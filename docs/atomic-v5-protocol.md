@@ -2,7 +2,7 @@
 
 本协议让模型描述「选哪些能力、传什么参数、哪些字段相连」。尺寸默认值、组件材质、主题、运行状态、二维坐标和分页由宿主负责。
 
-工作台支持从画布反向编码，真实模式也可由 DeepSeek V4.1 Flash 选择场景并填写参数，宿主根据模板生成同一协议的计划。v1 固定原有 28 个命令。v2 新增 `wiki.search` 和 `wiki.summary`，用上游的 `title` 驱动摘要并保留 `lang`。v3 增加 npm 与 crates.io 的五个命令，以 npmName 和 crateName 区分两种包标识。编码器选择能表达所用节点的最低版本。固定模板和自由生成的工具图均使用同一编解码器。模型和真实来源的耗时记录在 [本机验证报告](LOCAL-VALIDATION.md)。
+工作台支持从画布反向编码，真实模式也可由 DeepSeek V4.1 Flash 选择场景并填写参数，宿主根据模板生成同一协议的计划。v1 固定原有 28 个命令。v2 新增 `wiki.search` 和 `wiki.summary`，用上游的 `title` 驱动摘要并保留 `lang`。v3 增加 npm 与 crates.io 的五个命令，以 npmName 和 crateName 区分两种包标识。v4 新增 101 条只读 OpenCLI，使用完整命令名作为别名。例如 `tvmaze.search` 的 `id` 与 `tvmaze.show` 的输入同为 `tvmazeId`；NuGet 的同名字段类型是 `nugetId`。宿主在编译时检查来源实体类型。编码器选择能表达所用节点的最低版本。固定模板和自由生成的工具图均使用同一编解码器。模型和真实来源的耗时记录在 [本机验证报告](LOCAL-VALIDATION.md)。
 
 ## 1. 输出是一段短 JSON
 

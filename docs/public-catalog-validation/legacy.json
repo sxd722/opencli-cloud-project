@@ -1,0 +1,420 @@
+{
+  "version": "1.8.6",
+  "registered": 136,
+  "reads": [
+    {
+      "id": "12306.price",
+      "args": {
+        "train-no": "5l000G75410A",
+        "from": "上海虹桥",
+        "to": "杭州东",
+        "date": "2026-12-01"
+      },
+      "status": 200,
+      "elapsedMs": 1064,
+      "rows": 5,
+      "fetchedAt": "2026-11-26T11:27:31.504Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "12306.stations",
+      "args": {
+        "query": "杭州"
+      },
+      "status": 200,
+      "elapsedMs": 841,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:30.440Z",
+      "cache": "miss",
+      "firstTitle": "杭州东"
+    },
+    {
+      "id": "12306.train",
+      "args": {
+        "train-no": "5l000G75410A",
+        "from": "上海虹桥",
+        "to": "杭州东",
+        "date": "2026-12-01"
+      },
+      "status": 200,
+      "elapsedMs": 1005,
+      "rows": 10,
+      "fetchedAt": "2026-11-26T11:27:32.509Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "12306.trains",
+      "args": {
+        "from": "上海虹桥",
+        "to": "杭州东",
+        "date": "2026-12-01"
+      },
+      "status": 200,
+      "elapsedMs": 1389,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:29.600Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "arxiv.author",
+      "args": {
+        "author": "A. Chen"
+      },
+      "status": 200,
+      "elapsedMs": 2717,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:40.960Z",
+      "cache": "miss",
+      "firstTitle": "Ratio of $\\barΛ$ to $K_\\rm{S}^0$ production cross-sections in $pp$ collisions at 13.6TeV"
+    },
+    {
+      "id": "arxiv.paper",
+      "args": {
+        "id": "2611.34945"
+      },
+      "status": 502,
+      "elapsedMs": 5800,
+      "error": "ok: false\nerror:\n  code: UNKNOWN\n  message: fetch failed\n  exitCode: 1\n  cause: Client network socket disconnected before secure TLS connection was established\n# AutoFix: re-run with --trace=retain-on-failure for trace artifact\n# opencli arxiv paper --trace retain-on-failure"
+    },
+    {
+      "id": "arxiv.recent",
+      "args": {
+        "category": "cs.HC"
+      },
+      "status": 200,
+      "elapsedMs": 2685,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:38.244Z",
+      "cache": "miss",
+      "firstTitle": "MidasTUI: Instant Tangible User Interfaces for Wearable Displays using Everyday Objects"
+    },
+    {
+      "id": "arxiv.search",
+      "args": {
+        "query": "Generative UI"
+      },
+      "status": 200,
+      "elapsedMs": 7349,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:35.560Z",
+      "cache": "miss",
+      "firstTitle": "Generative UI as an Accessibility Bridge: Lessons from C2C E-Commerce"
+    },
+    {
+      "id": "bbc.news",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 3103,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:31.313Z",
+      "cache": "miss",
+      "firstTitle": "German boat dealer suspected of supplying Channel smuggling gangs, BBC finds"
+    },
+    {
+      "id": "bbc.topic",
+      "args": {
+        "topic": "technology"
+      },
+      "status": 200,
+      "elapsedMs": 1748,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:33.059Z",
+      "cache": "miss",
+      "firstTitle": "Musk's plan to send a million SpaceX data satellites into space approved"
+    },
+    {
+      "id": "bilibili.search",
+      "args": {
+        "keyword": "沙丘"
+      },
+      "status": 200,
+      "elapsedMs": 3288,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:55.065Z",
+      "cache": "miss",
+      "firstTitle": "《沙丘》全集免费看。保罗黑化！征服银河系！"
+    },
+    {
+      "id": "bilibili.video",
+      "args": {
+        "id": "BV17byazUE5N"
+      },
+      "status": 200,
+      "elapsedMs": 2816,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:27:57.882Z",
+      "cache": "miss",
+      "firstTitle": "《沙丘》全集免费看。保罗黑化！征服银河系！"
+    },
+    {
+      "id": "crates.crate",
+      "args": {
+        "name": "csv"
+      },
+      "status": 200,
+      "elapsedMs": 1331,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:27:41.181Z",
+      "cache": "miss",
+      "firstTitle": "csv"
+    },
+    {
+      "id": "crates.search",
+      "args": {
+        "query": "csv"
+      },
+      "status": 200,
+      "elapsedMs": 2887,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:39.851Z",
+      "cache": "miss",
+      "firstTitle": "csv"
+    },
+    {
+      "id": "douban.search",
+      "args": {
+        "query": "沙丘"
+      },
+      "status": 200,
+      "elapsedMs": 2391,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:04.241Z",
+      "cache": "miss",
+      "firstTitle": "沙丘 Dune‎ (2021)"
+    },
+    {
+      "id": "douban.subject",
+      "args": {
+        "id": "3001114"
+      },
+      "status": 200,
+      "elapsedMs": 4426,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:28:08.667Z",
+      "cache": "miss",
+      "firstTitle": "沙丘"
+    },
+    {
+      "id": "eastmoney.index-board",
+      "args": {
+        "group": "us"
+      },
+      "status": 200,
+      "elapsedMs": 922,
+      "rows": 3,
+      "fetchedAt": "2026-11-26T11:27:30.213Z",
+      "cache": "miss",
+      "firstTitle": "道琼斯"
+    },
+    {
+      "id": "eastmoney.kline",
+      "args": {
+        "symbol": "NVDA"
+      },
+      "status": 200,
+      "elapsedMs": 963,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:27:31.177Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "eastmoney.quote",
+      "args": {
+        "symbols": "NVDA,GOOG,AVGO"
+      },
+      "status": 200,
+      "elapsedMs": 1082,
+      "rows": 3,
+      "fetchedAt": "2026-11-26T11:27:29.291Z",
+      "cache": "miss",
+      "firstTitle": "英伟达"
+    },
+    {
+      "id": "github-trending.repos",
+      "args": {
+        "language": "TypeScript"
+      },
+      "status": 200,
+      "elapsedMs": 3285,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:36.346Z",
+      "cache": "miss",
+      "firstTitle": "cursor/plugins"
+    },
+    {
+      "id": "google.news",
+      "args": {
+        "keyword": "NVIDIA"
+      },
+      "status": 200,
+      "elapsedMs": 9292,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:37.502Z",
+      "cache": "miss",
+      "firstTitle": "The Other Nvidia Romance With an Executive at a Company Linked to China - WSJ"
+    },
+    {
+      "id": "hackernews.search",
+      "args": {
+        "query": "Generative UI"
+      },
+      "status": 200,
+      "elapsedMs": 1599,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:36.964Z",
+      "cache": "miss",
+      "firstTitle": "V0: Generative UI"
+    },
+    {
+      "id": "hackernews.top",
+      "args": {},
+      "status": 200,
+      "elapsedMs": 2855,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:35.365Z",
+      "cache": "miss",
+      "firstTitle": "Intel One Mono font"
+    },
+    {
+      "id": "imdb.search",
+      "args": {
+        "query": "Dune"
+      },
+      "status": 200,
+      "elapsedMs": 16547,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:25.214Z",
+      "cache": "miss",
+      "firstTitle": "Dune: Part One"
+    },
+    {
+      "id": "imdb.title",
+      "args": {
+        "id": "tt1160419"
+      },
+      "status": 200,
+      "elapsedMs": 16495,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:28:41.709Z",
+      "cache": "miss",
+      "firstTitle": "Dune: Part One"
+    },
+    {
+      "id": "npm.downloads",
+      "args": {
+        "name": "marked",
+        "period": "last-week"
+      },
+      "status": 200,
+      "elapsedMs": 1799,
+      "rows": 7,
+      "fetchedAt": "2026-11-26T11:27:43.158Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "marked"
+      },
+      "status": 200,
+      "elapsedMs": 3403,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:27:41.359Z",
+      "cache": "miss",
+      "firstTitle": "marked"
+    },
+    {
+      "id": "npm.search",
+      "args": {
+        "query": "markdown"
+      },
+      "status": 200,
+      "elapsedMs": 1610,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:37.956Z",
+      "cache": "miss",
+      "firstTitle": "markdown"
+    },
+    {
+      "id": "wikipedia.search",
+      "args": {
+        "query": "月球",
+        "lang": "en"
+      },
+      "status": 200,
+      "elapsedMs": 1922,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:27:37.420Z",
+      "cache": "miss",
+      "firstTitle": "Moon Man (2022 film)"
+    },
+    {
+      "id": "wikipedia.summary",
+      "args": {
+        "title": "Moon",
+        "lang": "en"
+      },
+      "status": 502,
+      "elapsedMs": 1154,
+      "error": "ok: false\nerror:\n  code: UNKNOWN\n  message: fetch failed\n  exitCode: 1\n  cause: Client network socket disconnected before secure TLS connection was established\n# AutoFix: re-run with --trace=retain-on-failure for trace artifact\n# opencli wikipedia summary --trace retain-on-failure"
+    },
+    {
+      "id": "wttr.current",
+      "args": {
+        "location": "杭州"
+      },
+      "status": 200,
+      "elapsedMs": 2258,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:27:33.435Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "wttr.forecast",
+      "args": {
+        "location": "杭州"
+      },
+      "status": 200,
+      "elapsedMs": 2063,
+      "rows": 3,
+      "fetchedAt": "2026-11-26T11:27:35.498Z",
+      "cache": "miss",
+      "firstTitle": ""
+    },
+    {
+      "id": "xiaohongshu.note",
+      "status": "blocked",
+      "source": "xiaohongshu.search"
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "沙丘"
+      },
+      "status": 200,
+      "elapsedMs": 3968,
+      "rows": 6,
+      "fetchedAt": "2026-11-26T11:28:01.850Z",
+      "cache": "miss",
+      "firstTitle": "《沙丘》4K深度解析"
+    },
+    {
+      "id": "yahoo-finance.quote",
+      "args": {
+        "symbol": "NVDA"
+      },
+      "status": 200,
+      "elapsedMs": 23569,
+      "rows": 1,
+      "fetchedAt": "2026-11-26T11:27:51.777Z",
+      "cache": "miss",
+      "firstTitle": "NVIDIA Corporation"
+    }
+  ]
+}

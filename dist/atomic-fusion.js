@@ -11,6 +11,7 @@ const semanticGroups={
   fare:['席别票价'],document:['文档精读'],media:['媒体记录'],feed:['资讯与讨论']
 };
 function componentRole(n){
+  if(C[n.id].role)return C[n.id].role;
   const overrides={'npm.downloads':'series','npm.package':'document','crates.crate':'document','wikipedia.summary':'document'};
   if(overrides[n.id])return overrides[n.id];
   const kinds={quote:'metric',index:'metric',weather:'metric',forecast:'metric',chart:'series',
@@ -56,8 +57,8 @@ function fusionModel(pack){
 const fusionRows=n=>status[n.id]==='ready'?(results[n.id]||[]):[];
 const fusionRow=n=>fusionRows(n)[n.selected]||fusionRows(n)[0]||{};
 const fusionState=n=>({error:'读取失败',blocked:'等待上游选择',loading:'正在读取',empty:'暂无结果'}[status[n.id]]||'暂未返回');
-const fusionTitle=(r,n)=>r.title||r.company||r.name||r.package||r.code||r.symbol||r.station||r.location||C[n.id].label;
-const fusionText=r=>r.abstract||r.extract||r.summary||r.description||r.snippet||'';
+const fusionTitle=(r,n)=>r.displayTitle||r.title||r.company||r.name||r.package||r.code||r.symbol||r.station||r.location||C[n.id].label;
+const fusionText=r=>r.abstract||r.extract||r.summary||r.description||r.snippet||r.facts||'';
 const fusionBtn=(n,label)=>'<button class="fu-source" data-detail="'+esc(n.id)+'">'+esc(label||C[n.id].label)+' ↗</button>';
 function fusionList(n,limit){
   return fusionRows(n).slice(0,limit).map((r,i)=>'<button data-select="'+n.id+'" data-index="'+i+'" aria-pressed="'+(i===n.selected)+'">'+esc(r.code&&r.to?r.code+' · '+r.to:fusionTitle(r,n))+'</button>').join('');

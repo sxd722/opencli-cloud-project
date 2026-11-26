@@ -4,7 +4,7 @@
 const personaRender=(()=>{
 const showXray=false;
 const activeSheetTabs=Object.create(null);
-const primaryTitle=r=>r?.title||r?.name||r?.company||r?.symbol||r?.code||r?.station||r?.package||'—';
+const primaryTitle=r=>r?.displayTitle||r?.title||r?.name||r?.company||r?.symbol||r?.code||r?.station||r?.package||'—';
 const secondaryMeta=r=>[r?.author||r?.creator,r?.license||r?.category,r?.date||r?.published].filter(Boolean).join(' · ');
 function recordArt(m){
   const n=m.nodes.find(n=>componentRole(n)==='media');

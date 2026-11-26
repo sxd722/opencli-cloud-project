@@ -1,3 +1,4 @@
+import '../dist/atomic-protocol.js';
 import {createReadCache,readLifetime} from './read-cache.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -8,7 +9,9 @@ import {setTimeout as delay} from 'node:timers/promises';
 
 const exec = promisify(execFile);
 const root = process.env.OPENCLI_PACKAGE_DIR || join(process.env.LOCALAPPDATA || '', 'OpenCLIApp/node_modules/@jackwener/opencli');
+const publicTools=new Map(globalThis.AtomicProtocol.publicTools().map(c=>[c.id,c]));
 const adapters = {
+  ...Object.fromEntries([...publicTools].map(([id,c])=>[id,c.args.map(a=>a.name).join(' ')])),
   'npm.search':'query','npm.package':'name','npm.downloads':'name period',
   'crates.search':'query','crates.crate':'name',
   'wikipedia.search':'query lang','wikipedia.summary':'title lang',
@@ -27,13 +30,26 @@ export async function runtime(){
   const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
   if(pkg.name!=='@jackwener/opencli'||pkg.version!=='1.8.6')throw Error('需要 OpenCLI 1.8.6。请检查 OPENCLI_PACKAGE_DIR。');
   const manifest=JSON.parse(await readFile(join(root,'cli-manifest.json'),'utf8'));
-  const commands=manifest.filter(x=>Object.hasOwn(adapters,x.site+'.'+x.name)&&x.access==='read');
+  const commands=manifest.filter(x=>Object.hasOwn(adapters,x.site+'.'+x.name)&&x.access==='read'&&(!publicTools.has(x.site+'.'+x.name)||x.strategy==='public'));
   registry={entry:join(root,pkg.bin.opencli),commands:new Map(commands.map(x=>[x.site+'.'+x.name,x]))};
   return registry;
 }
 const noteUrls=new Map();
+const factLabels={version:'版本',latestVersion:'最新版本',licenseExpression:'许可证',license:'许可证',
+  price:'价格',currency:'币种',rating:'评分',rating_current:'当前等级分',marketCap:'市值',totalMarketCap:'总市值',change24hPct:'24h 涨跌 %',
+  downloads:'下载量',installs:'安装量',stars:'星标',duration:'时长',date:'日期',year:'年份',
+  score:'得分',author:'作者',published:'发布日期',termCount:'项数',replies:'回复'};
 export function normalize(id,rows,args){
   if(!Array.isArray(rows))throw Error('OpenCLI 未返回记录数组');
+  const tool=publicTools.get(id);
+  if(tool)return rows.slice(0,60).map(r=>{
+    const displayTitle=r[tool.heading]||r.enwikiTitle||r.title||r.name||r.id||r.qid;
+    const detail=r.description||r.summary||r.abstract||r.extract||r.definition||r.body||r.content||r.text||r.brief||r.info||r.shortDescription||r.preview;
+    const facts=Object.entries(factLabels).filter(([key])=>r[key]!=null&&r[key]!=='')
+      .slice(0,5).map(([key,label])=>label+' '+r[key]).join(' · ');
+    return {...r,displayTitle,facts,description:typeof detail==='string'?detail:r.description};
+
+  });
   if(id==='eastmoney.kline'){
     const ordered=rows.filter(r=>r.close!=null&&String(r.close).trim()!==''&&Number.isFinite(Number(r.close))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
     return ordered.length?[{symbol:args.symbol,close:Number(ordered.at(-1).close),values:ordered.map(r=>Number(r.close)),date:ordered.at(-1).date}]:[];
@@ -59,7 +75,9 @@ export function normalize(id,rows,args){
       case 'imdb.search':return {...r,imdbId:r.id};
       case 'bilibili.search':return {...r,id:r.url?.match(/\/video\/(BV[\da-z]+)/i)?.[1]};
       case 'xiaohongshu.search':{
-        const url=URL.parse(r.url);const key=url?.pathname.match(/\/(?:explore|discovery\/item)\/([a-z\d]+)/i)?.[1];
+        const url=URL.parse(r.url);
+        const match=url?.pathname.match(/^\/(?:explore|note|search_result|discovery\/item|user\/profile\/[^/]+)\/([a-f\d]+)(?:\/|$)/i);
+        const key=match?.[1];
         if(key&&url.protocol==='https:'&&/(^|\.)xiaohongshu\.com$/.test(url.hostname)&&url.searchParams.has('xsec_token')){
           if(noteUrls.size>=256)noteUrls.delete(noteUrls.keys().next().value);
           noteUrls.set(key,url.href);
@@ -101,7 +119,7 @@ function argvFor(id,args,cmd){
     values.set(native,value);
   }
   if(Object.keys(args).some(k=>!allowed.has(k)))throw Error('未知参数');
-  if(id.startsWith('wikipedia.')&&!/^[a-z]{2,3}(-[a-z]{2,8})?$/.test(args.lang))throw Error('百科语言代码格式错误');
+  if(['wikipedia.search','wikipedia.summary'].includes(id)&&!/^[a-z]{2,3}(-[a-z]{2,8})?$/.test(args.lang))throw Error('百科语言代码格式错误');
   if(id==='xiaohongshu.note'){
     const url=noteUrls.get(args.id);if(!url)throw Error('请先从小红书真实搜索结果选择笔记');
     values.set('note-id',url);
@@ -151,7 +169,7 @@ export async function handleOpencli(req,res){
           const {stdout}=commands.get(id).browser?await runBrowserRead(run,controller.signal):await run();
           const records=JSON.parse(stdout);
           const rows=normalize(id,id==='12306.trains'?await filterRail(records,args):records,args);
-          return {source:id,fetchedAt:new Date().toISOString(),attempts,rows};
+          return {source:id,fetchedAt:new Date().toISOString(),attempts,rows,...(publicTools.has(id)?{totalRows:records.length}:{})};
         }finally{active--}
       });
       send(200,value);
