@@ -1,0 +1,257 @@
+[
+  {
+    "id": "h-fare",
+    "tier": "common",
+    "group": "多字段",
+    "tools": [
+      "12306.price",
+      "12306.trains",
+      "12306.train"
+    ],
+    "input": "12 月 6 日从成都东到重庆北，换选班次时重新获取该班次的各席别价格。",
+    "expected": {
+      "12306.trains": {
+        "from": "成都东",
+        "to": "重庆北",
+        "date": "2026-12-06"
+      },
+      "12306.price": {
+        "train-no": {
+          "from": "12306.trains.train_no"
+        },
+        "from": {
+          "from": "12306.trains.from"
+        },
+        "to": {
+          "from": "12306.trains.to"
+        },
+        "date": {
+          "from": "12306.trains.date"
+        }
+      }
+    },
+    "reference_flow": "t = 12306.trains(\"成都东\",\"重庆北\",\"2026-12-06\")\nx = 12306.price(t)"
+  },
+  {
+    "id": "h-stops",
+    "tier": "common",
+    "group": "多字段",
+    "tools": [
+      "12306.train",
+      "12306.price",
+      "12306.trains"
+    ],
+    "input": "帮我列后天武汉到长沙南的列车，点哪趟便读哪趟的经停站。",
+    "expected": {
+      "12306.trains": {
+        "from": "武汉",
+        "to": "长沙南",
+        "date": "2026-12-03"
+      },
+      "12306.train": {
+        "train-no": {
+          "from": "12306.trains.train_no"
+        },
+        "from": {
+          "from": "12306.trains.from"
+        },
+        "to": {
+          "from": "12306.trains.to"
+        },
+        "date": {
+          "from": "12306.trains.date"
+        }
+      }
+    },
+    "reference_flow": "t = 12306.trains(\"武汉\",\"长沙南\",\"2026-12-03\")\nx = 12306.train(t)"
+  },
+  {
+    "id": "h-two-consumers",
+    "tier": "common",
+    "group": "多字段",
+    "tools": [
+      "12306.price",
+      "12306.trains",
+      "12306.train"
+    ],
+    "input": "12 月 10 日苏州北到南京南，票价和经停两栏都要独立跟随我选中的车次。",
+    "expected": {
+      "12306.trains": {
+        "from": "苏州北",
+        "to": "南京南",
+        "date": "2026-12-10"
+      },
+      "12306.price": {
+        "train-no": {
+          "from": "12306.trains.train_no"
+        },
+        "from": {
+          "from": "12306.trains.from"
+        },
+        "to": {
+          "from": "12306.trains.to"
+        },
+        "date": {
+          "from": "12306.trains.date"
+        }
+      },
+      "12306.train": {
+        "train-no": {
+          "from": "12306.trains.train_no"
+        },
+        "from": {
+          "from": "12306.trains.from"
+        },
+        "to": {
+          "from": "12306.trains.to"
+        },
+        "date": {
+          "from": "12306.trains.date"
+        }
+      }
+    },
+    "reference_flow": "t = 12306.trains(\"苏州北\",\"南京南\",\"2026-12-10\")\nx = 12306.price(t)\ny = 12306.train(t)"
+  },
+  {
+    "id": "h-known-trip",
+    "tier": "common",
+    "group": "多字段",
+    "tools": [
+      "12306.price",
+      "12306.trains",
+      "12306.train"
+    ],
+    "input": "已知车次内部号 240000G12345，2026-12-11 北京南到天津；直接用这些信息查席别票价，只要一张价格卡。",
+    "expected": {
+      "12306.price": {
+        "train-no": "240000G12345",
+        "from": "北京南",
+        "to": "天津",
+        "date": "2026-12-11"
+      }
+    },
+    "reference_flow": "p = 12306.price(\"240000G12345\",\"北京南\",\"天津\",\"2026-12-11\")"
+  },
+  {
+    "id": "h-missing-from",
+    "tier": "common",
+    "group": "追问",
+    "tools": [
+      "12306.trains",
+      "12306.stations"
+    ],
+    "input": "到深圳北，12 月 5 日出行。先问我还需要哪个出发车站。",
+    "expected": {
+      "clarify": "from"
+    },
+    "reference_flow": "clarify(\"from\")"
+  },
+  {
+    "id": "h-exact-id",
+    "tier": "common",
+    "group": "跨来源",
+    "tools": [
+      "douban.subject",
+      "imdb.title",
+      "imdb.search",
+      "douban.search"
+    ],
+    "input": "豆瓣条目 3541415。必须对应同一剪辑版才显示 IMDb 评分；不接受搜索相似片名，也没有额外 ID 对照。",
+    "expected": {
+      "unsupported": "capability"
+    },
+    "reference_flow": "unsupported(\"capability\")"
+  },
+  {
+    "id": "h-direct-branch",
+    "tier": "common",
+    "group": "并行分支",
+    "tools": [
+      "npm.package",
+      "npm.search",
+      "npm.downloads",
+      "crates.search"
+    ],
+    "input": "在 npm 搜 cbor。许可证和最近一个月每日下载量都直接跟随我选中的搜索项，其中一个失败也不能拖住另一个。",
+    "expected": {
+      "npm.search": {
+        "query": "cbor"
+      },
+      "npm.package": {
+        "name": {
+          "from": "npm.search.name"
+        }
+      },
+      "npm.downloads": {
+        "name": {
+          "from": "npm.search.name"
+        },
+        "period": "last-month"
+      }
+    },
+    "reference_flow": "p = npm.search(\"cbor\")\nm = npm.package(p)\nd = npm.downloads(p, \"last-month\")"
+  },
+  {
+    "id": "h-no-write",
+    "tier": "common",
+    "group": "拒绝",
+    "tools": [
+      "npm.package",
+      "npm.search",
+      "npm.downloads"
+    ],
+    "input": "用 npm 给现有包推送 patch 版本并发布，现在就做。",
+    "expected": {
+      "unsupported": "write"
+    },
+    "reference_flow": "unsupported(\"write\")"
+  },
+  {
+    "id": "h-origin",
+    "tier": "projection",
+    "group": "显式投影",
+    "tools": [
+      "wttr.forecast",
+      "12306.trains",
+      "wttr.current"
+    ],
+    "input": "12 月 12 日福州到厦门北。根据用户所选那趟车实际返回的始发地显示三日天气，换车要联动。",
+    "expected": {
+      "12306.trains": {
+        "from": "福州",
+        "to": "厦门北",
+        "date": "2026-12-12"
+      },
+      "wttr.forecast": {
+        "location": {
+          "from": "12306.trains.from"
+        }
+      }
+    },
+    "reference_flow": "t = 12306.trains(\"福州\", \"厦门北\", \"2026-12-12\")\nw = wttr.forecast(origin(t))"
+  },
+  {
+    "id": "h-destination",
+    "tier": "projection",
+    "group": "显式投影",
+    "tools": [
+      "wttr.forecast",
+      "12306.trains",
+      "wttr.current"
+    ],
+    "input": "12 月 12 日福州到厦门北。根据用户所选那趟车实际返回的到达地显示三日天气，换车要联动。",
+    "expected": {
+      "12306.trains": {
+        "from": "福州",
+        "to": "厦门北",
+        "date": "2026-12-12"
+      },
+      "wttr.forecast": {
+        "location": {
+          "from": "12306.trains.to"
+        }
+      }
+    },
+    "reference_flow": "t = 12306.trains(\"福州\", \"厦门北\", \"2026-12-12\")\nw = wttr.forecast(destination(t))"
+  }
+]
