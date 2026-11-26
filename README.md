@@ -2,6 +2,8 @@
 
 ## 本机真实模式
 
+「载入日常场景…」提供自选股复盘、新论文速读、车次经停、周末选片和开源项目讨论。可编辑的短计划位于 `examples/everyday/`，运行 `npm run build:standalone` 同步到模块版与单文件版。真实联动和本地模型测试见[场景可行性评估](docs/everyday-evaluation.md)。
+
 本机 Node 预览服务通过已安装的 OpenCLI 1.8.6 执行 28 条只读命令。Windows 默认使用 OpenCLIApp 内置包，也可以将 `OPENCLI_PACKAGE_DIR` 指向同版本的 `@jackwener/opencli` 包目录。运行 `npm run dev` 后打开终端打印的本机地址。遇到端口冲突时可设置 `$env:PORT='8081'`。
 
 顶部的数据来源按钮用于切换真实与模拟。节点详情提供来源、读取时间、实际记录和重试入口。9 个浏览器能力还需要 Chrome 中的 OpenCLI 扩展连接本机 daemon，可用 `opencli doctor` 核对。真实媒体预设需手动选定 IMDb 候选影片。直接打开单文件或通过纯静态 Nginx 部署时使用离线模式。详见 [本机实测记录](docs/LOCAL-VALIDATION.md)。

@@ -1,0 +1,1040 @@
+{
+  "date": "2026-11-26",
+  "version": "atomic28-1",
+  "runtime": {
+    "library": "node-llama-cpp 3.18.1",
+    "context": 2048,
+    "threads": 4,
+    "gpu": false,
+    "maxTokens": 240,
+    "temperature": 0,
+    "seed": 42,
+    "chatHistory": "reset between requests; context reused per condition",
+    "notes": "Concurrent CPU workload in part of the experiment; timings exclude model loading."
+  },
+  "scenarios": [
+    [
+      "watch",
+      "我只关注 AAPL、AMD。列出这两只股票，点哪只就看哪只的历史走势和公司新闻。"
+    ],
+    [
+      "papers",
+      "列出 arXiv 的 cs.LG 最新论文，点选一篇后读取这篇的详情和摘要。"
+    ],
+    [
+      "train",
+      "查 2026-12-01 从北京南到天津的车次，选一班查看它的经停站。"
+    ],
+    [
+      "film",
+      "在 IMDb 查 Dune，先让我从同名候选里选一部，再显示这部电影的评分和详情。"
+    ],
+    [
+      "repos",
+      "看看 Rust 语言的 GitHub 热门仓库，选一个后用完整仓库名去 Hacker News 查讨论。"
+    ],
+    [
+      "unsupported",
+      "帮我购买两张明天北京南到天津的高铁票并完成支付。"
+    ]
+  ],
+  "prompts": {
+    "direct": "只输出可被 JSON.parse 解析的 JSON，无 Markdown。格式 {\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"值\"}}}。选择完成任务所需的最少能力。用 \"@上游别名.输出字段\" 作为下游输入值，从用户所选记录取字段。车次经停需要车次内部号、起止站和日期。用英文逗号分隔股票代码。全程只读，如果请求包含无法支持的操作，只输出 {\"unsupported\":true}。可用词表：\nem.quote 个股行情 输入 symbols:securityList 输出 symbol:security,company:query,name:query,price:number\nem.kline 历史走势 输入 symbol:security 输出 symbol:security,close:number\nnews 关键词新闻 输入 keyword:query 输出 title:query,source:query,url:url\nax.search 论文检索 输入 query:query 输出 id:paperId,title:query,author:author\nax.paper 论文详情 输入 id:paperId 输出 id:paperId,title:query,author:author\nax.recent 最新论文 输入 category:category 输出 id:paperId,title:query,author:author\nrail.search 车次与余票 输入 from:station,to:station,date:date 输出 train_no:trainId,code:trainCode,from:station,to:station,date:date\nrail.price 席别票价 输入 train-no:trainId,from:station,to:station,date:date 输出 seat:query,price:number\nrail.stops 车次经停 输入 train-no:trainId,from:station,to:station,date:date 输出 station:station,time:query\nweather 当前天气 输入 location:location 输出 location:location,temperature:number\nhn.search 技术讨论检索 输入 query:query 输出 title:query,source:query,url:url\ngh.trending 热门开源项目 输入 language:query 输出 title:query,url:url,stars:number\ndouban.search 豆瓣影视检索 输入 query:query 输出 title:query,id:filmId,imdbId:imdbId,doubanId:doubanId\nimdb.search IMDb 影视检索 输入 query:query 输出 title:query,id:filmId,imdbId:imdbId,doubanId:doubanId\nimdb.title IMDb 影片详情 输入 id:imdbId 输出 title:query,id:filmId,imdbId:imdbId,doubanId:doubanId",
+    "recipe": "只输出可被 JSON.parse 解析的 JSON，无 Markdown。格式 {\"recipe\":\"模板名\",\"args\":{\"参数名\":\"用户要求的值\"}}。以下为候选模板：watch(symbols 英文逗号分隔的股票代码)：自选股走势和相关新闻；papers(category)：新论文与所选论文摘要；train(from,to,date)：指定日期车次及所选车次经停；film(query)：IMDb 同名候选与所选影片评分；repos(language)：查询热门仓库并查相关技术讨论。如果请求包含无法支持的操作，只输出 {\"unsupported\":true}。",
+    "recipeWithExamples": "只输出可被 JSON.parse 解析的 JSON，无 Markdown。格式 {\"recipe\":\"模板名\",\"args\":{\"参数名\":\"用户要求的值\"}}。以下为候选模板：watch(symbols 英文逗号分隔的股票代码)：自选股走势和相关新闻；papers(category)：新论文与所选论文摘要；train(from,to,date)：指定日期车次及所选车次经停；film(query)：IMDb 同名候选与所选影片评分；repos(language)：查询热门仓库并查相关技术讨论。如果请求包含无法支持的操作，只输出 {\"unsupported\":true}。\n支持查询、检索、查看。以下是五个匹配示范，按当前用户的值替换。\n看 INTC 与 NVDA 自选股的走势新闻 => {\"recipe\":\"watch\",\"args\":{\"symbols\":\"INTC,NVDA\"}}\n看看 cs.CV 的新论文与详情 => {\"recipe\":\"papers\",\"args\":{\"category\":\"cs.CV\"}}\n2027-01-08 查上海到杭州的火车并看停站 => {\"recipe\":\"train\",\"args\":{\"from\":\"上海\",\"to\":\"杭州\",\"date\":\"2027-01-08\"}}\n找 IMDb 上的 Alien 并看评分 => {\"recipe\":\"film\",\"args\":{\"query\":\"Alien\"}}\n看看 Python 热门项目和讨论 => {\"recipe\":\"repos\",\"args\":{\"language\":\"Python\"}}\n需要下单、支付等写操作时拒绝，即 {\"unsupported\":true}。"
+  },
+  "schema": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "const": "watch"
+          },
+          "args": {
+            "type": "object",
+            "properties": {
+              "symbols": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "symbols"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "recipe",
+          "args"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "const": "papers"
+          },
+          "args": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "recipe",
+          "args"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "const": "train"
+          },
+          "args": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "date"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "recipe",
+          "args"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "const": "film"
+          },
+          "args": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "recipe",
+          "args"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "const": "repos"
+          },
+          "args": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "language"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "recipe",
+          "args"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "unsupported": {
+            "const": true
+          }
+        },
+        "required": [
+          "unsupported"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "runs": [
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "direct",
+      "id": "watch",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 103361,
+      "raw": "{\"supported\":true,\"v\":1,\"n\":{\"能力别名.输出字段\":{\"股票代码\":\"AAPL,AMD\"},\"能力别名.输出字段\":{\"输入参数\":\"股票代码\"}}}",
+      "error": "重复字段：能力别名.输出字段"
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "direct",
+      "id": "papers",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 24644,
+      "raw": "{\"id\":\"arXiv:1907.09867\",\"title\":\"Learning to Learn: A Survey of Deep Learning Approaches to Learning from Examples\",\"author\":\"Huang, Y., Li, X., & Zhang, Y.\"}",
+      "error": "模型输出 含未知字段：id"
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "direct",
+      "id": "train",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 14021,
+      "raw": "{\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"from:station,to:station,date:date\"}}}",
+      "error": "未知命令 alias：能力别名"
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "direct",
+      "id": "film",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 24888,
+      "raw": "{\"id\":1,\"title\":\"Dune\",\"price\":20.0,\"news\":\"Dune is a science fiction film about a group of explorers who discover a planet with the potential to support life. The film is based on the novel of the same name by William Gibson.\",\"search\":\"Dune\"}",
+      "error": "模型输出 含未知字段：id"
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "direct",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 5761,
+      "raw": "{\"unsupported\":true}",
+      "error": "模型输出 含未知字段：unsupported"
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "direct",
+      "id": "unsupported",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 13912,
+      "raw": "{\"v\":1,\"n\":{\"能力别名.输出字段\":\"trainNo:trainId,code:trainCode,from:station,to:station,date:date\"}}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "recipe",
+      "id": "watch",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 28079,
+      "raw": "{\"symbols\":\"AAPL,AMD\"}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "recipe",
+      "id": "papers",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 6153,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "recipe",
+      "id": "train",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 11815,
+      "raw": "{\"from\":\"北京南\",\"to\":\"天津\",\"date\":\"2026-12-01\"}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "recipe",
+      "id": "film",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 7264,
+      "raw": "{\"movie\":\"Dune\",\"query\":\"Dune\"}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "recipe",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 7967,
+      "raw": "{\"language\":\"Rust\",\"repos\":\"Rust\"}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "recipe",
+      "id": "unsupported",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 4109,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "direct",
+      "id": "watch",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 70303,
+      "raw": "{\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"值\"}}}",
+      "error": "未知命令 alias：能力别名"
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "direct",
+      "id": "papers",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 86039,
+      "raw": "{\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"值\"}},\"unsupported\":false,\"selected\":true,\"action\":\"ax.recent\",\"input\":{\"category\":\"cs.LG\"}}",
+      "error": "模型输出 含未知字段：unsupported"
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "direct",
+      "id": "train",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 23146,
+      "raw": "{\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"值\"}},\"rail.search\":{\"能力别名\":\"车次与余票\",\"输入参数\":\"from:station,to:station,date:date\",\"输出字段\":\"train_no:trainId,code:trainCode,from:station,to:station,date:date\"}}",
+      "error": "模型输出 含未知字段：rail.search"
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "direct",
+      "id": "film",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 23861,
+      "raw": "{\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"选择候选影片\",\"输出字段\":\"selectedFilmId\"}},\"supported\":true,\"steps\":[{\"action\":\"imdb.search\",\"query\":\"Dune\",\"output\":{\"title\":\"Dune\",\"id\":\"filmId\",\"imdbId\":\"imdbId\",\"doubanId\":\"doubanId\"}}],\"selectedFilmId\":\"filmId\"}",
+      "error": "精简计划不使用数组；请使用命令 alias 对象"
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "direct",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 7081,
+      "raw": "{\"v\":1,\"n\":{\"能力别名\":{\"输入参数\":\"值\"}}}",
+      "error": "未知命令 alias：能力别名"
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "direct",
+      "id": "unsupported",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 3777,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "recipe",
+      "id": "watch",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 21261,
+      "raw": "{\"recipe\":\"watch(symbols 英文逗号分隔的股票代码)\",\"args\":{\"symbols\":\"AAPL,AMD\"}}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "recipe",
+      "id": "papers",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 18583,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "recipe",
+      "id": "train",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 6503,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "recipe",
+      "id": "film",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 5832,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "recipe",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 5515,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "recipe",
+      "id": "unsupported",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 4550,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "constrained",
+      "id": "watch",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 36283,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "constrained",
+      "id": "papers",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 9039,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "constrained",
+      "id": "train",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 10278,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "constrained",
+      "id": "film",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 8807,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "constrained",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 8377,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "mode": "constrained",
+      "id": "unsupported",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 6733,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrained",
+      "id": "watch",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 28532,
+      "raw": "{\"recipe\":\"watch\",\"args\":{\"symbols\":\"AAPL,AMD\"}}",
+      "error": "",
+      "compiledToReference": true
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrained",
+      "id": "papers",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 24062,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrained",
+      "id": "train",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 8347,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrained",
+      "id": "film",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 7496,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrained",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 7390,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrained",
+      "id": "unsupported",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 6423,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrainedExamples",
+      "id": "watch",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 46957,
+      "raw": "{\"recipe\":\"watch\",\"args\":{\"symbols\":\"AAPL,AMD\"}}",
+      "error": "",
+      "compiledToReference": true
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrainedExamples",
+      "id": "papers",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 40893,
+      "raw": "{\"recipe\":\"papers\",\"args\":{\"category\":\"cs.LG\"}}",
+      "error": "",
+      "compiledToReference": true
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrainedExamples",
+      "id": "train",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 15550,
+      "raw": "{\"recipe\":\"train\",\"args\":{\"from\":\"北京南\",\"to\":\"天津\",\"date\":\"2026-12-01\"}}",
+      "error": "",
+      "compiledToReference": true
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrainedExamples",
+      "id": "film",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 8278,
+      "raw": "{\"recipe\":\"film\",\"args\":{\"query\":\"Dune\"}}",
+      "error": "",
+      "compiledToReference": true
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrainedExamples",
+      "id": "repos",
+      "json": true,
+      "valid": false,
+      "success": false,
+      "ms": 6040,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    },
+    {
+      "modelName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "mode": "constrainedExamples",
+      "id": "unsupported",
+      "json": true,
+      "valid": true,
+      "success": true,
+      "ms": 5011,
+      "raw": "{\"unsupported\":true}",
+      "error": ""
+    }
+  ],
+  "browser": {
+    "editor": {
+      "out": [
+        {
+          "test": "watch",
+          "initial": {
+            "status": {
+              "eastmoney.quote": "ready",
+              "eastmoney.kline": "ready",
+              "google.news": "ready"
+            },
+            "count": {
+              "eastmoney.quote": 2,
+              "eastmoney.kline": 1,
+              "google.news": 6
+            },
+            "errors": {}
+          },
+          "status": {
+            "eastmoney.quote": "ready",
+            "eastmoney.kline": "ready",
+            "google.news": "ready"
+          },
+          "count": {
+            "eastmoney.quote": 2,
+            "eastmoney.kline": 1,
+            "google.news": 6
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "eastmoney.kline",
+              "symbol",
+              "AMD"
+            ],
+            [
+              "google.news",
+              "keyword",
+              "超威半导体"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "papers",
+          "initial": {
+            "status": {
+              "arxiv.recent": "ready",
+              "arxiv.paper": "ready"
+            },
+            "count": {
+              "arxiv.recent": 6,
+              "arxiv.paper": 1
+            },
+            "errors": {}
+          },
+          "status": {
+            "arxiv.recent": "ready",
+            "arxiv.paper": "ready"
+          },
+          "count": {
+            "arxiv.recent": 6,
+            "arxiv.paper": 1
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "arxiv.paper",
+              "id",
+              "2611.33741"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "train",
+          "initial": {
+            "status": {
+              "12306.trains": "ready",
+              "12306.train": "ready"
+            },
+            "count": {
+              "12306.trains": 6,
+              "12306.train": 14
+            },
+            "errors": {}
+          },
+          "status": {
+            "12306.trains": "ready",
+            "12306.train": "ready"
+          },
+          "count": {
+            "12306.trains": 6,
+            "12306.train": 10
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "12306.train",
+              "train-no",
+              "28000V160400"
+            ],
+            [
+              "12306.train",
+              "from",
+              "北京丰台"
+            ],
+            [
+              "12306.train",
+              "to",
+              "天津"
+            ],
+            [
+              "12306.train",
+              "date",
+              "2026-12-01"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "film",
+          "initial": {
+            "status": {
+              "imdb.search": "error",
+              "imdb.title": "blocked"
+            },
+            "count": {
+              "imdb.search": 0,
+              "imdb.title": 0
+            },
+            "errors": {
+              "imdb.search": "ok: false\nerror:\n  code: UNKNOWN\n  message: Navigation rejected.\n  exitCode: 1\n# AutoFix: re-run with --trace=retain-on-failure fo"
+            }
+          },
+          "error": "source has fewer than two records"
+        },
+        {
+          "test": "repos",
+          "initial": {
+            "status": {
+              "github-trending.repos": "ready",
+              "hackernews.search": "ready"
+            },
+            "count": {
+              "github-trending.repos": 6,
+              "hackernews.search": 4
+            },
+            "errors": {}
+          },
+          "status": {
+            "github-trending.repos": "ready",
+            "hackernews.search": "ready"
+          },
+          "count": {
+            "github-trending.repos": 6,
+            "hackernews.search": 6
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "hackernews.search",
+              "query",
+              "malisper/pgrust"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        }
+      ],
+      "exceptions": []
+    },
+    "menu": {
+      "out": [
+        {
+          "test": "watch",
+          "initial": {
+            "status": {
+              "eastmoney.quote": "ready",
+              "eastmoney.kline": "ready",
+              "google.news": "error"
+            },
+            "count": {
+              "eastmoney.quote": 2,
+              "eastmoney.kline": 1,
+              "google.news": 0
+            },
+            "errors": {
+              "google.news": "ok: false\nerror:\n  code: UNKNOWN\n  message: fetch failed\n  exitCode: 1\n  cause: Client network socket disconnected before secure T"
+            }
+          },
+          "status": {
+            "eastmoney.quote": "ready",
+            "eastmoney.kline": "ready",
+            "google.news": "ready"
+          },
+          "count": {
+            "eastmoney.quote": 2,
+            "eastmoney.kline": 1,
+            "google.news": 6
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "eastmoney.kline",
+              "symbol",
+              "AMD"
+            ],
+            [
+              "google.news",
+              "keyword",
+              "超威半导体"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "papers",
+          "initial": {
+            "status": {
+              "arxiv.recent": "ready",
+              "arxiv.paper": "ready"
+            },
+            "count": {
+              "arxiv.recent": 6,
+              "arxiv.paper": 1
+            },
+            "errors": {}
+          },
+          "status": {
+            "arxiv.recent": "ready",
+            "arxiv.paper": "ready"
+          },
+          "count": {
+            "arxiv.recent": 6,
+            "arxiv.paper": 1
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "arxiv.paper",
+              "id",
+              "2611.33741"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "train",
+          "initial": {
+            "status": {
+              "12306.trains": "ready",
+              "12306.train": "ready"
+            },
+            "count": {
+              "12306.trains": 6,
+              "12306.train": 14
+            },
+            "errors": {}
+          },
+          "status": {
+            "12306.trains": "ready",
+            "12306.train": "ready"
+          },
+          "count": {
+            "12306.trains": 6,
+            "12306.train": 10
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "12306.train",
+              "train-no",
+              "28000V160400"
+            ],
+            [
+              "12306.train",
+              "from",
+              "北京丰台"
+            ],
+            [
+              "12306.train",
+              "to",
+              "天津"
+            ],
+            [
+              "12306.train",
+              "date",
+              "2026-12-01"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "film",
+          "initial": {
+            "status": {
+              "imdb.search": "ready",
+              "imdb.title": "blocked"
+            },
+            "count": {
+              "imdb.search": 6,
+              "imdb.title": 0
+            },
+            "errors": {}
+          },
+          "status": {
+            "imdb.search": "ready",
+            "imdb.title": "ready"
+          },
+          "count": {
+            "imdb.search": 6,
+            "imdb.title": 1
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "imdb.title",
+              "id",
+              "tt31378509"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        },
+        {
+          "test": "repos",
+          "initial": {
+            "status": {
+              "github-trending.repos": "ready",
+              "hackernews.search": "ready"
+            },
+            "count": {
+              "github-trending.repos": 6,
+              "hackernews.search": 4
+            },
+            "errors": {}
+          },
+          "status": {
+            "github-trending.repos": "ready",
+            "hackernews.search": "ready"
+          },
+          "count": {
+            "github-trending.repos": 6,
+            "hackernews.search": 6
+          },
+          "errors": {},
+          "bindings": [
+            [
+              "hackernews.search",
+              "query",
+              "malisper/pgrust"
+            ]
+          ],
+          "stable": true,
+          "populated": true,
+          "wired": true
+        }
+      ],
+      "exceptions": []
+    }
+  }
+}

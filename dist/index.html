@@ -33,7 +33,12 @@
     <section class="stage">
       <div class="stage-top">
         <div><div class="eyebrow">Liquid glass / Atomic assembly</div><h1>一张卡，多个能力</h1><p>内容彼此连接，界面自然融合。</p></div>
-        <div class="actions"><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
+        <div class="actions"><select id="everydayScene" aria-label="载入日常场景">
+          <option value="">载入日常场景…</option>
+          <option value="watch">自选股复盘</option><option value="papers">新论文速读</option>
+          <option value="train">查车次和经停</option><option value="film">周末选片</option>
+          <option value="repos">开源项目讨论</option>
+        </select><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
       </div>
       <div class="presets" id="presets"></div>
       <div class="boardframe">
@@ -71,6 +76,7 @@
   <script src="atomic-protocol.js"></script>
   <script src="atomic-app.js"></script>
   <script src="atomic-live.js"></script>
+  <script src="everyday-plans.js"></script>
   <script src="atomic-host.js"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "n": {
+    "gh.trending": {
+      "language": "Rust"
+    },
+    "hn.search": {
+      "query": "@gh.trending.title"
+    }
+  }
+}

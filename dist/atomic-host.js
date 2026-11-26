@@ -107,6 +107,13 @@ function loadPlan(raw) {
   closeDetail();
   render();
 }
+$('#everydayScene').addEventListener('change', e => {
+  const option = e.target.selectedOptions[0];
+  if (!option.value) return;
+  loadPlan(everydayPlans[option.value]);
+  inform('已载入'+option.textContent+'。');
+  e.target.value = '';
+});
 function showModelEditor() {
   $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog plan-editor-dialog" role="dialog" aria-modal="true" aria-label="编辑模型计划"><div class="dialog-head"><div><div class="eyebrow">Declarative plan</div><h2>编辑并重放</h2></div><button data-close="1" aria-label="关闭编辑">×</button></div><p class="muted">只改能力、输入和联动。宿主会校验计划，再计算二维布局。</p><textarea class="model-code" id="modelEditor" spellcheck="false" rows="12" aria-label="模型计划 JSON"></textarea><div class="model-error notice error" id="modelError" role="alert"></div><div class="model-actions"><button class="primary" id="applyModelBtn">应用到画布</button><button id="resetModelBtn">恢复当前计划</button></div></div></div>';
   $('#modelEditor').value=JSON.stringify(JSON.parse(compactPlanText),null,2);

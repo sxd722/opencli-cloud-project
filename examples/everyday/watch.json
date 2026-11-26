@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "n": {
+    "em.quote": {
+      "symbols": "AAPL,AMD"
+    },
+    "em.kline": {
+      "symbol": "@em.quote.symbol"
+    },
+    "news": {
+      "keyword": "@em.quote.company"
+    }
+  }
+}

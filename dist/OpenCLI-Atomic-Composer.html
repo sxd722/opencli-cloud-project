@@ -577,7 +577,12 @@ textarea.model-code { resize: vertical; min-height: 106px; }
     <section class="stage">
       <div class="stage-top">
         <div><div class="eyebrow">Liquid glass / Atomic assembly</div><h1>一张卡，多个能力</h1><p>内容彼此连接，界面自然融合。</p></div>
-        <div class="actions"><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
+        <div class="actions"><select id="everydayScene" aria-label="载入日常场景">
+          <option value="">载入日常场景…</option>
+          <option value="watch">自选股复盘</option><option value="papers">新论文速读</option>
+          <option value="train">查车次和经停</option><option value="film">周末选片</option>
+          <option value="repos">开源项目讨论</option>
+        </select><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
       </div>
       <div class="presets" id="presets"></div>
       <div class="boardframe">
@@ -1551,6 +1556,75 @@ document.addEventListener('click',e=>{
 
 </script>
   <script>
+// Generated from examples/everyday.
+const everydayPlans = {
+  "film": {
+    "v": 1,
+    "n": {
+      "imdb.search": {
+        "query": "Dune"
+      },
+      "imdb.title": {
+        "id": "@imdb.search.imdbId"
+      }
+    }
+  },
+  "papers": {
+    "v": 1,
+    "n": {
+      "ax.recent": {
+        "category": "cs.LG"
+      },
+      "ax.paper": {
+        "id": "@ax.recent.id"
+      }
+    }
+  },
+  "repos": {
+    "v": 1,
+    "n": {
+      "gh.trending": {
+        "language": "Rust"
+      },
+      "hn.search": {
+        "query": "@gh.trending.title"
+      }
+    }
+  },
+  "train": {
+    "v": 1,
+    "n": {
+      "rail.search": {
+        "from": "北京南",
+        "to": "天津",
+        "date": "2026-12-01"
+      },
+      "rail.stops": {
+        "train-no": "@rail.search.train_no",
+        "from": "@rail.search.from",
+        "to": "@rail.search.to",
+        "date": "@rail.search.date"
+      }
+    }
+  },
+  "watch": {
+    "v": 1,
+    "n": {
+      "em.quote": {
+        "symbols": "AAPL,AMD"
+      },
+      "em.kline": {
+        "symbol": "@em.quote.symbol"
+      },
+      "news": {
+        "keyword": "@em.quote.company"
+      }
+    }
+  }
+};
+
+</script>
+  <script>
 'use strict';
 
 // Host-only choices never appear in the on-device model's plan.
@@ -1660,6 +1734,13 @@ function loadPlan(raw) {
   closeDetail();
   render();
 }
+$('#everydayScene').addEventListener('change', e => {
+  const option = e.target.selectedOptions[0];
+  if (!option.value) return;
+  loadPlan(everydayPlans[option.value]);
+  inform('已载入'+option.textContent+'。');
+  e.target.value = '';
+});
 function showModelEditor() {
   $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog plan-editor-dialog" role="dialog" aria-modal="true" aria-label="编辑模型计划"><div class="dialog-head"><div><div class="eyebrow">Declarative plan</div><h2>编辑并重放</h2></div><button data-close="1" aria-label="关闭编辑">×</button></div><p class="muted">只改能力、输入和联动。宿主会校验计划，再计算二维布局。</p><textarea class="model-code" id="modelEditor" spellcheck="false" rows="12" aria-label="模型计划 JSON"></textarea><div class="model-error notice error" id="modelError" role="alert"></div><div class="model-actions"><button class="primary" id="applyModelBtn">应用到画布</button><button id="resetModelBtn">恢复当前计划</button></div></div></div>';
   $('#modelEditor').value=JSON.stringify(JSON.parse(compactPlanText),null,2);
