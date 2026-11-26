@@ -1,0 +1,104 @@
+{
+  "id": "week",
+  "input": "帮我逛下 npm 里的 csv 包。点哪个，就让我一眼看出来它过去七天的下载量怎么走。",
+  "status": "approved",
+  "coverage": "full",
+  "reason": "搜索“csv”得到候选包列表，选中项的名称绑定到下载统计查询，period 为 last-week，返回逐日 day/downloads，可呈现过去七天走势；列表默认选中首条并随选择自动重读，满足“点哪个就看哪个”的需求。",
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "a = npm.search(\"csv\")\nb = npm.downloads(a, \"last-week\")",
+  "repairs": [],
+  "planMs": 3056,
+  "calls": [
+    "npm.search",
+    "npm.downloads",
+    "npm.downloads"
+  ],
+  "first": {
+    "state": {
+      "npm.search": "ready",
+      "npm.downloads": "ready"
+    },
+    "counts": {
+      "npm.search": 6,
+      "npm.downloads": 7
+    },
+    "selected": "csv",
+    "bound": "csv",
+    "literal": {
+      "query": "csv"
+    },
+    "childArgs": {
+      "name": "csv",
+      "period": "last-week"
+    },
+    "visible": "7日下载量\ncsv\n2026-11-24 · 521,247",
+    "excerpt": "",
+    "dates": [
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ],
+    "values": [
+      520727,
+      495320,
+      457089,
+      178562,
+      120294,
+      456282,
+      521247
+    ],
+    "readingHeight": 0,
+    "cover": 0,
+    "chart": true,
+    "errors": {}
+  },
+  "second": {
+    "state": {
+      "npm.search": "ready",
+      "npm.downloads": "ready"
+    },
+    "counts": {
+      "npm.search": 6,
+      "npm.downloads": 7
+    },
+    "selected": "fast-csv",
+    "bound": "fast-csv",
+    "literal": {
+      "query": "csv"
+    },
+    "childArgs": {
+      "name": "fast-csv",
+      "period": "last-week"
+    },
+    "visible": "7日下载量\nfast-csv\n2026-11-24 · 5,464,953",
+    "excerpt": "",
+    "dates": [
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ],
+    "values": [
+      5601699,
+      5496391,
+      4789331,
+      2528494,
+      2474017,
+      5087876,
+      5464953
+    ],
+    "readingHeight": 0,
+    "cover": 0,
+    "chart": true,
+    "errors": {}
+  },
+  "pass": true,
+  "totalMs": 7745
+}

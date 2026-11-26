@@ -1,0 +1,74 @@
+{
+  "id": "wiki",
+  "input": "miso 这个词有好几个意思吧？英文维基列给我，点一下就在卡面读一小段解释。",
+  "status": "approved",
+  "coverage": "partial",
+  "reason": "已提供英文维基搜索“miso”的列表（标题/摘要/链接），并把选中条目标题绑定到摘要卡片，点选即可读一小段解释。但搜索是关键词匹配，未按消歧义页或“Miso (消歧义)”条目过滤，结果可能混入非消歧义条目，无法保证列出全部义项。",
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "a = wikipedia.search(\"miso\", \"en\")\nb = wikipedia.summary(a, \"en\")",
+  "repairs": [],
+  "planMs": 3633,
+  "calls": [
+    "wikipedia.search",
+    "wikipedia.summary",
+    "wikipedia.summary"
+  ],
+  "first": {
+    "state": {
+      "wikipedia.search": "ready",
+      "wikipedia.summary": "ready"
+    },
+    "counts": {
+      "wikipedia.search": 6,
+      "wikipedia.summary": 1
+    },
+    "selected": "Miso",
+    "bound": "Miso",
+    "literal": {
+      "query": "miso",
+      "lang": "en"
+    },
+    "childArgs": {
+      "title": "Miso",
+      "lang": "en"
+    },
+    "visible": "百科词条摘要\nMiso\nMiso is a traditional Japanese seasoning. It is a thick paste produced by fermenting soybeans with salt and kōji, and sometimes rice, barley, seaweed, or other ingredients. It is used for sauces and spreads; pickling vegetables, fish, or meats; and mixing with dashi soup stock to serve as miso soup",
+    "excerpt": "Miso  is a traditional Japanese seasoning. It is a thick paste produced by ferme",
+    "dates": [],
+    "values": [],
+    "readingHeight": 66,
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "second": {
+    "state": {
+      "wikipedia.search": "ready",
+      "wikipedia.summary": "ready"
+    },
+    "counts": {
+      "wikipedia.search": 6,
+      "wikipedia.summary": 1
+    },
+    "selected": "Miso (disambiguation)",
+    "bound": "Miso (disambiguation)",
+    "literal": {
+      "query": "miso",
+      "lang": "en"
+    },
+    "childArgs": {
+      "title": "Miso (disambiguation)",
+      "lang": "en"
+    },
+    "visible": "百科词条摘要\nMiso (disambiguation)\nMiso is a traditional Japanese seasoning.",
+    "excerpt": "Miso is a traditional Japanese seasoning.",
+    "dates": [],
+    "values": [],
+    "readingHeight": 53,
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "pass": true,
+  "totalMs": 8779
+}

@@ -1,0 +1,103 @@
+{
+  "id": "week",
+  "input": "帮我逛下 npm 里的 csv 包。点哪个，就让我一眼看出来它过去七天的下载量怎么走。",
+  "status": "approved",
+  "coverage": "full",
+  "reason": "搜索 csv 包并展示所选包过去七天逐日下载量：搜索节点提供候选列表，下载节点按 name 联动、period=last-week 返回逐日 downloads，选择变更自动重读，核心目标可只读完成。",
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "a = npm.search(\"csv\")\nb = npm.downloads(a, \"last-week\")",
+  "repairs": [],
+  "planMs": 4389,
+  "calls": [
+    "npm.search",
+    "npm.downloads",
+    "npm.downloads"
+  ],
+  "first": {
+    "state": {
+      "npm.search": "ready",
+      "npm.downloads": "ready"
+    },
+    "counts": {
+      "npm.search": 6,
+      "npm.downloads": 7
+    },
+    "selected": "csv",
+    "bound": "csv",
+    "literal": {
+      "query": "csv"
+    },
+    "childArgs": {
+      "name": "csv",
+      "period": "last-week"
+    },
+    "visible": "npm 逐日下载量\n2026-11-18\n520727 次下载\n2026-11-18\n›\n2026-11-19\n›\n2026-11-20\n›",
+    "excerpt": "",
+    "dates": [
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ],
+    "values": [
+      520727,
+      495320,
+      457089,
+      178562,
+      120294,
+      456282,
+      521247
+    ],
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "second": {
+    "state": {
+      "npm.search": "ready",
+      "npm.downloads": "ready"
+    },
+    "counts": {
+      "npm.search": 6,
+      "npm.downloads": 7
+    },
+    "selected": "fast-csv",
+    "bound": "fast-csv",
+    "literal": {
+      "query": "csv"
+    },
+    "childArgs": {
+      "name": "fast-csv",
+      "period": "last-week"
+    },
+    "visible": "npm 逐日下载量\n2026-11-18\n5601699 次下载\n2026-11-18\n›\n2026-11-19\n›\n2026-11-20\n›",
+    "excerpt": "",
+    "dates": [
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24"
+    ],
+    "values": [
+      5601699,
+      5496391,
+      4789331,
+      2528494,
+      2474017,
+      5087876,
+      5464953
+    ],
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "pass": false,
+  "error": "卡面缺少趋势图",
+  "totalMs": 11892
+}

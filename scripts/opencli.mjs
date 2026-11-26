@@ -128,7 +128,7 @@ export async function handleOpencli(req,res){
   if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(host)||req.headers.origin&&req.headers.origin!=='http://'+host)return send(403,{error:'仅支持本机同源访问'});
   try{
     const {commands,entry}=await runtime();
-    if(req.method==='GET'&&req.url==='/api/opencli/status')return send(200,{version:'1.8.6',commands:[...commands].map(([id,c])=>({id,browser:c.browser}))});
+    if(req.method==='GET'&&req.url==='/api/opencli/status')return send(200,{version:'1.8.6',flow:true,commands:[...commands].map(([id,c])=>({id,browser:c.browser}))});
     if(req.method!=='POST'||req.url!=='/api/opencli/run')return send(405,{error:'不支持此操作'});
     if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(415,{error:'需要 JSON'});
     let body='';for await(const chunk of req){body+=chunk.toString('binary');if(body.length>8192)return send(413,{error:'请求过大'})}

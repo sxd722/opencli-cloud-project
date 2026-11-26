@@ -1,0 +1,72 @@
+{
+  "id": "wiki",
+  "input": "miso 这个词有好几个意思吧？英文维基列给我，点一下就在卡面读一小段解释。",
+  "status": "approved",
+  "coverage": "partial",
+  "reason": "已提供英文维基搜索“miso”的列表（标题/摘要/链接），并把选中标题联动到摘要卡片，可点选后读一小段解释。缺项：搜索为关键词匹配，未限定消歧义页，结果可能不含全部义项或混入非消歧义条目；摘要卡片仅显示单条选中义项，非整页义项清单。",
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "s = wikipedia.search(\"miso\", \"en\")\nd = wikipedia.summary(s, \"en\")",
+  "repairs": [],
+  "planMs": 3458,
+  "calls": [
+    "wikipedia.search",
+    "wikipedia.summary",
+    "wikipedia.summary"
+  ],
+  "first": {
+    "state": {
+      "wikipedia.search": "ready",
+      "wikipedia.summary": "ready"
+    },
+    "counts": {
+      "wikipedia.search": 6,
+      "wikipedia.summary": 1
+    },
+    "selected": "Miso",
+    "bound": "Miso",
+    "literal": {
+      "query": "miso",
+      "lang": "en"
+    },
+    "childArgs": {
+      "title": "Miso",
+      "lang": "en"
+    },
+    "visible": "百科词条摘要\nMiso\nMiso is a traditional Japanese seasoning. It is a thick paste produced by fermenting soybeans with salt and kōji, and sometimes rice, barley, seaweed, or other ingredients. It is used for sauces and spreads; pickling vegetables, fish, or meats; and mixing with dashi soup stock to serve as miso soup",
+    "excerpt": "Miso  is a traditional Japanese seasoning. It is a thick paste produced by ferme",
+    "dates": [],
+    "values": [],
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "second": {
+    "state": {
+      "wikipedia.search": "ready",
+      "wikipedia.summary": "ready"
+    },
+    "counts": {
+      "wikipedia.search": 6,
+      "wikipedia.summary": 1
+    },
+    "selected": "Miso (disambiguation)",
+    "bound": "Miso (disambiguation)",
+    "literal": {
+      "query": "miso",
+      "lang": "en"
+    },
+    "childArgs": {
+      "title": "Miso (disambiguation)",
+      "lang": "en"
+    },
+    "visible": "百科词条摘要\nMiso (disambiguation)\nMiso is a traditional Japanese seasoning.",
+    "excerpt": "Miso is a traditional Japanese seasoning.",
+    "dates": [],
+    "values": [],
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "pass": true,
+  "totalMs": 7866
+}

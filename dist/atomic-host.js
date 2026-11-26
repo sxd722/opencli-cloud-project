@@ -195,6 +195,7 @@ $('#plannerForm').addEventListener('submit',async event=>{
         const outputs=(c.bindableOutputs||c.outputs).map(arg=>typeof arg==='string'?arg:arg.name).join('、');
         lines.push(c.id+'（输入：'+(inputs||'无')+'；输出：'+outputs+'）');
       }
+      if(result.source)lines.push('Flow 原文',result.source,...(result.repairs||[]));
       if(result.expression){
         lines.push('模型选择：'+result.expression.name+' '+JSON.stringify(result.expression.args),'宿主展开：');
         for(const n of result.graph.nodes)lines.push(n.id);

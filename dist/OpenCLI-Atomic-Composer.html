@@ -590,6 +590,16 @@ textarea.model-code { resize: vertical; min-height: 106px; }
 .tile:has(> .tile-minirow) .live-media-copy .tile-footer { display:none; }
 .tile:has(> .tile-minirow) .live-media-copy .tile-headline { -webkit-line-clamp:1; }
 
+.live-excerpt { flex:1; min-height:0; overflow:hidden; font-size:8px; line-height:1.25; overflow-wrap:anywhere; color:var(--ink); }
+.live-fare { display:flex; justify-content:space-between; align-items:baseline; gap:2px; font-size:8px; line-height:1.3; white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+[data-tile="npm.downloads"]:has(.spark) .spark { flex:1; height:0; min-height:8px; }
+[data-tile="npm.downloads"]:has(.spark) .tile-top,
+[data-tile="npm.downloads"]:has(.spark) .tile-footer { flex:none; }
+[data-tile="npm.downloads"]:has(.spark) .tile-headline {
+  display:block; flex:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
 </style>
 </head>
 <body>
@@ -625,7 +635,7 @@ textarea.model-code { resize: vertical; min-height: 106px; }
       </div>
       <form id="plannerForm" hidden>
         <label for="plannerText">用一句话生成场景</label>
-        <div class="planner-input"><input id="plannerText" class="search" required maxlength="1000" placeholder="想看哪些内容，点选后还想了解什么？"><select id="plannerMode" aria-label="规划方式"><option value="compose">自由组合</option><option value="template" selected>固定模板</option></select><button id="plannerSubmit">生成并运行</button></div>
+        <div class="planner-input"><input id="plannerText" class="search" required maxlength="1000" placeholder="想看哪些内容，点选后还想了解什么？"><select id="plannerMode" aria-label="规划方式"><option value="flow" hidden disabled>Flow 自由组合</option><option value="compose">自由组合</option><option value="template" selected>固定模板</option></select><button id="plannerSubmit">生成并运行</button></div>
         <output id="plannerStatus" aria-live="polite"></output>
         <details id="plannerTrace" hidden><summary>查看工具召回与披露</summary><pre></pre></details>
       </form>
@@ -1430,7 +1440,7 @@ function iconWeather(condition){let sunny=condition==='晴',rain=condition.inclu
 const artColors={desert:['#ebbd77','#9a5729','#452d2e'],night:['#1e3559','#667c9d','#182132'],city:['#a4c6d5','#547c9d','#1f4563'],mountain:['#b2d7db','#61959b','#284c55'],cafe:['#e4c9a6','#b07b58','#523b35']};
 function artSVG(kind='city'){let [sky,mid,low]=artColors[kind]||artColors.city;let scene=kind==='city'?`<path fill="${mid}" d="M0 42h13V23h17v14h10V12h14v31h10V28h13v16h12V19h21v23h14V25h16v55H0z"/><path fill="${low}" d="M0 68l23-12 26 9 24-12 27 9 40-10v28H0z"/>`:kind==='cafe'?`<rect x="10" y="7" width="42" height="38" rx="1" fill="#e7dbbe"/><path stroke="${mid}" stroke-width="2" d="M31 7v38M10 26h42"/><path fill="${mid}" d="M0 55h140v25H0z"/><ellipse cx="94" cy="56" rx="25" ry="5" fill="${low}"/><path d="M81 41h23l-2 14H83z" fill="#ffedd5"/><path d="M104 43q13-2 5 8h-6" fill="none" stroke="#ffedd5" stroke-width="3"/>`:`<circle cx="104" cy="20" r="15" fill="#fff2d3" opacity=".83"/><path fill="${mid}" d="M0 55L28 31l17 15 22-26 23 26 17-7 33 13v28H0z"/><path fill="${low}" d="M0 68L34 49l29 14 31-13 46 18v12H0z"/><path stroke="#ffecb6" stroke-width=".6" opacity=".65" fill="none" d="M0 73q40-16 75-6t65 4"/>${kind==='desert'?'<path d="M70 57l2-9 2 9-1 6h-2z" fill="#2c2221"/>':''}`;return `<svg viewBox="0 0 140 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="140" height="80" fill="${sky}"/>${scene}<rect width="140" height="80" fill="none" stroke="#ffffff33"/></svg>`}
 function poster(row,cls='news-poster',type=''){return `<div class="poster ${cls}">${artSVG(row.art)}${type==='video'?'<span class="playmark">▶</span>':''}${type==='video'&&row.duration?`<span class="poster-badge">${esc(row.duration)}</span>`:''}${type==='film'&&row.rating?`<span class="poster-badge">★ ${esc(row.rating)}</span>`:''}</div>`}
-function spark(values){let min=Math.min(...values),max=Math.max(...values),d=values.map((v,i)=>[2+i*(96/(values.length-1||1)),28-24*(v-min)/(max-min||1)]);return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-label="模拟价格走势"><path d="M${d.map(p=>p.join(',')).join(' L')} L98,30 L2,30 Z" fill="currentColor" opacity=".09"/><path d="M${d.map(p=>p.join(',')).join(' L')}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${d.at(-1)[0]}" cy="${d.at(-1)[1]}" r="1.8" fill="currentColor"/></svg>`}
+function spark(values,label='模拟价格走势'){let min=Math.min(...values),max=Math.max(...values),d=values.map((v,i)=>[2+i*(96/(values.length-1||1)),28-24*(v-min)/(max-min||1)]);return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><path d="M${d.map(p=>p.join(',')).join(' L')} L98,30 L2,30 Z" fill="currentColor" opacity=".09"/><path d="M${d.map(p=>p.join(',')).join(' L')}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${d.at(-1)[0]}" cy="${d.at(-1)[1]}" r="1.8" fill="currentColor"/></svg>`}
 const tileTop=(label,right='')=>`<div class="tile-top"><span><i class="pip"></i>${esc(label)}</span><span>${esc(right)}</span></div>`;
 const title=(text)=>`<div class="tile-headline">${esc(text)}</div>`;const footer=t=>`<div class="tile-footer">${esc(t)}</div>`;const metric=t=>`<div class="metric">${esc(t)}</div>`;const delta=v=>`<div class="delta ${v>=0?'positive':'negative'}">${v>=0?'+':''}${Number(v).toFixed(2)}%</div>`;
 function num(v,decimal=2){return Number(v).toLocaleString('en-US',{maximumFractionDigits:decimal,minimumFractionDigits:decimal})}
@@ -1513,7 +1523,9 @@ function resetLive(){
 function invalidateLive(id){
   liveEntries.get(id)?.controller.abort();liveEntries.delete(id);
 }
-function recordKey(r){return r?.imdbId||r?.train_no||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
+function recordKey(r){
+  if(r?.train_no)return JSON.stringify([r.train_no,r.from,r.to,r.date]);
+  return r?.imdbId||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
 function selectLive(id,index){
   const r=results[id]?.[index];
   if(r)selections.set(id,{key:recordKey(r),query:liveEntries.get(id)?.key});
@@ -1636,13 +1648,38 @@ function liveTile(node){
   const r=rows[node.selected]||rows[0], [head,value,sub,more]=liveSummary(id,r);
   const numeric=['quote','index','weather','forecast','fare','trains','chart'].includes(C[id].kind);
   const lines=numeric?tileTop(head)+metric(fieldValue(value))+footer(sub||more):tileTop(label)+title(fieldValue(head))+footer(value||sub);
+  if(id==='12306.trains'){
+    const route=r.from+' → '+r.to;
+    const list=node.size==='2x2'?rows.slice(0,3).map((train,i)=>
+      mini(id,i,train.code,train.to,node.selected)).join(''):'';
+    return tileTop(r.code)+title(r.departure+' → '+r.arrival)+footer(route)+list;
+  }
+  if(id==='12306.price'){
+    const standard=rows.find(row=>row.seat==='二等座');
+    const options=node.size==='2x2'?rows:[r,standard].filter((row,i,all)=>row&&all.indexOf(row)===i);
+    return tileTop('席别票价')+options.map(row=>'<div class="live-fare"><span>'+esc(row.seat)+
+      '</span><b>'+esc(row.currency==='CNY'?'¥':row.currency||'')+esc(row.price)+'</b></div>').join('');
+  }
+  if(id==='npm.downloads'&&rows.length>1){
+    const days=rows.slice().sort((a,b)=>String(a.day).localeCompare(String(b.day)));
+    const values=days.map(d=>Number(d.downloads));
+    if(values.every(Number.isFinite)){
+      const latest=days.at(-1);
+      return tileTop(days.length+'日下载量')+title(latest.package)+spark(values,'每日下载量走势')+
+        footer(latest.day+' · '+Number(latest.downloads).toLocaleString());
+    }
+  }
+  const excerpt=id==='wikipedia.summary'?r.extract:id==='arxiv.paper'?r.abstract:'';
+  if(excerpt&&node.size==='2x2'){
+    return tileTop(label)+title(head)+'<div class="live-excerpt">'+esc(excerpt)+'</div>';
+  }
   const artwork=liveArtwork(id,r);
   if(artwork){
     const face='<div class="live-media-face"><img class="live-media-cover" src="'+esc(artwork)+'" alt="" referrerpolicy="no-referrer" decoding="async"><div class="live-media-copy">'+lines+'</div></div>';
     return face+(node.size==='2x2'&&rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):'');
   }
   if(node.size!=='2x2')return lines;
-  if(id==='eastmoney.kline'&&r.values?.length)return tileTop(r.symbol,'走势')+spark(r.values)+metric(r.close)+footer(r.date);
+  if(id==='eastmoney.kline'&&r.values?.length)return tileTop(r.symbol,'走势')+spark(r.values,'收盘价走势')+metric(r.close)+footer(r.date);
   return lines+(rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):footer(more||sub));
 }
 document.addEventListener('error',event=>{
@@ -1666,7 +1703,8 @@ function updateModeButton(){
 }
 async function initDataMode(){
   if(location.protocol==='file:'){updateModeButton();return}
-  try{const r=await fetch('/api/opencli/status');if(r.ok&&(await r.json()).commands?.length){liveAvailable=true;liveMode=true}}catch{}
+  try{const r=await fetch('/api/opencli/status');if(r.ok){const api=await r.json();if(api.commands?.length){liveAvailable=true;liveMode=true}
+    const opt=$('#plannerMode option[value=flow]');if(opt&&api.flow){opt.hidden=false;opt.disabled=false}}}catch{}
   updateModeButton();if(liveMode)render();
 }
 $('#dataMode').addEventListener('click',()=>{
@@ -1961,6 +1999,7 @@ $('#plannerForm').addEventListener('submit',async event=>{
         const outputs=(c.bindableOutputs||c.outputs).map(arg=>typeof arg==='string'?arg:arg.name).join('、');
         lines.push(c.id+'（输入：'+(inputs||'无')+'；输出：'+outputs+'）');
       }
+      if(result.source)lines.push('Flow 原文',result.source,...(result.repairs||[]));
       if(result.expression){
         lines.push('模型选择：'+result.expression.name+' '+JSON.stringify(result.expression.args),'宿主展开：');
         for(const n of result.graph.nodes)lines.push(n.id);

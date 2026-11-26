@@ -30,7 +30,9 @@ function resetLive(){
 function invalidateLive(id){
   liveEntries.get(id)?.controller.abort();liveEntries.delete(id);
 }
-function recordKey(r){return r?.imdbId||r?.train_no||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
+function recordKey(r){
+  if(r?.train_no)return JSON.stringify([r.train_no,r.from,r.to,r.date]);
+  return r?.imdbId||r?.id||r?.symbol||r?.url||r?.code||r?.day||r?.date||r?.title||r?.name||r?.seat}
 function selectLive(id,index){
   const r=results[id]?.[index];
   if(r)selections.set(id,{key:recordKey(r),query:liveEntries.get(id)?.key});
@@ -153,13 +155,38 @@ function liveTile(node){
   const r=rows[node.selected]||rows[0], [head,value,sub,more]=liveSummary(id,r);
   const numeric=['quote','index','weather','forecast','fare','trains','chart'].includes(C[id].kind);
   const lines=numeric?tileTop(head)+metric(fieldValue(value))+footer(sub||more):tileTop(label)+title(fieldValue(head))+footer(value||sub);
+  if(id==='12306.trains'){
+    const route=r.from+' → '+r.to;
+    const list=node.size==='2x2'?rows.slice(0,3).map((train,i)=>
+      mini(id,i,train.code,train.to,node.selected)).join(''):'';
+    return tileTop(r.code)+title(r.departure+' → '+r.arrival)+footer(route)+list;
+  }
+  if(id==='12306.price'){
+    const standard=rows.find(row=>row.seat==='二等座');
+    const options=node.size==='2x2'?rows:[r,standard].filter((row,i,all)=>row&&all.indexOf(row)===i);
+    return tileTop('席别票价')+options.map(row=>'<div class="live-fare"><span>'+esc(row.seat)+
+      '</span><b>'+esc(row.currency==='CNY'?'¥':row.currency||'')+esc(row.price)+'</b></div>').join('');
+  }
+  if(id==='npm.downloads'&&rows.length>1){
+    const days=rows.slice().sort((a,b)=>String(a.day).localeCompare(String(b.day)));
+    const values=days.map(d=>Number(d.downloads));
+    if(values.every(Number.isFinite)){
+      const latest=days.at(-1);
+      return tileTop(days.length+'日下载量')+title(latest.package)+spark(values,'每日下载量走势')+
+        footer(latest.day+' · '+Number(latest.downloads).toLocaleString());
+    }
+  }
+  const excerpt=id==='wikipedia.summary'?r.extract:id==='arxiv.paper'?r.abstract:'';
+  if(excerpt&&node.size==='2x2'){
+    return tileTop(label)+title(head)+'<div class="live-excerpt">'+esc(excerpt)+'</div>';
+  }
   const artwork=liveArtwork(id,r);
   if(artwork){
     const face='<div class="live-media-face"><img class="live-media-cover" src="'+esc(artwork)+'" alt="" referrerpolicy="no-referrer" decoding="async"><div class="live-media-copy">'+lines+'</div></div>';
     return face+(node.size==='2x2'&&rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):'');
   }
   if(node.size!=='2x2')return lines;
-  if(id==='eastmoney.kline'&&r.values?.length)return tileTop(r.symbol,'走势')+spark(r.values)+metric(r.close)+footer(r.date);
+  if(id==='eastmoney.kline'&&r.values?.length)return tileTop(r.symbol,'走势')+spark(r.values,'收盘价走势')+metric(r.close)+footer(r.date);
   return lines+(rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):footer(more||sub));
 }
 document.addEventListener('error',event=>{
@@ -183,7 +210,8 @@ function updateModeButton(){
 }
 async function initDataMode(){
   if(location.protocol==='file:'){updateModeButton();return}
-  try{const r=await fetch('/api/opencli/status');if(r.ok&&(await r.json()).commands?.length){liveAvailable=true;liveMode=true}}catch{}
+  try{const r=await fetch('/api/opencli/status');if(r.ok){const api=await r.json();if(api.commands?.length){liveAvailable=true;liveMode=true}
+    const opt=$('#plannerMode option[value=flow]');if(opt&&api.flow){opt.hidden=false;opt.disabled=false}}}catch{}
   updateModeButton();if(liveMode)render();
 }
 $('#dataMode').addEventListener('click',()=>{

@@ -24,3 +24,14 @@ test('artwork follows the selected linked video and falls back for absent or inv
   assert.equal(artworkURL({image:'data:text/html,x',url:'https://example.org/video'}),undefined);
   assert.equal(artworkURL({thumbnail:'https://u:p@example.org/cover.jpg'}),undefined);
 });
+
+test('rail selection distinguishes two destinations served by the same train',()=>{
+  const scope=vm.createContext({document:{addEventListener(){}},$:()=>({addEventListener(){}})});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/atomic-live.js'),'utf8'),scope);
+  const leg={train_no:'24000C255105',from:'北京南',to:'天津',date:'2026-11-27'};
+  assert.equal(scope.recordKey(leg),scope.recordKey({...leg}));
+  for(const change of [{to:'滨海'},{from:'北京'},{date:'2026-11-28'}]){
+    assert.notEqual(scope.recordKey(leg),scope.recordKey({...leg,...change}));
+  }
+  assert.equal(scope.recordKey({id:'BV1'}),'BV1');
+});

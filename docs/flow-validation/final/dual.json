@@ -1,0 +1,57 @@
+{
+  "id": "dual",
+  "input": "JS 和 Rust 两边做二维码的库我都想翻翻，统一搜 qrcode，两个列表各看各的就好。",
+  "status": "approved",
+  "coverage": "full",
+  "reason": "两个独立只读关键词检索节点，均以 qrcode 为查询，分别返回 npm 与 crates.io 候选列表，无联动依赖，符合“各看各的”要求。",
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "a = npm.search(\"qrcode\")\nb = crates.search(\"qrcode\")",
+  "repairs": [],
+  "planMs": 3339,
+  "calls": [
+    "npm.search",
+    "crates.search"
+  ],
+  "first": {
+    "state": {
+      "npm.search": "ready",
+      "crates.search": "ready"
+    },
+    "counts": {
+      "npm.search": 6,
+      "crates.search": 6
+    },
+    "literal": {
+      "query": "qrcode"
+    },
+    "childArgs": {
+      "query": "qrcode"
+    },
+    "visible": "Rust 包搜索\nqrcode\n0.15.0\nqrcode\n›\nqrcode-rs\n›\nqrcode-rust\n›",
+    "excerpt": "",
+    "dates": [],
+    "values": [
+      27924923,
+      101205,
+      145,
+      6250183,
+      47511,
+      48352
+    ],
+    "readingHeight": 0,
+    "cover": 0,
+    "chart": false,
+    "errors": {}
+  },
+  "afterSelection": {
+    "links": 0,
+    "first": 1,
+    "second": 0,
+    "queries": [
+      "qrcode",
+      "qrcode"
+    ]
+  },
+  "pass": true,
+  "totalMs": 5958
+}

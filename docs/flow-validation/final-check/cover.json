@@ -1,0 +1,72 @@
+{
+  "id": "cover",
+  "input": "下雨天想云逛街，帮我在 B 站搜「雨夜散步」，换一个视频的时候也换成它的封面。",
+  "status": "approved",
+  "coverage": "full",
+  "reason": "搜索节点以「雨夜散步」为关键词，视频详情节点通过 id 联动绑定，换选视频时随 BV 号重读并展示真实封面，符合云逛街与封面随切换更新的要求。",
+  "model": "deepseek-v4-1-flash-261017",
+  "flow": "s = bilibili.search(\"雨夜散步\")\nv = bilibili.video(s)",
+  "repairs": [],
+  "planMs": 4003,
+  "calls": [
+    "bilibili.search",
+    "bilibili.video",
+    "bilibili.video"
+  ],
+  "first": {
+    "state": {
+      "bilibili.search": "ready",
+      "bilibili.video": "ready"
+    },
+    "counts": {
+      "bilibili.search": 6,
+      "bilibili.video": 1
+    },
+    "selected": "BV1fwEwzeEcE",
+    "bound": "BV1fwEwzeEcE",
+    "literal": {
+      "keyword": "雨夜散步"
+    },
+    "childArgs": {
+      "id": "BV1fwEwzeEcE"
+    },
+    "visible": "[Abao Vision]涩谷雨夜散步 2小时 / 8K 60fps / 沉静钢琴版&纯环境音版\n阿鮑 (mid: 487515243)",
+    "excerpt": "",
+    "dates": [],
+    "values": [],
+    "readingHeight": 0,
+    "cover": 1920,
+    "coverSrc": "https://i0.hdslb.com/bfs/archive/e04466eea77327deb07b641407cc46b884f1328c.jpg",
+    "chart": false,
+    "errors": {}
+  },
+  "second": {
+    "state": {
+      "bilibili.search": "ready",
+      "bilibili.video": "ready"
+    },
+    "counts": {
+      "bilibili.search": 6,
+      "bilibili.video": 1
+    },
+    "selected": "BV1o44y117fc",
+    "bound": "BV1o44y117fc",
+    "literal": {
+      "keyword": "雨夜散步"
+    },
+    "childArgs": {
+      "id": "BV1o44y117fc"
+    },
+    "visible": "【第一视角摄影】如何在浪漫雨夜拍出光影感？ 雨夜街拍第二期 | 打卡杭州西湖文化广场\n郭城安 (mid: 23686287)",
+    "excerpt": "",
+    "dates": [],
+    "values": [],
+    "readingHeight": 0,
+    "cover": 1146,
+    "coverSrc": "https://i0.hdslb.com/bfs/archive/ca37504a3d9065f1dc8aa2af2d17dbcd31e1aaf0.jpg",
+    "chart": false,
+    "errors": {}
+  },
+  "pass": true,
+  "totalMs": 23582
+}

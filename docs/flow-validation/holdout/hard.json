@@ -1,0 +1,11 @@
+{
+  "id": "hard",
+  "input": "在 B 站我只要按画面里真实的转场次数排好的滑板视频，算不出次数就别给我列表。",
+  "status": "unsupported",
+  "reason": "按“画面里真实转场次数”排序需要逐帧分析视频画面，而可用工具只有 bilibili.search（返回 rank/title/author/score/url）和 bilibili.video（返回 field/value 详情字段），均无法读取或计算视频画面中的转场次数。由于你明确要求算不出次数就不给列表，因此无法提供该排序结果。",
+  "model": "deepseek-v4-1-flash-261017",
+  "planMs": 2332,
+  "calls": [],
+  "pass": true,
+  "totalMs": 2854
+}

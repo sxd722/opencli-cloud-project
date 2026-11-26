@@ -42,7 +42,7 @@
       </div>
       <form id="plannerForm" hidden>
         <label for="plannerText">用一句话生成场景</label>
-        <div class="planner-input"><input id="plannerText" class="search" required maxlength="1000" placeholder="想看哪些内容，点选后还想了解什么？"><select id="plannerMode" aria-label="规划方式"><option value="compose">自由组合</option><option value="template" selected>固定模板</option></select><button id="plannerSubmit">生成并运行</button></div>
+        <div class="planner-input"><input id="plannerText" class="search" required maxlength="1000" placeholder="想看哪些内容，点选后还想了解什么？"><select id="plannerMode" aria-label="规划方式"><option value="flow" hidden disabled>Flow 自由组合</option><option value="compose">自由组合</option><option value="template" selected>固定模板</option></select><button id="plannerSubmit">生成并运行</button></div>
         <output id="plannerStatus" aria-live="polite"></output>
         <details id="plannerTrace" hidden><summary>查看工具召回与披露</summary><pre></pre></details>
       </form>

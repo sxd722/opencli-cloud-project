@@ -1,0 +1,61 @@
+[
+  {
+    "name": "原始输出",
+    "source": "t = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(t)",
+    "accepted": true,
+    "identical": true,
+    "repairs": []
+  },
+  {
+    "name": "整段围栏",
+    "source": "```flow\nt = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(t)\n```",
+    "accepted": true,
+    "identical": true,
+    "repairs": [
+      "移除完整 Flow 围栏"
+    ]
+  },
+  {
+    "name": "重复实体",
+    "source": "t = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(t,t,t,t)",
+    "accepted": true,
+    "identical": true,
+    "repairs": [
+      "第 2 行合并重复整实体参数"
+    ]
+  },
+  {
+    "name": "叠加修复",
+    "source": "```flow\nt = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(t,t,t,t)\n```",
+    "accepted": true,
+    "identical": true,
+    "repairs": [
+      "移除完整 Flow 围栏",
+      "第 2 行合并重复整实体参数"
+    ]
+  },
+  {
+    "name": "少传一个别名",
+    "source": "t = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(t,t,t)",
+    "accepted": false,
+    "error": "第 2 行：剩余参数应为 零项"
+  },
+  {
+    "name": "混入其他引用",
+    "source": "t = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(t,t,t,x)",
+    "accepted": false,
+    "error": "第 2 行：剩余参数应为 零项"
+  },
+  {
+    "name": "误用投影",
+    "source": "t = 12306.trains(\"北京南\", \"天津\", \"2026-11-27\")\np = 12306.price(origin(t))",
+    "accepted": false,
+    "error": "第 2 行：剩余参数应为 train-no, from, to, date"
+  },
+  {
+    "name": "错误日期",
+    "source": "t = 12306.trains(\"北京南\", \"天津\", \"2026-02-30\")\np = 12306.price(t)",
+    "accepted": false,
+    "error": "第 1 行：日期无效"
+  }
+]

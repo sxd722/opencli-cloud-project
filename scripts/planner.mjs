@@ -67,11 +67,11 @@ export async function handlePlanner(req,res){
   for await(const chunk of req){size+=chunk.length;if(size>8192)return send(413,{error:'需求过长'});chunks.push(chunk)}
   let input,mode;
   try{({text:input,mode='template'}=JSON.parse(Buffer.concat(chunks)))}catch{}
-  if(!['template','compose'].includes(mode))return send(400,{error:'未知规划方式'});
+  if(!['template','compose','flow'].includes(mode))return send(400,{error:'未知规划方式'});
   if(typeof input!=='string'||!input.trim()||input.length>1000)return send(400,{error:'请输入 1–1000 字的需求'});
   if(active>=2)return send(429,{error:'规划器忙，请稍后重试'});
   const controller=new AbortController();res.once('close',()=>controller.abort());active++;
-  try{send(200,await (mode==='compose'?composeRequest:planRequest)(input.trim(),controller.signal))}
+  try{send(200,mode==='template'?await planRequest(input.trim(),controller.signal):await composeRequest(input.trim(),controller.signal,mode))}
   catch(e){send(502,{error:e.name==='TimeoutError'?'模型网关超时':e.message})}
   finally{active--}
 }

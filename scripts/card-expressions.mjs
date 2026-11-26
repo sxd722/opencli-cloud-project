@@ -27,15 +27,20 @@ function outputFor(source,target,arg){
   return fields.length===1?fields[0]:undefined;
 }
 
+export function entityBindings(source,target){
+  const links=[];
+  for(const arg of target.args){
+    const field=outputFor(source,target,arg);
+    if(field)links.push({from:source.id,field:field.name,to:target.id,param:arg.name});
+  }
+  return links;
+}
+
 function nodeOptions(nodes,index){
   const target=nodes[index];
   let options=[{on:'',links:[]}];
   for(let i=0;i<index;i++){
-    const source=nodes[i],links=[];
-    for(const arg of target.args){
-      const field=outputFor(source,target,arg);
-      if(field)links.push({from:source.id,field:field.name,to:target.id,param:arg.name});
-    }
+    const source=nodes[i],links=entityBindings(source,target);
     const modes=links.length?[{tag:letters[i],links}]:[];
     if(source.id==='12306.stations'){
       for(const arg of target.args.filter(a=>a.type==='station')){
