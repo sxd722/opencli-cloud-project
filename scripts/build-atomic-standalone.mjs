@@ -10,11 +10,11 @@ for (const name of (await readdir(scenarioDir)).filter(name => name.endsWith('.j
 }
 await writeFile(join(dist, 'everyday-plans.js'), '// Generated from examples/everyday.\nconst everydayPlans = '+JSON.stringify(plans,null,2)+';\n');
 let html=await readFile(join(dist,'index.html'),'utf8');
-for(const file of ['atomic-base.css','atomic-material.css','atomic-fusion.css']){
+for(const file of ['atomic-base.css','atomic-material.css','atomic-fusion.css','atomic-personas.css']){
   const css=await readFile(join(dist,file),'utf8');
   html=html.replace('<link rel="stylesheet" href="'+file+'">',()=>'<style>\n'+css+'\n</style>');
 }
-for(const file of ['atomic-layout.js','atomic-protocol.js','atomic-app.js','atomic-assets.js','atomic-live.js','everyday-plans.js','atomic-fusion.js','atomic-host.js']){
+for(const file of ['atomic-layout.js','atomic-protocol.js','atomic-app.js','atomic-assets.js','atomic-live.js','everyday-plans.js','atomic-fusion.js','atomic-personas.js','atomic-persona-effects.js','atomic-host.js']){
   const js=(await readFile(join(dist,file),'utf8')).replace(/<\/script/gi,'<\\/script');
   html=html.replace('<script src="'+file+'"></script>',()=>'<script>\n'+js+'\n</script>');
 }

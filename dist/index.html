@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="atomic-base.css">
   <link rel="stylesheet" href="atomic-material.css">
   <link rel="stylesheet" href="atomic-fusion.css">
+  <link rel="stylesheet" href="atomic-personas.css">
 </head>
 <body>
   <header class="topbar">
@@ -53,6 +54,7 @@
         <div class="boardbar">
           <div class="meta mono" id="boardMeta"></div>
           <div class="actions">
+            <select id="personaMode" aria-label="视觉风格"><option value="alabaster">00 · 纯净原石</option><option value="vaporwave">01 · 蒸汽波</option><option value="persona">02 · 狂想漫画</option><option value="aurora">03 · 极光磁流</option><option value="persian">04 · 波斯宫殿</option></select>
             <select id="surfaceMode" aria-label="渲染方式"><option value="fusion">融合卡片</option><option value="raw">原子对照</option></select>
             <label class="toggle"><input id="gridToggle" type="checkbox">网格</label>
             <button id="zoomBtn">放大 2×</button>
@@ -89,6 +91,8 @@
   <script src="everyday-plans.js"></script>
   <dialog id="fusionPanel" aria-label="展开阅读"><button class="fu-close" data-fu-close aria-label="关闭阅读">×</button><div class="fu-slot"></div></dialog>
   <script src="atomic-fusion.js"></script>
+  <script src="atomic-personas.js"></script>
+  <script src="atomic-persona-effects.js"></script>
   <script src="atomic-host.js"></script>
 </body>
 </html>

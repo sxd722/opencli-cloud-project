@@ -1,0 +1,14 @@
+{
+  "scenes": [
+    {
+      "kind": "media",
+      "states": {
+        "bilibili.search": "ready",
+        "bilibili.video": "ready"
+      },
+      "styleAndInspectionRuns": 0,
+      "linkedPoster": true
+    }
+  ],
+  "browserErrors": []
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini 原稿与 OpenCLI 宿主 · 视觉对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f2;color:#142c32;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1460px;margin:auto;padding:28px}h1{font-size:clamp(23px,3vw,36px);margin:0 0 16px}nav{display:flex;gap:14px;flex-wrap:wrap}label{font-size:13px}select{margin-left:6px;padding:7px;border:1px solid #a4b6b6;border-radius:5px;font:inherit;color:inherit;background:white}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}figure{margin:0;border:1px solid #cbd4d4;background:#fff;padding:16px;border-radius:12px}figcaption{margin-bottom:14px;font-weight:650}img{max-width:100%;height:auto;display:block;margin:auto}p{color:#476065}@media(max-width:700px){main{padding:14px}.pair{grid-template-columns:1fr}}</style>
+<main><h1>Gemini 原稿与 OpenCLI 宿主</h1>
+<nav><label>视觉风格<select id="style"></select></label><label>语义布局<select id="scene"></select></label><label>宿主入口<select id="entry"><option value="host">模块页</option><option value="standalone">单文件页</option></select></label></nav>
+<div class="pair"><figure><figcaption>Gemini 原稿 · 示例数据</figcaption><a id="ref"><img alt="Gemini 原稿卡片"></a></figure><figure><figcaption>Composer · OpenCLI 返回数据</figcaption><a id="app"><img alt="Composer 宿主卡片"></a></figure></div>
+<p id="caption"></p></main>
+<script>
+const find=id=>document.getElementById(id);
+const styles=['00 纯净原石','01 CityPop 蒸汽波','02 Persona 5 狂想漫画','03 极光磁流','04 波斯宫殿'];
+const scenes=['S1 指标走势','S2 行程票卡','S3 双实体对比','S4 主从阅读','S5 并列看板','S6 媒体浏览'];
+const inputs=['npm 包近七日下载量','北京南至天津的列车和席别票价','NVDA 与 GOOG 报价','机器人论文目录与所选摘要','npm 与 crates 两个仓库同时检索 qrcode','B 站「雨夜散步」搜索及所选视频的封面和详情'];
+for(const [id,items] of [['style',styles],['scene',scenes]])items.forEach((name,i)=>find(id).add(new Option(name,i)));
+function show(){
+ const i=Number(find('style').value),j=Number(find('scene').value);
+ const file='0'+i+'-S'+(j+1)+'.png';
+ for(const [id,dir] of [['ref','reference'],['app',find('entry').value]]){
+  find(id).href=dir+'/'+file;find(id).firstElementChild.src=dir+'/'+file;
+ }
+ find('caption').textContent='宿主取数场景 · '+inputs[j];
+}
+find('scene').value='1';find('style').value='1';document.querySelector('nav').addEventListener('change',show);show();
+</script></html>

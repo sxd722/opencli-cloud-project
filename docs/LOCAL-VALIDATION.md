@@ -1,5 +1,9 @@
 # OpenCLI Glass Composer V5 本地验证
 
+## Gemini 五种风格 × 六种语义布局
+
+用同一版本的 Chromium 对照用户提供的 Gemini HTML 与真实 OpenCLI 数据。原稿、模块页、单文件页各保留 30 张卡面截图。[逐格并排查看](multiverse-validation/index.html) · [设计适配与验收记录](multiverse-validation/README.md)
+
 ## 480px 语义组件与缓存
 
 Stitch 设计板已用于重做主卡。六种融合布局在真实浏览器通过，模块与独立页面均有覆盖，单元测试 38/38。B 站视频二次切换未新增图片或 CLI 请求。两处包仓库读取曾遇到来源网络失败，单题复测成功。详见[截图、具体耗时与验证口径](component-validation/README.md)。

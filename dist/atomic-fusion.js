@@ -101,15 +101,15 @@ function fusionStage(m,wide){
     title=t.code||'列车行程';label='铁路行程';
     const seats=fare?fusionRows(fare).filter(x=>wide||['二等座','一等座','商务座'].includes(x.seat)):[];
     const station=(name,time)=>'<div><strong>'+esc(name||'—')+'</strong><b>'+esc(time||'—')+'</b></div>';
-    body='<div class="fu-stations">'+station(t.from,t.departure)+'<i><span>'+esc(t.code||'→')+'</span></i>'+station(t.to,t.arrival)+'</div>'+
-      '<div class="fu-ticket"><small>'+esc(t.date||'')+'</small>'+seats.map(x=>'<span>'+esc(x.seat)+' <b>'+esc(x.currency==='CNY'?'¥':x.currency||'')+esc(x.price)+'</b></span>').join('')+
+    body='<div class="fu-stations">'+station(t.from,t.departure)+'<i><span>'+esc(t.code||'→')+'</span><small>'+esc(t.duration||'')+'</small></i>'+station(t.to,t.arrival)+'</div>'+
+      '<div class="fu-pass-meta">'+[t.seats,t.date].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="fu-ticket"><small>席别票价</small>'+seats.map(x=>'<span>'+esc(x.seat)+' <b>'+esc(x.currency==='CNY'?'¥':x.currency||'')+esc(x.price)+'</b></span>').join('')+
       (fare&&!seats.length?esc(fusionRows(fare).length?'查看席别':fusionState(fare)):'')+'</div>';
   }else if(m.kind==='reader'){
     const n=m.nodes.find(n=>componentRole(n)==='document'),a=take(n);
     title=fusionTitle(a,n);label=C[n.id].label;
     const author=(Array.isArray(a.authors)?a.authors.slice(0,3).join(', '):a.author)||'';
     const byline=[a.primary_category||a.category,author,a.published?.slice?.(0,10)].filter(Boolean).join(' · ');
-    body=(wide?'<small>'+esc(a.primary_category||a.category||a.license||n.id.split('.')[0])+'</small><h4>'+esc(title)+'</h4>':'')+(byline?'<small class="fu-byline">'+esc(byline)+'</small>':'')+'<div class="fu-prose">'+esc(fusionText(a)||[a.license,a.version].filter(Boolean).join(' · ')||fusionState(n))+'</div>';
+    body=('<small>'+esc(a.primary_category||a.category||a.license||n.id.split('.')[0])+'</small><h4>'+esc(title)+'</h4>')+(byline?'<small class="fu-byline">'+esc(byline)+'</small>':'')+'<div class="fu-prose">'+esc(fusionText(a)||[a.license,a.version].filter(Boolean).join(' · ')||fusionState(n))+'</div>';
   }else if(m.kind==='media'){
     const n=m.nodes.find(n=>componentRole(n)==='media'),a=take(n);
     const url=liveArtwork(n.id,a);
@@ -119,7 +119,7 @@ function fusionStage(m,wide){
   }else if(m.kind==='versus'){
     const n=find('eastmoney.quote');take(n);title=m.pair.join(' / ');label='行情对比';
     const pair=m.pair.map(symbol=>fusionRows(n).find(r=>String(r.symbol||r.code).toUpperCase()===symbol));
-    body='<div class="fu-pair">'+m.pair.map((symbol,i)=>'<div><small>'+esc(symbol)+'</small><strong>'+esc(pair[i]?.price??'—')+'</strong><small>'+esc(pair[i]?.currency||'')+'</small></div>').join('')+'</div>';
+    body='<div class="fu-pair">'+m.pair.map((symbol,i)=>'<div><small>'+esc(symbol)+'</small><strong>'+esc(pair[i]?.price??'—')+'</strong><small>'+esc([pair[i]?.currency,pair[i]?.changePercent!=null?String(pair[i].changePercent).replace(/%$/,'')+'%':''].filter(Boolean).join(' · '))+'</small></div>').join('')+'</div>';
     const fields=[['changePercent','涨跌幅'],['open','开盘'],['prevClose','昨收'],['high','最高'],['low','最低']];
     const metrics=fields.filter(([field])=>pair.some(row=>row?.[field]!=null));
     if(metrics.length)body+='<dl class="fu-matrix">'+metrics.map(([field,label])=>'<div><dt>'+label+'</dt>'+
@@ -135,23 +135,29 @@ function fusionStage(m,wide){
   if(m.kind==='hero')extras.sort((a,b)=>Number(C[b.id].kind==='index')-Number(C[a.id].kind==='index'));
   return {title,label,body,extras};
 }
+function secondarySheetText(r){return [r.author||r.creator||r.director,r.duration,r.year].filter(Boolean).join(' · ')}
 function fusionFace(m,wide){
+  const theme=$('#personaMode').value;
+  if(theme!=='alabaster')return personaRender.face(theme,m,wide);
   const {title,label,body,extras}=fusionStage(m,wide), d=m.driver;
   const rows=fusionRows(d);
   const selector=m.kind!=='board'&&m.kind!=='versus'&&rows.length>1;
-  const head='<header><small>'+esc(label)+'</small><h3>'+esc(wide&&m.kind==='reader'?[C[d.id].label,Object.values(effective[d.id]||{}).join(' · ')].filter(Boolean).join(' / '):title)+'</h3></header>';
+  const isTicket=m.kind==='route';
+  const head='<header><small>'+esc(isTicket?'RAILWAY PASS':label)+'</small><h3>'+esc(isTicket?'铁路行程':m.kind==='reader'?[C[d.id].label,Object.values(effective[d.id]||{}).join(' · ')].filter(Boolean).join(' / '):title)+'</h3></header>';
   const tabs=selector?'<nav aria-label="选择记录" class="fu-tabs">'+fusionList(d,wide?rows.length:Math.max(5,d.selected+1))+'</nav>':'';
   const rest=extras.map(n=>fusionSection(n,wide)).join('');
   if(m.kind==='media'){
     const detail=m.nodes.find(n=>componentRole(n)==='media'),record=fusionRow(detail);
-    const meta=[record.author||record.creator||record.director,record.duration,record.year,record.rating].filter(v=>v!=null&&v!=='').join(' · ');
+    const group=m.nodes.map(n=>n.id).join('|'),sheet=personaRender.mediaSheet(m,group);
+    const sheetTabs=sheet.tabNodes.map(n=>'<button data-sheet-tab="'+esc(group)+'" data-node-id="'+esc(n.id)+'" aria-pressed="'+(n===sheet.activeNode)+'">'+esc(C[n.id].label)+'</button>').join('');
+    const sheetText=fusionText(sheet.ar)||secondarySheetText(sheet.ar);
     return '<article class="fusion fu-media'+(wide?' fu-wide':'')+'"><main>'+body+
       '<div class="fu-filmbar"><small>'+esc(detail.id.split('.')[0])+'</small>'+tabs+'</div></main>'+
-      '<div class="fu-drawer"><div class="fu-sheet-tabs">'+m.nodes.map(n=>fusionBtn(n)).join('')+'</div>'+
-      (wide?playableAsset(record):'')+'<p>'+esc(meta||fusionText(record)||title)+'</p>'+rest+'</div>'+sourceBar(m)+'</article>';
+      '<div class="fu-drawer"><div class="fu-sheet-tabs">'+sheetTabs+'</div>'+
+      (wide?playableAsset(record):'')+'<p>'+esc(status[sheet.activeNode.id]==='ready'?(sheetText||fusionTitle(sheet.ar,sheet.activeNode)):fusionState(sheet.activeNode))+'</p>'+fusionBtn(sheet.activeNode,'查看记录')+rest+'</div>'+sourceBar(m)+'</article>';
   }
-  return '<article class="fusion fu-'+m.kind+(wide?' fu-wide':'')+'"><div class="fu-mast">'+head+(wide&&['hero','route'].includes(m.kind)?tabs:'')+'</div>'+
-    (wide&&m.kind==='reader'?'<div class="fu-workspace">'+tabs+'<main>'+body+'</main></div>':(wide&&['hero','route'].includes(m.kind)?'':tabs)+'<main>'+body+'</main>')+
+  return '<article class="fusion fu-'+m.kind+(wide?' fu-wide':'')+'"><div class="fu-mast">'+head+(['hero','route'].includes(m.kind)?tabs:'')+'</div>'+
+    (m.kind==='reader'?'<div class="fu-workspace">'+tabs+'<main>'+body+'</main></div>':(['hero','route'].includes(m.kind)?'':tabs)+'<main>'+body+'</main>')+
     (rest?'<aside class="fu-extras">'+rest+'</aside>':'')+
     (wide?'<footer>'+m.nodes.map(n=>fusionBtn(n)).join('')+'</footer>':'')+sourceBar(m)+'</article>';
 }
@@ -172,7 +178,7 @@ function renderFusionBoards(){
   const all=computeLayout();
   $('#boardMeta').textContent=S.nodes.length+' CLI · 融合视图';
   $('#layoutStats').textContent=all.flat().length+' 页';
-  $('#packInfo').textContent='480px 自适应卡 · 可展开阅读';$('#groupMode').value=S.group;$('#layoutPolicy').value=layoutPolicy;
+  $('#packInfo').textContent=($('#personaMode').value==='alabaster'?'480':'580')+'px 自适应卡 · 可展开阅读';$('#groupMode').value=S.group;$('#layoutPolicy').value=layoutPolicy;
   root.innerHTML=all.map((_,i)=>{
     const {m,pg,index}=fusionPage(i);
     return '<div class="boarditem"><div class="fu-frame">'+fusionFace(m,false)+'</div><div class="fu-controls">'+
@@ -180,6 +186,7 @@ function renderFusionBoards(){
       m.options.map(k=>'<option value="'+k+'" '+(fusionChoices.get(m.key)===k?'selected':'')+'>'+fusionNames[k]+'</option>').join('')+'</select><button data-fu-open="'+i+'">展开 ↗</button>'+
       (pg.length>1?'<button data-page="'+i+'" data-step="-1" '+(index===0?'disabled':'')+'>‹</button>'+(index+1)+'/'+pg.length+'<button data-page="'+i+'" data-step="1" '+(index+1===pg.length?'disabled':'')+'>›</button>':'')+'</div></div>';
   }).join('')||'<div class="empty-board">选择能力开始组合。</div>';
+  personaEffects.wake();
   restoreFusion(root,focusKey);
   if(openFusion!==null)updateFusionPanel();
 }
@@ -189,6 +196,7 @@ function updateFusionPanel(){
   const slot=panel.querySelector('.fu-slot'),focusKey=fusionFocus(slot),y=panel.scrollTop;
   const scrolls=Array.from(slot.querySelectorAll('.fu-tabs')).map(el=>[el.scrollLeft,el.scrollTop]);
   slot.innerHTML=fusionFace(data.m,true);
+  personaEffects.wake();
   slot.querySelectorAll('.fu-tabs').forEach((el,i)=>{if(scrolls[i])el.scrollTo(...scrolls[i])});
   panel.scrollTop=y;restoreFusion(slot,focusKey);
 }
@@ -206,3 +214,26 @@ $('#boards').addEventListener('change',e=>{
   const {m}=fusionPage(Number(e.target.dataset.fuMode));fusionChoices.set(m.key,e.target.value);renderBoards();
 });
 $('#surfaceMode').addEventListener('change',()=>renderBoards());
+
+const personaControl=$('#personaMode');
+try{
+  const saved=localStorage.getItem('composer-persona');
+  if(Array.from(personaControl.options).some(opt=>opt.value===saved))personaControl.value=saved;
+}catch{}
+personaControl.addEventListener('change',()=>{
+  try{localStorage.setItem('composer-persona',personaControl.value)}catch{}
+  renderBoards();personaEffects.transition(personaControl.value);
+});
+function openPersonaRegion(el){
+  if(el.closest('#fusionPanel'))$('#fusionPanel').close();
+  showDetail(el.dataset.mvDetail);
+}
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-sheet-tab]');
+  if(tab){personaRender.sheet(tab.dataset.sheetTab,tab.dataset.nodeId);renderBoards();return}
+  const region=e.target.closest('[data-mv-detail]');
+  if(region&&!e.target.closest('button'))openPersonaRegion(region);
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('[data-mv-detail]')&&['Enter',' '].includes(e.key)){e.preventDefault();openPersonaRegion(e.target)}
+});

@@ -1,0 +1,53 @@
+{
+  "scenes": [
+    {
+      "kind": "hero",
+      "states": {
+        "npm.search": "ready",
+        "npm.downloads": "ready"
+      },
+      "styleAndInspectionRuns": 0
+    },
+    {
+      "kind": "route",
+      "states": {
+        "12306.trains": "ready",
+        "12306.price": "ready"
+      },
+      "styleAndInspectionRuns": 0
+    },
+    {
+      "kind": "versus",
+      "states": {
+        "eastmoney.quote": "ready"
+      },
+      "styleAndInspectionRuns": 0
+    },
+    {
+      "kind": "reader",
+      "states": {
+        "arxiv.recent": "ready",
+        "arxiv.paper": "ready"
+      },
+      "styleAndInspectionRuns": 0
+    },
+    {
+      "kind": "board",
+      "states": {
+        "npm.search": "ready",
+        "crates.search": "ready"
+      },
+      "styleAndInspectionRuns": 0
+    },
+    {
+      "kind": "media",
+      "states": {
+        "bilibili.search": "ready",
+        "bilibili.video": "ready"
+      },
+      "styleAndInspectionRuns": 0,
+      "linkedPoster": true
+    }
+  ],
+  "browserErrors": []
+}

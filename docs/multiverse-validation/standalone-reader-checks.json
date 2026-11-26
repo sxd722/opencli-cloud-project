@@ -1,0 +1,13 @@
+{
+  "scenes": [
+    {
+      "kind": "reader",
+      "states": {
+        "arxiv.recent": "ready",
+        "arxiv.paper": "ready"
+      },
+      "styleAndInspectionRuns": 0
+    }
+  ],
+  "browserErrors": []
+}
