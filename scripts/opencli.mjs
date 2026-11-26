@@ -1,0 +1,113 @@
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+
+const exec = promisify(execFile);
+const root = process.env.OPENCLI_PACKAGE_DIR || join(process.env.LOCALAPPDATA || '', 'OpenCLIApp/node_modules/@jackwener/opencli');
+const adapters = {
+  'eastmoney.quote':'symbols', 'eastmoney.index-board':'group', 'eastmoney.kline':'symbol',
+  'yahoo-finance.quote':'symbol', 'google.news':'keyword', 'bbc.news':'', 'bbc.topic':'topic',
+  'arxiv.search':'query','arxiv.paper':'id','arxiv.recent':'category','arxiv.author':'author',
+  '12306.trains':'from to date','12306.price':'train-no from to date','12306.stations':'query:keyword','12306.train':'train-no from to date',
+  'wttr.current':'location','wttr.forecast':'location','hackernews.top':'','hackernews.search':'query',
+  'github-trending.repos':'language','bilibili.search':'keyword:query','bilibili.video':'id:bvid',
+  'xiaohongshu.search':'keyword:query','xiaohongshu.note':'id:note-id','douban.search':'query:keyword',
+  'douban.subject':'id','imdb.search':'query','imdb.title':'id'
+};
+let registry;
+async function runtime(){
+  if(registry)return registry;
+  const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
+  if(pkg.name!=='@jackwener/opencli'||pkg.version!=='1.8.6')throw Error('需要 OpenCLI 1.8.6。请检查 OPENCLI_PACKAGE_DIR。');
+  const manifest=JSON.parse(await readFile(join(root,'cli-manifest.json'),'utf8'));
+  const commands=manifest.filter(x=>Object.hasOwn(adapters,x.site+'.'+x.name)&&x.access==='read');
+  registry={entry:join(root,pkg.bin.opencli),commands:new Map(commands.map(x=>[x.site+'.'+x.name,x]))};
+  return registry;
+}
+const noteUrls=new Map();
+export function normalize(id,rows,args){
+  if(!Array.isArray(rows))throw Error('OpenCLI 未返回记录数组');
+  if(id==='eastmoney.kline'){
+    const ordered=rows.filter(r=>r.close!=null&&String(r.close).trim()!==''&&Number.isFinite(Number(r.close))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    return ordered.length?[{symbol:args.symbol,close:Number(ordered.at(-1).close),values:ordered.map(r=>Number(r.close)),date:ordered.at(-1).date}]:[];
+  }
+  if(['imdb.title','bilibili.video','xiaohongshu.note'].includes(id)){
+    if(!rows.length)return [];
+    const fields=Object.fromEntries(rows.filter(r=>r.field!=null).map(r=>[r.field,r.value]));
+    return [{...fields,id:args.id,title:fields.title||fields.Title||fields['标题']||fields['片名'],...(id==='imdb.title'?{imdbId:args.id}:{})}];
+  }
+  return rows.map(r=>{
+    switch(id){
+      case 'eastmoney.quote':case 'yahoo-finance.quote':return {...r,symbol:r.symbol||r.code,company:r.name};
+      case 'arxiv.search':case 'arxiv.paper':case 'arxiv.recent':case 'arxiv.author':return {...r,author:Array.isArray(r.authors)?r.authors.join(', '):r.authors,category:r.primary_category};
+      case '12306.trains':return {...r,from:r.from_station,to:r.to_station,date:r.departure_date||args.date,departure:r.start_time,arrival:r.arrive_time};
+      case '12306.train':return {...r,station:r.station_name,time:r.start_time||r.arrive_time};
+      case '12306.price':return {...r,seat:r.seat_name};
+      case 'wttr.current':case 'wttr.forecast':return {...r,location:r.location||args.location,temperature:r.tempC??r.avgTempC,condition:r.description};
+      case 'github-trending.repos':return {...r,title:r.repo};
+      case 'bbc.topic':case 'bbc.news':return {...r,source:'BBC'};
+      case 'hackernews.top':case 'hackernews.search':return {...r,source:'Hacker News'};
+      case 'douban.search':case 'douban.subject':{const key=r.id||r.url?.match(/\/subject\/(\d+)/)?.[1];return {...r,id:key,doubanId:key}}
+      case 'imdb.search':return {...r,imdbId:r.id};
+      case 'bilibili.search':return {...r,id:r.url?.match(/\/video\/(BV[\da-z]+)/i)?.[1]};
+      case 'xiaohongshu.search':{
+        const url=URL.parse(r.url);const key=url?.pathname.match(/\/(?:explore|discovery\/item)\/([a-z\d]+)/i)?.[1];
+        if(key&&url.protocol==='https:'&&/(^|\.)xiaohongshu\.com$/.test(url.hostname)&&url.searchParams.has('xsec_token')){
+          if(noteUrls.size>=256)noteUrls.delete(noteUrls.keys().next().value);
+          noteUrls.set(key,url.href);
+        }
+        return {...r,id:key,url:url?url.origin+url.pathname:undefined};
+      }
+      default:return r;
+    }
+  });
+}
+function argvFor(id,args,cmd){
+  if(!args||typeof args!=='object'||Array.isArray(args))throw Error('参数应为对象');
+  const values=new Map();
+  const allowed=new Set();
+  for(const spec of adapters[id].split(' ').filter(Boolean)){
+    const [key,native=key]=spec.split(':');allowed.add(key);
+    const value=args[key];
+    if(typeof value!=='string'||!value.trim()||value.length>500||/^\s*-|[\u0000-\u001f]/.test(value))throw Error('请输入有效参数 '+key);
+    if((key==='id'||key==='train-no')&&/^demo/i.test(value))throw Error('请选择真实记录或输入来源业务 ID');
+    values.set(native,value);
+  }
+  if(Object.keys(args).some(k=>!allowed.has(k)))throw Error('未知参数');
+  if(id==='xiaohongshu.note'){
+    const url=noteUrls.get(args.id);if(!url)throw Error('请先从小红书真实搜索结果选择笔记');
+    values.set('note-id',url);
+  }
+  if(id.startsWith('douban.'))values.set('type','movie');
+  if(cmd.args.some(a=>a.name==='limit'))values.set('limit',id==='eastmoney.kline'?'30':'6');
+  const argv=[cmd.site,cmd.name];
+  for(const arg of cmd.args){if(!values.has(arg.name))continue;if(!arg.positional)argv.push('--'+arg.name);argv.push(values.get(arg.name))}
+  return [...argv,'-f','json'];
+}
+let active=0;
+export async function handleOpencli(req,res){
+  const send=(code,value)=>{if(!res.destroyed)res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify(value))};
+  const host=req.headers.host;
+  if(!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(host)||req.headers.origin&&req.headers.origin!=='http://'+host)return send(403,{error:'仅支持本机同源访问'});
+  try{
+    const {commands,entry}=await runtime();
+    if(req.method==='GET'&&req.url==='/api/opencli/status')return send(200,{version:'1.8.6',commands:[...commands].map(([id,c])=>({id,browser:c.browser}))});
+    if(req.method!=='POST'||req.url!=='/api/opencli/run')return send(405,{error:'不支持此操作'});
+    if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(415,{error:'需要 JSON'});
+    let body='';for await(const chunk of req){body+=chunk.toString('binary');if(body.length>8192)return send(413,{error:'请求过大'})}
+    let id,args,argv;
+    try{({id,args}=JSON.parse(Buffer.from(body,'binary').toString()));if(!commands.has(id))throw Error('未知只读能力');argv=argvFor(id,args,commands.get(id))}
+    catch(e){return send(400,{error:e.message})}
+    if(active>=8)return send(429,{error:'正在运行其他请求，请稍后重试'});
+    const controller=new AbortController();res.once('close',()=>controller.abort());active++;
+    try{
+      const {stdout}=await exec(process.execPath,[entry,...argv],{signal:controller.signal,windowsHide:true,timeout:45000,maxBuffer:4*1024*1024,env:{...process.env,OPENCLI_BROWSER_CONNECT_TIMEOUT:'6'}});
+      const rows=normalize(id,JSON.parse(stdout),args);
+      send(200,{source:id,fetchedAt:new Date().toISOString(),rows});
+    }catch(e){
+      const msg=String(e.stderr||e.stdout||'').replace(/\x1b\[[0-9;]*m/g,'').replace(/https?:\/\/\S+|xsec_token\s*[:=]\s*\S+/gi,'[来源链接]').split(/Update available:/)[0].trim().slice(0,420);
+      send(502,{error:e.killed?'来源请求超时':msg||'OpenCLI 未完成读取，请检查来源或浏览器连接'});
+    }finally{active--}
+  }catch{send(503,{error:'无法加载本机 OpenCLI 1.8.6，请检查 OPENCLI_PACKAGE_DIR'})}
+}

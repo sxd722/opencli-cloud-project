@@ -99,6 +99,7 @@ function readAnyPlan(raw) {
 }
 function loadPlan(raw) {
   S = readAnyPlan(raw);
+  resetLive();
   // Previous query arguments belong to the old composition.
   effective = {};
   focus = S.nodes[0]?.id;
@@ -160,4 +161,5 @@ document.addEventListener('keydown',e=>{
 });
 applyTheme(document.documentElement.dataset.theme);
 render();
+initDataMode();
 

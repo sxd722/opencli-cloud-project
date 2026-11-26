@@ -1,5 +1,49 @@
 # OpenCLI Glass Composer V5 本地验证
 
+## 真实 OpenCLI 接入复测 · 2026-11-26
+
+本轮本机服务为 http://127.0.0.1:8081/ 。8080 仍由原预览进程占用。默认通过同源 Node 服务调用 OpenCLI 1.8.6；离线文件使用模拟模式。顶部数据来源按钮可切换模式。
+
+28 条已登记只读命令中，19 条公开命令均至少取得一次真实记录。浏览器桥接命令有 8 条实际调用时返回 BROWSER_CONNECT，小红书笔记详情等待来自真实搜索结果的签名链接。后续连接 Chrome 后需要重新验证这 9 项。独立 API 检查与真实页面检查分别记录。
+
+| 真实只读命令 | 本机观测 |
+| --- | --- |
+| `12306.price` | 首列车的指定区间无票价；浏览器改选第二班后取得真实票价 |
+| `12306.stations` | 返回 6 条规范化记录 |
+| `12306.train` | 返回 29 条规范化记录 |
+| `12306.trains` | 返回 6 条规范化记录 |
+| `arxiv.author` | 返回 6 条规范化记录 |
+| `arxiv.paper` | 返回 1 条规范化记录 |
+| `arxiv.recent` | 返回 6 条规范化记录 |
+| `arxiv.search` | 返回 6 条规范化记录 |
+| `bbc.news` | 返回 6 条规范化记录 |
+| `bbc.topic` | 返回 6 条规范化记录 |
+| `bilibili.search` | Chrome 浏览器桥接未连接 |
+| `bilibili.video` | Chrome 浏览器桥接未连接 |
+| `douban.search` | Chrome 浏览器桥接未连接 |
+| `douban.subject` | Chrome 浏览器桥接未连接 |
+| `eastmoney.index-board` | 返回 3 条规范化记录 |
+| `eastmoney.kline` | 返回 1 条规范化记录 |
+| `eastmoney.quote` | 返回 3 条规范化记录 |
+| `github-trending.repos` | 返回 6 条规范化记录 |
+| `google.news` | 返回 6 条规范化记录 |
+| `hackernews.search` | 返回 6 条规范化记录 |
+| `hackernews.top` | 首次来源网络错误，复测返回 6 行 |
+| `imdb.search` | Chrome 浏览器桥接未连接 |
+| `imdb.title` | Chrome 浏览器桥接未连接 |
+| `wttr.current` | 返回 1 条规范化记录 |
+| `wttr.forecast` | 首次来源网络错误，以 Hangzhou 复测返回 3 行 |
+| `xiaohongshu.note` | 等待真实笔记链接，尚未验证 |
+| `xiaohongshu.search` | Chrome 浏览器桥接未连接 |
+| `yahoo-finance.quote` | Chrome 浏览器桥接未连接 |
+
+Playwright 在 Chromium 中打开本机网页，逐一切换四个预设。投资、科研、出行分别选择第二条记录，断言下游调用参数等于选中记录的真实股票代码、论文 ID、车次 ID，切换前后组件矩形相同。影像场景验证了连接错误和等待上游的显示，尚待桥接后实测媒体内容。通过 HTTP 打开独立 HTML 能取得真实行情，直接从磁盘打开时显示离线模式。通过项目自带 19 项测试。
+
+截图：[投资](screenshots/live-market.png)、[科研](screenshots/live-research.png)、[出行](screenshots/live-travel.png)、[影像桥接状态](screenshots/live-media.png)。
+
+## 历史验收：V5 离线基线
+
+
 2026-11-26，Windows。模块版与独立 HTML 均完成真实 Chromium 操作。最终结果为 **62/62 项通过（100%）**。
 
 | 检查 | 通过 / 执行 | 范围 |

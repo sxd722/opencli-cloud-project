@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {handleOpencli} from './opencli.mjs';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { resolve, dirname, join, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,7 @@ export async function createPreviewServer(directory = join(projectRoot,'dist')) 
   const root = await realpath(directory);
   const inside = path => path === root || path.startsWith(root + sep);
   return http.createServer(async (req,res) => {
+    if (req.url.startsWith('/api/opencli/')) return handleOpencli(req,res);
     const send = (code,message) => {
       res.writeHead(code,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});
       res.end(req.method==='HEAD' ? undefined : message);
