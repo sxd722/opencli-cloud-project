@@ -184,7 +184,7 @@ $('#plannerForm').addEventListener('submit',async event=>{
       }
       loadPlan(result.plan);
     }
-    const label={approved:'已复核，正在运行',clarify:'需要补充',unsupported:'超出当前场景',invalid:'组合校验失败'}[result.status];
+    const label={approved:result.coverage==='partial'?'已生成可用部分，正在运行':'已复核，正在运行',clarify:'需要补充',unsupported:'超出当前场景',invalid:'组合校验失败'}[result.status];
     if(result.discovery){
       const d=result.discovery,t=result.timings;
       const lines=['召回：'+d.hits.map(hit=>hit.id).join('、')];

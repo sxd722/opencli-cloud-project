@@ -4,6 +4,25 @@
 let liveMode=false, liveAvailable=false, liveDialog='', pendingLive=0;
 const liveEntries=new Map();
 const selections=new Map();
+// Successful reads are scoped to this tab. Active cards keep their displayed snapshot.
+const recentReads=new Map();
+function retentionMs(id){
+  if(/^(eastmoney|yahoo-finance)\.|^12306\.(trains|price)$/.test(id))return 10000;
+  if(/\.(video|paper|summary|subject|title|note|package|crate)$/.test(id))return 300000;
+  return 60000;
+}
+function recallRead(cacheKey){
+  const value=recentReads.get(cacheKey);
+  if(!value)return;
+  if(performance.now()>=value.expires){recentReads.delete(cacheKey);return}
+  return value;
+}
+function rememberRead(entry){
+  if(!entry.rows.length||liveEntries.get(entry.id)!==entry||entry.controller.signal.aborted)return;
+  recentReads.delete(entry.cacheKey);
+  if(recentReads.size>=64)recentReads.delete(recentReads.keys().next().value);
+  recentReads.set(entry.cacheKey,{rows:entry.rows,at:entry.at,expires:performance.now()+retentionMs(entry.id)});
+}
 function resetLive(){
   for(const entry of liveEntries.values())entry.controller.abort();
   liveEntries.clear();selections.clear();liveDialog='';
@@ -33,11 +52,14 @@ function evaluateLive(){
     }
     effective[id]=args;results[id]=[];
     if(waiting){status[id]='blocked';continue}
-    const key=JSON.stringify(args);needed.add(id);
+    const key=JSON.stringify(Object.keys(args).sort().map(name=>[name,args[name]]));needed.add(id);
     let entry=liveEntries.get(id);
     if(!entry||entry.key!==key){
       if(entry){invalidateLive(id);node.selected=0;selections.delete(id)}
-      entry={key,args,id,state:'queued',rows:[],controller:new AbortController()};liveEntries.set(id,entry);
+      const cacheKey=id+'|'+key,saved=recallRead(cacheKey);
+      entry={key,cacheKey,args,id,controller:new AbortController(),state:saved?'ready':'queued',
+        rows:saved?.rows||[],at:saved?.at,cached:!!saved};
+      liveEntries.set(id,entry);
     }
     status[id]=entry.state==='queued'?'loading':entry.state;
     results[id]=entry.rows;
@@ -67,6 +89,7 @@ async function fetchLive(entry){
       throw Error(data.error||'读取失败');
     }
     entry.rows=data.rows;entry.at=data.fetchedAt;entry.state=data.rows.length?'ready':'empty';
+    rememberRead(entry);
   }catch(e){entry.error=e.message;entry.state='error'}
   finally{
     pendingLive--;
@@ -122,7 +145,7 @@ function renderLiveDetail(id,setFocus=true){
   const url=selected?.url&&URL.parse(selected.url);
   const link=url&&['https:','http:'].includes(url.protocol)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(url.href)+'">打开来源</a>':'';
   const info=entry?.error||({blocked:id==='imdb.title'?'请先在 IMDb 搜索结果中选定影片，或绑定真实 IMDb ID。':'等待上游提供有效字段。',empty:'来源返回空结果。',loading:'正在调用 OpenCLI…'}[status[id]]||'');
-  $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog live-dialog" role="dialog" aria-modal="true"><div class="dialog-head"><div>'+tileTop('OpenCLI',id)+'<h2>'+esc(C[id].label)+'</h2></div><button data-close="1">关闭</button></div><p>'+esc(entry?.at?new Date(entry.at).toLocaleString():info)+'</p>'+
+  $('#dialogRoot').innerHTML='<div class="dialog-backdrop" data-dismiss="1"><div class="dialog live-dialog" role="dialog" aria-modal="true"><div class="dialog-head"><div>'+tileTop('OpenCLI',id)+'<h2>'+esc(C[id].label)+'</h2></div><button data-close="1">关闭</button></div><p>'+esc(entry?.at?(entry.cached?'缓存 · 采集于 ':'采集于 ')+new Date(entry.at).toLocaleString():info)+'</p>'+
     rows.map((r,i)=>'<button class="row '+(node.selected===i?'selected':'')+'" style="width:100%;text-align:left" data-detail-select="'+esc(id)+'" data-index="'+i+'">'+esc(liveSummary(id,r).filter(v=>v!=null&&v!=='').join(' · '))+'</button>').join('')+
     (selected?'<h3>选中记录</h3><pre>'+esc(JSON.stringify(selected,null,2))+'</pre>'+link:'')+'<button data-refresh-live="'+esc(id)+'">重新读取</button></div></div>';
   if(setFocus)$('#dialogRoot button')?.focus();
@@ -138,11 +161,12 @@ async function initDataMode(){
   updateModeButton();if(liveMode)render();
 }
 $('#dataMode').addEventListener('click',()=>{
-  resetLive();closeDetail();liveMode=!liveMode;effective={};
+  recentReads.clear();resetLive();closeDetail();liveMode=!liveMode;effective={};
   if(S.preset==='media')$('#presets [data-preset="media"]').click();
   updateModeButton();render();
 });
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-refresh-live]');if(!btn)return;
+  recentReads.delete(liveEntries.get(btn.dataset.refreshLive)?.cacheKey);
   invalidateLive(btn.dataset.refreshLive);render();renderLiveDetail(btn.dataset.refreshLive);
 });
