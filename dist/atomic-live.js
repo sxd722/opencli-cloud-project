@@ -90,6 +90,7 @@ function presetForMode(key){
 const fieldValue=v=>v==null||v===''?'—':String(v);
 function liveSummary(id,r){
   switch(C[id].kind){
+    case 'wiki':return [r.title,r.extract||r.snippet||r.description];
     case 'quote':case 'index':return [r.symbol||r.code,r.price,r.changePercent==null?'':r.changePercent+'%',r.name];
     case 'chart':return [r.symbol,r.close,r.date];
     case 'trains':return [r.code,r.departure+' → '+r.arrival,r.from+' → '+r.to];
@@ -125,6 +126,7 @@ function renderLiveDetail(id,setFocus=true){
   if(setFocus)$('#dialogRoot button')?.focus();
 }
 function updateModeButton(){
+  $('#plannerForm').hidden=!liveMode;
   const btn=$('#dataMode');btn.textContent=liveMode?'真实 · OpenCLI':'模拟运行';btn.disabled=!liveAvailable;
   btn.title=liveAvailable?'切换真实与模拟数据':'此入口使用离线数据';
 }

@@ -15,7 +15,8 @@ vm.runInNewContext('const clone=x=>JSON.parse(JSON.stringify(x));' + app.slice(s
 const host = {};
 vm.runInNewContext(code, host);
 const protocol = host.AtomicProtocol;
-const catalog = JSON.parse(JSON.stringify(fixture.fixtureCatalog));
+const allCatalog = JSON.parse(JSON.stringify(fixture.fixtureCatalog));
+const catalog = allCatalog.filter(c=>!c.id.startsWith('wikipedia.'));
 const presets = JSON.parse(JSON.stringify(fixture.fixturePresets));
 const json = x => JSON.parse(JSON.stringify(x));
 const byId = Object.fromEntries(catalog.map(c => [c.id, c]));
@@ -50,7 +51,7 @@ test('defaults are omitted; manifest contract is pinned', () => {
   const copy = json(catalog);
   copy[0].args[0].def='CHANGED';
   assert.throws(()=>protocol.encode(p,copy),/manifest 已变化/);
-  assert.throws(()=>protocol.decode({v:2,n:{}},catalog),/协议版本/);
+  assert.throws(()=>protocol.decode({v:3,n:{}},catalog),/协议版本/);
 });
 
 test('literal @ values, custom sizes, manual grouping, and affixes survive round-trip', () => {
@@ -171,4 +172,11 @@ test('dictionary and host prompt name the exact fixed defaults and legal variant
   assert.match(text,/atomic28-1/);
   assert.match(text,/1x1\/1x2\/2x1\/2x2/);
   assert.match(text,/坐标/);
+});
+
+test('Wikipedia recipes use v2 and old plans still encode as v1', () => {
+  const raw={v:2,n:{'wiki.search':{},'wiki.summary':{title:'@wiki.search.title'}}};
+  assert.deepEqual(json(protocol.encode(protocol.decode(raw,allCatalog),allCatalog)),raw);
+  assert.throws(()=>protocol.decode({...raw,v:1},allCatalog),/v:2/);
+  assert.equal(protocol.encode(protocol.decode({v:1,n:{news:{}}},allCatalog),allCatalog).v,1);
 });

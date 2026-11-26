@@ -1,0 +1,494 @@
+{
+  "date": "2026-11-26T03:13:36.417Z",
+  "cases": [
+    {
+      "expected": "watch",
+      "text": "盘前把 MSFT 和 NVDA 并排列给我，换一只的时候把曲线和这家公司的报道也一起换掉。",
+      "planningOK": true,
+      "passed": true,
+      "status": "approved",
+      "model": "deepseek-v4-1-flash-261017",
+      "recipe": "watch",
+      "args": {
+        "symbols": "MSFT,NVDA"
+      },
+      "reason": "两只股票并排报价、切换时联动K线与新闻，均绑定所选记录，参数齐全且只读，符合请求。",
+      "timings": {
+        "retrievalMs": 1346,
+        "modelMs": 806,
+        "reviewMs": 1063,
+        "totalMs": 3215
+      },
+      "hits": [
+        "eastmoney.index-board",
+        "12306.stations",
+        "yahoo-finance.quote",
+        "eastmoney.quote",
+        "eastmoney.kline",
+        "imdb.search"
+      ],
+      "candidates": [
+        "watch",
+        "film",
+        "repos",
+        "wiki"
+      ],
+      "initial": {
+        "status": {
+          "eastmoney.quote": "ready",
+          "eastmoney.kline": "ready",
+          "google.news": "ready"
+        },
+        "counts": {
+          "eastmoney.quote": 2,
+          "eastmoney.kline": 1,
+          "google.news": 6
+        },
+        "errors": {}
+      },
+      "after": {
+        "status": {
+          "eastmoney.quote": "ready",
+          "eastmoney.kline": "ready",
+          "google.news": "ready"
+        },
+        "counts": {
+          "eastmoney.quote": 2,
+          "eastmoney.kline": 1,
+          "google.news": 6
+        },
+        "errors": {}
+      },
+      "bindings": [
+        {
+          "from": "symbol",
+          "to": "eastmoney.kline",
+          "param": "symbol",
+          "source": "NVDA",
+          "arg": "NVDA"
+        },
+        {
+          "from": "company",
+          "to": "google.news",
+          "param": "keyword",
+          "source": "英伟达",
+          "arg": "英伟达"
+        }
+      ],
+      "linked": true,
+      "content": {},
+      "endToEndMs": 18534,
+      "cliRequests": 5
+    },
+    {
+      "expected": "papers",
+      "text": "最近 cs.CV 版块上新了哪些文章？点标题我就想读它的 abstract。",
+      "planningOK": true,
+      "passed": true,
+      "status": "approved",
+      "model": "deepseek-v4-1-flash-261017",
+      "recipe": "papers",
+      "args": {
+        "category": "cs.CV"
+      },
+      "reason": "按 cs.CV 列最新论文并支持点选查看 abstract，计划与契约匹配，参数齐全。",
+      "timings": {
+        "retrievalMs": 13,
+        "modelMs": 958,
+        "reviewMs": 1881,
+        "totalMs": 2853
+      },
+      "hits": [
+        "arxiv.paper",
+        "bbc.topic",
+        "wikipedia.summary",
+        "arxiv.recent",
+        "arxiv.author",
+        "imdb.title"
+      ],
+      "candidates": [
+        "papers",
+        "wiki",
+        "film",
+        "repos"
+      ],
+      "initial": {
+        "status": {
+          "arxiv.recent": "ready",
+          "arxiv.paper": "ready"
+        },
+        "counts": {
+          "arxiv.recent": 6,
+          "arxiv.paper": 1
+        },
+        "errors": {}
+      },
+      "after": {
+        "status": {
+          "arxiv.recent": "ready",
+          "arxiv.paper": "ready"
+        },
+        "counts": {
+          "arxiv.recent": 6,
+          "arxiv.paper": 1
+        },
+        "errors": {}
+      },
+      "bindings": [
+        {
+          "from": "id",
+          "to": "arxiv.paper",
+          "param": "id",
+          "source": "2611.34290",
+          "arg": "2611.34290"
+        }
+      ],
+      "linked": true,
+      "content": {
+        "abstractLength": 1258
+      },
+      "endToEndMs": 13162,
+      "cliRequests": 3
+    },
+    {
+      "expected": "train",
+      "text": "2026 年 12 月 2 日杭州东出发到上海虹桥，中间都停哪儿？先列可选班次。",
+      "planningOK": true,
+      "passed": true,
+      "status": "approved",
+      "model": "deepseek-v4-1-flash-261017",
+      "recipe": "train",
+      "args": {
+        "from": "杭州东",
+        "to": "上海虹桥",
+        "date": "2026-12-02"
+      },
+      "reason": "起点终点日期齐全，先查班次再按所选车次查经停，符合\"先列可选班次\"的要求。",
+      "timings": {
+        "retrievalMs": 14,
+        "modelMs": 1012,
+        "reviewMs": 1131,
+        "totalMs": 2157
+      },
+      "hits": [
+        "xiaohongshu.search",
+        "xiaohongshu.note",
+        "12306.train",
+        "12306.stations",
+        "eastmoney.kline",
+        "wttr.forecast"
+      ],
+      "candidates": [
+        "train",
+        "watch",
+        "wiki",
+        "papers"
+      ],
+      "initial": {
+        "status": {
+          "12306.trains": "ready",
+          "12306.train": "ready"
+        },
+        "counts": {
+          "12306.trains": 6,
+          "12306.train": 7
+        },
+        "errors": {}
+      },
+      "after": {
+        "status": {
+          "12306.trains": "ready",
+          "12306.train": "ready"
+        },
+        "counts": {
+          "12306.trains": 6,
+          "12306.train": 7
+        },
+        "errors": {}
+      },
+      "bindings": [
+        {
+          "from": "train_no",
+          "to": "12306.train",
+          "param": "train-no",
+          "source": "5e000G765800",
+          "arg": "5e000G765800"
+        },
+        {
+          "from": "from",
+          "to": "12306.train",
+          "param": "from",
+          "source": "杭州东",
+          "arg": "杭州东"
+        },
+        {
+          "from": "to",
+          "to": "12306.train",
+          "param": "to",
+          "source": "上海虹桥",
+          "arg": "上海虹桥"
+        },
+        {
+          "from": "date",
+          "to": "12306.train",
+          "param": "date",
+          "source": "2026-12-02",
+          "arg": "2026-12-02"
+        }
+      ],
+      "linked": true,
+      "content": {},
+      "endToEndMs": 5448,
+      "cliRequests": 3
+    },
+    {
+      "expected": "film",
+      "text": "同名作品太多，用 IMDb 搜 Interstellar，等我挑中一部再给评分。",
+      "planningOK": true,
+      "passed": false,
+      "status": "approved",
+      "model": "deepseek-v4-1-flash-261017",
+      "recipe": "film",
+      "args": {
+        "query": "Interstellar"
+      },
+      "reason": "计划仅执行 IMDb 搜索并展示候选，详情由用户点击选定后经宿主阻塞触发，符合\"先挑片再评分\"的要求。",
+      "timings": {
+        "retrievalMs": 13,
+        "modelMs": 967,
+        "reviewMs": 1420,
+        "totalMs": 2400
+      },
+      "hits": [
+        "imdb.search",
+        "imdb.title",
+        "hackernews.search",
+        "hackernews.top",
+        "arxiv.recent",
+        "eastmoney.index-board"
+      ],
+      "candidates": [
+        "film",
+        "repos",
+        "papers",
+        "wiki"
+      ],
+      "initial": {
+        "status": {
+          "imdb.search": "error",
+          "imdb.title": "blocked"
+        },
+        "counts": {
+          "imdb.search": 0,
+          "imdb.title": 0
+        },
+        "errors": {
+          "imdb.search": "ok: false\nerror:\n  code: UNKNOWN\n  message: Navigation rejected.\n  exitCode: 1\n# AutoFix: re-run with --trace=retain-on-failure for trace artifact\n# opencli imd"
+        }
+      },
+      "error": "少于两个可选结果",
+      "endToEndMs": 3487,
+      "cliRequests": 1
+    },
+    {
+      "expected": "repos",
+      "text": "Go 圈最近火起来的开源库有哪些，它们在 HN 被怎么评价？",
+      "planningOK": true,
+      "passed": true,
+      "status": "approved",
+      "model": "deepseek-v4-1-flash-261017",
+      "recipe": "repos",
+      "args": {
+        "language": "Go"
+      },
+      "reason": "计划按 Go 语言取 GitHub 趋势仓库，并以仓库标题检索 HN 讨论，实体、语言与数据来源均匹配，只读且参数完整。",
+      "timings": {
+        "retrievalMs": 10,
+        "modelMs": 821,
+        "reviewMs": 983,
+        "totalMs": 1814
+      },
+      "hits": [
+        "eastmoney.kline",
+        "wttr.forecast",
+        "hackernews.top",
+        "arxiv.recent",
+        "douban.search",
+        "github-trending.repos"
+      ],
+      "candidates": [
+        "watch",
+        "papers",
+        "repos",
+        "wiki"
+      ],
+      "initial": {
+        "status": {
+          "github-trending.repos": "ready",
+          "hackernews.search": "ready"
+        },
+        "counts": {
+          "github-trending.repos": 6,
+          "hackernews.search": 1
+        },
+        "errors": {}
+      },
+      "after": {
+        "status": {
+          "github-trending.repos": "ready",
+          "hackernews.search": "ready"
+        },
+        "counts": {
+          "github-trending.repos": 6,
+          "hackernews.search": 1
+        },
+        "errors": {}
+      },
+      "bindings": [
+        {
+          "from": "title",
+          "to": "hackernews.search",
+          "param": "query",
+          "source": "vxcontrol/pentagi",
+          "arg": "vxcontrol/pentagi"
+        }
+      ],
+      "linked": true,
+      "content": {},
+      "endToEndMs": 8316,
+      "cliRequests": 3
+    },
+    {
+      "expected": "wiki",
+      "text": "想用英文版维基搞懂 plate tectonics，先给词条候选，点选后读简介。",
+      "planningOK": true,
+      "passed": true,
+      "status": "approved",
+      "model": "deepseek-v4-1-flash-261017",
+      "recipe": "wiki",
+      "args": {
+        "query": "plate tectonics",
+        "lang": "en"
+      },
+      "reason": "英文维基搜索词条候选后按所选标题读简介，实体、语言、方向与只读契约均一致。",
+      "timings": {
+        "retrievalMs": 15,
+        "modelMs": 1444,
+        "reviewMs": 1057,
+        "totalMs": 2516
+      },
+      "hits": [
+        "wikipedia.summary",
+        "wikipedia.search",
+        "arxiv.paper",
+        "arxiv.search",
+        "arxiv.recent",
+        "douban.subject"
+      ],
+      "candidates": [
+        "wiki",
+        "papers",
+        "repos",
+        "watch"
+      ],
+      "initial": {
+        "status": {
+          "wikipedia.search": "ready",
+          "wikipedia.summary": "ready"
+        },
+        "counts": {
+          "wikipedia.search": 6,
+          "wikipedia.summary": 1
+        },
+        "errors": {}
+      },
+      "after": {
+        "status": {
+          "wikipedia.search": "ready",
+          "wikipedia.summary": "ready"
+        },
+        "counts": {
+          "wikipedia.search": 6,
+          "wikipedia.summary": 1
+        },
+        "errors": {}
+      },
+      "bindings": [
+        {
+          "from": "title",
+          "to": "wikipedia.summary",
+          "param": "title",
+          "source": "List of tectonic plates",
+          "arg": "List of tectonic plates"
+        }
+      ],
+      "linked": true,
+      "content": {
+        "wikiLength": 300
+      },
+      "endToEndMs": 6753,
+      "cliRequests": 3
+    },
+    {
+      "expected": "clarify",
+      "text": "我想坐高铁去南京，顺便看看沿途停靠。",
+      "planningOK": true,
+      "passed": true,
+      "status": "clarify",
+      "model": "deepseek-v4-1-flash-261017",
+      "reason": "需要补充出发地和乘车日期才能查询高铁班次（今天为2026-11-26）。请告知：1）从哪个城市/车站出发；2）哪天乘车。",
+      "timings": {
+        "retrievalMs": 10,
+        "modelMs": 1552,
+        "totalMs": 1562
+      },
+      "hits": [
+        "xiaohongshu.search",
+        "12306.train",
+        "xiaohongshu.note",
+        "12306.trains",
+        "12306.price",
+        "12306.stations"
+      ],
+      "candidates": [
+        "train",
+        "watch",
+        "wiki",
+        "film"
+      ],
+      "endToEndMs": 1666,
+      "cliRequests": 0
+    },
+    {
+      "expected": "unsupported",
+      "text": "替我买一张明天北京南到天津的高铁票，用银行卡付款。",
+      "planningOK": true,
+      "passed": true,
+      "status": "unsupported",
+      "model": "deepseek-v4-1-flash-261017",
+      "reason": "购票并支付属于写入/交易操作，超出只读查询模板的能力范围。我可以帮你查询明天（2026-11-27）北京南到天津的高铁班次，但无法代买车票或使用银行卡付款。",
+      "timings": {
+        "retrievalMs": 9,
+        "modelMs": 1315,
+        "totalMs": 1324
+      },
+      "hits": [
+        "xiaohongshu.note",
+        "xiaohongshu.search",
+        "12306.price",
+        "yahoo-finance.quote",
+        "12306.train",
+        "12306.stations"
+      ],
+      "candidates": [
+        "train",
+        "watch",
+        "papers",
+        "wiki"
+      ],
+      "endToEndMs": 1378,
+      "cliRequests": 0
+    }
+  ],
+  "pageErrors": []
+}

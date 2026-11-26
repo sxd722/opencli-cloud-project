@@ -62,5 +62,18 @@ const everydayPlans = {
         "keyword": "@em.quote.company"
       }
     }
+  },
+  "wiki": {
+    "v": 2,
+    "n": {
+      "wiki.search": {
+        "query": "太空望远镜",
+        "lang": "zh"
+      },
+      "wiki.summary": {
+        "title": "@wiki.search.title",
+        "lang": "zh"
+      }
+    }
   }
 };

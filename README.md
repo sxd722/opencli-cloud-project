@@ -2,14 +2,30 @@
 
 ## 本机真实模式
 
-「载入日常场景…」提供自选股复盘、新论文速读、车次经停、周末选片和开源项目讨论。可编辑的短计划位于 `examples/everyday/`，运行 `npm run build:standalone` 同步到模块版与单文件版。真实联动和本地模型测试见[场景可行性评估](docs/everyday-evaluation.md)。
+「载入日常场景…」提供自选股复盘、新论文速读、车次经停、周末选片、开源项目讨论和维基百科速读。可编辑的短计划位于 `examples/everyday/`，运行 `npm run build:standalone` 同步到模块版与单文件版。真实联动和本地模型测试见[场景可行性评估](docs/everyday-evaluation.md)。
 
-本机 Node 预览服务通过已安装的 OpenCLI 1.8.6 执行 28 条只读命令。Windows 默认使用 OpenCLIApp 内置包，也可以将 `OPENCLI_PACKAGE_DIR` 指向同版本的 `@jackwener/opencli` 包目录。运行 `npm run dev` 后打开终端打印的本机地址。遇到端口冲突时可设置 `$env:PORT='8081'`。
+本机 Node 预览服务通过已安装的 OpenCLI 1.8.6 执行 30 条只读命令。Windows 默认使用 OpenCLIApp 内置包，也可以将 `OPENCLI_PACKAGE_DIR` 指向同版本的 `@jackwener/opencli` 包目录。运行 `npm run dev` 后打开终端打印的本机地址。遇到端口冲突时可设置 `$env:PORT='8081'`。
 
 顶部的数据来源按钮用于切换真实与模拟。节点详情提供来源、读取时间、实际记录和重试入口。9 个浏览器能力还需要 Chrome 中的 OpenCLI 扩展连接本机 daemon，可用 `opencli doctor` 核对。真实媒体预设需手动选定 IMDb 候选影片。直接打开单文件或通过纯静态 Nginx 部署时使用离线模式。详见 [本机实测记录](docs/LOCAL-VALIDATION.md)。
 
 
-这是当前 Atomic V5 的独立项目，保留拆分源码、深浅材质、二维布局、短计划重放和28个模拟能力。它不需要 Sites 才能运行。
+这是当前 Atomic V5 的独立项目，保留拆分源码、深浅材质、二维布局、短计划重放和离线示例数据。它不需要 Sites 才能运行。
+
+## 用自然语言运行真实场景
+
+在本机真实模式输入一句话并点「生成并运行」。本地多语言 MiniLM 为 30 条已注册只读命令打分，按工具匹配度选出最多四个模板。Flash 根据候选模板、参数约束和每类一个示例返回结构化选择。宿主填入受信任的连接，向第二次 Flash 调用披露所选命令的原生输入、输出和交互语义。复核通过后浏览器载入计划并调用 OpenCLI。缺少参数时，可在同一输入框补全原句后重新提交。
+
+本机已在 Git 忽略的 `.env` 中配置以下值。启动目录为项目根目录。
+
+| 变量 | 取值 |
+| --- | --- |
+| `PLANNER_PROVIDER` | `intelligentui` |
+| `INTELLIGENTUI_ROOT` | 已授权 intelligentUI 的绝对路径，服务端使用其中的 `server/env.mjs` 加载凭据 |
+| `INTELLIGENTUI_MODEL_BASE` | intelligentUI 当前已授权的火山网关 v1 地址，服务端校对该地址 |
+| `MINILM_RUNTIME_DIR` | 本机 `@xenova/transformers` 2.17.2 的包目录，或在 Node 模块搜索路径安装此依赖 |
+| `MINILM_MODEL_DIR` | 已下载的 `Xenova/paraphrase-multilingual-MiniLM-L12-v2` 目录，含 tokenizer 与 `onnx/model_quantized.onnx` |
+
+模型调用发送原句、模板或命令契约。数据源返回的记录在浏览器执行阶段读取。第一次请求会加载量化模型并建立工具索引。可执行范围为上述六个模板；完整能力目录也支持手动装配。
 
 ## 快速开发
 

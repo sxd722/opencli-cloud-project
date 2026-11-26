@@ -536,3 +536,9 @@ textarea.model-code { resize: vertical; min-height: 106px; }
 .train-times i{font-size:8px;font-style:normal;color:var(--accent)}
 .train-times.vertical{flex-direction:column;align-items:flex-start;font-size:10px;gap:0}
 [data-tile="12306.trains"] .tile-top,[data-tile="12306.trains"] .tile-footer{flex-shrink:0}
+
+#plannerForm { margin: 12px 0; }
+#plannerForm label { font-weight: 600; font-size: 14px; }
+.planner-input { display: flex; gap: 8px; margin-top: 6px; }
+.planner-input input { flex: 1; min-width: 0; margin: 0; }
+#plannerStatus { display: block; margin-top: 6px; font-size: 13px; }

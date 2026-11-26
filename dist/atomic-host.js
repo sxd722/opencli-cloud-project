@@ -91,7 +91,7 @@ function renderModelPlan() {
   $('#modelMeta').innerHTML='<span>'+chars+' 字符</span><span>'+bytes+' UTF-8 字节</span><span>比展开计划少 '+reduction+'% 字符</span><span>不生成坐标或 UI 代码</span>';
   const aliases=Object.fromEntries(AtomicProtocol.dictionary(catalog).map(c=>[c.id,c.alias]));
   const rows=S.nodes.map(node=>'<tr><td><code>'+esc(aliases[node.id])+'</code></td><td><code>'+esc(C[node.id].command)+'</code></td><td>'+C[node.id].size.replace('x','×')+'</td></tr>').join('');
-  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
+  $('#protocolHelp').innerHTML='<p>固定词表 <code>v:1</code> 与百科扩展 <code>v:2</code> 约定命令别名、类型和默认值。<code>n</code> 选择能力；普通键覆盖输入参数；<code>$s</code> 覆盖默认尺寸；<code>@别名.字段</code> 建立类型化联动。以 @ 开头的字面文本用 @@ 转义。</p><table class="protocol-table"><thead><tr><th>别名</th><th>OpenCLI 能力</th><th>默认尺寸</th></tr></thead><tbody>'+rows+'</tbody></table><p><code>1x2</code> 始终表示高 1 格、宽 2 格，即 100 × 50px。token 数需要使用目标模型的 tokenizer 实测；本页展示实际字符与字节数。</p><p>这是宿主根据当前装配反向生成的可重放示例，尚未调用端侧模型。<code>v:1</code> 的默认值固定；更换能力契约或默认值时需要升级协议版本。</p>';
 }
 function readAnyPlan(raw) {
   const parsed=typeof raw==='string'?JSON.parse(raw):raw;
@@ -165,6 +165,29 @@ document.addEventListener('keydown',e=>{
   const first=all[0], last=all.at(-1);if(!first)return;
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+$('#plannerForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=$('#plannerSubmit'),input=$('#plannerText'),output=$('#plannerStatus');
+  const text=input.value.trim();
+  if(!liveMode||button.disabled||!text)return;
+  const initial=S, snapshot=JSON.stringify(expandedDeclaration());
+  button.disabled=true;output.textContent='正在召回工具并核对需求…';
+  try{
+    const response=await fetch('/api/planner/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+    const result=await response.json();
+    if(!response.ok)throw Error(result.error||'规划请求失败');
+    if(result.status==='approved'){
+      if(!liveMode||initial!==S||snapshot!==JSON.stringify(expandedDeclaration())||input.value.trim()!==text){
+        output.textContent='工作台或需求已改变，请重新生成。';return;
+      }
+      loadPlan(result.plan);
+    }
+    const label={approved:'已复核，正在运行',clarify:'需要补充',unsupported:'超出当前场景'}[result.status];
+    const params=Object.entries(result.args||{}).map(([k,v])=>k+'='+v).join('，');
+    output.textContent=[label,params,result.reason].filter(Boolean).join(' · ')+' · '+(result.timings.totalMs/1000).toFixed(1)+' 秒';
+  }catch(error){output.textContent=error.message}
+  finally{button.disabled=false}
 });
 applyTheme(document.documentElement.dataset.theme);
 render();

@@ -2,10 +2,12 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 const exec = promisify(execFile);
 const root = process.env.OPENCLI_PACKAGE_DIR || join(process.env.LOCALAPPDATA || '', 'OpenCLIApp/node_modules/@jackwener/opencli');
 const adapters = {
+  'wikipedia.search':'query lang','wikipedia.summary':'title lang',
   'eastmoney.quote':'symbols', 'eastmoney.index-board':'group', 'eastmoney.kline':'symbol',
   'yahoo-finance.quote':'symbol', 'google.news':'keyword', 'bbc.news':'', 'bbc.topic':'topic',
   'arxiv.search':'query','arxiv.paper':'id','arxiv.recent':'category','arxiv.author':'author',
@@ -16,7 +18,7 @@ const adapters = {
   'douban.subject':'id','imdb.search':'query','imdb.title':'id'
 };
 let registry;
-async function runtime(){
+export async function runtime(){
   if(registry)return registry;
   const pkg=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
   if(pkg.name!=='@jackwener/opencli'||pkg.version!=='1.8.6')throw Error('需要 OpenCLI 1.8.6。请检查 OPENCLI_PACKAGE_DIR。');
@@ -45,6 +47,7 @@ export function normalize(id,rows,args){
       case '12306.train':return {...r,station:r.station_name,time:r.start_time||r.arrive_time};
       case '12306.price':return {...r,seat:r.seat_name};
       case 'wttr.current':case 'wttr.forecast':return {...r,location:r.location||args.location,temperature:r.tempC??r.avgTempC,condition:r.description};
+      case 'wikipedia.search':return {...r,description:r.snippet};
       case 'github-trending.repos':return {...r,title:r.repo};
       case 'bbc.topic':case 'bbc.news':return {...r,source:'BBC'};
       case 'hackernews.top':case 'hackernews.search':return {...r,source:'Hacker News'};
@@ -63,6 +66,25 @@ export function normalize(id,rows,args){
     }
   });
 }
+// 12306 sometimes expands a station query to other stations in the same city.
+let stationDirectory;
+export function matchRailEndpoints(rows,args,stations,resolveStation){
+  function matches(input,field){
+    const station=resolveStation(stations,input);
+    const names=new Set(input===station.city
+      ? stations.filter(s=>s.city===input).map(s=>s.name)
+      : [station.name]);
+    return row=>names.has(row[field]);
+  }
+  const from=matches(args.from,'from_station'),to=matches(args.to,'to_station');
+  return rows.filter(row=>from(row)&&to(row)).slice(0,6);
+}
+async function filterRail(rows,args){
+  const rail=await import(pathToFileURL(join(root,'clis/12306/utils.js')));
+  stationDirectory??=rail.fetchStationBundle((url,options)=>fetch(url,{...options,signal:AbortSignal.timeout(10000)}))
+    .catch(error=>{stationDirectory=undefined;throw error});
+  return matchRailEndpoints(rows,args,await stationDirectory,rail.resolveStation);
+}
 function argvFor(id,args,cmd){
   if(!args||typeof args!=='object'||Array.isArray(args))throw Error('参数应为对象');
   const values=new Map();
@@ -75,12 +97,13 @@ function argvFor(id,args,cmd){
     values.set(native,value);
   }
   if(Object.keys(args).some(k=>!allowed.has(k)))throw Error('未知参数');
+  if(id.startsWith('wikipedia.')&&!/^[a-z]{2,3}(-[a-z]{2,8})?$/.test(args.lang))throw Error('百科语言代码格式错误');
   if(id==='xiaohongshu.note'){
     const url=noteUrls.get(args.id);if(!url)throw Error('请先从小红书真实搜索结果选择笔记');
     values.set('note-id',url);
   }
   if(id.startsWith('douban.'))values.set('type','movie');
-  if(cmd.args.some(a=>a.name==='limit'))values.set('limit',id==='eastmoney.kline'?'30':'6');
+  if(cmd.args.some(a=>a.name==='limit'))values.set('limit',id==='12306.trains'?'100':id==='eastmoney.kline'?'30':'6');
   const argv=[cmd.site,cmd.name];
   for(const arg of cmd.args){if(!values.has(arg.name))continue;if(!arg.positional)argv.push('--'+arg.name);argv.push(values.get(arg.name))}
   return [...argv,'-f','json'];
@@ -103,7 +126,8 @@ export async function handleOpencli(req,res){
     const controller=new AbortController();res.once('close',()=>controller.abort());active++;
     try{
       const {stdout}=await exec(process.execPath,[entry,...argv],{signal:controller.signal,windowsHide:true,timeout:45000,maxBuffer:4*1024*1024,env:{...process.env,OPENCLI_BROWSER_CONNECT_TIMEOUT:'6'}});
-      const rows=normalize(id,JSON.parse(stdout),args);
+      const records=JSON.parse(stdout);
+      const rows=normalize(id,id==='12306.trains'?await filterRail(records,args):records,args);
       send(200,{source:id,fetchedAt:new Date().toISOString(),rows});
     }catch(e){
       const msg=String(e.stderr||e.stdout||'').replace(/\x1b\[[0-9;]*m/g,'').replace(/https?:\/\/\S+|xsec_token\s*[:=]\s*\S+/gi,'[来源链接]').split(/Update available:/)[0].trim().slice(0,420);

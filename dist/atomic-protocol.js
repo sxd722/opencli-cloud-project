@@ -15,7 +15,7 @@
   const ALIASES = Object.freeze({
     'em.quote': 'eastmoney.quote', 'em.index': 'eastmoney.index-board',
     'em.kline': 'eastmoney.kline', 'yf.quote': 'yahoo-finance.quote',
-    news: 'google.news', bbc: 'bbc.news', 'bbc.topic': 'bbc.topic',
+    'wiki.search':'wikipedia.search','wiki.summary':'wikipedia.summary', news: 'google.news', bbc: 'bbc.news', 'bbc.topic': 'bbc.topic',
     'ax.search': 'arxiv.search', 'ax.paper': 'arxiv.paper',
     'ax.recent': 'arxiv.recent', 'ax.author': 'arxiv.author',
     'rail.search': '12306.trains', 'rail.price': '12306.price',
@@ -31,7 +31,8 @@
   const BY_ID = Object.freeze(Object.fromEntries(Object.entries(ALIASES).map(([alias, id]) => [id, alias])));
   // Pinned at implementation time. Defaults/types/aliases must not silently change under v:1.
   const CONTRACT_V1 = [{"id":"eastmoney.quote","command":"eastmoney quote","size":"2x2","args":[{"name":"symbols","type":"securityList","def":"NVDA,GOOG,AVGO"}],"fields":[{"name":"symbol","type":"security"},{"name":"company","type":"query"},{"name":"name","type":"query"},{"name":"price","type":"number"}]},{"id":"eastmoney.index-board","command":"eastmoney index-board","size":"1x2","args":[{"name":"group","type":"marketGroup","def":"us"}],"fields":[{"name":"code","type":"query"},{"name":"name","type":"query"},{"name":"price","type":"number"}]},{"id":"eastmoney.kline","command":"eastmoney kline","size":"2x2","args":[{"name":"symbol","type":"security","def":"NVDA"}],"fields":[{"name":"symbol","type":"security"},{"name":"close","type":"number"}]},{"id":"yahoo-finance.quote","command":"yahoo-finance quote","size":"1x2","args":[{"name":"symbol","type":"security","def":"NVDA"}],"fields":[{"name":"symbol","type":"security"},{"name":"company","type":"query"},{"name":"name","type":"query"},{"name":"price","type":"number"}]},{"id":"google.news","command":"google news","size":"1x2","args":[{"name":"keyword","type":"query","def":"NVIDIA"}],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"bbc.news","command":"bbc news","size":"1x2","args":[],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"bbc.topic","command":"bbc topic","size":"1x2","args":[{"name":"topic","type":"bbcTopic","def":"technology"}],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"arxiv.search","command":"arxiv search","size":"2x2","args":[{"name":"query","type":"query","def":"Generative UI"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"arxiv.paper","command":"arxiv paper","size":"2x2","args":[{"name":"id","type":"paperId","def":"demo-paper-01"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"arxiv.recent","command":"arxiv recent","size":"1x2","args":[{"name":"category","type":"category","def":"cs.HC"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"arxiv.author","command":"arxiv author","size":"1x2","args":[{"name":"author","type":"author","def":"A. Chen"}],"fields":[{"name":"id","type":"paperId"},{"name":"title","type":"query"},{"name":"author","type":"author"}]},{"id":"12306.trains","command":"12306 trains","size":"2x2","args":[{"name":"from","type":"station","def":"上海虹桥"},{"name":"to","type":"station","def":"杭州东"},{"name":"date","type":"date","def":"2026-12-01"}],"fields":[{"name":"train_no","type":"trainId"},{"name":"code","type":"trainCode"},{"name":"from","type":"station"},{"name":"to","type":"station"},{"name":"date","type":"date"}]},{"id":"12306.price","command":"12306 price","size":"1x2","args":[{"name":"train-no","type":"trainId","def":"DEMO000G7351"},{"name":"from","type":"station","def":"上海虹桥"},{"name":"to","type":"station","def":"杭州东"},{"name":"date","type":"date","def":"2026-12-01"}],"fields":[{"name":"seat","type":"query"},{"name":"price","type":"number"}]},{"id":"12306.stations","command":"12306 stations","size":"1x2","args":[{"name":"query","type":"query","def":"杭州"}],"fields":[{"name":"name","type":"station"},{"name":"city","type":"location"},{"name":"code","type":"query"}]},{"id":"12306.train","command":"12306 train","size":"2x2","args":[{"name":"train-no","type":"trainId","def":"DEMO000G7351"},{"name":"from","type":"station","def":"上海虹桥"},{"name":"to","type":"station","def":"杭州东"},{"name":"date","type":"date","def":"2026-12-01"}],"fields":[{"name":"station","type":"station"},{"name":"time","type":"query"}]},{"id":"wttr.current","command":"wttr current","size":"1x2","args":[{"name":"location","type":"location","def":"杭州"}],"fields":[{"name":"location","type":"location"},{"name":"temperature","type":"number"}]},{"id":"wttr.forecast","command":"wttr forecast","size":"2x2","args":[{"name":"location","type":"location","def":"杭州"}],"fields":[{"name":"location","type":"location"},{"name":"date","type":"date"}]},{"id":"hackernews.top","command":"hackernews top","size":"1x2","args":[],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"hackernews.search","command":"hackernews search","size":"1x2","args":[{"name":"query","type":"query","def":"Generative UI"}],"fields":[{"name":"title","type":"query"},{"name":"source","type":"query"},{"name":"url","type":"url"}]},{"id":"github-trending.repos","command":"github-trending repos","size":"2x2","args":[{"name":"language","type":"query","def":"TypeScript"}],"fields":[{"name":"title","type":"query"},{"name":"url","type":"url"},{"name":"stars","type":"number"}]},{"id":"bilibili.search","command":"bilibili search","size":"2x2","args":[{"name":"keyword","type":"query","def":"沙丘"}],"fields":[{"name":"id","type":"videoId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"bilibili.video","command":"bilibili video","size":"2x2","args":[{"name":"id","type":"videoId","def":"DEMO-BV-01"}],"fields":[{"name":"id","type":"videoId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"xiaohongshu.search","command":"xiaohongshu search","size":"2x2","args":[{"name":"keyword","type":"query","def":"沙丘"}],"fields":[{"name":"id","type":"noteId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"xiaohongshu.note","command":"xiaohongshu note","size":"2x2","args":[{"name":"id","type":"noteId","def":"DEMO-XHS-01"}],"fields":[{"name":"id","type":"noteId"},{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"douban.search","command":"douban search","size":"2x2","args":[{"name":"query","type":"query","def":"沙丘"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]},{"id":"douban.subject","command":"douban subject","size":"2x2","args":[{"name":"id","type":"doubanId","def":"DEMO-DB-01"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]},{"id":"imdb.search","command":"imdb search","size":"2x2","args":[{"name":"query","type":"query","def":"Dune"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]},{"id":"imdb.title","command":"imdb title","size":"2x2","args":[{"name":"id","type":"imdbId","def":"DEMO-TT-01"}],"fields":[{"name":"title","type":"query"},{"name":"id","type":"filmId"},{"name":"imdbId","type":"imdbId"},{"name":"doubanId","type":"doubanId"}]}];
-  const CONTRACTS = new Map(CONTRACT_V1.map(c => [c.id, JSON.stringify(c)]));
+  const WIKI_V2 = [{"id":"wikipedia.search","command":"wikipedia search","size":"2x2","args":[{"name":"query","type":"query","def":"月球"},{"name":"lang","type":"language","def":"en"}],"fields":[{"name":"title","type":"query"},{"name":"url","type":"url"}]},{"id":"wikipedia.summary","command":"wikipedia summary","size":"2x2","args":[{"name":"title","type":"query","def":"月球"},{"name":"lang","type":"language","def":"en"}],"fields":[{"name":"title","type":"query"},{"name":"url","type":"url"}]}];
+  const CONTRACTS = new Map([...CONTRACT_V1,...WIKI_V2].map(c => [c.id, JSON.stringify(c)]));
   const owns = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const copy = value => JSON.parse(JSON.stringify(value));
   const fail = message => { throw new Error(message); };
@@ -130,7 +131,7 @@
   function validatePlan(plan, byId) {
     object(plan, '计划');
     if (!Array.isArray(plan.nodes) || !Array.isArray(plan.links)) fail('宿主计划需要 nodes / links 数组');
-    if (plan.nodes.length > 28 || plan.links.length > 128) fail('计划超过 manifest 容量');
+    if (plan.nodes.length > CONTRACTS.size || plan.links.length > 128) fail('计划超过 manifest 容量');
     const ids = new Set(), nodes = [];
     for (const node of plan.nodes) {
       object(node, '节点');
@@ -203,7 +204,7 @@
       if (node.card !== 'A') spec.$c = node.card;
       n[BY_ID[node.id]] = spec;
     }
-    const result = {v: VERSION, n};
+    const result = {v: p.nodes.some(node => WIKI_V2.some(c => c.id === node.id)) ? 2 : VERSION, n};
     if (p.group !== 'all') result.g = p.group;
     return result;
   }
@@ -212,12 +213,13 @@
     const byId = table(catalog);
     const p = typeof input === 'string' ? parseStrict(input) : input;
     keys(p, ['v', 'n', 'g'], '模型输出');
-    if (p.v !== VERSION) fail('不支持的协议版本；本宿主接受 v:1 (' + MANIFEST_NAME + ')');
+    if (p.v !== VERSION && p.v !== 2) fail('不支持的协议版本；本宿主接受 v:1 与 v:2');
     if (owns(p, 'g') && !GROUPS.includes(p.g)) fail('未知融合方式：' + p.g);
     object(p.n, 'n');
-    if (Object.keys(p.n).length > 28) fail('命令数量超过 28');
+    if (Object.keys(p.n).length > (p.v===1?28:CONTRACTS.size)) fail('命令数量超过此版本容量');
     const nodes = [], links = [];
     for (const [alias, spec] of Object.entries(p.n)) {
+      if (p.v === 1 && WIKI_V2.some(c => c.id === ALIASES[alias])) fail('此能力需要协议版本 v:2');
       if (!owns(ALIASES, alias) || !byId.has(ALIASES[alias])) fail('未知命令 alias：' + alias);
       const c = byId.get(ALIASES[alias]);
       keys(spec, ['$s', '$c', ...c.args.map(a => a.name)], alias);
@@ -257,7 +259,7 @@
 
   function schemaText(catalog) {
     const intro = [
-      '只输出 JSON：{"v":1,"n":{"alias":{参数:值}}}。v1 固定对应 atomic28-1 manifest；每条命令最多一个节点。',
+      '只输出 JSON：{"v":1,"n":{"alias":{参数:值}}}。v1 固定对应 atomic28-1 manifest；维基百科节点使用 v:2；每条命令最多一个节点。',
       '省略参数与 $s 时使用下列默认值。$s 可为 1x1/1x2/2x1/2x2（高×宽）。',
       '参数引用上游选中记录用 "@alias.field"；字面量以 @ 开头时前加一个 @。',
       '仅 query 可用 {"ref":"@alias.field","pre":"前缀","post":"后缀"}；省略空前后缀。',
