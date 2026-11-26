@@ -3,6 +3,7 @@ import {promisify} from 'node:util';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {setTimeout as delay} from 'node:timers/promises';
 
 const exec = promisify(execFile);
 const root = process.env.OPENCLI_PACKAGE_DIR || join(process.env.LOCALAPPDATA || '', 'OpenCLIApp/node_modules/@jackwener/opencli');
@@ -110,6 +111,16 @@ function argvFor(id,args,cmd){
   for(const arg of cmd.args){if(!values.has(arg.name))continue;if(!arg.positional)argv.push('--'+arg.name);argv.push(values.get(arg.name))}
   return [...argv,'-f','json'];
 }
+export async function runBrowserRead(run,signal){
+  try{return await run()}
+  catch(error){
+    const diagnostic=[error.stderr,error.stdout].filter(Boolean).join('\n').replace(/\x1b\[[0-9;]*m/g,'');
+    if(signal.aborted||error.killed||!/^\s*message:\s*['"]?(?:Pre-navigation to [^\n]+? failed:\s*)?Navigation rejected\.?['"]?\s*$/im.test(diagnostic))throw error;
+  }
+  await delay(300,undefined,{signal});
+  signal.throwIfAborted();
+  return run();
+}
 let active=0;
 export async function handleOpencli(req,res){
   const send=(code,value)=>{if(!res.destroyed)res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify(value))};
@@ -126,14 +137,20 @@ export async function handleOpencli(req,res){
     catch(e){return send(400,{error:e.message})}
     if(active>=8)return send(429,{error:'正在运行其他请求，请稍后重试'});
     const controller=new AbortController();res.once('close',()=>controller.abort());active++;
+    let attempts=0;
     try{
-      const {stdout}=await exec(process.execPath,[entry,...argv],{signal:controller.signal,windowsHide:true,timeout:45000,maxBuffer:4*1024*1024,env:{...process.env,OPENCLI_BROWSER_CONNECT_TIMEOUT:'6'}});
+      const run=()=>{
+        attempts++;
+        return exec(process.execPath,[entry,...argv],{signal:controller.signal,windowsHide:true,timeout:45000,maxBuffer:4*1024*1024,env:{...process.env,OPENCLI_BROWSER_CONNECT_TIMEOUT:'6'}});
+      };
+      const {stdout}=commands.get(id).browser ? await runBrowserRead(run,controller.signal) : await run();
       const records=JSON.parse(stdout);
       const rows=normalize(id,id==='12306.trains'?await filterRail(records,args):records,args);
-      send(200,{source:id,fetchedAt:new Date().toISOString(),rows});
+      send(200,{source:id,fetchedAt:new Date().toISOString(),attempts,rows});
     }catch(e){
       const msg=String(e.stderr||e.stdout||'').replace(/\x1b\[[0-9;]*m/g,'').replace(/https?:\/\/\S+|xsec_token\s*[:=]\s*\S+/gi,'[来源链接]').split(/Update available:/)[0].trim().slice(0,420);
-      send(502,{error:e.killed?'来源请求超时':msg||'OpenCLI 未完成读取，请检查来源或浏览器连接'});
+      const reason=e.killed?'来源请求超时':msg||'OpenCLI 未完成读取，请检查来源或浏览器连接';
+      send(502,{attempts,error:attempts===2?'已自动重试一次，仍读取失败。可点击「重新读取」。\n'+reason:reason});
     }finally{active--}
   }catch{send(503,{error:'无法加载本机 OpenCLI 1.8.6，请检查 OPENCLI_PACKAGE_DIR'})}
 }
