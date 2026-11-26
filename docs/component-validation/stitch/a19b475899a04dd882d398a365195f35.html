@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenCLI 终端微件组件规范标本板 (Widget Component Specimen Board)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'Source Han Serif SC', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            alabaster: {
+              DEFAULT: '#F9F9F8',
+              surface: '#FFFFFF',
+              border: '#E8E8E5',
+              subtle: '#F2F2EF',
+              muted: '#71716A',
+              solid: '#181816',
+            },
+            cliDark: {
+              DEFAULT: '#0F1115',
+              surface: '#161920',
+              border: '#242A35',
+              subtle: '#1D222D',
+              muted: '#8B949E',
+              solid: '#F0F6FC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .tnum { font-variant-numeric: tabular-nums; }
+    .kicker { letter-spacing: 0.08em; text-transform: uppercase; }
+    /* Micro sparkline gradient */
+    .trend-gradient-up {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.00) 100%);
+    }
+    .trend-gradient-up-dark {
+      background: linear-gradient(180deg, rgba(248, 113, 113, 0.16) 0%, rgba(248, 113, 113, 0.00) 100%);
+    }
+    .hairline-border {
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    }
+    .hairline-border-dark {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+    }
+    /* Blueprint dot background */
+    .bg-grid-pattern {
+      background-size: 24px 24px;
+      background-image: radial-gradient(circle, #0000000a 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-[#F4F4F1] text-[#1D1D1B] font-sans antialiased selection:bg-neutral-800 selection:text-white">
+
+  <!-- Header Banner / Meta Bar -->
+  <header class="border-b border-[#E3E3DC] bg-[#FAF9F6]/90 backdrop-blur sticky top-0 z-50 px-6 py-4">
+    <div class="max-w-[1540px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="h-6 w-6 rounded bg-[#1A1A18] text-[#FAF9F6] flex items-center justify-center font-mono text-xs font-bold tracking-tight">CLI</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-semibold tracking-tight text-[#1A1A18]">OpenCLI 宿主组件库规范标本板</h1>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#ECECE7] text-[#55554F] border border-[#DDDCD5]">SPEC v2.4.1</span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">PRODUCTION READY</span>
+          </div>
+          <p class="text-xs text-[#7A7A72] mt-0.5">面向终端注入型浮动微件 · 480px 宽度阶梯 · 节制中文排版系统 · 纯净 HTML/CSS 无外设依赖</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-mono">
+        <div class="bg-white border border-[#E3E3DC] px-2.5 py-1 rounded text-[#55554F]">
+          <span class="text-[#999990]">Canvas:</span> 480px Base Grid
+        </div>
+        <div class="bg-white border border-[#E3E3DC] px-2.5 py-1 rounded text-[#55554F]">
+          <span class="text-[#999990]">CJK Typeface:</span> Noto Sans SC / Serif SC
+        </div>
+        <a href="#flagship" class="bg-[#181816] text-[#FAF9F6] px-3 py-1 rounded hover:bg-black transition-colors font-sans text-xs font-medium">查看 480px 旗舰微件</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1540px] mx-auto px-6 py-8 space-y-12">
+
+    <!-- Section 1: Hero Central 480px Editorial Widget & Anatomy -->
+    <section id="flagship" class="space-y-4">
+      <div class="flex items-baseline justify-between border-b border-[#E2E1DA] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono font-bold text-[#8C8B82]">01</span>
+          <h2 class="text-base font-bold text-[#1A1A18] tracking-tight">旗舰 480px 响应式实体卡片与解构 (Primary 480px Editorial Widget)</h2>
+          <span class="text-xs text-[#7A7A72] font-mono">宽度精准适配 480px (w-[480px]) · 柔和雪花石膏灰底 (Alabaster Surface)</span>
+        </div>
+        <span class="text-xs font-mono text-[#8C8B82]">Light & Dark Dual Renders</span>
+      </div>
+
+      <!-- Comparison Showcase Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Alabaster Light 480px Card -->
+        <div class="xl:col-span-4 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between text-xs font-mono text-[#7A7A72] mb-2 px-1">
+            <span class="font-medium text-[#1A1A18]">● 浅色雪花石膏白 (Alabaster #FFFFFF / #F9F9F8)</span>
+            <span>480 × 580 px 渲染</span>
+          </div>
+
+          <!-- The 480px Editorial Widget (Light) -->
+          <article class="w-full max-w-[480px] bg-white rounded-xl border border-[#E5E5DF] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden transition-all text-[#1F1F1D]">
+            <!-- Header Bar with Terminal Context Ribbon -->
+            <div class="bg-[#F8F8F5] border-b border-[#ECECE6] px-4 py-2 flex items-center justify-between text-[11px] font-mono text-[#75756C]">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#181816]"></span>
+                <span class="font-semibold text-[#181816]">CLI:entity-view</span>
+                <span class="text-[#A5A59C]">/</span>
+                <span>sec.600519.sh</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100/70 text-emerald-800 text-[10px] font-medium">盘中交易中</span>
+                <span class="text-[#8C8B82] tnum">14:55:02 CST</span>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <!-- Top Metadata & Kicker -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="kicker text-[11px] font-bold text-[#8A6D3B] tracking-wider bg-[#FAF4EB] px-2 py-0.5 rounded border border-[#F2E5D3]">沪深核心资产 · 白酒制造</span>
+                    <span class="text-[11px] font-mono text-[#8C8B82]">A股 600519.SH</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-[#8C8B82]">权重占比 14.8%</span>
+                </div>
+                <h3 class="text-xl font-bold font-serif tracking-tight text-[#161615] flex items-baseline justify-between pt-1">
+                  <span>贵州茅台酒股份有限公司</span>
+                  <span class="text-xs font-sans font-normal text-[#75756C]">Kweichow Moutai Co., Ltd.</span>
+                </h3>
+              </div>
+
+              <!-- Main Value Block with Financial Index & Tabular Figures -->
+              <div class="bg-[#FBFBFA] rounded-lg p-3.5 border border-[#ECECE6] space-y-2.5">
+                <div class="flex items-baseline justify-between">
+                  <div>
+                    <div class="text-[11px] text-[#75756C] font-medium">当前成交价 (CNY)</div>
+                    <div class="flex items-baseline gap-2.5 mt-0.5">
+                      <span class="text-3xl font-mono font-bold tracking-tight text-[#D32F2F] tnum">1,682.40</span>
+                      <span class="text-sm font-mono font-semibold text-[#D32F2F] flex items-center tnum">
+                        ▲ +34.20 (+2.07%)
+                      </span>
+                    </div>
+                  </div>
+                  <div class="text-right text-[11px] font-mono text-[#75756C] space-y-0.5">
+                    <div>最高: <span class="text-[#1F1F1D] font-medium tnum">1,691.00</span></div>
+                    <div>最低: <span class="text-[#1F1F1D] font-medium tnum">1,648.15</span></div>
+                  </div>
+                </div>
+
+                <!-- Inline Micro Trend Area Chart (Pure CSS SVG) -->
+                <div class="pt-2 border-t border-[#EDEDE8]">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#8C8B82] mb-1">
+                    <span>当日分时走势 (09:30 - 15:00)</span>
+                    <span class="tnum">成交量: 3.42万手 | 额: 57.3亿</span>
+                  </div>
+                  <div class="relative h-14 w-full trend-gradient-up rounded border border-red-200/50 overflow-hidden">
+                    <svg class="w-full h-full" viewBox="0 0 440 60" preserveAspectRatio="none">
+                      <!-- Grid lines -->
+                      <line x1="0" y1="30" x2="440" y2="30" stroke="#E2E2DC" stroke-dasharray="2 3" stroke-width="1"/>
+                      <!-- Polyline Area -->
+                      <polygon fill="rgba(239, 68, 68, 0.08)" points="0,60 0,48 40,42 90,45 140,30 200,34 260,20 320,24 380,12 440,8 440,60" />
+                      <!-- Polyline Stroke -->
+                      <polyline fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        points="0,48 40,42 90,45 140,30 200,34 260,20 320,24 380,12 440,8" />
+                      <!-- Current Point -->
+                      <circle cx="440" cy="8" r="3" fill="#DC2626" />
+                    </svg>
+                  </div>
+                  <div class="flex justify-between text-[9px] font-mono text-[#A0A096] mt-1">
+                    <span>09:30</span>
+                    <span>10:30</span>
+                    <span>11:30/13:00</span>
+                    <span>14:00</span>
+                    <span>15:00 闭市</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Ratio Specimen Table -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                  <div class="text-[10px] text-[#75756C]">市盈率 (TTM)</div>
+                  <div class="text-xs font-mono font-semibold text-[#181816] mt-0.5 tnum">28.45 倍</div>
+                </div>
+                <div class="p-2 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                  <div class="text-[10px] text-[#75756C]">总市值 (流通)</div>
+                  <div class="text-xs font-mono font-semibold text-[#181816] mt-0.5 tnum">2.11 万亿</div>
+                </div>
+                <div class="p-2 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                  <div class="text-[10px] text-[#75756C]">股息率 (近12M)</div>
+                  <div class="text-xs font-mono font-semibold text-emerald-700 mt-0.5 tnum">3.12% 稳健</div>
+                </div>
+              </div>
+
+              <!-- Condensed Research Excerpt inside Card -->
+              <div class="p-3 bg-[#FAF9F5] rounded border-l-2 border-[#181816] border-y border-r border-[#ECECE6] text-xs">
+                <div class="flex items-center justify-between text-[10px] font-mono text-[#8C8B82] mb-1">
+                  <span class="font-semibold text-[#181816]">研报核心摘要 · 中信证券</span>
+                  <span>评级: 买入 (维持)</span>
+                </div>
+                <p class="text-[#3A3A35] leading-relaxed text-[12px]">
+                  “三季度飞天批价在传统中秋旺季后实现企稳回归，直营及数字渠道『i茅台』放量韧性凸显，系列酒吨价结构持续优化，维持 2024 全年营收 +15% 确定性预期。”
+                </p>
+              </div>
+
+              <!-- Fine Divider -->
+              <div class="h-px bg-[#EAEAE4] w-full"></div>
+
+              <!-- Provenance in Footer -->
+              <footer class="flex items-center justify-between text-[10px] font-mono text-[#8A8A80] pt-0.5">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3 h-3 text-[#A0A096]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  <span>来源: 上交所公开行情 · 经 OpenCLI 核心解析引擎校验</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="underline decoration-dotted cursor-pointer">哈希 #8f2d9c</span>
+                  <span class="bg-[#ECECE6] px-1 py-0.2 rounded text-[9px]">UTC+8</span>
+                </div>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <!-- Middle: Dark Counterpart 480px Card -->
+        <div class="xl:col-span-4 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between text-xs font-mono text-[#7A7A72] mb-2 px-1">
+            <span class="font-medium text-[#1A1A18]">● 终端黑曜夜间同构 (CLI-Dark #0F1115 / #161920)</span>
+            <span>夜间模式微件</span>
+          </div>
+
+          <!-- The 480px Editorial Widget (Dark Counterpart) -->
+          <article class="w-full max-w-[480px] bg-[#161920] rounded-xl border border-[#242A35] shadow-[0_4px_25px_-4px_rgba(0,0,0,0.4)] overflow-hidden text-[#E4E7EB]">
+            <!-- Header Bar -->
+            <div class="bg-[#101217] border-b border-[#242A35] px-4 py-2 flex items-center justify-between text-[11px] font-mono text-[#8B949E]">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-semibold text-[#F0F6FC]">CLI:entity-view</span>
+                <span class="text-[#484F58]">/</span>
+                <span>sec.600519.sh</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/60 text-[10px] font-medium">实时推流中</span>
+                <span class="text-[#8B949E] tnum">14:55:02</span>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <!-- Top Metadata & Kicker -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="kicker text-[11px] font-bold text-[#E3B341] tracking-wider bg-[#262013] px-2 py-0.5 rounded border border-[#54411D]">沪深核心资产 · 白酒制造</span>
+                    <span class="text-[11px] font-mono text-[#8B949E]">600519.SH</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-[#8B949E]">权重 14.8%</span>
+                </div>
+                <h3 class="text-xl font-bold font-serif tracking-tight text-[#F0F6FC] flex items-baseline justify-between pt-1">
+                  <span>贵州茅台酒股份有限公司</span>
+                  <span class="text-xs font-sans font-normal text-[#8B949E]">Kweichow Moutai</span>
+                </h3>
+              </div>
+
+              <!-- Main Value Block with Financial Index & Tabular Figures -->
+              <div class="bg-[#1D222D] rounded-lg p-3.5 border border-[#2B3240] space-y-2.5">
+                <div class="flex items-baseline justify-between">
+                  <div>
+                    <div class="text-[11px] text-[#8B949E] font-medium">当前成交价 (CNY)</div>
+                    <div class="flex items-baseline gap-2.5 mt-0.5">
+                      <span class="text-3xl font-mono font-bold tracking-tight text-[#F87171] tnum">1,682.40</span>
+                      <span class="text-sm font-mono font-semibold text-[#F87171] flex items-center tnum">
+                        ▲ +34.20 (+2.07%)
+                      </span>
+                    </div>
+                  </div>
+                  <div class="text-right text-[11px] font-mono text-[#8B949E] space-y-0.5">
+                    <div>最高: <span class="text-[#F0F6FC] font-medium tnum">1,691.00</span></div>
+                    <div>最低: <span class="text-[#F0F6FC] font-medium tnum">1,648.15</span></div>
+                  </div>
+                </div>
+
+                <!-- Trend Line in Dark -->
+                <div class="pt-2 border-t border-[#29303D]">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-[#8B949E] mb-1">
+                    <span>当日分时走势 (09:30 - 15:00)</span>
+                    <span class="tnum">量: 3.42万手 | 额: 57.3亿</span>
+                  </div>
+                  <div class="relative h-14 w-full trend-gradient-up-dark rounded border border-red-500/20 overflow-hidden">
+                    <svg class="w-full h-full" viewBox="0 0 440 60" preserveAspectRatio="none">
+                      <line x1="0" y1="30" x2="440" y2="30" stroke="#2B3240" stroke-dasharray="2 3" stroke-width="1"/>
+                      <polygon fill="rgba(248, 113, 113, 0.12)" points="0,60 0,48 40,42 90,45 140,30 200,34 260,20 320,24 380,12 440,8 440,60" />
+                      <polyline fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        points="0,48 40,42 90,45 140,30 200,34 260,20 320,24 380,12 440,8" />
+                      <circle cx="440" cy="8" r="3" fill="#F87171" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ratios in Dark -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded bg-[#1A1E27] border border-[#2B3240]">
+                  <div class="text-[10px] text-[#8B949E]">市盈率 (TTM)</div>
+                  <div class="text-xs font-mono font-semibold text-[#F0F6FC] mt-0.5 tnum">28.45 倍</div>
+                </div>
+                <div class="p-2 rounded bg-[#1A1E27] border border-[#2B3240]">
+                  <div class="text-[10px] text-[#8B949E]">总市值 (流通)</div>
+                  <div class="text-xs font-mono font-semibold text-[#F0F6FC] mt-0.5 tnum">2.11 万亿</div>
+                </div>
+                <div class="p-2 rounded bg-[#1A1E27] border border-[#2B3240]">
+                  <div class="text-[10px] text-[#8B949E]">股息率 (近12M)</div>
+                  <div class="text-xs font-mono font-semibold text-emerald-400 mt-0.5 tnum">3.12% 稳健</div>
+                </div>
+              </div>
+
+              <!-- Research Excerpt -->
+              <div class="p-3 bg-[#13161C] rounded border-l-2 border-emerald-500 border-y border-r border-[#262C38] text-xs">
+                <div class="flex items-center justify-between text-[10px] font-mono text-[#8B949E] mb-1">
+                  <span class="font-semibold text-[#F0F6FC]">研报核心摘要 · 中信证券</span>
+                  <span class="text-emerald-400">买入评级</span>
+                </div>
+                <p class="text-[#C9D1D9] leading-relaxed text-[12px]">
+                  “直营及数字渠道『i茅台』放量韧性凸显，系列酒吨价结构持续优化，维持 2024 全年营收 +15% 确定性预期。”
+                </p>
+              </div>
+
+              <!-- Fine Divider -->
+              <div class="h-px bg-[#262C38] w-full"></div>
+
+              <!-- Provenance in Footer -->
+              <footer class="flex items-center justify-between text-[10px] font-mono text-[#8B949E] pt-0.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>上交所行情源 · SHA-256 Verified</span>
+                </div>
+                <span class="bg-[#242A35] px-1 py-0.2 rounded text-[9px] text-[#8B949E]">HOST:OPENCLI-ZSH</span>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right: Card Anatomy & Design System Metric Inspector -->
+        <div class="xl:col-span-4 bg-white rounded-xl border border-[#E3E3DC] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <h4 class="text-xs font-mono font-bold tracking-wider text-[#181816] uppercase">微件解构指南 · Anatomy & Metrics</h4>
+            <span class="text-[10px] font-mono text-[#8C8B82]">480px STANDARD</span>
+          </div>
+
+          <!-- Anatomy Hierarchy breakdown -->
+          <div class="space-y-3 text-xs">
+            <div class="border-l-2 border-[#181816] pl-3 py-1 space-y-0.5">
+              <div class="font-mono text-[11px] font-semibold text-[#181816]">1. 宿主上下文顶栏 (Host Context Bar)</div>
+              <p class="text-[#65655D] text-[11px]">高度 32px · 背景 `#F8F8F5` · 包含调用命令标识、终端状态点、时区时间戳。</p>
+            </div>
+
+            <div class="border-l-2 border-[#8A6D3B] pl-3 py-1 space-y-0.5">
+              <div class="font-mono text-[11px] font-semibold text-[#8A6D3B]">2. 节制小号修饰前缀 (Semantic Kicker)</div>
+              <p class="text-[#65655D] text-[11px]">字号 11px · 字距 +0.08em · 胶囊容器强化行业归属与代码元数据，绝不喧宾夺主。</p>
+            </div>
+
+            <div class="border-l-2 border-neutral-700 pl-3 py-1 space-y-0.5">
+              <div class="font-mono text-[11px] font-semibold text-[#181816]">3. 显著标题层 (Prominent Editorial Title)</div>
+              <p class="text-[#65655D] text-[11px]">字号 20px / 行高 1.3 · 中文衬线字族『思源宋体』增强权威纸媒编排质感。</p>
+            </div>
+
+            <div class="border-l-2 border-red-500 pl-3 py-1 space-y-0.5">
+              <div class="font-mono text-[11px] font-semibold text-red-600">4. 等宽排版指标与趋势 (Tabular Metric & Trend)</div>
+              <p class="text-[#65655D] text-[11px]">30px 纯等宽数字 (`tabular-nums`) · 杜绝数值刷新抖动 · 矢量内嵌极简分时线。</p>
+            </div>
+
+            <div class="border-l-2 border-neutral-400 pl-3 py-1 space-y-0.5">
+              <div class="font-mono text-[11px] font-semibold text-[#55554F]">5. 纤细分隔与出处注脚 (Divider & Provenance)</div>
+              <p class="text-[#65655D] text-[11px]">1px 高纯度微边线 (`#ECECE6`) · 底部标明数据溯源信源、验真哈希与注入终端标识。</p>
+            </div>
+          </div>
+
+          <!-- Color Tokens Box -->
+          <div class="pt-3 border-t border-[#EAEAE4] space-y-2">
+            <span class="text-[11px] font-mono font-medium text-[#75756C]">系统色彩标本 (Tokens)</span>
+            <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+              <div class="flex items-center gap-2 p-1.5 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                <span class="w-3.5 h-3.5 rounded bg-white border border-[#D5D5CE]"></span>
+                <div>
+                  <div class="font-semibold text-[#181816]">Surface Alabaster</div>
+                  <div class="text-[#8C8B82]">#FFFFFF / #F9F9F8</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 p-1.5 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                <span class="w-3.5 h-3.5 rounded bg-[#161920] border border-[#242A35]"></span>
+                <div>
+                  <div class="font-semibold text-[#181816]">Dark Surface</div>
+                  <div class="text-[#8C8B82]">#161920 / #101217</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 p-1.5 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                <span class="w-3.5 h-3.5 rounded bg-[#D32F2F]"></span>
+                <div>
+                  <div class="font-semibold text-[#181816]">Chinese Up (涨红)</div>
+                  <div class="text-[#8C8B82]">#D32F2F / #F87171</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 p-1.5 rounded bg-[#F8F8F5] border border-[#ECECE6]">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-600"></span>
+                <div>
+                  <div class="font-semibold text-[#181816]">Chinese Down (跌绿)</div>
+                  <div class="text-[#8C8B82]">#059669 / #34D399</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Scale Box -->
+          <div class="pt-3 border-t border-[#EAEAE4] space-y-1.5 text-[11px] font-mono">
+            <span class="font-medium text-[#75756C]">字阶律动 (Modular Type Scale)</span>
+            <div class="flex justify-between items-center text-[#55554F] bg-[#FAF9F5] p-1.5 rounded border border-[#EAEAE4]">
+              <span>Kicker: 11px/600</span>
+              <span>Title: 20px/700</span>
+              <span>Metric: 30px Mono</span>
+              <span>Foot: 10px</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: Reusable Component Families (Specification Grid) -->
+    <section class="space-y-6">
+      <div class="flex items-baseline justify-between border-b border-[#E2E1DA] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono font-bold text-[#8C8B82]">02</span>
+          <h2 class="text-base font-bold text-[#1A1A18] tracking-tight">核心组件族群规范 (Component Families & Real Chinese Specimens)</h2>
+        </div>
+        <span class="text-xs font-mono text-[#8C8B82]">Modular & Nestable in 480px Host</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+
+        <!-- Family A: Entity Selection Chips (实体筛选与切片组) -->
+        <div class="bg-white rounded-xl border border-[#E5E5DF] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-[#8C8B82] tracking-wider">Family A</span>
+              <h3 class="text-sm font-bold text-[#181816]">实体选择芯片与滤镜 (Entity Chips)</h3>
+            </div>
+            <span class="text-[10px] font-mono bg-[#F2F2EC] px-1.5 py-0.5 rounded text-[#55554F]">交互态/激活态</span>
+          </div>
+
+          <!-- Chips Variants in Chinese context -->
+          <div class="space-y-3">
+            <div>
+              <div class="text-[11px] text-[#75756C] font-mono mb-1.5">1. 市场类别切片 (Market Category Badges)</div>
+              <div class="flex flex-wrap gap-1.5">
+                <!-- Selected Chip -->
+                <button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#181816] text-[#FAF9F6] shadow-sm">
+                  <span>全部 A 股</span>
+                  <span class="text-[10px] font-mono text-[#999990] bg-[#333330] px-1 rounded-full">5,310</span>
+                </button>
+                <!-- Inactive Chip -->
+                <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F5F5F0] text-[#55554F] hover:bg-[#EBEBE4] border border-[#E3E3DC] transition-colors">
+                  <span>科创板 50</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                </button>
+                <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F5F5F0] text-[#55554F] hover:bg-[#EBEBE4] border border-[#E3E3DC] transition-colors">
+                  <span>沪深 300</span>
+                </button>
+                <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F5F5F0] text-[#55554F] hover:bg-[#EBEBE4] border border-[#E3E3DC] transition-colors">
+                  <span>中证红利</span>
+                  <span class="text-[9px] font-mono text-emerald-700 font-semibold">+0.8%</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dark version of Chips -->
+            <div class="p-3 bg-[#161920] rounded-lg border border-[#242A35]">
+              <div class="text-[10px] text-[#8B949E] font-mono mb-2">夜间对应形态 (Dark Chips Specimen)</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F0F6FC] text-[#101217]">
+                  <span>AI 大模型标的</span>
+                  <span class="text-[9px] font-mono bg-[#E0E6EC] text-[#161920] px-1 rounded-full">18</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#242A35] text-[#C9D1D9] border border-[#343D4D]">
+                  <span>半导体芯片</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#242A35] text-[#C9D1D9] border border-[#343D4D]">
+                  <span>信创软件</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-[#65655D] leading-relaxed">
+              <span class="font-mono font-medium text-[#181816]">规范特征:</span> 高度 26px，内间距 X:10px，无衬线紧凑体，支持内嵌等宽计数微标与涨跌微点。
+            </div>
+          </div>
+        </div>
+
+        <!-- Family B: Railway Route and Fare Bands (铁路车次与运价区间) -->
+        <div class="bg-white rounded-xl border border-[#E5E5DF] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-[#8C8B82] tracking-wider">Family B</span>
+              <h3 class="text-sm font-bold text-[#181816]">车次路径与票价阶梯 (Transit Bands)</h3>
+            </div>
+            <span class="text-[10px] font-mono bg-[#F2F2EC] px-1.5 py-0.5 rounded text-[#55554F]">12306 实名真实态</span>
+          </div>
+
+          <!-- Railway Component -->
+          <div class="space-y-3">
+            <div class="border border-[#E5E5DE] rounded-lg p-3 bg-[#FAF9F6]">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="bg-[#181816] text-white font-mono text-xs font-bold px-1.5 py-0.5 rounded">G2</span>
+                  <span class="text-xs font-semibold text-[#181816]">复兴号 CR400AF</span>
+                </div>
+                <span class="text-[11px] font-mono text-[#75756C]">历时 4时18分 · 经停 2 站</span>
+              </div>
+
+              <!-- Journey Visualizer -->
+              <div class="flex items-center justify-between my-2.5 px-1">
+                <div class="text-left">
+                  <div class="text-base font-mono font-bold text-[#181816] tnum">09:00</div>
+                  <div class="text-xs font-semibold text-[#333330]">上海虹桥</div>
+                  <div class="text-[10px] font-mono text-[#8C8B82]">01 站台</div>
+                </div>
+                <div class="flex-1 px-4 flex flex-col items-center">
+                  <div class="w-full flex items-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#181816]"></span>
+                    <span class="h-0.5 flex-1 bg-[#D0D0C8] relative">
+                      <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1.5 text-[9px] font-mono text-[#75756C] border border-[#D5D5CE] rounded">350 km/h</span>
+                    </span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#181816]"></span>
+                  </div>
+                  <span class="text-[9px] text-[#8C8B82] mt-1 font-mono">京沪高铁标杆线</span>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-mono font-bold text-[#181816] tnum">13:18</div>
+                  <div class="text-xs font-semibold text-[#333330]">北京南</div>
+                  <div class="text-[10px] font-mono text-[#8C8B82]">出站口 4</div>
+                </div>
+              </div>
+
+              <!-- Fare Bands Grid -->
+              <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-[#EAEAE2] text-center">
+                <div class="bg-white p-1.5 rounded border border-[#E5E5DF]">
+                  <div class="text-[10px] text-[#75756C]">二等座</div>
+                  <div class="text-xs font-mono font-bold text-[#181816] mt-0.5 tnum">¥662.5</div>
+                  <span class="text-[9px] text-emerald-700 font-mono">有票 (99+)</span>
+                </div>
+                <div class="bg-white p-1.5 rounded border border-[#E5E5DF]">
+                  <div class="text-[10px] text-[#75756C]">一等座</div>
+                  <div class="text-xs font-mono font-bold text-[#181816] mt-0.5 tnum">¥1,060</div>
+                  <span class="text-[9px] text-amber-700 font-mono">候补 2人</span>
+                </div>
+                <div class="bg-white p-1.5 rounded border border-[#E5E5DF]">
+                  <div class="text-[10px] text-[#75756C]">商务座</div>
+                  <div class="text-xs font-mono font-bold text-[#181816] mt-0.5 tnum">¥2,318</div>
+                  <span class="text-[9px] text-red-600 font-mono">余 2 张</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-[#65655D]">
+              <span class="font-mono font-medium text-[#181816]">排版要素:</span> 极低视差运力轴、精准站台等宽时间戳，票价色谱严格区分充裕、候补与紧张态。
+            </div>
+          </div>
+        </div>
+
+        <!-- Family C: Side by Side Comparable Entities (并排可比实体对决) -->
+        <div class="bg-white rounded-xl border border-[#E5E5DF] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-[#8C8B82] tracking-wider">Family C</span>
+              <h3 class="text-sm font-bold text-[#181816]">并排对决与基准比较 (Comparison Matrix)</h3>
+            </div>
+            <span class="text-[10px] font-mono bg-[#F2F2EC] px-1.5 py-0.5 rounded text-[#55554F]">1v1 研判</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="border border-[#E5E5DE] rounded-lg overflow-hidden">
+              <div class="grid grid-cols-2 divide-x divide-[#E5E5DE] bg-[#F7F7F4] p-2 text-center text-xs font-bold text-[#181816]">
+                <div>宁德时代 (300750)</div>
+                <div>比亚迪 (002594)</div>
+              </div>
+
+              <div class="divide-y divide-[#EAEAE4] text-xs">
+                <!-- Row 1: Market Cap -->
+                <div class="p-2 grid grid-cols-2 divide-x divide-[#EAEAE4] bg-white">
+                  <div class="text-center">
+                    <span class="block text-[10px] text-[#75756C]">总市值</span>
+                    <span class="font-mono font-semibold text-[#181816] tnum">11,240 亿元</span>
+                    <span class="text-[10px] text-emerald-600 block">行业第 1</span>
+                  </div>
+                  <div class="text-center">
+                    <span class="block text-[10px] text-[#75756C]">总市值</span>
+                    <span class="font-mono font-semibold text-[#181816] tnum">8,450 亿元</span>
+                    <span class="text-[10px] text-neutral-500 block">行业第 2</span>
+                  </div>
+                </div>
+
+                <!-- Row 2: R&D Ratio -->
+                <div class="p-2 grid grid-cols-2 divide-x divide-[#EAEAE4] bg-[#FAFAF7]">
+                  <div class="text-center">
+                    <span class="block text-[10px] text-[#75756C]">研发费率 (TTM)</span>
+                    <span class="font-mono font-bold text-red-600 tnum">5.42%</span>
+                    <span class="text-[9px] text-[#75756C]">动力电池核心</span>
+                  </div>
+                  <div class="text-center">
+                    <span class="block text-[10px] text-[#75756C]">研发费率 (TTM)</span>
+                    <span class="font-mono font-semibold text-[#181816] tnum">6.18%</span>
+                    <span class="text-[9px] text-[#75756C]">整车垂直整合</span>
+                  </div>
+                </div>
+
+                <!-- Row 3: Global Share -->
+                <div class="p-2 grid grid-cols-2 divide-x divide-[#EAEAE4] bg-white">
+                  <div class="text-center">
+                    <span class="block text-[10px] text-[#75756C]">全球市占率 (SNE)</span>
+                    <span class="font-mono font-bold text-[#181816] tnum">37.1%</span>
+                  </div>
+                  <div class="text-center">
+                    <span class="block text-[10px] text-[#75756C]">全球市占率 (SNE)</span>
+                    <span class="font-mono font-semibold text-[#181816] tnum">16.4%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-[#65655D]">
+              <span class="font-mono font-medium text-[#181816]">对决规范:</span> 居中 1px 分割线，上下两列指标绝对对齐，高亮显著领先数值项。
+            </div>
+          </div>
+        </div>
+
+        <!-- Family D: Genuine Video Cover & Media Source Record (真实音视频封面与信源记录) -->
+        <div class="bg-white rounded-xl border border-[#E5E5DF] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-[#8C8B82] tracking-wider">Family D</span>
+              <h3 class="text-sm font-bold text-[#181816]">视听封面与信源记录 (Media Record)</h3>
+            </div>
+            <span class="text-[10px] font-mono bg-[#F2F2EC] px-1.5 py-0.5 rounded text-[#55554F]">多媒体元数据</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Media Record Specimen Card -->
+            <div class="border border-[#E5E5DF] rounded-lg overflow-hidden bg-[#FAF9F5]">
+              <!-- Procedural High-Fidelity SVG Media Poster (No random stock photo) -->
+              <div class="relative w-full h-36 bg-[#1A1D24] flex items-center justify-center overflow-hidden">
+                <!-- SVG Vector Engineering Documentary Cover -->
+                <svg class="absolute inset-0 w-full h-full opacity-60" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="mesh" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.4"/>
+                      <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#mesh)"/>
+                  <circle cx="280" cy="40" r="90" stroke="#60A5FA" stroke-width="0.8" fill="none" opacity="0.3"/>
+                  <circle cx="280" cy="40" r="140" stroke="#93C5FD" stroke-width="0.5" fill="none" opacity="0.2"/>
+                  <!-- Technical grid lines -->
+                  <path d="M0,20 H400 M0,60 H400 M0,100 H400" stroke="#ffffff10" stroke-width="1"/>
+                  <path d="M40,0 V150 M120,0 V150 M200,0 V150 M280,0 V150" stroke="#ffffff10" stroke-width="1"/>
+                </svg>
+
+                <!-- Watermark Title on Poster -->
+                <div class="relative z-10 text-center px-4">
+                  <span class="text-[9px] font-mono uppercase tracking-widest text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded border border-sky-800">深度纪录片 · 第 04 期</span>
+                  <div class="text-sm font-bold font-serif text-white tracking-wide mt-1">《大国重器：万米深地特深快钻记》</div>
+                </div>
+
+                <!-- Play Duration & Codec Badge -->
+                <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur text-white text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                  <span>42:15</span>
+                  <span class="text-neutral-400">| 4K HDR</span>
+                </div>
+              </div>
+
+              <!-- Media Metadata Strip -->
+              <div class="p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] font-mono text-[#8C8B82]">
+                  <span class="text-[#181816] font-medium">央视纪录 (CCTV-9) 官方发布</span>
+                  <span class="tnum">播放: 142.8万次</span>
+                </div>
+                <p class="text-xs text-[#333330] line-clamp-2 leading-relaxed">
+                  记录塔里木盆地中国首口超万米科探井攻关全过程，钻头穿越中生界至寒武系地层的技术实录与井下高温极限挑战。
+                </p>
+                <div class="pt-1.5 border-t border-[#EAEAE2] flex items-center justify-between text-[10px] font-mono text-[#75756C]">
+                  <span>信源ID: vid_cctv_20240918</span>
+                  <span class="text-sky-700 hover:underline cursor-pointer">调用回放终端 &rarr;</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-[#65655D]">
+              <span class="font-mono font-medium text-[#181816]">封面原则:</span> 拒绝无关占位图片，采用矢量真实主题海报，清晰标识视频编解码、时长及权威发布署名。
+            </div>
+          </div>
+        </div>
+
+        <!-- Family E: Independent Feed Rows (独立信息流行项目) -->
+        <div class="bg-white rounded-xl border border-[#E5E5DF] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-[#8C8B82] tracking-wider">Family E</span>
+              <h3 class="text-sm font-bold text-[#181816]">独立信息流行项目 (Feed Item Rows)</h3>
+            </div>
+            <span class="text-[10px] font-mono bg-[#F2F2EC] px-1.5 py-0.5 rounded text-[#55554F]">紧凑列表流</span>
+          </div>
+
+          <!-- Feed Rows List -->
+          <div class="divide-y divide-[#EAEAE2] border border-[#E5E5DF] rounded-lg overflow-hidden bg-white text-xs">
+            <!-- Row 1 -->
+            <div class="p-3 hover:bg-[#FAF9F5] transition-colors flex items-start gap-2.5">
+              <span class="text-[10px] font-mono font-bold text-red-600 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded shrink-0">快讯</span>
+              <div class="space-y-0.5 flex-1 min-w-0">
+                <div class="font-medium text-[#181816] truncate">中国人民银行宣布下调存量房贷利率 50 个基点</div>
+                <div class="flex items-center gap-2 text-[10px] font-mono text-[#8C8B82]">
+                  <span>新华社财经</span>
+                  <span>·</span>
+                  <span>10 分钟前</span>
+                  <span>·</span>
+                  <span>9 机构跟进研报</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="p-3 hover:bg-[#FAF9F5] transition-colors flex items-start gap-2.5">
+              <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded shrink-0">公告</span>
+              <div class="space-y-0.5 flex-1 min-w-0">
+                <div class="font-medium text-[#181816] truncate">中国中车：签署约 325 亿元轨道交通装备业务合同</div>
+                <div class="flex items-center gap-2 text-[10px] font-mono text-[#8C8B82]">
+                  <span>巨潮资讯</span>
+                  <span>·</span>
+                  <span>34 分钟前</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="p-3 hover:bg-[#FAF9F5] transition-colors flex items-start gap-2.5">
+              <span class="text-[10px] font-mono font-bold text-neutral-700 bg-neutral-100 border border-neutral-200 px-1.5 py-0.5 rounded shrink-0">政策</span>
+              <div class="space-y-0.5 flex-1 min-w-0">
+                <div class="font-medium text-[#181816] truncate">工信部印发《新型信息基础设施发展行动计划》</div>
+                <div class="flex items-center gap-2 text-[10px] font-mono text-[#8C8B82]">
+                  <span>工业和信息化部</span>
+                  <span>·</span>
+                  <span>1 小时前</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-[#65655D]">
+            <span class="font-mono font-medium text-[#181816]">行间规范:</span> 严格对齐 44px 紧凑节奏，首位固定 32px 类别语义标签，尾部附注时间戳与溯源。
+          </div>
+        </div>
+
+        <!-- Family F: Loading and Error Media Fallbacks (加载中与错误容灾兜底) -->
+        <div class="bg-white rounded-xl border border-[#E5E5DF] p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EAEAE4] pb-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-[#8C8B82] tracking-wider">Family F</span>
+              <h3 class="text-sm font-bold text-[#181816]">状态兜底与容灾组件 (Fallbacks & States)</h3>
+            </div>
+            <span class="text-[10px] font-mono bg-[#F2F2EC] px-1.5 py-0.5 rounded text-[#55554F]">CLI 终端健壮性</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Loading Skeleton State -->
+            <div class="border border-[#E5E5DE] rounded-lg p-3 bg-[#FAF9F6] space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <div class="w-3 h-3 border-2 border-neutral-800 border-t-transparent rounded-full animate-spin"></div>
+                  <span class="text-[11px] font-mono font-semibold text-[#181816]">同步上游数据源中 (Loading)...</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#8C8B82]">超时计时: 2.1s</span>
+              </div>
+              <div class="space-y-1.5 animate-pulse">
+                <div class="h-3 bg-[#EBEBE5] rounded w-3/4"></div>
+                <div class="h-3 bg-[#EBEBE5] rounded w-1/2"></div>
+                <div class="h-8 bg-[#EBEBE5] rounded w-full mt-2"></div>
+              </div>
+            </div>
+
+            <!-- Error / Offline State -->
+            <div class="border border-red-200 rounded-lg p-3 bg-red-50/40 text-xs space-y-1.5">
+              <div class="flex items-center justify-between text-red-800">
+                <div class="flex items-center gap-1.5 font-semibold font-mono">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                  <span>网络超时 (ETIMEDOUT: 504 Gateway)</span>
+                </div>
+                <span class="text-[10px] font-mono text-red-600">重试 (1/3)</span>
+              </div>
+              <p class="text-[11px] text-red-700/90 leading-tight">
+                上游证券 API 响应延迟超过 4000ms，已自动降级为本地持久化缓存（快照时间: 14:30）。
+              </p>
+              <div class="pt-1 flex gap-2">
+                <button class="px-2 py-0.5 bg-red-800 text-white rounded text-[10px] font-mono font-medium hover:bg-red-900">重新握手请求</button>
+                <button class="px-2 py-0.5 bg-white border border-red-300 text-red-800 rounded text-[10px] font-mono hover:bg-red-50">载入历史离线包</button>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-[#65655D]">
+              <span class="font-mono font-medium text-[#181816]">容灾原则:</span> 保留完整错误代码、提供一键重试与优雅本地降级缓存方案。
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3: Chinese Typography & Tabular Layout Matrix (Inspectable Spec) -->
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between border-b border-[#E2E1DA] pb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono font-bold text-[#8C8B82]">03</span>
+          <h2 class="text-base font-bold text-[#1A1A18] tracking-tight">中文无衬线/衬线混排与等宽数表检测仪 (Inspectable Typography & Spacing)</h2>
+        </div>
+        <span class="text-xs font-mono text-[#8C8B82]">CJK Rhythm & Font Metrics</span>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E5E5DF] p-6 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#E5E5DF] font-mono text-[11px] text-[#75756C]">
+              <th class="py-2.5 px-3 font-semibold">语义层级 (Token)</th>
+              <th class="py-2.5 px-3 font-semibold">字族 (Family)</th>
+              <th class="py-2.5 px-3 font-semibold">尺寸 / 行高 (Size/LH)</th>
+              <th class="py-2.5 px-3 font-semibold">字重 (Weight)</th>
+              <th class="py-2.5 px-3 font-semibold">中文实名样本渲染 (Live Sample)</th>
+              <th class="py-2.5 px-3 font-semibold">排版规范要点</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EAEAE4] text-[#1F1F1D]">
+            <!-- Row 1: Kicker -->
+            <tr>
+              <td class="py-3 px-3 font-mono font-bold text-[#8A6D3B]">text-kicker</td>
+              <td class="py-3 px-3 font-mono text-[#55554F]">Noto Sans SC</td>
+              <td class="py-3 px-3 font-mono tnum">11px / 16px</td>
+              <td class="py-3 px-3 font-mono">600 (Semibold)</td>
+              <td class="py-3 px-3">
+                <span class="kicker text-[11px] font-bold text-[#8A6D3B] bg-[#FAF4EB] px-2 py-0.5 rounded border border-[#F2E5D3]">宏观经济研判 · 工业增加值</span>
+              </td>
+              <td class="py-3 px-3 text-[#65655D] text-[11px]">字距 +0.08em，作为段落前缀锚点</td>
+            </tr>
+
+            <!-- Row 2: Headline Serif -->
+            <tr>
+              <td class="py-3 px-3 font-mono font-bold text-[#181816]">headline-serif</td>
+              <td class="py-3 px-3 font-mono text-[#55554F]">Noto Serif SC</td>
+              <td class="py-3 px-3 font-mono tnum">20px / 26px</td>
+              <td class="py-3 px-3 font-mono">700 (Bold)</td>
+              <td class="py-3 px-3">
+                <span class="text-xl font-bold font-serif text-[#161615]">中国长江三峡集团水电发电指数</span>
+              </td>
+              <td class="py-3 px-3 text-[#65655D] text-[11px]">严肃社论标题，平衡严肃性与空间占用</td>
+            </tr>
+
+            <!-- Row 3: Tabular Metric -->
+            <tr>
+              <td class="py-3 px-3 font-mono font-bold text-red-600">metric-tabular</td>
+              <td class="py-3 px-3 font-mono text-[#55554F]">JetBrains Mono</td>
+              <td class="py-3 px-3 font-mono tnum">30px / 32px</td>
+              <td class="py-3 px-3 font-mono">700 (Bold)</td>
+              <td class="py-3 px-3">
+                <span class="text-2xl font-mono font-bold text-red-600 tnum">894,231.50 CNY</span>
+              </td>
+              <td class="py-3 px-3 text-[#65655D] text-[11px]">强制 tabular-nums，保证数字等宽列不跳动</td>
+            </tr>
+
+            <!-- Row 4: Body Proportional -->
+            <tr>
+              <td class="py-3 px-3 font-mono font-bold text-[#181816]">body-prose</td>
+              <td class="py-3 px-3 font-mono text-[#55554F]">Noto Sans SC</td>
+              <td class="py-3 px-3 font-mono tnum">13px / 20px</td>
+              <td class="py-3 px-3 font-mono">400 (Regular)</td>
+              <td class="py-3 px-3">
+                <p class="text-[13px] text-[#3A3A35] leading-relaxed max-w-sm">
+                  10月份全国居民消费价格指数 (CPI) 同比上涨 0.3%，扣除食品和能源价格的核心 CPI 同比上涨 0.2%。
+                </p>
+              </td>
+              <td class="py-3 px-3 text-[#65655D] text-[11px]">优化 CJK 标点挤压与阅读舒适行高 (1.54)</td>
+            </tr>
+
+            <!-- Row 5: Provenance Footnote -->
+            <tr>
+              <td class="py-3 px-3 font-mono font-bold text-[#8C8B82]">foot-provenance</td>
+              <td class="py-3 px-3 font-mono text-[#55554F]">JetBrains Mono / Sans</td>
+              <td class="py-3 px-3 font-mono tnum">10px / 14px</td>
+              <td class="py-3 px-3 font-mono">400 (Regular)</td>
+              <td class="py-3 px-3">
+                <span class="text-[10px] font-mono text-[#8A8A80]">来源: 国家统计局国民经济综合统计司 · SHA256: e3b0c442</span>
+              </td>
+              <td class="py-3 px-3 text-[#65655D] text-[11px]">小尺寸底栏，具备极高信息密度与审验可溯性</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Implementation & Architecture Notes -->
+    <section class="border-t border-[#E3E3DC] pt-6 flex flex-wrap items-center justify-between text-xs font-mono text-[#7A7A72] gap-4">
+      <div>
+        <span class="font-bold text-[#1A1A18]">OpenCLI Widget Ecosystem Architecture</span>
+        <p class="mt-0.5">无脚本依赖 · 零外置运行时 · 原生 WebComponent / Tailwind 480px 宿主即插即用</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>CSS-only Charts</span>
+        <span>·</span>
+        <span>Sub-pixel Precision</span>
+        <span>·</span>
+        <span>Strict Alabaster Spec</span>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

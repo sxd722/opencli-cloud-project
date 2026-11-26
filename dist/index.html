@@ -27,6 +27,7 @@
       <div class="eyebrow">Capability library</div>
       <div class="sectiontitle">能力目录 <small id="count"></small></div>
       <input id="search" class="search" placeholder="搜索 CLI 或领域" aria-label="搜索 CLI">
+      <label class="catalog-grouping">组件分类 <select id="catalogGroup"><option value="semantic">语义用途</option><option value="domain">业务领域</option></select></label>
       <div class="filters" id="filters"></div>
       <div class="catalog-scroll" id="catalog"></div>
       <div class="catalog-note">选择能力，宿主完成排布。<br>每种能力都有自己的呈现方式。</div>
@@ -83,6 +84,7 @@
   <script src="atomic-layout.js"></script>
   <script src="atomic-protocol.js"></script>
   <script src="atomic-app.js"></script>
+  <script src="atomic-assets.js"></script>
   <script src="atomic-live.js"></script>
   <script src="everyday-plans.js"></script>
   <dialog id="fusionPanel" aria-label="展开阅读"><button class="fu-close" data-fu-close aria-label="关闭阅读">×</button><div class="fu-slot"></div></dialog>

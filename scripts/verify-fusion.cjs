@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const {readFileSync,writeFileSync,mkdirSync}=require('node:fs');
 const assert=require('node:assert/strict');
-const root='docs/fusion-validation';
+const root=process.env.FUSION_REPORT_DIR||'docs/fusion-validation';
 const cases={hero:'week',route:'train',reader:'paper',media:'cover',board:'dual',versus:null};
 (async()=>{
   const {readFlow}=await import('./flow.mjs'),{compileGraph}=await import('./compose.mjs');
@@ -30,7 +30,7 @@ const cases={hero:'week',route:'train',reader:'paper',media:'cover',board:'dual'
           await loc.screenshot({path:root+'/'+kind+'/'+name+'.png'});
         }
         const states=await page.evaluate(()=>({...status}));log.states=states;
-        const size=await card.boundingBox();assert.ok(size.width<=300&&size.height<=200);
+        const size=await card.boundingBox();assert.ok(size.width>300&&size.width<=481&&size.height>200);
         await page.evaluate(()=>applyTheme('light'));await shot(card,'light');
         const count=log.calls.length;
         await page.locator('[data-fu-open]').first().click();await shot(panel,'light-expanded');

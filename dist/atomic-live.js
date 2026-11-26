@@ -21,12 +21,13 @@ function rememberRead(entry){
   if(!entry.rows.length||liveEntries.get(entry.id)!==entry||entry.controller.signal.aborted)return;
   recentReads.delete(entry.cacheKey);
   if(recentReads.size>=64)recentReads.delete(recentReads.keys().next().value);
-  recentReads.set(entry.cacheKey,{rows:entry.rows,at:entry.at,expires:performance.now()+retentionMs(entry.id)});
+  recentReads.set(entry.cacheKey,{rows:entry.rows,at:entry.at,expires:performance.now()+Math.max(0,retentionMs(entry.id)-Math.max(0,Date.now()-(Date.parse(entry.at)||Date.now())))});
 }
 function resetLive(){
   for(const entry of liveEntries.values())entry.controller.abort();
   liveEntries.clear();selections.clear();liveDialog='';
 }
+const refreshReads=new Set();
 function invalidateLive(id){
   liveEntries.get(id)?.controller.abort();liveEntries.delete(id);
 }
@@ -60,7 +61,7 @@ function evaluateLive(){
       if(entry){invalidateLive(id);node.selected=0;selections.delete(id)}
       const cacheKey=id+'|'+key,saved=recallRead(cacheKey);
       entry={key,cacheKey,args,id,controller:new AbortController(),state:saved?'ready':'queued',
-        rows:saved?.rows||[],at:saved?.at,cached:!!saved};
+        rows:saved?.rows||[],at:saved?.at,cached:!!saved,refresh:refreshReads.delete(id)};
       liveEntries.set(id,entry);
     }
     status[id]=entry.state==='queued'?'loading':entry.state;
@@ -80,7 +81,7 @@ function evaluateLive(){
 async function fetchLive(entry){
   pendingLive++;entry.state='loading';
   try{
-    const res=await fetch('/api/opencli/run',{method:'POST',headers:{'Content-Type':'application/json'},signal:entry.controller.signal,body:JSON.stringify({id:entry.id,args:entry.args})});
+    const res=await fetch('/api/opencli/run',{method:'POST',headers:{'Content-Type':'application/json'},signal:entry.controller.signal,body:JSON.stringify({id:entry.id,args:entry.args,refresh:entry.refresh})});
     const data=await res.json();
     if(!res.ok){
       if(/code:\s*EMPTY_RESULT\b/.test(data.error)){
@@ -90,7 +91,7 @@ async function fetchLive(entry){
       if(/code:\s*BROWSER_CONNECT\b/.test(data.error))throw Error('OpenCLI 浏览器桥接未连接。请启用 Chrome 中的 OpenCLI 扩展后重新读取。');
       throw Error(data.error||'读取失败');
     }
-    entry.rows=data.rows;entry.at=data.fetchedAt;entry.state=data.rows.length?'ready':'empty';
+    entry.rows=data.rows;entry.at=data.fetchedAt;entry.cached=data.cache==='hit'||data.cache==='joined';entry.state=data.rows.length?'ready':'empty';
     rememberRead(entry);
   }catch(e){entry.error=e.message;entry.state='error'}
   finally{
@@ -182,7 +183,7 @@ function liveTile(node){
   }
   const artwork=liveArtwork(id,r);
   if(artwork){
-    const face='<div class="live-media-face"><img class="live-media-cover" src="'+esc(artwork)+'" alt="" referrerpolicy="no-referrer" decoding="async"><div class="live-media-copy">'+lines+'</div></div>';
+    const face='<div class="live-media-face"><img class="live-media-cover" data-pending-src="'+esc(artwork)+'" alt="" referrerpolicy="no-referrer" decoding="async"><div class="live-media-copy">'+lines+'</div></div>';
     return face+(node.size==='2x2'&&rows.length>1?rows.slice(0,3).map((row,i)=>mini(id,i,short(liveSummary(id,row)[0],14),'›',node.selected)).join(''):'');
   }
   if(node.size!=='2x2')return lines;
@@ -222,5 +223,5 @@ $('#dataMode').addEventListener('click',()=>{
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-refresh-live]');if(!btn)return;
   recentReads.delete(liveEntries.get(btn.dataset.refreshLive)?.cacheKey);
-  invalidateLive(btn.dataset.refreshLive);render();renderLiveDetail(btn.dataset.refreshLive);
+  refreshReads.add(btn.dataset.refreshLive);invalidateLive(btn.dataset.refreshLive);render();renderLiveDetail(btn.dataset.refreshLive);
 });

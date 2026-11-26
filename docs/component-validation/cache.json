@@ -1,0 +1,63 @@
+{
+  "cold": {
+    "ms": 8275,
+    "cache": "miss",
+    "at": "2026-11-26T10:01:51.942Z"
+  },
+  "shared": {
+    "ms": 3,
+    "cache": "hit",
+    "at": "2026-11-26T10:01:51.942Z"
+  },
+  "initialMediaMs": 7815,
+  "firstSwitch": {
+    "ms": 3369,
+    "cliRequests": 1,
+    "imageRequests": 1
+  },
+  "returnSwitch": {
+    "ms": 26,
+    "cliRequests": 0,
+    "imageRequests": 0
+  },
+  "revisits": [
+    {
+      "ms": 45,
+      "cliRequests": 0,
+      "imageRequests": 0
+    },
+    {
+      "ms": 42,
+      "cliRequests": 0,
+      "imageRequests": 0
+    },
+    {
+      "ms": 41,
+      "cliRequests": 0,
+      "imageRequests": 0
+    },
+    {
+      "ms": 41,
+      "cliRequests": 0,
+      "imageRequests": 0
+    },
+    {
+      "ms": 42,
+      "cliRequests": 0,
+      "imageRequests": 0
+    },
+    {
+      "ms": 44,
+      "cliRequests": 0,
+      "imageRequests": 0
+    }
+  ],
+  "player": {
+    "same": true,
+    "restored": 0.066005,
+    "buffered": 1,
+    "position": 0.066005,
+    "revisitRequests": 0
+  },
+  "pass": true
+}

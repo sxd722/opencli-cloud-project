@@ -5,6 +5,30 @@ const fusionChoices=new Map();
 const fusionIntent=new WeakMap();
 let openFusion=null;
 
+// A tool's semantic role selects its presentation independently of its site.
+const semanticGroups={
+  selector:['实体选择'],metric:['指标与实况'],series:['时间序列'],route:['路线与经停'],
+  fare:['席别票价'],document:['文档精读'],media:['媒体记录'],feed:['资讯与讨论']
+};
+function componentRole(n){
+  const overrides={'npm.downloads':'series','npm.package':'document','crates.crate':'document','wikipedia.summary':'document'};
+  if(overrides[n.id])return overrides[n.id];
+  const kinds={quote:'metric',index:'metric',weather:'metric',forecast:'metric',chart:'series',
+    trains:'route',stops:'route',fare:'fare',paper:'document',film:'media',video:'media',note:'media',
+    news:'feed',hn:'feed',repo:'feed'};
+  return kinds[C[n.id].kind]||'selector';
+}
+function sourceBar(m){
+  const stamps=m.nodes.map(n=>liveEntries.get(n.id)?.at).filter(Boolean).sort();
+  const stamp=liveMode&&stamps.at(-1);
+  return '<footer class="fu-provenance"><span>'+[...new Set(m.nodes.map(n=>n.id.split('.')[0]))].map(esc).join(' · ')+'</span><small>'+
+    (stamp?'最近读取 '+esc(new Date(stamp).toLocaleTimeString('zh-CN',{hour12:false})):liveMode?'实时来源':'模拟数据')+'</small></footer>';
+}
+function stateComponent(n){
+  const state=status[n.id];
+  return '<div data-component="state" class="fu-state" role="status"><span>'+esc(fusionState(n))+'</span>'+
+    (state==='error'?fusionBtn(n,'查看原因与重试'):'')+'</div>';
+}
 function fusionModel(pack){
   const nodes=pack.items.map(item=>S.nodes.find(n=>n.id===item.id));
   const ids=new Set(nodes.map(n=>n.id)),edges=S.links.filter(l=>ids.has(l.from)&&ids.has(l.to));
@@ -17,8 +41,8 @@ function fusionModel(pack){
   const intent=fusionIntent.get(S)||'';
   if(pair.length===2&&pair[0]!==pair[1])options.push('versus');
   if(has('12306.trains'))options.push('route');
-  if(nodes.some(n=>['video','film','note'].includes(C[n.id].kind)))options.push('media');
-  if(nodes.some(n=>['arxiv.paper','wikipedia.summary','npm.package','crates.crate'].includes(n.id)))options.push('reader');
+  if(nodes.some(n=>componentRole(n)==='media'))options.push('media');
+  if(nodes.some(n=>componentRole(n)==='document'))options.push('reader');
   if(has('eastmoney.kline')||has('npm.downloads')||quote)options.push('hero');
   options.push('board');
   let suggested=options[0];
@@ -40,16 +64,21 @@ function fusionList(n,limit){
 }
 function fusionSection(n,wide){
   const rows=fusionRows(n),r=fusionRow(n);
-  if(rows.length&&C[n.id].kind==='index'){
+  if(!rows.length)return '<section class="fu-section">'+fusionBtn(n)+stateComponent(n)+'</section>';
+  if(C[n.id].kind==='index'){
     return '<section class="fu-section fu-indices">'+fusionBtn(n)+rows.slice(0,wide?6:2).map(x=>'<span>'+esc(x.code||x.symbol||x.name)+' <b>'+esc(x.price)+'</b></span>').join('')+'</section>';
   }
   if(wide&&C[n.id].kind==='stops'){
     return '<section class="fu-section fu-stops">'+fusionBtn(n)+'<ol>'+rows.map(x=>'<li><b>'+esc(x.station||x.station_name)+'</b> '+esc(x.time||x.arrive_time)+'</li>').join('')+'</ol></section>';
   }
+  if(componentRole(n)==='feed'){
+    return '<section class="fu-section fu-feed" data-component="feed">'+fusionBtn(n)+
+      rows.slice(0,wide?5:2).map((x,i)=>'<button class="fu-feed-row" data-select="'+n.id+'" data-index="'+i+'" aria-pressed="'+(i===n.selected)+'"><b>'+esc(fusionTitle(x,n))+'</b><small>'+esc(x.source||x.author||x.date||'')+'</small></button>').join('')+'</section>';
+  }
   const values=liveSummary(n.id,r).slice(1).filter(v=>v!=null&&v!==''&&!String(v).includes('undefined'));
-  return '<section class="fu-section">'+fusionBtn(n)+'<b>'+esc(rows.length?fusionTitle(r,n):fusionState(n))+'</b>'+
+  return '<section class="fu-section" data-component="'+componentRole(n)+'">'+fusionBtn(n)+'<b>'+esc(rows.length?fusionTitle(r,n):fusionState(n))+'</b>'+
     (rows.length?'<p>'+esc(fusionText(r)||values.join(' · '))+'</p>':'')+
-    (wide&&rows.length>1?'<div class="fu-tabs">'+fusionList(n,rows.length)+'</div>':'')+'</section>';
+    (rows.length>1?'<div class="fu-tabs">'+fusionList(n,wide?rows.length:4)+'</div>':'')+'</section>';
 }
 function fusionStage(m,wide){
   const find=id=>m.nodes.find(n=>n.id===id);
@@ -62,37 +91,46 @@ function fusionStage(m,wide){
     const values=(daily.length?daily.map(x=>x.downloads):row.values||[]).filter(x=>x!=null&&x!=='').map(Number);
     const last=daily.at(-1),value=last?.downloads??r.price??row.close;
     label=last?daily.length+' 日下载量':(r.symbol||C[(chart||d).id].label);
-    body='<div class="fu-number">'+esc(value==null?'—':Number(value).toLocaleString(undefined,{maximumFractionDigits:4}))+ (r.changePercent!=null?'<small class="fu-change">'+esc(String(r.changePercent).replace(/%$/,""))+'%</small>':'')+'</div>'+
-      (values.length>1&&values.every(Number.isFinite)?spark(values,label):'<small>'+esc(chart?fusionState(chart):r.symbol||'')+'</small>')+
-      '<small class="fu-axis"><span>'+esc(daily[0]?.day||'')+'</span><span>'+esc(last?.day||row.date||'')+'</span></small>';
+    const valid=values.length>1&&values.every(Number.isFinite);
+    const range=valid?'<div class="fu-range" data-component="range"><span>区间最低 <b>'+esc(Math.min(...values).toLocaleString())+'</b></span><span>区间最高 <b>'+esc(Math.max(...values).toLocaleString())+'</b></span></div>':'';
+    body='<small class="fu-metric-label">'+(daily.length?'最新一天下载量':r.price!=null?'当前报价':'最近收盘')+'</small><div class="fu-number">'+esc(value==null?'—':Number(value).toLocaleString(undefined,{maximumFractionDigits:4}))+ (r.changePercent!=null?'<small class="fu-change">'+esc(String(r.changePercent).replace(/%$/,""))+'%</small>':'')+'</div>'+
+      (valid?spark(values,label):'<small>'+esc(chart?fusionState(chart):r.symbol||'')+'</small>')+
+      '<small class="fu-axis"><span>'+esc(daily[0]?.day||'')+'</span><span>'+esc(last?.day||row.date||'')+'</span></small>'+range;
   }else if(m.kind==='route'){
     const train=find('12306.trains'),t=take(train),fare=find('12306.price');take(fare);
     title=t.code||'列车行程';label='铁路行程';
-    const seats=fare?fusionRows(fare).filter(x=>wide||x.seat==='二等座'):[];
+    const seats=fare?fusionRows(fare).filter(x=>wide||['二等座','一等座','商务座'].includes(x.seat)):[];
     const station=(name,time)=>'<div><strong>'+esc(name||'—')+'</strong><b>'+esc(time||'—')+'</b></div>';
     body='<div class="fu-stations">'+station(t.from,t.departure)+'<i><span>'+esc(t.code||'→')+'</span></i>'+station(t.to,t.arrival)+'</div>'+
       '<div class="fu-ticket"><small>'+esc(t.date||'')+'</small>'+seats.map(x=>'<span>'+esc(x.seat)+' <b>'+esc(x.currency==='CNY'?'¥':x.currency||'')+esc(x.price)+'</b></span>').join('')+
       (fare&&!seats.length?esc(fusionRows(fare).length?'查看席别':fusionState(fare)):'')+'</div>';
   }else if(m.kind==='reader'){
-    const n=m.nodes.find(n=>['arxiv.paper','wikipedia.summary','npm.package','crates.crate'].includes(n.id)),a=take(n);
+    const n=m.nodes.find(n=>componentRole(n)==='document'),a=take(n);
     title=fusionTitle(a,n);label=C[n.id].label;
-    body=(wide?'<small>'+esc(a.primary_category||a.category||a.license||n.id.split('.')[0])+'</small><h4>'+esc(title)+'</h4>':'')+'<div class="fu-prose">'+esc(fusionText(a)||[a.license,a.version].filter(Boolean).join(' · ')||fusionState(n))+'</div>';
+    const author=(Array.isArray(a.authors)?a.authors.slice(0,3).join(', '):a.author)||'';
+    const byline=[a.primary_category||a.category,author,a.published?.slice?.(0,10)].filter(Boolean).join(' · ');
+    body=(wide?'<small>'+esc(a.primary_category||a.category||a.license||n.id.split('.')[0])+'</small><h4>'+esc(title)+'</h4>':'')+(byline?'<small class="fu-byline">'+esc(byline)+'</small>':'')+'<div class="fu-prose">'+esc(fusionText(a)||[a.license,a.version].filter(Boolean).join(' · ')||fusionState(n))+'</div>';
   }else if(m.kind==='media'){
-    const n=m.nodes.find(n=>['video','film','note'].includes(C[n.id].kind)),a=take(n);
+    const n=m.nodes.find(n=>componentRole(n)==='media'),a=take(n);
     const url=liveArtwork(n.id,a);
     title=a.title||title;label=C[n.id].label;
-    body=(url?'<img class="fu-cover" src="'+esc(url)+'" alt="" referrerpolicy="no-referrer">':'')+
+    body=(url?'<img class="fu-cover" data-pending-src="'+esc(url)+'" alt="" referrerpolicy="no-referrer">':'')+
       '<div class="fu-overlay"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong></div>';
   }else if(m.kind==='versus'){
     const n=find('eastmoney.quote');take(n);title=m.pair.join(' / ');label='行情对比';
     const pair=m.pair.map(symbol=>fusionRows(n).find(r=>String(r.symbol||r.code).toUpperCase()===symbol));
     body='<div class="fu-pair">'+m.pair.map((symbol,i)=>'<div><small>'+esc(symbol)+'</small><strong>'+esc(pair[i]?.price??'—')+'</strong><small>'+esc(pair[i]?.currency||'')+'</small></div>').join('')+'</div>';
+    const fields=[['changePercent','涨跌幅'],['open','开盘'],['prevClose','昨收'],['high','最高'],['low','最低']];
+    const metrics=fields.filter(([field])=>pair.some(row=>row?.[field]!=null));
+    if(metrics.length)body+='<dl class="fu-matrix">'+metrics.map(([field,label])=>'<div><dt>'+label+'</dt>'+
+      pair.map(row=>'<dd>'+esc(row?.[field]??'—')+(field==='changePercent'&&row?.[field]!=null&&!String(row[field]).includes('%')?'%':'')+'</dd>').join('')+'</div>').join('')+'</dl>';
     if(pair.every(x=>x?.price!=null&&Number.isFinite(Number(x.price))&&x.currency&&x.date)&&pair[0].currency===pair[1].currency&&pair[0].date===pair[1].date)
       body+='<small>价差 '+esc((pair[0].price-pair[1].price).toFixed(2))+' '+esc(pair[0].currency)+'</small>';
   }else{
     title=m.nodes.length>1?'并列浏览':C[d.id].label;label=m.nodes.map(n=>n.id.split('.')[0]).filter((v,i,a)=>a.indexOf(v)===i).join(' / ');
     body='<div class="fu-columns">'+m.nodes.map(n=>{take(n);return fusionSection(n,wide)}).join('')+'</div>';
   }
+  if(status[d.id]&&status[d.id]!=='ready')body=stateComponent(d);
   const extras=m.nodes.filter(n=>!used.has(n.id));
   if(m.kind==='hero')extras.sort((a,b)=>Number(C[b.id].kind==='index')-Number(C[a.id].kind==='index'));
   return {title,label,body,extras};
@@ -102,20 +140,20 @@ function fusionFace(m,wide){
   const rows=fusionRows(d);
   const selector=m.kind!=='board'&&m.kind!=='versus'&&rows.length>1;
   const head='<header><small>'+esc(label)+'</small><h3>'+esc(wide&&m.kind==='reader'?[C[d.id].label,Object.values(effective[d.id]||{}).join(' · ')].filter(Boolean).join(' / '):title)+'</h3></header>';
-  const tabs=selector?'<nav aria-label="选择记录" class="fu-tabs">'+fusionList(d,wide?rows.length:Math.max(3,d.selected+1))+'</nav>':'';
+  const tabs=selector?'<nav aria-label="选择记录" class="fu-tabs">'+fusionList(d,wide?rows.length:Math.max(5,d.selected+1))+'</nav>':'';
   const rest=extras.map(n=>fusionSection(n,wide)).join('');
   if(m.kind==='media'){
-    const detail=m.nodes.find(n=>['video','film','note'].includes(C[n.id].kind)),record=fusionRow(detail);
+    const detail=m.nodes.find(n=>componentRole(n)==='media'),record=fusionRow(detail);
     const meta=[record.author||record.creator||record.director,record.duration,record.year,record.rating].filter(v=>v!=null&&v!=='').join(' · ');
     return '<article class="fusion fu-media'+(wide?' fu-wide':'')+'"><main>'+body+
       '<div class="fu-filmbar"><small>'+esc(detail.id.split('.')[0])+'</small>'+tabs+'</div></main>'+
       '<div class="fu-drawer"><div class="fu-sheet-tabs">'+m.nodes.map(n=>fusionBtn(n)).join('')+'</div>'+
-      (wide?'<p>'+esc(meta||fusionText(record)||title)+'</p>'+rest:'')+'</div></article>';
+      (wide?playableAsset(record):'')+'<p>'+esc(meta||fusionText(record)||title)+'</p>'+rest+'</div>'+sourceBar(m)+'</article>';
   }
   return '<article class="fusion fu-'+m.kind+(wide?' fu-wide':'')+'"><div class="fu-mast">'+head+(wide&&['hero','route'].includes(m.kind)?tabs:'')+'</div>'+
     (wide&&m.kind==='reader'?'<div class="fu-workspace">'+tabs+'<main>'+body+'</main></div>':(wide&&['hero','route'].includes(m.kind)?'':tabs)+'<main>'+body+'</main>')+
     (rest?'<aside class="fu-extras">'+rest+'</aside>':'')+
-    (wide?'<footer>'+m.nodes.map(n=>fusionBtn(n)).join('')+'</footer>':'')+'</article>';
+    (wide?'<footer>'+m.nodes.map(n=>fusionBtn(n)).join('')+'</footer>':'')+sourceBar(m)+'</article>';
 }
 function fusionPage(i){
   const pg=computeLayout()[i];if(!pg)return null;
@@ -134,11 +172,10 @@ function renderFusionBoards(){
   const all=computeLayout();
   $('#boardMeta').textContent=S.nodes.length+' CLI · 融合视图';
   $('#layoutStats').textContent=all.flat().length+' 页';
-  $('#packInfo').textContent='紧凑卡 · 可展开阅读';$('#groupMode').value=S.group;$('#layoutPolicy').value=layoutPolicy;
+  $('#packInfo').textContent='480px 自适应卡 · 可展开阅读';$('#groupMode').value=S.group;$('#layoutPolicy').value=layoutPolicy;
   root.innerHTML=all.map((_,i)=>{
-    const {m,pg,index,pack}=fusionPage(i);
-    const w=Math.min(300,Math.max(200,pack.w*50)),h=Math.min(200,Math.max(m.kind==='route'||m.nodes.length>2?200:150,pack.h*50));
-    return '<div class="boarditem"><div class="fu-frame" style="width:'+w+'px;height:'+h+'px">'+fusionFace(m,false)+'</div><div class="fu-controls">'+
+    const {m,pg,index}=fusionPage(i);
+    return '<div class="boarditem"><div class="fu-frame">'+fusionFace(m,false)+'</div><div class="fu-controls">'+
       '<select aria-label="卡片布局" data-fu-mode="'+i+'"><option value="">自动 · '+fusionNames[m.suggested]+'</option>'+
       m.options.map(k=>'<option value="'+k+'" '+(fusionChoices.get(m.key)===k?'selected':'')+'>'+fusionNames[k]+'</option>').join('')+'</select><button data-fu-open="'+i+'">展开 ↗</button>'+
       (pg.length>1?'<button data-page="'+i+'" data-step="-1" '+(index===0?'disabled':'')+'>‹</button>'+(index+1)+'/'+pg.length+'<button data-page="'+i+'" data-step="1" '+(index+1===pg.length?'disabled':'')+'>›</button>':'')+'</div></div>';
@@ -163,7 +200,7 @@ document.addEventListener('click',e=>{
   if(b.hasAttribute('data-fu-close'))$('#fusionPanel').close();
   if(b.dataset.detail&&b.closest('#fusionPanel'))$('#fusionPanel').close();
 });
-$('#fusionPanel').addEventListener('close',()=>{const i=openFusion;openFusion=null;$('#boards [data-fu-open="'+i+'"]')?.focus({preventScroll:true})});
+$('#fusionPanel').addEventListener('close',()=>{const i=openFusion;openFusion=null;$('#fusionPanel .fu-slot').replaceChildren();$('#boards [data-fu-open="'+i+'"]')?.focus({preventScroll:true})});
 $('#boards').addEventListener('change',e=>{
   if(e.target.dataset.fuMode==null)return;
   const {m}=fusionPage(Number(e.target.dataset.fuMode));fusionChoices.set(m.key,e.target.value);renderBoards();

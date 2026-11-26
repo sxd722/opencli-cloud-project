@@ -1,3 +1,4 @@
+import {createReadCache,readLifetime} from './read-cache.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {readFile} from 'node:fs/promises';
@@ -121,6 +122,7 @@ export async function runBrowserRead(run,signal){
   signal.throwIfAborted();
   return run();
 }
+const cachedRead=createReadCache();
 let active=0;
 export async function handleOpencli(req,res){
   const send=(code,value)=>{if(!res.destroyed)res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify(value))};
@@ -132,25 +134,32 @@ export async function handleOpencli(req,res){
     if(req.method!=='POST'||req.url!=='/api/opencli/run')return send(405,{error:'不支持此操作'});
     if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(415,{error:'需要 JSON'});
     let body='';for await(const chunk of req){body+=chunk.toString('binary');if(body.length>8192)return send(413,{error:'请求过大'})}
-    let id,args,argv;
-    try{({id,args}=JSON.parse(Buffer.from(body,'binary').toString()));if(!commands.has(id))throw Error('未知只读能力');argv=argvFor(id,args,commands.get(id))}
+    let id,args,argv,refresh;
+    try{({id,args,refresh}=JSON.parse(Buffer.from(body,'binary').toString()));if(!commands.has(id))throw Error('未知只读能力');argv=argvFor(id,args,commands.get(id))}
     catch(e){return send(400,{error:e.message})}
-    if(active>=8)return send(429,{error:'正在运行其他请求，请稍后重试'});
-    const controller=new AbortController();res.once('close',()=>controller.abort());active++;
     let attempts=0;
     try{
-      const run=()=>{
-        attempts++;
-        return exec(process.execPath,[entry,...argv],{signal:controller.signal,windowsHide:true,timeout:45000,maxBuffer:4*1024*1024,env:{...process.env,OPENCLI_BROWSER_CONNECT_TIMEOUT:'6'}});
-      };
-      const {stdout}=commands.get(id).browser ? await runBrowserRead(run,controller.signal) : await run();
-      const records=JSON.parse(stdout);
-      const rows=normalize(id,id==='12306.trains'?await filterRail(records,args):records,args);
-      send(200,{source:id,fetchedAt:new Date().toISOString(),attempts,rows});
+      const value=await cachedRead(JSON.stringify(argv),readLifetime(id),refresh===true,async()=>{
+        if(active>=8)throw Object.assign(Error('正在运行其他请求，请稍后重试'),{busy:true});
+        active++;
+        const controller=new AbortController();
+        try{
+          const run=()=>{
+            attempts++;
+            return exec(process.execPath,[entry,...argv],{signal:controller.signal,windowsHide:true,timeout:45000,maxBuffer:4*1024*1024,env:{...process.env,OPENCLI_BROWSER_CONNECT_TIMEOUT:'6'}});
+          };
+          const {stdout}=commands.get(id).browser?await runBrowserRead(run,controller.signal):await run();
+          const records=JSON.parse(stdout);
+          const rows=normalize(id,id==='12306.trains'?await filterRail(records,args):records,args);
+          return {source:id,fetchedAt:new Date().toISOString(),attempts,rows};
+        }finally{active--}
+      });
+      send(200,value);
     }catch(e){
+      if(e.busy)return send(429,{error:e.message});
       const msg=String(e.stderr||e.stdout||'').replace(/\x1b\[[0-9;]*m/g,'').replace(/https?:\/\/\S+|xsec_token\s*[:=]\s*\S+/gi,'[来源链接]').split(/Update available:/)[0].trim().slice(0,420);
       const reason=e.killed?'来源请求超时':msg||'OpenCLI 未完成读取，请检查来源或浏览器连接';
       send(502,{attempts,error:attempts===2?'已自动重试一次，仍读取失败。可点击「重新读取」。\n'+reason:reason});
-    }finally{active--}
+    }
   }catch{send(503,{error:'无法加载本机 OpenCLI 1.8.6，请检查 OPENCLI_PACKAGE_DIR'})}
 }
