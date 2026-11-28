@@ -1,0 +1,261 @@
+{
+  "id": "photos",
+  "text": "想挑一家上海的面包店，在小红书翻翻探店笔记，选中哪篇就给我看那篇的实拍照片。",
+  "calls": [
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "上海 面包店 探店"
+      },
+      "atMs": 9686,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "6b0894f4000000002a028975"
+      },
+      "atMs": 17869,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "xiaohongshu.download",
+      "args": {
+        "note-id": "6b0894f4000000002a028975"
+      },
+      "atMs": 26818,
+      "http": 200,
+      "cache": "miss",
+      "count": 5
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "6abcddd5000000001a02a536"
+      },
+      "atMs": 34456,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "xiaohongshu.download",
+      "args": {
+        "note-id": "6abcddd5000000001a02a536"
+      },
+      "atMs": 43722,
+      "http": 200,
+      "cache": "miss",
+      "count": 9
+    }
+  ],
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "a = xiaohongshu.search(\"上海 面包店 探店\")\nb = xiaohongshu.note(a)\nc = xiaohongshu.download(b)",
+  "plan": {
+    "v": 5,
+    "n": {
+      "xhs.search": {
+        "keyword": "上海 面包店 探店"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      },
+      "xiaohongshu.download": {
+        "note-id": "@xhs.note.id"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "检索、详情与图片下载链路已按关键词“上海 面包店 探店”串联，选中笔记后能读取该篇详情并下载其图片。但下载契约只返回 index/type/status/size 等下载状态列，未提供图片地址或可直接查看的实拍照片字段，因此“看实拍照片”只能得到下载结果而非照片本身；另外检索仅按关键词，未按上海地域或面包店类目过滤，候选可能含无关笔记。",
+  "timings": {
+    "analysisMs": 1002,
+    "retrievalMs": 28,
+    "disclosureMs": 809,
+    "modelMs": 958,
+    "reviewMs": 1827,
+    "totalMs": 4625
+  },
+  "plannerMs": 4705,
+  "recalled": [
+    "xiaohongshu.saved",
+    "xiaohongshu.feed",
+    "xiaohongshu.drafts",
+    "xiaohongshu.search",
+    "xiaohongshu.user",
+    "douban.photos",
+    "xiaohongshu.liked",
+    "xiaohongshu.whoami",
+    "xiaohongshu.draft-open",
+    "xiaohongshu.download",
+    "dianping.search",
+    "xiaohongshu.creator-profile",
+    "xiaohongshu.creator-note-detail",
+    "xiaohongshu.comments",
+    "xiaohongshu.note"
+  ],
+  "firstMs": 26925,
+  "first": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.download",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "上海 面包店 探店"
+        },
+        "title": "国外超火！国内却很少见的品牌！日本篇~",
+        "entity": "6b0894f4000000002a028975",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "6b0894f4000000002a028975"
+        },
+        "title": "国外超火！国内却很少见的品牌！日本篇~",
+        "entity": "6b0894f4000000002a028975",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.download",
+        "state": "ready",
+        "count": 5,
+        "selected": 0,
+        "args": {
+          "note-id": "6b0894f4000000002a028975"
+        },
+        "title": "图片 1",
+        "media": true
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "photos-card.png",
+    "widths": [
+      1080,
+      1080,
+      1264,
+      1157
+    ]
+  },
+  "firstMedia": {
+    "file": "photos-first.png",
+    "widths": [
+      1080,
+      1080,
+      1080,
+      1264,
+      1157,
+      1169
+    ]
+  },
+  "switchMs": 16508,
+  "other": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.download",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "keyword": "上海 面包店 探店"
+        },
+        "title": "上海武康大楼对面宝藏面包店🥐两位数买到爽",
+        "entity": "6abcddd5000000001a02a536",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "6abcddd5000000001a02a536"
+        },
+        "title": "上海武康大楼对面宝藏面包店🥐两位数买到爽",
+        "entity": "6abcddd5000000001a02a536",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.download",
+        "state": "ready",
+        "count": 9,
+        "selected": 0,
+        "args": {
+          "note-id": "6abcddd5000000001a02a536"
+        },
+        "title": "图片 1",
+        "media": true
+      }
+    ]
+  },
+  "otherMedia": {
+    "file": "photos-other.png",
+    "widths": [
+      1080,
+      1080,
+      1080,
+      1080,
+      1080,
+      1080,
+      1080,
+      1080,
+      1623,
+      1080
+    ]
+  },
+  "otherBoard": {
+    "file": "photos-switched.png",
+    "widths": [
+      1080,
+      1080,
+      1080,
+      1080
+    ]
+  }
+}

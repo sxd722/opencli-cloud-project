@@ -1,0 +1,143 @@
+{
+  "restored": true,
+  "errors": [],
+  "cases": [
+    {
+      "id": "N01",
+      "source": "s1 = npm.downloads(\"kleur\", \"last-week\")\nr = reduce(s1, max, .downloads)",
+      "coverage": "npm.downloads · 1/1 次读取成功 · 返回 7 行",
+      "first": "计算结果 · reduce\n29102423",
+      "initialReads": [
+        {
+          "id": "eastmoney.index-board",
+          "args": {
+            "group": "us"
+          },
+          "status": 200
+        },
+        {
+          "id": "eastmoney.quote",
+          "args": {
+            "symbols": "NVDA,GOOG,AVGO"
+          },
+          "status": 200
+        },
+        {
+          "id": "bbc.topic",
+          "args": {
+            "topic": "technology"
+          },
+          "status": 200
+        },
+        {
+          "id": "eastmoney.kline",
+          "args": {
+            "symbol": "NVDA"
+          },
+          "status": 200
+        },
+        {
+          "id": "npm.downloads",
+          "args": {
+            "name": "kleur",
+            "period": "last-week"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "source": "s1 = npm.downloads(\"kleur\", \"last-week\")\nr = argmax(s1, .downloads)",
+      "coverage": "npm.downloads · 1/1 次读取成功 · 返回 7 行",
+      "first": "计算结果 · argmax\npackage kleur · day 2026-11-24 · downloads 29102423",
+      "initialReads": [
+        {
+          "id": "npm.downloads",
+          "args": {
+            "name": "kleur",
+            "period": "last-week"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "source": "s1 = npm.search(\"slug\")\nd = npm.package(s1)",
+      "coverage": "npm.search · 1/1 次读取成功 · 返回 6 行\nnpm.package · 1/1 次读取成功 · 上游 6 行 · 返回 1 行",
+      "first": "计算结果 · npm.package\nname slug · latestVersion 12.0.1 · license MIT",
+      "initialReads": [
+        {
+          "id": "npm.search",
+          "args": {
+            "query": "slug"
+          },
+          "status": 200
+        },
+        {
+          "id": "google.news",
+          "args": {
+            "keyword": "英伟达"
+          },
+          "status": 200
+        },
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "slug"
+          },
+          "status": 200
+        }
+      ],
+      "after": "计算结果 · npm.package\nname @types/slug · latestVersion 5.0.9 · license MIT",
+      "readsOnSelect": [
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "@types/slug"
+          },
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "source": "s1 = npm.search(\"slug\")\nd = enrich(s1, npm.package, 3)",
+      "coverage": "npm.search · 1/1 次读取成功 · 返回 6 行\nnpm.package · 3/3 次读取成功 · 上游 6 行 · 返回 3 行",
+      "first": "计算结果 · enrich\nname slug · version 12.0.1 · latestVersion 12.0.1 · license MIT\nname @types/slug · version 5.0.9 · latestVersion 5.0.9 · license MIT\nname github-slugger · version 2.0.0 · latestVersion 2.0.0 · license ISC",
+      "initialReads": [
+        {
+          "id": "npm.search",
+          "args": {
+            "query": "slug"
+          },
+          "status": 200
+        },
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "slug"
+          },
+          "status": 200
+        },
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "@types/slug"
+          },
+          "status": 200
+        },
+        {
+          "id": "npm.package",
+          "args": {
+            "name": "github-slugger"
+          },
+          "status": 200
+        }
+      ],
+      "after": "计算结果 · enrich\nname slug · version 12.0.1 · latestVersion 12.0.1 · license MIT\nname @types/slug · version 5.0.9 · latestVersion 5.0.9 · license MIT\nname github-slugger · version 2.0.0 · latestVersion 2.0.0 · license ISC",
+      "readsOnSelect": []
+    }
+  ]
+}

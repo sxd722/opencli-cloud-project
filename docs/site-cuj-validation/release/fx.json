@@ -1,0 +1,70 @@
+{
+  "text": "查欧元兑人民币汇率",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "原子工具有明确领先",
+    "tool": "yahoo-finance.quote",
+    "toolScore": 0.637,
+    "toolMargin": 0.202,
+    "cuj": "quote_chart",
+    "cujScore": 0.287,
+    "cujMargin": 0.096,
+    "toolAgreement": 0.416,
+    "tools": [
+      {
+        "id": "yahoo-finance.quote",
+        "score": 0.637
+      },
+      {
+        "id": "eastmoney.index-board",
+        "score": 0.435
+      },
+      {
+        "id": "eastmoney.quote",
+        "score": 0.416
+      },
+      {
+        "id": "eastmoney.kline",
+        "score": 0.367
+      },
+      {
+        "id": "36kr.hot",
+        "score": 0.331
+      }
+    ],
+    "cujs": [],
+    "trialMs": 9
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 54,
+  "planMs": 3146,
+  "status": "approved",
+  "reason": "已用 EURCNY=X 读取雅虎财经外汇报价，可给出欧元兑人民币单位汇率及换算器，满足查询需求。",
+  "selected": [],
+  "applied": [],
+  "cujs": [],
+  "source": "q = yahoo-finance.quote(\"EURCNY=X\")",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 1,
+    "n": {
+      "yf.quote": {
+        "symbol": "EURCNY=X"
+      }
+    }
+  },
+  "readyMs": 28272,
+  "nodes": [
+    {
+      "id": "yahoo-finance.quote",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "symbol": "EURCNY=X"
+      },
+      "value": "EUR/CNY"
+    }
+  ]
+}

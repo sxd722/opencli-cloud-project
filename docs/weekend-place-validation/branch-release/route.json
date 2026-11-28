@@ -1,0 +1,532 @@
+{
+  "id": "route",
+  "text": "我在安排上海周末约会，先挑咖啡店；换一家时，小红书探店照片和周边本周末能去的线下活动也跟着换。",
+  "calls": [
+    {
+      "id": "dianping.search",
+      "args": {
+        "keyword": "咖啡店",
+        "city": "上海"
+      },
+      "atMs": 27691,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "huodongxing.local-events",
+      "args": {
+        "place": "{\"name\":\"瑞幸咖啡(柘林新柘中路店)\",\"city\":\"上海\",\"district\":\"柘林镇\",\"address\":\"\",\"shopId\":\"l2zNZzJ5Fdc3tqvp\"}",
+        "date": "2026-11-28",
+        "dateTo": "2026-11-29"
+      },
+      "atMs": 31066,
+      "http": 200,
+      "cache": "miss",
+      "count": 12
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "瑞幸咖啡(柘林新柘中路店)",
+        "place": "{\"name\":\"瑞幸咖啡(柘林新柘中路店)\",\"city\":\"上海\",\"district\":\"柘林镇\",\"address\":\"\",\"shopId\":\"l2zNZzJ5Fdc3tqvp\"}",
+        "verifyPhotos": true
+      },
+      "atMs": 38612,
+      "http": 200,
+      "cache": "miss",
+      "count": 0,
+      "verification": {
+        "queries": [
+          "上海 瑞幸咖啡 柘林新柘中路",
+          "柘林镇 新柘中路69号 瑞幸咖啡 探店"
+        ],
+        "checked": 3,
+        "failed": 0,
+        "address": "柘林镇新柘中路69号底商",
+        "district": "柘林镇"
+      }
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "Plusone 咖啡(巨鹿路Landing店)",
+        "place": "{\"name\":\"Plusone 咖啡(巨鹿路Landing店)\",\"city\":\"上海\",\"district\":\"静安寺商圈\",\"address\":\"\",\"shopId\":\"H4pwFGotOzLaqOqN\"}",
+        "verifyPhotos": true
+      },
+      "atMs": 39305,
+      "http": 200,
+      "cache": "hit",
+      "count": 2,
+      "verification": {
+        "queries": [
+          "上海 Plusone 巨鹿路"
+        ],
+        "checked": 2,
+        "failed": 0,
+        "address": "",
+        "district": "静安寺商圈"
+      }
+    },
+    {
+      "id": "huodongxing.local-events",
+      "args": {
+        "place": "{\"name\":\"Plusone 咖啡(巨鹿路Landing店)\",\"city\":\"上海\",\"district\":\"静安寺商圈\",\"address\":\"\",\"shopId\":\"H4pwFGotOzLaqOqN\"}",
+        "date": "2026-11-28",
+        "dateTo": "2026-11-29"
+      },
+      "atMs": 39306,
+      "http": 200,
+      "cache": "hit",
+      "count": 12
+    },
+    {
+      "id": "xiaohongshu.download",
+      "args": {
+        "note-id": "6b065d3b0000000018025237"
+      },
+      "atMs": 47018,
+      "http": 200,
+      "cache": "miss",
+      "count": 5
+    }
+  ],
+  "visibleAnalysisMs": 19344,
+  "intentText": "意图 · 用户在上海挑咖啡店用于周末约会，换店时希望同步切换该店的小红书探店实拍照片，以及该店周边本周末的线下活动。\n对象 · 上海；咖啡店（待选门店）；周末（本周末）；小红书探店照片；门店周边线下活动\n来源与用途 · 小红书：用户明确指定的探店照片来源，用于按选中门店查实拍图集；活动信息：需按选中门店位置与本周日期检索周边线下活动，来源未指定，需实际工具核实；网页搜索未完成，当前无可用外部资料\n网页搜索未完成，分析仅依据用户原句",
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "c = dianping.search(\"咖啡店\", \"上海\")\nn = xiaohongshu.search(c)\np = xiaohongshu.download(n)\ne = huodongxing.local-events(c, \"2026-11-28\", \"2026-11-29\")",
+  "plan": {
+    "v": 6,
+    "n": {
+      "dianping.search": {
+        "keyword": "咖啡店"
+      },
+      "xhs.search": {
+        "keyword": "@dianping.search.name"
+      },
+      "xiaohongshu.download": {
+        "note-id": "@xhs.search.id"
+      },
+      "huodongxing.local-events": {
+        "place": "@dianping.search.place",
+        "date": "2026-11-28",
+        "dateTo": "2026-11-29"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "已提供上海咖啡店候选（大众点评）、按店名检索小红书笔记并下载所选笔记图片、按所选门店位置与本周末日期查活动行线下活动，联动绑定齐全。缺项：小红书检索仅以店名为关键词，未按作者或门店账号过滤，结果可能含其他门店或非探店内容；活动来源仅活动行，未覆盖其他平台，且周边范围以同区/同城近似，非精确距离。",
+  "analysis": {
+    "intent": "用户在上海挑咖啡店用于周末约会，换店时希望同步切换该店的小红书探店实拍照片，以及该店周边本周末的线下活动。",
+    "objects": "上海；咖啡店（待选门店）；周末（本周末）；小红书探店照片；门店周边线下活动",
+    "uses": "小红书：用户明确指定的探店照片来源，用于按选中门店查实拍图集；活动信息：需按选中门店位置与本周日期检索周边线下活动，来源未指定，需实际工具核实；网页搜索未完成，当前无可用外部资料",
+    "photoSubject": "selected-place",
+    "needs": [
+      {
+        "kind": "photos",
+        "site": "xiaohongshu"
+      },
+      {
+        "kind": "dated-local-events",
+        "site": "any"
+      }
+    ],
+    "queries": [
+      "小红书 上海 咖啡店 探店 实拍 图集",
+      "按选中咖啡店 查小红书 店内实拍照片",
+      "按选中咖啡店位置 查本周末 周边线下活动",
+      "上海 本周末 咖啡店 周边 活动 日程"
+    ],
+    "query": "上海 咖啡店 探店 推荐",
+    "sources": [],
+    "searchWarning": "网页搜索未完成，分析仅依据用户原句",
+    "searchMs": 16143,
+    "analysisMs": 19185
+  },
+  "sites": [
+    "xiaohongshu",
+    "huodongxing",
+    "smzdm",
+    "gov-policy",
+    "dianping",
+    "ctrip",
+    "juejin",
+    "weread",
+    "dockerhub"
+  ],
+  "components": [
+    "xhs_read",
+    "xhs_media"
+  ],
+  "disclosed": [
+    "dianping.search",
+    "xiaohongshu.search",
+    "xiaohongshu.download",
+    "huodongxing.local-events"
+  ],
+  "timings": {
+    "analysisMs": 19185,
+    "retrievalMs": 56,
+    "disclosureMs": 932,
+    "modelMs": 1672,
+    "reviewMs": 2222,
+    "totalMs": 24069
+  },
+  "plannerMs": 24167,
+  "recalled": [
+    "ctrip.hotel-search",
+    "huodongxing.events",
+    "ctrip.hotel-suggest",
+    "xiaohongshu.search",
+    "huodongxing.local-events",
+    "xiaohongshu.comments",
+    "xiaohongshu.drafts",
+    "xiaohongshu.whoami",
+    "smzdm.search",
+    "xiaohongshu.draft-open",
+    "xiaohongshu.saved",
+    "xiaohongshu.notifications",
+    "gov-policy.search",
+    "gov-policy.recent",
+    "xiaohongshu.note",
+    "xiaohongshu.download",
+    "dianping.search",
+    "ctrip.search"
+  ],
+  "firstMs": 38626,
+  "first": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.download",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "dianping.search",
+        "field": "place",
+        "to": "huodongxing.local-events",
+        "param": "place",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "咖啡店",
+          "city": "上海"
+        },
+        "title": "瑞幸咖啡(柘林新柘中路店)",
+        "entity": "l2zNZzJ5Fdc3tqvp",
+        "address": "柘林镇",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "empty",
+        "count": 0,
+        "selected": 0,
+        "args": {
+          "keyword": "瑞幸咖啡(柘林新柘中路店)",
+          "place": "{\"name\":\"瑞幸咖啡(柘林新柘中路店)\",\"city\":\"上海\",\"district\":\"柘林镇\",\"address\":\"\",\"shopId\":\"l2zNZzJ5Fdc3tqvp\"}",
+          "verifyPhotos": true
+        },
+        "title": "",
+        "scopeLabel": "瑞幸咖啡(柘林新柘中路店) · 未找到可核实的分店实拍",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.download",
+        "state": "blocked",
+        "count": 0,
+        "selected": 0,
+        "args": {
+          "note-id": ""
+        },
+        "title": "",
+        "media": false
+      },
+      {
+        "id": "huodongxing.local-events",
+        "state": "ready",
+        "count": 12,
+        "selected": 0,
+        "args": {
+          "place": "{\"name\":\"瑞幸咖啡(柘林新柘中路店)\",\"city\":\"上海\",\"district\":\"柘林镇\",\"address\":\"\",\"shopId\":\"l2zNZzJ5Fdc3tqvp\"}",
+          "date": "2026-11-28",
+          "dateTo": "2026-11-29"
+        },
+        "title": "《富爸爸》读书分享会",
+        "entity": "6885313873212",
+        "address": "上海黄浦",
+        "time": "11/01 周日 ~ 11/29 周日",
+        "scopeLabel": "瑞幸咖啡(柘林新柘中路店) · 同城 · 未核实同区或距离 · 2026-11-28 至 2026-11-29",
+        "scope": "city",
+        "events": [
+          {
+            "title": "《富爸爸》读书分享会",
+            "time": "11/01 周日 ~ 11/29 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "Olga姐姐x卡尼酱：失败了会怎样？不会嘛！《我敢从零开始》发布会",
+            "time": "后天 14:00",
+            "location": "上海虹口"
+          },
+          {
+            "title": "A²M 讲座 | 【拾书问字】千帆过尽，终见星光——勒让提的百年等待",
+            "time": "明天 14:00",
+            "location": "上海浦东"
+          },
+          {
+            "title": "OPC创业搞钱交流会",
+            "time": "11/29 周日 ~ 12/27 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "许宪春来上财：下一波产业红利在哪，听前国家统计局副局长怎么讲?",
+            "time": "明天 14:00",
+            "location": "上海杨浦"
+          },
+          {
+            "title": "她的四季歌——上海女诗人专场诗会（上）",
+            "time": "明天 14:00",
+            "location": "上海普陀"
+          },
+          {
+            "title": "AIWork自动化办公技术沙龙 - AI赋能测试专场",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "FACTION 26/27电影上海首映式",
+            "time": "后天 13:30",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "赤道象限｜AI内容与工具应用出海闭门沙龙",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "OPC搞钱派 Vol.42 I OPC 创新创业大赛",
+            "time": "明天 13:30",
+            "location": "上海虹口"
+          },
+          {
+            "title": "【AI全域获客】企业家项目对接会",
+            "time": "11/28 周六 ~ 12/31 周四",
+            "location": "上海闵行"
+          },
+          {
+            "title": "超级创业者·AI创新系列训练营（第四场）——OPC 开放平台技术对接 & 创业团队路演日",
+            "time": "明天 13:30",
+            "location": "上海徐汇"
+          }
+        ],
+        "media": false
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "route-card.png",
+    "widths": []
+  },
+  "firstMedia": {
+    "file": "route-first.png",
+    "widths": []
+  },
+  "firstEvents": {
+    "file": "route-first-events.png",
+    "widths": []
+  },
+  "switchMs": 7914,
+  "other": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.download",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "dianping.search",
+        "field": "place",
+        "to": "huodongxing.local-events",
+        "param": "place",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "keyword": "咖啡店",
+          "city": "上海"
+        },
+        "title": "Plusone 咖啡(巨鹿路Landing店)",
+        "entity": "H4pwFGotOzLaqOqN",
+        "address": "静安寺商圈",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 2,
+        "selected": 0,
+        "args": {
+          "keyword": "Plusone 咖啡(巨鹿路Landing店)",
+          "place": "{\"name\":\"Plusone 咖啡(巨鹿路Landing店)\",\"city\":\"上海\",\"district\":\"静安寺商圈\",\"address\":\"\",\"shopId\":\"H4pwFGotOzLaqOqN\"}",
+          "verifyPhotos": true
+        },
+        "title": "巨鹿路的Plusone，把上海秋天框进了窗户里",
+        "entity": "6b065d3b0000000018025237",
+        "match": "name",
+        "matchLabel": "Plusone 咖啡(巨鹿路Landing店) · 探店笔记提及店名及巨鹿路",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.download",
+        "state": "ready",
+        "count": 5,
+        "selected": 0,
+        "args": {
+          "note-id": "6b065d3b0000000018025237"
+        },
+        "title": "图片 1",
+        "media": true
+      },
+      {
+        "id": "huodongxing.local-events",
+        "state": "ready",
+        "count": 12,
+        "selected": 0,
+        "args": {
+          "place": "{\"name\":\"Plusone 咖啡(巨鹿路Landing店)\",\"city\":\"上海\",\"district\":\"静安寺商圈\",\"address\":\"\",\"shopId\":\"H4pwFGotOzLaqOqN\"}",
+          "date": "2026-11-28",
+          "dateTo": "2026-11-29"
+        },
+        "title": "《富爸爸》读书分享会",
+        "entity": "6885313873212",
+        "address": "上海黄浦",
+        "time": "11/01 周日 ~ 11/29 周日",
+        "scopeLabel": "Plusone 咖啡(巨鹿路Landing店) · 同城 · 未核实同区或距离 · 2026-11-28 至 2026-11-29",
+        "scope": "city",
+        "events": [
+          {
+            "title": "《富爸爸》读书分享会",
+            "time": "11/01 周日 ~ 11/29 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "Olga姐姐x卡尼酱：失败了会怎样？不会嘛！《我敢从零开始》发布会",
+            "time": "后天 14:00",
+            "location": "上海虹口"
+          },
+          {
+            "title": "A²M 讲座 | 【拾书问字】千帆过尽，终见星光——勒让提的百年等待",
+            "time": "明天 14:00",
+            "location": "上海浦东"
+          },
+          {
+            "title": "OPC创业搞钱交流会",
+            "time": "11/29 周日 ~ 12/27 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "许宪春来上财：下一波产业红利在哪，听前国家统计局副局长怎么讲?",
+            "time": "明天 14:00",
+            "location": "上海杨浦"
+          },
+          {
+            "title": "她的四季歌——上海女诗人专场诗会（上）",
+            "time": "明天 14:00",
+            "location": "上海普陀"
+          },
+          {
+            "title": "AIWork自动化办公技术沙龙 - AI赋能测试专场",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "FACTION 26/27电影上海首映式",
+            "time": "后天 13:30",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "赤道象限｜AI内容与工具应用出海闭门沙龙",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "OPC搞钱派 Vol.42 I OPC 创新创业大赛",
+            "time": "明天 13:30",
+            "location": "上海虹口"
+          },
+          {
+            "title": "【AI全域获客】企业家项目对接会",
+            "time": "11/28 周六 ~ 12/31 周四",
+            "location": "上海闵行"
+          },
+          {
+            "title": "超级创业者·AI创新系列训练营（第四场）——OPC 开放平台技术对接 & 创业团队路演日",
+            "time": "明天 13:30",
+            "location": "上海徐汇"
+          }
+        ],
+        "media": false
+      }
+    ]
+  },
+  "otherMedia": {
+    "file": "route-other.png",
+    "widths": [
+      1080,
+      1080,
+      1440,
+      1080,
+      1080,
+      1080
+    ]
+  },
+  "otherEvents": {
+    "file": "route-other-events.png",
+    "widths": []
+  },
+  "otherBoard": {
+    "file": "route-switched.png",
+    "widths": [
+      1080
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "outing",
+  "text": "我打算去上海逛周末市集。先看看上海最近的市集活动有哪些、在哪里办；再让我翻小红书上的上海市集现场照片，点哪篇看哪篇。",
+  "calls": [],
+  "status": "invalid",
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "披露需要 1 至 4 个不同的候选工具。",
+  "timings": {
+    "analysisMs": 1189,
+    "retrievalMs": 2973,
+    "disclosureMs": 1727,
+    "modelMs": 0,
+    "reviewMs": 0,
+    "totalMs": 5896
+  },
+  "plannerMs": 5956,
+  "recalled": [
+    "huodongxing.events",
+    "gov-policy.search",
+    "gov-policy.recent",
+    "xiaohongshu.search",
+    "xiaohongshu.comments",
+    "xiaohongshu.whoami",
+    "xiaohongshu.notifications",
+    "xiaoyuzhou.episode",
+    "xiaohongshu.drafts",
+    "xiaohongshu.feed",
+    "xiaohongshu.draft-open",
+    "xiaohongshu.liked",
+    "xiaohongshu.download",
+    "xiaohongshu.user",
+    "xiaohongshu.note",
+    "xiaohongshu.saved"
+  ]
+}

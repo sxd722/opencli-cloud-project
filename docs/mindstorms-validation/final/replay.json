@@ -1,0 +1,16 @@
+[
+  {
+    "route": "/",
+    "classicRestored": true,
+    "inputRestored": 235,
+    "invalidRejected": true,
+    "pageErrors": []
+  },
+  {
+    "route": "/OpenCLI-Atomic-Composer.html",
+    "classicRestored": true,
+    "inputRestored": 235,
+    "invalidRejected": true,
+    "pageErrors": []
+  }
+]

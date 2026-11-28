@@ -1,0 +1,230 @@
+{
+  "id": "route",
+  "text": "我在安排上海周末约会，先挑咖啡店；换一家时，小红书探店照片和周边本周末能去的线下活动也跟着换。",
+  "calls": [
+    {
+      "id": "dianping.search",
+      "args": {
+        "keyword": "咖啡店",
+        "city": "上海"
+      },
+      "atMs": 8129,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "瑞幸咖啡(柘林新柘中路店)"
+      },
+      "atMs": 8172,
+      "http": 200,
+      "cache": "hit",
+      "count": 6
+    },
+    {
+      "id": "huodongxing.events",
+      "args": {
+        "city": "上海",
+        "qs": "瑞幸咖啡(柘林新柘中路店)"
+      },
+      "atMs": 24950,
+      "http": 502
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "Plusone 咖啡(巨鹿路Landing店)"
+      },
+      "atMs": 29724,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "huodongxing.events",
+      "args": {
+        "city": "上海",
+        "qs": "Plusone 咖啡(巨鹿路Landing店)"
+      },
+      "atMs": 42071,
+      "http": 502
+    }
+  ],
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "c = dianping.search(\"咖啡店\", \"上海\")\nx = xiaohongshu.search(c)\nh = huodongxing.events(c, \"上海\")",
+  "plan": {
+    "v": 5,
+    "n": {
+      "dianping.search": {
+        "keyword": "咖啡店"
+      },
+      "xhs.search": {
+        "keyword": "@dianping.search.name"
+      },
+      "huodongxing.events": {
+        "qs": "@dianping.search.name"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "已提供大众点评上海咖啡店搜索，并把店名联动到小红书笔记检索与活动行同城活动，换店后下游会重读。但小红书仅按店名关键词检索，未按作者或店铺账号过滤，探店照片可能含其他店铺内容；活动行只传了城市和店名关键词，未限定“本周末”时间范围，返回活动不保证在本周末。",
+  "timings": {
+    "analysisMs": 977,
+    "retrievalMs": 36,
+    "disclosureMs": 1091,
+    "modelMs": 977,
+    "reviewMs": 1440,
+    "totalMs": 4524
+  },
+  "plannerMs": 4621,
+  "recalled": [
+    "huodongxing.events",
+    "ctrip.hotel-search",
+    "ctrip.hotel-suggest",
+    "dianping.search",
+    "ctrip.search",
+    "xiaohongshu.notifications",
+    "gov-policy.search",
+    "xiaohongshu.feed",
+    "gov-policy.recent",
+    "xiaohongshu.whoami",
+    "smzdm.search",
+    "xiaohongshu.search",
+    "xiaohongshu.drafts",
+    "xiaohongshu.saved",
+    "xiaoyuzhou.podcast-episodes"
+  ],
+  "firstMs": 24959,
+  "first": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "huodongxing.events",
+        "param": "qs",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "咖啡店",
+          "city": "上海"
+        },
+        "title": "瑞幸咖啡(柘林新柘中路店)",
+        "entity": "l2zNZzJ5Fdc3tqvp",
+        "address": "柘林镇",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "瑞幸咖啡(柘林新柘中路店)"
+        },
+        "title": "📸｜江西·婺源｜最美森林树屋·瑞幸咖啡店☕️",
+        "entity": "6afdbb85000000002b03b7bb",
+        "media": false
+      },
+      {
+        "id": "huodongxing.events",
+        "state": "empty",
+        "count": 0,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "瑞幸咖啡(柘林新柘中路店)"
+        },
+        "title": "",
+        "media": false
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "route-card.png",
+    "widths": []
+  },
+  "switchMs": 16929,
+  "other": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "huodongxing.events",
+        "param": "qs",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "keyword": "咖啡店",
+          "city": "上海"
+        },
+        "title": "Plusone 咖啡(巨鹿路Landing店)",
+        "entity": "H4pwFGotOzLaqOqN",
+        "address": "静安寺商圈",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "Plusone 咖啡(巨鹿路Landing店)"
+        },
+        "title": "上海巨鹿路露台咖啡馆｜坐在梧桐树顶喝咖啡",
+        "entity": "6ab237000000000034037ac7",
+        "media": false
+      },
+      {
+        "id": "huodongxing.events",
+        "state": "empty",
+        "count": 0,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "Plusone 咖啡(巨鹿路Landing店)"
+        },
+        "title": "",
+        "media": false
+      }
+    ]
+  },
+  "otherBoard": {
+    "file": "route-switched.png",
+    "widths": []
+  }
+}

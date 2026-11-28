@@ -1,5 +1,16 @@
 // Generated from examples/everyday.
 const everydayPlans = {
+  "bili_watch": {
+    "v": 1,
+    "n": {
+      "bili.search": {
+        "keyword": "陶艺"
+      },
+      "bili.video": {
+        "id": "@bili.search.id"
+      }
+    }
+  },
   "film": {
     "v": 1,
     "n": {
@@ -73,6 +84,28 @@ const everydayPlans = {
       "wiki.summary": {
         "title": "@wiki.search.title",
         "lang": "zh"
+      }
+    }
+  },
+  "xhs_media": {
+    "v": 5,
+    "n": {
+      "xhs.search": {
+        "keyword": "陶艺"
+      },
+      "xiaohongshu.download": {
+        "note-id": "@xhs.search.id"
+      }
+    }
+  },
+  "xhs_read": {
+    "v": 1,
+    "n": {
+      "xhs.search": {
+        "keyword": "陶艺"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
       }
     }
   }

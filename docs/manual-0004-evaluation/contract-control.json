@@ -1,0 +1,14 @@
+{
+  "name": "contract-control",
+  "text": "看看iphone duo的market reception",
+  "calls": [],
+  "plannerMs": 2699,
+  "model": "deepseek-v4-1-flash-261017",
+  "contracts": [
+    "google.news",
+    "xiaohongshu.search",
+    "xiaohongshu.note",
+    "xiaohongshu.comments"
+  ],
+  "error": "Flow 要求一到四条声明"
+}

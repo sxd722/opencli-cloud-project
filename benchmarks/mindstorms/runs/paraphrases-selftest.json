@@ -1,0 +1,58 @@
+[
+  {
+    "id": "N01",
+    "ms": 3,
+    "source": "d = npm.downloads(\"kleur\", \"last-week\")\nr = reduce(d, max, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N02",
+    "ms": 0,
+    "source": "d = npm.downloads(\"kleur\", \"last-week\")\nr = argmax(d, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N03",
+    "ms": 1,
+    "source": "s = npm.search(\"slug\")\nr = npm.package(s)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N04",
+    "ms": 0,
+    "source": "s = npm.search(\"slug\")\nr = enrich(s, npm.package, 3)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N05",
+    "ms": 1,
+    "source": "s = 12306.trains(\"杭州东\", \"南京南\", \"2026-12-03\")\nr = 12306.train(s)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N06",
+    "ms": 1,
+    "source": "s = 12306.trains(\"杭州东\", \"南京南\", \"2026-12-03\")\np = enrich(s, 12306.price, 3)\nf = filter(p, .seat == \"一等座\")\nr = argmin(f, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N07",
+    "ms": 0,
+    "source": "d = npm.downloads(\"kleur\", \"last-month\")\nr = sort(d, .downloads, desc)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "N08",
+    "ms": 1,
+    "source": "s = npm.search(\"slug\")\nr = enrich(s, npm.package, 2)",
+    "status": "approved",
+    "pass": true
+  }
+]

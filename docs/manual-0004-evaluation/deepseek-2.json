@@ -1,0 +1,156 @@
+{
+  "name": "deepseek-2",
+  "text": "看看iphone duo的market reception",
+  "calls": [
+    {
+      "id": "36kr.search",
+      "cache": "hit",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "google.news",
+      "error": "ok: false\nerror:\n  code: NOT_FOUND\n  message: No news articles found\n  help: Try a different keyword or region\n  exitCode: 1",
+      "http": 502
+    }
+  ],
+  "plannerMs": 12955,
+  "status": "approved",
+  "reason": "两个只读新闻检索（Google News、36氪）以“iPhone Duo 市场反响”为关键词，可返回标题/来源/日期/链接，能提供市场反响的新闻线索；但仅有标题级列表，无正文摘要、销量/出货量数据、价格或质量争议的核实内容，也无按权威市调机构或厂商公告过滤的能力，用户要求的市场反响细节需自行展开阅读核实。",
+  "coverage": "partial",
+  "model": "deepseek-v4-1-flash-261017",
+  "sites": [
+    "smzdm",
+    "36kr",
+    "bbc",
+    "apple-podcasts",
+    "eastmoney",
+    "google",
+    "rfc",
+    "douban"
+  ],
+  "hits": [
+    "eastmoney.index-board",
+    "eastmoney.quote",
+    "smzdm.search",
+    "apple-podcasts.top",
+    "bbc.topic",
+    "apple-podcasts.search",
+    "google.news",
+    "bbc.news",
+    "36kr.news",
+    "36kr.search",
+    "apple-podcasts.episodes",
+    "eastmoney.kline",
+    "36kr.hot",
+    "douban.search"
+  ],
+  "analysis": {
+    "intent": "用户想了解 iPhone Duo 的市场反响，并已给出若干网页摘要作为参考。",
+    "objects": "iPhone Duo；折叠屏手机市场；上市首月价格与销量；出货量预估；裂痕门与供货情况",
+    "uses": "用户提供的网页摘要用于初步了解价格、销量预估、质量争议和供货情况；这些网页属不可信资料，仅作线索，具体数据仍需以权威市调机构或厂商公告核实。",
+    "photoSubject": "topic",
+    "needs": [],
+    "queries": [
+      "iPhone Duo 市场反响 销量",
+      "iPhone Duo 出货量 市占率 市调机构",
+      "iPhone Duo 价格 降价 黄牛",
+      "iPhone Duo 裂痕 供货 缺货"
+    ],
+    "query": "iPhone Duo 市场反响",
+    "sources": [
+      {
+        "title": "iPhone Duo大降價，黃牛們天塌了",
+        "url": "https://hao.cnyes.com/post/280272",
+        "snippet": "蘋果iPhone Duo 上市首月即遭遇價格腰斬，第三方平台價格已低於官價約1500 元，導致大量囤貨黃牛面臨20 萬起跳的虧損。分析顯示，該機因內屏開裂、 ..."
+      },
+      {
+        "title": "iPhone Duo今年估售600萬台，這個規模反映了什麼市場特徵?",
+        "url": "https://www.cmoney.tw/forum/readmo/7594d413-b01f-42f9-9274-8f1168766edd",
+        "snippet": "若沒有iPhone Duo，IDC 估計今年摺疊屏出貨量可能下滑，代表蘋果的加入具有明顯的市場拉動效果；但這種拉動更像是把原本分散的需求集中起來，而非瞬間放大到大眾市場。對 ..."
+      },
+      {
+        "title": "iPhone Duo遇「裂痕門」買氣旺狂缺貨！特納斯曝 - udn科技玩家",
+        "url": "https://tech.udn.com/tech/story/123151/9853437",
+        "snippet": "重點一：iPhone Duo爆發裂痕門仍熱賣，市場需求超出蘋果供貨能力。 重點二：特納斯表示目前仍供應吃緊，恢復正常供貨時間表尚未確定。 重點三：部分機型因 ..."
+      },
+      {
+        "title": "市調機構看好蘋果iPhone Duo！推估首年出貨500萬台市佔直逼 ...",
+        "url": "https://3c.ltn.com.tw/news/68210",
+        "snippet": "Nov 8, 2026 — ... 市場研究機構集邦科技指出，iPhone Duo 於2026 首年出貨量將衝上500 萬台規模，預計取得摺疊手機市場24.8% 市佔率。"
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 4244,
+    "analysisMs": 6776
+  },
+  "contracts": [
+    "google.news",
+    "36kr.search"
+  ],
+  "source": "a = google.news(\"iPhone Duo 市场反响\")\nb = 36kr.search(\"iPhone Duo 市场反响\")",
+  "plan": {
+    "v": 4,
+    "n": {
+      "news": {
+        "keyword": "iPhone Duo 市场反响"
+      },
+      "36kr.search": {
+        "query": "iPhone Duo 市场反响"
+      }
+    }
+  },
+  "firstMs": 14615,
+  "first": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "error",
+        "args": {
+          "keyword": "iPhone Duo 市场反响"
+        },
+        "rows": []
+      },
+      {
+        "id": "36kr.search",
+        "state": "ready",
+        "args": {
+          "query": "iPhone Duo 市场反响"
+        },
+        "rows": [
+          {
+            "title": "从\"智能编码\"到\"效能治理\"，极狐GitLab 以 Duo + TokenLab 双引擎重构 AI 时代研发底座",
+            "url": "https://36kr.com/p/4085272764787334",
+            "text": ""
+          },
+          {
+            "title": "iPhone 相机掌门人退休：他把“果味”做成标杆，也制造了争议",
+            "url": "https://36kr.com/p/4082181818455172",
+            "text": ""
+          },
+          {
+            "title": "真正的Firefox何时能上iPhone？Mozilla怒批苹果：开放近三年，iOS上仍无一款非WebKit浏览器",
+            "url": "https://36kr.com/p/4082037282624387",
+            "text": ""
+          },
+          {
+            "title": "iPhone 18 大更新，明年春天见，但苹果的挑战才刚刚开始",
+            "url": "https://36kr.com/p/4081542973985667",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo用照片也能解锁？苹果回应人脸解锁翻车质疑",
+            "url": "https://36kr.com/p/4076148815336578",
+            "text": ""
+          },
+          {
+            "title": "8点1氪丨Anthropic IPO定价83美元；iPhone Duo铰链风波升级；浑水宣布做空英伟达",
+            "url": "https://36kr.com/p/4075920892581000",
+            "text": ""
+          }
+        ]
+      }
+    ]
+  }
+}

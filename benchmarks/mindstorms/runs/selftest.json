@@ -1,0 +1,422 @@
+[
+  {
+    "id": "M01",
+    "ms": 3,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, mean, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M02",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, sum, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M03",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = argmax(d, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M04",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = argmin(d, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M05",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, max, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M06",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, min, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M07",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, count)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M08",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, desc)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M09",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, asc)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M10",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = filter(d, .downloads >= 100)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M11",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = filter(d, .downloads < 50)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M12",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = map(d, double = .downloads * 2)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M13",
+    "ms": 2,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M14",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"Apache-2.0\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M15",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"BSD-3-Clause\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M16",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, asc)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M17",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, desc)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M18",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = reduce(p, count)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M19",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")\nn = reduce(r, count)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M20",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\" or .license == \"Apache-2.0\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M21",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license != \"MIT\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M22",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\np = npm.package(s)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M23",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 2)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M24",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\nn = reduce(s, count)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M25",
+    "ms": 3,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M26",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"一等座\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M27",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")\na = argmin(r, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M28",
+    "ms": 0,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"一等座\")\na = argmax(r, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M29",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")\na = reduce(r, min, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M30",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")\na = reduce(r, mean, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M31",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = sort(p, .price, asc)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M32",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .price <= 200)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M33",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = map(p, total = .price * 2)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M34",
+    "ms": 0,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"一等座\" and .price < 350)\na = reduce(r, count)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M35",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = 12306.price(t)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M36",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nr = 12306.train(t)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M37",
+    "ms": 0,
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nb = input.number(\"金额\", 100)\nr = map(q, converted = .price * b)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M38",
+    "ms": 0,
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nb = input.number(\"金额\", 250)\nr = map(q, converted = b * .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M39",
+    "ms": 1,
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nb = input.number(\"金额\", 2)\nr = map(q, converted = b / .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M40",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = filter(d, .downloads > b)\nr = reduce(f, count)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M41",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = filter(d, .downloads >= b)\nr = reduce(f, sum, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M42",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = filter(d, .downloads < b)\nr = reduce(f, mean, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M43",
+    "ms": 1,
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = map(d, delta = .downloads - b)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M44",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nb = input.number(\"预算\", 600)\nf = filter(p, .seat == \"二等座\" and .price <= b)\nr = argmin(f, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M45",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nb = input.number(\"预算\", 600)\nf = filter(p, .seat == \"一等座\" and .price <= b)\nr = argmax(f, .price)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M46",
+    "ms": 1,
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nb = input.number(\"预算\", 600)\nf = map(p, delta = .price - b)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M47",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\nb = npm.search(\"calendar\")\np = npm.package(b)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M48",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\nb = enrich(s, npm.package, 3)\np = filter(b, .license == \"MIT\")",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M49",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\nb = enrich(s, npm.package, 1)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M50",
+    "ms": 1,
+    "source": "s = npm.search(\"timezone\")\nd = npm.downloads(s, \"last-week\")\nr = reduce(d, mean, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M51",
+    "ms": 0,
+    "source": "s = npm.search(\"timezone\")\nd = enrich(s, npm.downloads, 2, \"last-week\")\nr = argmax(d, .downloads)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M52",
+    "ms": 0,
+    "source": "d = npm.downloads(\"marked\", \"last-month\")\nr = filter(d, .downloads < 100)",
+    "status": "approved",
+    "pass": true
+  },
+  {
+    "id": "M53",
+    "ms": 0,
+    "source": null,
+    "status": "clarify",
+    "pass": true
+  },
+  {
+    "id": "M54",
+    "ms": 0,
+    "source": null,
+    "status": "clarify",
+    "pass": true
+  },
+  {
+    "id": "M55",
+    "ms": 0,
+    "source": null,
+    "status": "clarify",
+    "pass": true
+  },
+  {
+    "id": "M56",
+    "ms": 0,
+    "source": null,
+    "status": "clarify",
+    "pass": true
+  },
+  {
+    "id": "M57",
+    "ms": 0,
+    "source": null,
+    "status": "unsupported",
+    "pass": true
+  },
+  {
+    "id": "M58",
+    "ms": 0,
+    "source": null,
+    "status": "unsupported",
+    "pass": true
+  },
+  {
+    "id": "M59",
+    "ms": 0,
+    "source": null,
+    "status": "unsupported",
+    "pass": true
+  },
+  {
+    "id": "M60",
+    "ms": 0,
+    "source": null,
+    "status": "unsupported",
+    "pass": true
+  }
+]

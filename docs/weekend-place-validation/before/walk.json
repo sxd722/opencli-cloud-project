@@ -1,0 +1,211 @@
+{
+  "id": "walk",
+  "text": "周六周日想在上海喝咖啡。给我几家店选，点到哪家就翻它的小红书现场照片，再看看周围两天内能顺路参加什么。",
+  "calls": [
+    {
+      "id": "huodongxing.events",
+      "args": {
+        "city": "上海",
+        "qs": "周末"
+      },
+      "atMs": 8312,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "dianping.search",
+      "args": {
+        "keyword": "咖啡",
+        "city": "上海"
+      },
+      "atMs": 9489,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "瑞幸咖啡(柘林新柘中路店)"
+      },
+      "atMs": 13065,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "瑞幸咖啡(上海南站1号线站内店)"
+      },
+      "atMs": 16782,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    }
+  ],
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "a = dianping.search(\"咖啡\", \"上海\")\nb = xiaohongshu.search(a)\nc = huodongxing.events(\"上海\", \"周末\")",
+  "plan": {
+    "v": 5,
+    "n": {
+      "dianping.search": {},
+      "xhs.search": {
+        "keyword": "@dianping.search.name"
+      },
+      "huodongxing.events": {
+        "qs": "周末"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "可给出上海咖啡店候选（大众点评按关键词+城市搜索），并联动小红书按店名检索笔记、活动行按上海+“周末”检索活动。但缺项：1) 小红书仅以店名为关键词检索，未按作者/门店过滤，结果可能含其他店铺或非现场照片，无法保证“现场照片”；2) 活动行仅用“周末”关键词，未按日期范围（两天内）筛选，也未按咖啡店位置就近筛选，无法保证“顺路”和“两天内”；3) 无店铺坐标/地址字段，无法计算距离。",
+  "timings": {
+    "analysisMs": 1408,
+    "retrievalMs": 39,
+    "disclosureMs": 861,
+    "modelMs": 897,
+    "reviewMs": 2008,
+    "totalMs": 5214
+  },
+  "plannerMs": 5298,
+  "recalled": [
+    "dianping.search",
+    "xiaohongshu.feed",
+    "xiaohongshu.search",
+    "xiaohongshu.whoami",
+    "xiaohongshu.drafts",
+    "xiaohongshu.user",
+    "xiaohongshu.draft-open",
+    "huodongxing.events",
+    "xiaohongshu.saved",
+    "xiaohongshu.liked",
+    "xiaohongshu.download",
+    "smzdm.search",
+    "xiaohongshu.comments",
+    "dianping.shop",
+    "gov-policy.search"
+  ],
+  "firstMs": 13068,
+  "first": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "咖啡",
+          "city": "上海"
+        },
+        "title": "瑞幸咖啡(柘林新柘中路店)",
+        "entity": "l2zNZzJ5Fdc3tqvp",
+        "address": "柘林镇",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "瑞幸咖啡(柘林新柘中路店)"
+        },
+        "title": "📸｜江西·婺源｜最美森林树屋·瑞幸咖啡店☕️",
+        "entity": "6afdbb85000000002b03b7bb",
+        "media": false
+      },
+      {
+        "id": "huodongxing.events",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "周末"
+        },
+        "title": "南方周末2026科创大会",
+        "entity": "8887538676900",
+        "address": "上海普陀",
+        "time": "今天 14:00",
+        "media": false
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "walk-card.png",
+    "widths": []
+  },
+  "switchMs": 3494,
+  "other": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "keyword": "咖啡",
+          "city": "上海"
+        },
+        "title": "瑞幸咖啡(上海南站1号线站内店)",
+        "entity": "jBIbQDyAgtZUbOP9",
+        "address": "上海南站",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "瑞幸咖啡(上海南站1号线站内店)"
+        },
+        "title": "请人喝瑞幸，时间来不及了，请有缘人喝",
+        "entity": "6af65e97000000002a02a14b",
+        "media": false
+      },
+      {
+        "id": "huodongxing.events",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "周末"
+        },
+        "title": "南方周末2026科创大会",
+        "entity": "8887538676900",
+        "address": "上海普陀",
+        "time": "今天 14:00",
+        "media": false
+      }
+    ]
+  },
+  "otherBoard": {
+    "file": "walk-switched.png",
+    "widths": []
+  }
+}

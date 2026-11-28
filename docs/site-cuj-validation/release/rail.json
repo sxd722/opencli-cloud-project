@@ -1,0 +1,126 @@
+{
+  "text": "明天从北京南到上海虹桥，高铁票多少钱、沿途停哪几站？",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "rail_fares",
+    "tool": "ctrip.flight",
+    "toolScore": 0.468,
+    "toolMargin": 0.008,
+    "cuj": "rail_fares",
+    "cujScore": 0.631,
+    "cujMargin": 0.284,
+    "toolAgreement": 0.46,
+    "tools": [
+      {
+        "id": "ctrip.flight",
+        "score": 0.468
+      },
+      {
+        "id": "12306.trains",
+        "score": 0.46
+      },
+      {
+        "id": "gov-policy.recent",
+        "score": 0.446
+      },
+      {
+        "id": "gov-policy.search",
+        "score": 0.441
+      },
+      {
+        "id": "12306.train",
+        "score": 0.377
+      }
+    ],
+    "cujs": [
+      {
+        "id": "rail_fares",
+        "site": "12306",
+        "score": 0.6305847870569354
+      }
+    ],
+    "trialMs": 13
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 41,
+  "planMs": 2736,
+  "status": "approved",
+  "reason": "已按“明天”换算为2026-11-28，12306.trains 查北京南→上海虹桥车次，train_no/from/to/date 四项绑定到 12306.price 得各席别票价、绑定到 12306.train 得沿途经停站，完整覆盖票价与停站两个问题。",
+  "fixed": "rail_fares",
+  "selected": [
+    "rail_fares"
+  ],
+  "applied": [
+    "rail_fares"
+  ],
+  "cujs": [
+    {
+      "id": "rail_fares",
+      "site": "12306",
+      "score": 0.6305847870569354
+    }
+  ],
+  "source": "a = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-11-28\")\nb = 12306.price(a)\nc = 12306.train(a)",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 1,
+    "n": {
+      "rail.search": {
+        "from": "北京南",
+        "to": "上海虹桥",
+        "date": "2026-11-28"
+      },
+      "rail.price": {
+        "train-no": "@rail.search.train_no",
+        "from": "@rail.search.from",
+        "to": "@rail.search.to",
+        "date": "@rail.search.date"
+      },
+      "rail.stops": {
+        "train-no": "@rail.search.train_no",
+        "from": "@rail.search.from",
+        "to": "@rail.search.to",
+        "date": "@rail.search.date"
+      }
+    }
+  },
+  "readyMs": 6837,
+  "nodes": [
+    {
+      "id": "12306.trains",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "from": "北京南",
+        "to": "上海虹桥",
+        "date": "2026-11-28"
+      },
+      "value": "G531"
+    },
+    {
+      "id": "12306.price",
+      "state": "ready",
+      "count": 5,
+      "args": {
+        "train-no": "240000G53106",
+        "from": "北京南",
+        "to": "上海虹桥",
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "id": "12306.train",
+      "state": "ready",
+      "count": 13,
+      "args": {
+        "train-no": "240000G53106",
+        "from": "北京南",
+        "to": "上海虹桥",
+        "date": "2026-11-28"
+      }
+    }
+  ]
+}

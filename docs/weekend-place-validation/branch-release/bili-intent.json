@@ -1,0 +1,22 @@
+{
+  "text": "帮我在哔哩哔哩找几条拉坯教程，挑一条看视频。",
+  "status": "approved",
+  "sites": [
+    "bilibili",
+    "douban",
+    "tvmaze",
+    "dockerhub",
+    "xiaoyuzhou"
+  ],
+  "components": [
+    "bili_watch"
+  ],
+  "selectedComponents": [],
+  "contracts": [
+    "bilibili.search",
+    "bilibili.video"
+  ],
+  "flow": "a = bilibili.search(\"拉坯教程\")\nb = bilibili.video(a)",
+  "reason": "已按“拉坯教程”关键词在哔哩哔哩搜索视频，返回候选列表（标题、作者、链接），并将所选视频的 BV 号绑定到视频详情卡片，可查看标题、封面并播放，支持换选后自动重读，满足找几条教程并挑一条观看的核心需求。",
+  "ms": 17479
+}

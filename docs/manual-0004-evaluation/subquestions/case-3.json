@@ -1,0 +1,561 @@
+{
+  "name": "case-3",
+  "text": "苹果那台 Duo 折叠手机推出后，消费者到底买不买账？",
+  "calls": [
+    {
+      "id": "36kr.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.note",
+      "cache": "miss",
+      "count": 1,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.note",
+      "cache": "miss",
+      "count": 1,
+      "http": 200
+    }
+  ],
+  "plannerMs": 11681,
+  "status": "approved",
+  "reason": "已提供新闻检索（Google News、36氪）核实销量与市占率，以及小红书按关键词搜笔记并读取所选笔记正文，可覆盖两个子问题的主要取证。缺项：无 V2EX 社区检索/正文读取，用户评价仅来自小红书单一平台；小红书为关键词搜索，未按作者或购买者过滤，候选可能含非购买者内容；市占率/排名数据需依赖新闻正文，当前仅标题级检索。",
+  "coverage": "partial",
+  "model": "deepseek-v4-1-flash-261017",
+  "branches": [
+    {
+      "question": "iPhone Duo 上市后的销量、市占率等市场表现如何？",
+      "capability": "搜索行业与财经新闻报道，核实销量数据和市场排名",
+      "sources": [
+        {
+          "site": "google",
+          "query": "iPhone Duo foldable sales market share Japan"
+        },
+        {
+          "site": "36kr",
+          "query": "iPhone Duo 折叠屏 销量"
+        }
+      ],
+      "sites": [
+        "google",
+        "36kr",
+        "eastmoney"
+      ],
+      "tools": [
+        "google.news",
+        "36kr.search",
+        "36kr.news",
+        "36kr.hot",
+        "eastmoney.quote",
+        "eastmoney.index-board"
+      ]
+    },
+    {
+      "question": "购买 iPhone Duo 的消费者实际使用体验和评价如何？",
+      "capability": "搜索社区用户正文及评论，读取真实购买与使用反馈",
+      "sources": [
+        {
+          "site": "xiaohongshu",
+          "query": "iPhone Duo 折叠屏 使用体验"
+        },
+        {
+          "site": "v2ex",
+          "query": "iPhone Duo 折叠屏 值得买吗"
+        }
+      ],
+      "sites": [
+        "xiaohongshu",
+        "v2ex",
+        "dianping",
+        "google"
+      ],
+      "tools": [
+        "xiaohongshu.search",
+        "xiaohongshu.download",
+        "xiaohongshu.note",
+        "v2ex.nodes",
+        "v2ex.hot",
+        "v2ex.topic",
+        "dianping.search",
+        "dianping.whoami",
+        "dianping.shop",
+        "google.news"
+      ]
+    }
+  ],
+  "sites": [
+    "smzdm",
+    "apple-podcasts",
+    "google",
+    "36kr",
+    "eastmoney",
+    "dianping",
+    "xiaohongshu",
+    "v2ex"
+  ],
+  "hits": [
+    "apple-podcasts.top",
+    "apple-podcasts.search",
+    "smzdm.search",
+    "apple-podcasts.episodes",
+    "eastmoney.quote",
+    "dianping.shop",
+    "xiaohongshu.note",
+    "eastmoney.kline",
+    "36kr.news",
+    "eastmoney.index-board",
+    "google.news",
+    "xiaohongshu.user",
+    "xiaohongshu.creator-note-detail",
+    "xiaohongshu.creator-notes-summary",
+    "dianping.search",
+    "dianping.whoami",
+    "36kr.search",
+    "xiaohongshu.search",
+    "xiaohongshu.download",
+    "36kr.hot",
+    "v2ex.hot",
+    "v2ex.topic",
+    "v2ex.nodes"
+  ],
+  "analysis": {
+    "intent": "用户想了解苹果 iPhone Duo 折叠手机上市后消费者的实际购买与使用反响，需要销量/市场表现事实和真实用户评价两方面信息。",
+    "objects": "iPhone Duo（苹果首款折叠手机）；日本市场；上市初期销量与市占率；消费者购买意愿与使用评价",
+    "uses": "新闻/财经报道用于核实销量、市占率、开售成绩等事实表现；社区平台用于获取真实用户购买与使用评价",
+    "questions": [
+      {
+        "question": "iPhone Duo 上市后的销量、市占率等市场表现如何？",
+        "capability": "搜索行业与财经新闻报道，核实销量数据和市场排名",
+        "sources": [
+          {
+            "site": "google",
+            "query": "iPhone Duo foldable sales market share Japan"
+          },
+          {
+            "site": "36kr",
+            "query": "iPhone Duo 折叠屏 销量"
+          }
+        ]
+      },
+      {
+        "question": "购买 iPhone Duo 的消费者实际使用体验和评价如何？",
+        "capability": "搜索社区用户正文及评论，读取真实购买与使用反馈",
+        "sources": [
+          {
+            "site": "xiaohongshu",
+            "query": "iPhone Duo 折叠屏 使用体验"
+          },
+          {
+            "site": "v2ex",
+            "query": "iPhone Duo 折叠屏 值得买吗"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      "搜索行业与财经新闻报道，核实销量数据和市场排名",
+      "搜索社区用户正文及评论，读取真实购买与使用反馈"
+    ],
+    "photoSubject": "topic",
+    "needs": [],
+    "query": "苹果 Duo 折叠手机 销量 评价",
+    "sources": [
+      {
+        "title": "iPhone Duo最暢銷蘋果日本折疊機市佔逾4成、居冠",
+        "url": "https://tw.stock.yahoo.com/news/iphone-duo%E6%9C%80%E6%9A%A2%E9%8A%B7-%E8%98%8B%E6%9E%9C%E6%97%A5%E6%9C%AC%E6%8A%98%E7%96%8A%E6%A9%9F%E5%B8%82%E4%BD%94%E9%80%BE4%E6%88%90-%E5%B1%85%E5%86%A0-013400695.html",
+        "snippet": "蘋果(Apple)首款折疊款機種「iPhone Duo」成為日本最暢銷折疊智慧手機，也讓蘋果在日本折疊智慧手機市場上、拿下逾4成市佔率，力壓南韓三星電子、躍居龍頭 ..."
+      },
+      {
+        "title": "iPhone Duo最暢銷蘋果日本折疊機市佔逾4成、居冠",
+        "url": "https://www.ttv.com.tw/finance/view/11202620093468F9F5B658F946E18C5897DFA4A71C87751A/587",
+        "snippet": "... 蘋果「iPhone Duo」銷量市佔率居冠、成為日本最暢銷的折疊智慧手機。 就日本整體智慧手機銷售排行榜來看，iPhone Duo位居第20位、成功擠進TOP 20之列。"
+      },
+      {
+        "title": "iPhone Duo卖这么火，安卓折叠屏的市场会被挤压吗？",
+        "url": "https://cj.sina.cn/articles/view/9106373080/21ec839d807201iwq2",
+        "snippet": "Nov 9, 2026 — 很多人看到iPhone Duo开售10天卖出26.4万台的成绩，第一反应就是安卓折叠屏的日子要不好过了。毕竟苹果品牌号召力摆在那里，首款折叠屏就跑出这个速度 ..."
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 4061,
+    "analysisMs": 7169
+  },
+  "contracts": [
+    "google.news",
+    "36kr.search",
+    "xiaohongshu.search",
+    "xiaohongshu.note"
+  ],
+  "source": "a = google.news(\"iPhone Duo foldable sales market share Japan\")\nb = 36kr.search(\"iPhone Duo 折叠屏 销量\")\nc = xiaohongshu.search(\"iPhone Duo 折叠屏 使用体验\")\nd = xiaohongshu.note(c)",
+  "plan": {
+    "v": 4,
+    "n": {
+      "news": {
+        "keyword": "iPhone Duo foldable sales market share Japan"
+      },
+      "36kr.search": {
+        "query": "iPhone Duo 折叠屏 销量"
+      },
+      "xhs.search": {
+        "keyword": "iPhone Duo 折叠屏 使用体验"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      }
+    }
+  },
+  "firstMs": 22617,
+  "first": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo foldable sales market share Japan"
+        },
+        "rows": [
+          {
+            "title": "Apple's iPhone Duo Takes Japan's Foldable Crown With 43.4% Share in October - BigGo Finance",
+            "source": "BigGo Finance",
+            "date": "Fri, 20 Nov 2026 02:25:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE13OEVSZ0tXM3I1OVVTYU1rZFZFczNtRGhKa1lkYjltSlZsNEU5b2h1TGlHRmtGUExyQ0ZybDc5ZzhpZld6bUFHdU1mZ3pkN21Md0FLM09Ma0I2c0xpOHQ4WndhVWNKWFVvdVFRVm5SdVdZQlBabWc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple's foldable iPhone hits stores with $2,000 price tag and scarce supply - Reuters",
+            "source": "Reuters",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMTlwRzRMSWgwZGFjeWp0bG01c2c1WUkxckYtOGR3MUhieUYwZUwxRVNHdFBCbWUwSm02TWgzdG5fRGxEX0U1TUtvUnF5bGpXQkRaN1lnbmJZeTVuZmZzS21ob0FTMnBYekcySDlic3VVUE0ySjZTOHhJR2V1RzlmN09ZdDh1Mlg1a0N3dXR5ckstOW13Mk91YjJOcmdqNkd3dFR1MzhKYmFORFItakQyMTltekVOaVQyc0ZMSm5B?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple’s foldable iPhone poses a $1,999 question: Who is it for? - The Japan Times",
+            "source": "The Japan Times",
+            "date": "Sat, 12 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSjZlZjJMWFFtMElzUy1LNmhabTA0R1VmZjdxdEtLLTZVc05nbjV1NkppS3ZpNjBlVlZ6ZDNLRHhqVE4wakVlWm9HaFpXZTdZaVlnTkc1VUpPS0QxX2N6WHNZQVhnUG9BdXE2MzlUSV9ENFlDcTI0YWE1d3JlaG9kaGZKS2FnMjQ0aTJXbDQ4aw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple's new CEO delivers first earnings as sales hit record - Nikkei Asia",
+            "source": "Nikkei Asia",
+            "date": "Tue, 03 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVUd5RzJ6dEVHTVA4RVM5TW12cHNDX2MzSFFuUE5SNXhSc2hLZFJDV1pJZ2FwRVJFNTlHdllsbjJwaDUzdGFKTkQ2eTF0Q0s0aDNBZWdVMC11bUx3NjNOSjhtYUJRNWozU0NXcVhJSzF5THlLckc5bnY2Nzk2YUlJSFBtNzRSWjVUaDBXeHRXYXBIdi0wMC1nSkdWejQ3UkZfaThoX29B?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Foldable iPhone debuts in bid to expand 1.1% market share - 朝日新聞",
+            "source": "朝日新聞",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5heGNrNEtqMks3Rkxtc0haaGx4dHJGOXRuN1cydnQ3cTVWcUhEeGRWUURrUVZOZWNQRnVLdmtEb2xmT0Qtb2E1d1NwREhUVTg2R24ySV9B?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple iPhone Duo Launch: $2,000 Foldable iPhone Targets Samsung and Huawei as IDC Forecasts 44% Market Share - TelecomLead",
+            "source": "TelecomLead",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY2tza1hIVWRvX3JtTXVzLWZFcnVDVV9ZREN3UU9FQXJmRWNvVmlLRktoQW9hTWxxYUNJOGduOWNjcUYwMVBtNDlSQ3hYTVRqTjhCX2tiTm10UHRfenRzZjhUTjQ0SV9PWkVleTU1NV9NT1NZVWlSRVhEaUhzTFZRRWdyaUg1LW9XY1M0bEhKRzhqRkQ4cFQyZ0NDN2QyZUQwb0xDSNIBrAFBVV95cUxNby10NS1IeGFoRHBabkJOYW5qamtJaVVzWnZOTml2d1ZmMVE2eWc1Smd0a0FsMzJ5NFY5ZUlYeEkyaEo0YnBhX2lMRC1BZGI0dzZ4NlNGcDZ2SUx1RTBVd3hsMTZ4Wmc0ME8xR2x4R1B0MlBoWmZwV2RpVTJzS21BNm9TajhGZ2dtcnB2Y2cwdFJ0WHVYd2l0OGM1ckQ0Q19IRHFGS0ZfX09DVVhw?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "36kr.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "query": "iPhone Duo 折叠屏 销量"
+        },
+        "rows": [
+          {
+            "title": "理想：毛利率闪电 “回血”，销量却还在卡壳？",
+            "url": "https://36kr.com/p/4086511740614535",
+            "text": ""
+          },
+          {
+            "title": "电脑销量跌两成、AI服务器涨三倍，PC厂商要靠“机房”续命了？",
+            "url": "https://36kr.com/p/4086539707553664",
+            "text": ""
+          },
+          {
+            "title": "从\"智能编码\"到\"效能治理\"，极狐GitLab 以 Duo + TokenLab 双引擎重构 AI 时代研发底座",
+            "url": "https://36kr.com/p/4085272764787334",
+            "text": ""
+          },
+          {
+            "title": "理想汽车三季报：销量回来了，利润还没回来",
+            "url": "https://36kr.com/p/4085277979612800",
+            "text": ""
+          },
+          {
+            "title": "销量上天，股价落地，上市车企的“比惨大会”",
+            "url": "https://36kr.com/p/4085018028763782",
+            "text": ""
+          },
+          {
+            "title": "60万吨绿氨等不来订单，1.0024亿元把规矩改了，绿氢补贴从此只认销量",
+            "url": "https://36kr.com/p/4083312260667009",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo 折叠屏 使用体验"
+        },
+        "rows": [
+          {
+            "id": "6b0321dc000000002a00ece5",
+            "title": "用了一个月，给买了和考虑买Duo的朋友的建议",
+            "url": "https://www.xiaohongshu.com/search_result/6b0321dc000000002a00ece5",
+            "text": ""
+          },
+          {
+            "id": "6b057bd10000000025010c13",
+            "title": "用了半个月iPhone Duo感觉很爽，但是",
+            "url": "https://www.xiaohongshu.com/search_result/6b057bd10000000025010c13",
+            "text": ""
+          },
+          {
+            "id": "6af905d2000000001601b97f",
+            "title": "谁懂啊！10秒毁了同事刚买的苹果折叠机😭",
+            "url": "https://www.xiaohongshu.com/search_result/6af905d2000000001601b97f",
+            "text": ""
+          },
+          {
+            "id": "6afefc9a0000000026011687",
+            "title": "iPhone Duo 一月后如何？说点真心话",
+            "url": "https://www.xiaohongshu.com/search_result/6afefc9a0000000026011687",
+            "text": ""
+          },
+          {
+            "id": "6af92d90000000002a01cfc6",
+            "title": "iPhone duo的质感真的无敌📱按捺不住想换",
+            "url": "https://www.xiaohongshu.com/search_result/6af92d90000000002a01cfc6",
+            "text": ""
+          },
+          {
+            "id": "6adb1ce8000000003301fa73",
+            "title": "到底谁在说iPhone duo不好用啊",
+            "url": "https://www.xiaohongshu.com/search_result/6adb1ce8000000003301fa73",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "id": "6b0321dc000000002a00ece5"
+        },
+        "rows": [
+          {
+            "id": "6b0321dc000000002a00ece5",
+            "title": "用了一个月，给买了和考虑买Duo的朋友的建议",
+            "url": "https://www.xiaohongshu.com/explore/6b0321dc000000002a00ece5",
+            "text": "关于优点：新鲜感，直板机每年换 iCloud 资料导完，感觉所有的图标和数据原封不动的在那，just be there...真的感觉没有新鲜感，Duo让我找到了当年 iPhone X 的感觉。内屏抗反射真的很不错，室内比室外，比起对比度精准性下降，我更喜欢抗光线的处理。但是这个屏快速滑动流信息手指会有点涩。续航比较惊喜，在期望内。 最大优点就是精致，我承认我是个装货，我一个男生都觉得小方块握在手里挺可爱，像个小卡包！钛合金亮面拿出去辨识度太高了，社交属性max，连学校门口卖糖葫芦的大叔在我付款的时候夸我一句手机看起来好漂亮多少钱。随时随地被朋友问是不是新的折叠屏后把玩看展开闭合动画n次 缺点： eSIM卡转卡太麻烦 超重！比max还重 外屏太小了，本来"
+          }
+        ]
+      }
+    ]
+  },
+  "switchMs": 6481,
+  "other": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo foldable sales market share Japan"
+        },
+        "rows": [
+          {
+            "title": "Apple's iPhone Duo Takes Japan's Foldable Crown With 43.4% Share in October - BigGo Finance",
+            "source": "BigGo Finance",
+            "date": "Fri, 20 Nov 2026 02:25:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE13OEVSZ0tXM3I1OVVTYU1rZFZFczNtRGhKa1lkYjltSlZsNEU5b2h1TGlHRmtGUExyQ0ZybDc5ZzhpZld6bUFHdU1mZ3pkN21Md0FLM09Ma0I2c0xpOHQ4WndhVWNKWFVvdVFRVm5SdVdZQlBabWc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple's foldable iPhone hits stores with $2,000 price tag and scarce supply - Reuters",
+            "source": "Reuters",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMTlwRzRMSWgwZGFjeWp0bG01c2c1WUkxckYtOGR3MUhieUYwZUwxRVNHdFBCbWUwSm02TWgzdG5fRGxEX0U1TUtvUnF5bGpXQkRaN1lnbmJZeTVuZmZzS21ob0FTMnBYekcySDlic3VVUE0ySjZTOHhJR2V1RzlmN09ZdDh1Mlg1a0N3dXR5ckstOW13Mk91YjJOcmdqNkd3dFR1MzhKYmFORFItakQyMTltekVOaVQyc0ZMSm5B?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple’s foldable iPhone poses a $1,999 question: Who is it for? - The Japan Times",
+            "source": "The Japan Times",
+            "date": "Sat, 12 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSjZlZjJMWFFtMElzUy1LNmhabTA0R1VmZjdxdEtLLTZVc05nbjV1NkppS3ZpNjBlVlZ6ZDNLRHhqVE4wakVlWm9HaFpXZTdZaVlnTkc1VUpPS0QxX2N6WHNZQVhnUG9BdXE2MzlUSV9ENFlDcTI0YWE1d3JlaG9kaGZKS2FnMjQ0aTJXbDQ4aw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple's new CEO delivers first earnings as sales hit record - Nikkei Asia",
+            "source": "Nikkei Asia",
+            "date": "Tue, 03 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVUd5RzJ6dEVHTVA4RVM5TW12cHNDX2MzSFFuUE5SNXhSc2hLZFJDV1pJZ2FwRVJFNTlHdllsbjJwaDUzdGFKTkQ2eTF0Q0s0aDNBZWdVMC11bUx3NjNOSjhtYUJRNWozU0NXcVhJSzF5THlLckc5bnY2Nzk2YUlJSFBtNzRSWjVUaDBXeHRXYXBIdi0wMC1nSkdWejQ3UkZfaThoX29B?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Foldable iPhone debuts in bid to expand 1.1% market share - 朝日新聞",
+            "source": "朝日新聞",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5heGNrNEtqMks3Rkxtc0haaGx4dHJGOXRuN1cydnQ3cTVWcUhEeGRWUURrUVZOZWNQRnVLdmtEb2xmT0Qtb2E1d1NwREhUVTg2R24ySV9B?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple iPhone Duo Launch: $2,000 Foldable iPhone Targets Samsung and Huawei as IDC Forecasts 44% Market Share - TelecomLead",
+            "source": "TelecomLead",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY2tza1hIVWRvX3JtTXVzLWZFcnVDVV9ZREN3UU9FQXJmRWNvVmlLRktoQW9hTWxxYUNJOGduOWNjcUYwMVBtNDlSQ3hYTVRqTjhCX2tiTm10UHRfenRzZjhUTjQ0SV9PWkVleTU1NV9NT1NZVWlSRVhEaUhzTFZRRWdyaUg1LW9XY1M0bEhKRzhqRkQ4cFQyZ0NDN2QyZUQwb0xDSNIBrAFBVV95cUxNby10NS1IeGFoRHBabkJOYW5qamtJaVVzWnZOTml2d1ZmMVE2eWc1Smd0a0FsMzJ5NFY5ZUlYeEkyaEo0YnBhX2lMRC1BZGI0dzZ4NlNGcDZ2SUx1RTBVd3hsMTZ4Wmc0ME8xR2x4R1B0MlBoWmZwV2RpVTJzS21BNm9TajhGZ2dtcnB2Y2cwdFJ0WHVYd2l0OGM1ckQ0Q19IRHFGS0ZfX09DVVhw?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "36kr.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "query": "iPhone Duo 折叠屏 销量"
+        },
+        "rows": [
+          {
+            "title": "理想：毛利率闪电 “回血”，销量却还在卡壳？",
+            "url": "https://36kr.com/p/4086511740614535",
+            "text": ""
+          },
+          {
+            "title": "电脑销量跌两成、AI服务器涨三倍，PC厂商要靠“机房”续命了？",
+            "url": "https://36kr.com/p/4086539707553664",
+            "text": ""
+          },
+          {
+            "title": "从\"智能编码\"到\"效能治理\"，极狐GitLab 以 Duo + TokenLab 双引擎重构 AI 时代研发底座",
+            "url": "https://36kr.com/p/4085272764787334",
+            "text": ""
+          },
+          {
+            "title": "理想汽车三季报：销量回来了，利润还没回来",
+            "url": "https://36kr.com/p/4085277979612800",
+            "text": ""
+          },
+          {
+            "title": "销量上天，股价落地，上市车企的“比惨大会”",
+            "url": "https://36kr.com/p/4085018028763782",
+            "text": ""
+          },
+          {
+            "title": "60万吨绿氨等不来订单，1.0024亿元把规矩改了，绿氢补贴从此只认销量",
+            "url": "https://36kr.com/p/4083312260667009",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "selected": 1,
+        "args": {
+          "keyword": "iPhone Duo 折叠屏 使用体验"
+        },
+        "rows": [
+          {
+            "id": "6b0321dc000000002a00ece5",
+            "title": "用了一个月，给买了和考虑买Duo的朋友的建议",
+            "url": "https://www.xiaohongshu.com/search_result/6b0321dc000000002a00ece5",
+            "text": ""
+          },
+          {
+            "id": "6b057bd10000000025010c13",
+            "title": "用了半个月iPhone Duo感觉很爽，但是",
+            "url": "https://www.xiaohongshu.com/search_result/6b057bd10000000025010c13",
+            "text": ""
+          },
+          {
+            "id": "6af905d2000000001601b97f",
+            "title": "谁懂啊！10秒毁了同事刚买的苹果折叠机😭",
+            "url": "https://www.xiaohongshu.com/search_result/6af905d2000000001601b97f",
+            "text": ""
+          },
+          {
+            "id": "6afefc9a0000000026011687",
+            "title": "iPhone Duo 一月后如何？说点真心话",
+            "url": "https://www.xiaohongshu.com/search_result/6afefc9a0000000026011687",
+            "text": ""
+          },
+          {
+            "id": "6af92d90000000002a01cfc6",
+            "title": "iPhone duo的质感真的无敌📱按捺不住想换",
+            "url": "https://www.xiaohongshu.com/search_result/6af92d90000000002a01cfc6",
+            "text": ""
+          },
+          {
+            "id": "6adb1ce8000000003301fa73",
+            "title": "到底谁在说iPhone duo不好用啊",
+            "url": "https://www.xiaohongshu.com/search_result/6adb1ce8000000003301fa73",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "id": "6b057bd10000000025010c13"
+        },
+        "rows": [
+          {
+            "id": "6b057bd10000000025010c13",
+            "title": "用了半个月iPhone Duo感觉很爽，但是",
+            "url": "https://www.xiaohongshu.com/explore/6b057bd10000000025010c13",
+            "text": "这个拍照真的太差了吧，比我之前17pm差一个级别，仿佛回到三五年前🥹 如果光线差，Duo拍出来就涂抹感重，噪点明显，实况掉帧，跟17pm拍一样的东西放一起对比就老人看手机.jpg，一个清透自然，一个油腻糊嘴。 我本来是想用大疆pocket 4p替代摄像功能的，但是这小玩意儿只适合拍摄电影感影片，拍照也一坨，只有手动出实况照片，自带滤镜虽美但感觉失真，无法完全替代pm的优点。 但是Duo优点也确实是有的…看视频看短剧很爽，很漂亮很新鲜，是个可爱时尚的小玩具！而pm已经用腻了，现在拿起pm感觉比之前长了好多😂 为什么苹果非得推个半成品呢，一步到位不好么？真服了😩 #手机体验感 #Duo #苹果手机 #折叠屏"
+          }
+        ]
+      }
+    ]
+  }
+}

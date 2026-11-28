@@ -1,0 +1,29 @@
+{
+  "text": "查明天北京南到上海虹桥的车次，在前六趟里找二等座价格最低且不超过600元的车，要能改预算",
+  "calls": [],
+  "errors": [],
+  "planMs": 2758,
+  "status": "invalid",
+  "reason": "第 3 行：不支持的表达式",
+  "attempts": [
+    {
+      "name": "program",
+      "args": {
+        "source": "budget = input.number(\"预算\", 600)\nt = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-11-28\")\nh = map(t, seat = \"二等座\")\np = map(h, price = 12306.price(.code, .from, .to, .date))\nf = filter(p, .price <= budget)\ns = sort(f, .price, asc)\ntop = map(s, rank = 1)\nr = argmin(s, .price)"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "provider": "DeepSeek",
+      "diagnostic": "第 4 行：不支持的表达式"
+    },
+    {
+      "name": "program",
+      "args": {
+        "source": "budget = input.number(\"预算\", 600)\nt = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-11-28\")\np = map(t, price = 12306.price(.code, .from, .to, .date))\nf = filter(p, .price <= budget)\ns = sort(f, .price, asc)\nr = argmin(s, .price)"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "provider": "DeepSeek",
+      "diagnostic": "第 3 行：不支持的表达式"
+    }
+  ],
+  "error": "第 3 行：不支持的表达式"
+}

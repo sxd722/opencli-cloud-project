@@ -1,0 +1,270 @@
+{
+  "id": "poster",
+  "text": "周五在家办宫崎骏电影夜，去豆瓣帮我挑片。选哪部就翻哪部的海报。",
+  "calls": [
+    {
+      "id": "douban.search",
+      "args": {
+        "query": "宫崎骏"
+      },
+      "atMs": 9449,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "douban.subject",
+      "args": {
+        "id": "1291561"
+      },
+      "atMs": 13234,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "douban.photos",
+      "args": {
+        "id": "1291561"
+      },
+      "atMs": 17483,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "douban.subject",
+      "args": {
+        "id": "1308807"
+      },
+      "atMs": 21205,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "douban.photos",
+      "args": {
+        "id": "1308807"
+      },
+      "atMs": 25383,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    }
+  ],
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "s = douban.search(\"宫崎骏\")\nd = douban.subject(s)\np = douban.photos(d)",
+  "plan": {
+    "v": 5,
+    "n": {
+      "douban.search": {
+        "query": "宫崎骏"
+      },
+      "douban.subject": {
+        "id": "@douban.search.doubanId"
+      },
+      "douban.photos": {
+        "id": "@douban.subject.doubanId"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "已提供豆瓣按“宫崎骏”关键词搜索的候选列表，并可按选中影片的 doubanId 读取详情与海报图集，满足挑片与翻海报的核心只读需求。但搜索仅以人名作关键词，未按导演/作者字段过滤，候选可能混入非宫崎骏执导或仅相关的影片；且未提供按评分排序或“适合家庭观影”等筛选，需用户自行从候选中挑选。",
+  "timings": {
+    "analysisMs": 2640,
+    "retrievalMs": 28,
+    "disclosureMs": 1846,
+    "modelMs": 874,
+    "reviewMs": 1826,
+    "totalMs": 7217
+  },
+  "plannerMs": 7294,
+  "recalled": [
+    "douban.photos",
+    "xiaoyuzhou.podcast-episodes",
+    "xiaohongshu.download",
+    "toutiao.hot",
+    "xiaoyuzhou.episode",
+    "huodongxing.events",
+    "xiaoyuzhou.podcast",
+    "bilibili.hot",
+    "bilibili.search",
+    "xiaohongshu.liked",
+    "youtube.watch-later",
+    "douban.subject",
+    "xiaoyuzhou.download",
+    "xiaohongshu.draft-open",
+    "douban.search",
+    "youtube.video"
+  ],
+  "firstMs": 17498,
+  "first": {
+    "links": [
+      {
+        "from": "douban.search",
+        "field": "doubanId",
+        "to": "douban.subject",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "douban.subject",
+        "field": "doubanId",
+        "to": "douban.photos",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "douban.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "query": "宫崎骏"
+        },
+        "title": "千与千寻 千と千尋の神隠し‎ (2001)",
+        "entity": "1291561",
+        "media": true
+      },
+      {
+        "id": "douban.subject",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "1291561"
+        },
+        "title": "千与千寻",
+        "entity": "1291561",
+        "media": false
+      },
+      {
+        "id": "douban.photos",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "id": "1291561"
+        },
+        "title": "photo_2512318945",
+        "entity": "https://movie.douban.com/photos/photo/2512318945/",
+        "media": true
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "poster-card.png",
+    "widths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "firstMedia": {
+    "file": "poster-first.png",
+    "widths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "switchMs": 7358,
+  "other": {
+    "links": [
+      {
+        "from": "douban.search",
+        "field": "doubanId",
+        "to": "douban.subject",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "douban.subject",
+        "field": "doubanId",
+        "to": "douban.photos",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "douban.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "query": "宫崎骏"
+        },
+        "title": "哈尔的移动城堡 ハウルの動く城‎ (2004)",
+        "entity": "1308807",
+        "media": true
+      },
+      {
+        "id": "douban.subject",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "1308807"
+        },
+        "title": "哈尔的移动城堡",
+        "entity": "1308807",
+        "media": false
+      },
+      {
+        "id": "douban.photos",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "id": "1308807"
+        },
+        "title": "photo_2413560186",
+        "entity": "https://movie.douban.com/photos/photo/2413560186/",
+        "media": true
+      }
+    ]
+  },
+  "otherMedia": {
+    "file": "poster-other.png",
+    "widths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "otherBoard": {
+    "file": "poster-switched.png",
+    "widths": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

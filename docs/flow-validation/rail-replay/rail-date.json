@@ -1,0 +1,30 @@
+{
+  "id": "rail-date",
+  "input": "从北京南去天津，点一趟车看二等座多少钱。",
+  "status": "clarify",
+  "coverage": "partial",
+  "reason": "请补充乘车日期（例如 2026-11-28 或“明天”），以便查询北京南到天津的车次余票和二等座票价。",
+  "model": "deepseek-v4-1-flash-261017",
+  "planMs": 7967,
+  "calls": [],
+  "recalled": [
+    "gov-policy.search",
+    "gov-policy.recent",
+    "12306.trains",
+    "12306.price",
+    "xiaohongshu.search",
+    "xiaohongshu.note",
+    "yahoo-finance.quote",
+    "12306.train",
+    "weread.search",
+    "juejin.hot",
+    "bloomberg.markets",
+    "chess.stats",
+    "eastmoney.kline",
+    "bloomberg.economics"
+  ],
+  "disclosed": [],
+  "routing": "双产评审 · 教师",
+  "pass": true,
+  "totalMs": 8855
+}

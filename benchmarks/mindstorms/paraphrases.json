@@ -1,0 +1,42 @@
+[
+  {
+    "id": "N01",
+    "text": "kleur 的 npm 下载看过去一周。峰顶有多高？给我一个数字就行。",
+    "source": "d = npm.downloads(\"kleur\", \"last-week\")\nr = reduce(d, max, .downloads)"
+  },
+  {
+    "id": "N02",
+    "text": "kleur 的 npm 下载看过去一周。峰顶落在哪几天？碰到同分一起留下。",
+    "source": "d = npm.downloads(\"kleur\", \"last-week\")\nr = argmax(d, .downloads)"
+  },
+  {
+    "id": "N03",
+    "text": "在 npm 找 slug，列表里光标移到谁，就展示谁的包资料。",
+    "source": "s = npm.search(\"slug\")\nr = npm.package(s)"
+  },
+  {
+    "id": "N04",
+    "text": "在 npm 找 slug，从列表开头拿三项，各自补全包资料一起看。",
+    "source": "s = npm.search(\"slug\")\nr = enrich(s, npm.package, 3)"
+  },
+  {
+    "id": "N05",
+    "text": "12月3日杭州东到南京南的车，点哪班就展开哪班的停靠站。",
+    "source": "s = 12306.trains(\"杭州东\", \"南京南\", \"2026-12-03\")\nr = 12306.train(s)"
+  },
+  {
+    "id": "N06",
+    "text": "12月3日杭州东到南京南，取排头三班逐班看票。一等座报价最低的是哪几班？",
+    "source": "s = 12306.trains(\"杭州东\", \"南京南\", \"2026-12-03\")\np = enrich(s, 12306.price, 3)\nf = filter(p, .seat == \"一等座\")\nr = argmin(f, .price)"
+  },
+  {
+    "id": "N07",
+    "text": "npm 包 kleur 过去一个月的日下载次数从高往低排，保留整张表。",
+    "source": "d = npm.downloads(\"kleur\", \"last-month\")\nr = sort(d, .downloads, desc)"
+  },
+  {
+    "id": "N08",
+    "text": "搜 npm 的 slug，只取列表头两项的包详情；我切换高亮项时，这两份仍然都要在。",
+    "source": "s = npm.search(\"slug\")\nr = enrich(s, npm.package, 2)"
+  }
+]

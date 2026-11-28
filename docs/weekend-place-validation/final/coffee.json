@@ -1,0 +1,499 @@
+{
+  "id": "coffee",
+  "text": "这个周末想在上海找个咖啡馆坐坐，看看小红书上店里的实拍，再找找选中那家店附近有什么周末活动。",
+  "calls": [
+    {
+      "id": "dianping.search",
+      "args": {
+        "keyword": "咖啡馆",
+        "city": "上海"
+      },
+      "atMs": 19206,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "huodongxing.local-events",
+      "args": {
+        "place": "{\"name\":\"Maddog Coffee 生气小狗咖啡\",\"city\":\"上海\",\"district\":\"安亭商圈\",\"address\":\"\"}",
+        "date": "2026-11-28",
+        "dateTo": "2026-11-29"
+      },
+      "atMs": 22362,
+      "http": 200,
+      "cache": "miss",
+      "count": 12
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "Maddog Coffee 生气小狗咖啡",
+        "place": "{\"name\":\"Maddog Coffee 生气小狗咖啡\",\"city\":\"上海\",\"district\":\"安亭商圈\",\"address\":\"\"}"
+      },
+      "atMs": 22947,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "692d7cac000000001e004e1e"
+      },
+      "atMs": 30027,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "huodongxing.local-events",
+      "args": {
+        "place": "{\"name\":\"CocoParty 咖啡·围炉煮茶\",\"city\":\"上海\",\"district\":\"月星环球港\",\"address\":\"\"}",
+        "date": "2026-11-28",
+        "dateTo": "2026-11-29"
+      },
+      "atMs": 30717,
+      "http": 200,
+      "cache": "hit",
+      "count": 12
+    },
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "CocoParty 咖啡·围炉煮茶",
+        "place": "{\"name\":\"CocoParty 咖啡·围炉煮茶\",\"city\":\"上海\",\"district\":\"月星环球港\",\"address\":\"\"}"
+      },
+      "atMs": 34287,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "6a467d20000000001c0259ce"
+      },
+      "atMs": 41586,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    }
+  ],
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "a = dianping.search(\"咖啡馆\", \"上海\")\nb = xiaohongshu.search(a)\nc = xiaohongshu.note(b)\nd = huodongxing.local-events(a, \"2026-11-28\", \"2026-11-29\")",
+  "plan": {
+    "v": 6,
+    "n": {
+      "dianping.search": {
+        "keyword": "咖啡馆"
+      },
+      "xhs.search": {
+        "keyword": "@dianping.search.name"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      },
+      "huodongxing.local-events": {
+        "place": "@dianping.search.place",
+        "date": "2026-11-28",
+        "dateTo": "2026-11-29"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "已按上海“咖啡馆”检索大众点评候选店，并把店名联动到小红书关键词搜索、把店铺位置联动到活动行查本周末（11-28至11-29）周边活动，链路可用。但小红书笔记详情明确不返回照片，无法提供用户要的店内实拍图；且小红书仅按店名关键词搜索，未按作者或门店账号过滤，结果可能含其他店铺或非实拍内容，需用户自行核对。",
+  "analysis": {
+    "intent": "用户想周末在上海选一家咖啡馆，先看小红书实拍图，再查选中店铺附近周末活动；当前仅有泛化推荐网页，需先定位候选店并核实实拍与活动。",
+    "objects": "上海；本周末（具体日期待定）；咖啡馆候选（如梧桐区/静安区店铺，需核实）；小红书店内实拍图；选中店铺周边周末活动",
+    "uses": "用户指定来源：小红书实拍（需实际工具检索核实，当前摘要未提供）；可选来源：现有推荐网页仅作候选店线索，不可信其门店与评分细节；待核实能力：地图/点评类工具确认门店位置与营业，活动平台按选中位置和周末日期查活动",
+    "queries": [
+      "小红书 上海 咖啡馆 店内实拍",
+      "上海 梧桐区 咖啡馆 门店 地址 核实",
+      "上海 静安区 咖啡馆 位置 营业时间",
+      "选中咖啡馆 周边 周末活动 查询",
+      "上海 本周末 市集 展览 活动"
+    ],
+    "query": "上海 咖啡馆 推荐 周末",
+    "sources": [
+      {
+        "title": "上海的甜蜜瞬間，定會讓你心動不已。四家必去咖啡館",
+        "url": "https://tw.trip.com/moments/detail/shanghai-2-158172170/",
+        "snippet": "3 days ago — 上海四家必去的時尚咖啡館！ 13DE MARZO CAFÉ 一家可愛的外帶咖啡館… 24 小時全年無休點評分：4.8/5 | 157157 評論| 免費入場| 32033 … 4.6/5 1.3 萬條評論"
+      },
+      {
+        "title": "上海周末2天，我按咖啡馆Citywalk路线走了一遍梧桐区",
+        "url": "https://zhuanlan.zhihu.com/p/2067659625705501128",
+        "snippet": "Aug 3, 2026 — 上个月刷小红书，看到上海梧桐区咖啡馆合集就随手收藏，两周攒了八家。有安福路上的、武康路的、永康路的、五原路的，还有两家藏在乌鲁木齐南路小弄堂 ..."
+      },
+      {
+        "title": "2026 推介12 間上海文藝Café！從夢幻芭蕾風",
+        "url": "https://www.voguehk.com/zh/article/art-lifestyle/shanghai-cafe/",
+        "snippet": "位於上海靜安區的Coffee Spot，隱藏於私人小區之中，卻擁有令人難忘的魅力。店內以一豆三喝為概念，讓顧客體驗以相同的咖啡豆卻沖煮出帶來不一樣的風味。"
+      },
+      {
+        "title": "上海絕美咖啡館TOP 15，一杯咖啡看遍城市風景",
+        "url": "https://hao.cnyes.com/post/271972",
+        "snippet": ""
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 6005,
+    "analysisMs": 8796
+  },
+  "disclosed": [
+    "dianping.search",
+    "xiaohongshu.search",
+    "xiaohongshu.note",
+    "huodongxing.local-events"
+  ],
+  "timings": {
+    "analysisMs": 8796,
+    "retrievalMs": 2697,
+    "disclosureMs": 815,
+    "modelMs": 1055,
+    "reviewMs": 1507,
+    "totalMs": 14879
+  },
+  "plannerMs": 15018,
+  "recalled": [
+    "xiaohongshu.search",
+    "wikipedia.search",
+    "huodongxing.events",
+    "xiaohongshu.comments",
+    "ctrip.hotel-search",
+    "xiaohongshu.whoami",
+    "xiaohongshu.feed",
+    "xiaohongshu.draft-open",
+    "dianping.search",
+    "xiaohongshu.drafts",
+    "xiaohongshu.user",
+    "gov-policy.search",
+    "xiaohongshu.liked",
+    "smzdm.search",
+    "xiaohongshu.note",
+    "huodongxing.local-events",
+    "xiaoyuzhou.episode"
+  ],
+  "firstMs": 30041,
+  "first": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "dianping.search",
+        "field": "place",
+        "to": "huodongxing.local-events",
+        "param": "place",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "咖啡馆",
+          "city": "上海"
+        },
+        "title": "Maddog Coffee 生气小狗咖啡",
+        "entity": "k9Z4Yf0VtpjJG0Ur",
+        "address": "安亭商圈",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "Maddog Coffee 生气小狗咖啡",
+          "place": "{\"name\":\"Maddog Coffee 生气小狗咖啡\",\"city\":\"上海\",\"district\":\"安亭商圈\",\"address\":\"\"}"
+        },
+        "title": "上海安亭的小酒馆Maddog | 综合评分7.2",
+        "entity": "692d7cac000000001e004e1e",
+        "match": "name",
+        "matchLabel": "Maddog Coffee 生气小狗咖啡 · 笔记提及店名",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "692d7cac000000001e004e1e"
+        },
+        "title": "上海安亭的小酒馆Maddog | 综合评分7.2",
+        "entity": "692d7cac000000001e004e1e",
+        "media": false
+      },
+      {
+        "id": "huodongxing.local-events",
+        "state": "ready",
+        "count": 12,
+        "selected": 0,
+        "args": {
+          "place": "{\"name\":\"Maddog Coffee 生气小狗咖啡\",\"city\":\"上海\",\"district\":\"安亭商圈\",\"address\":\"\"}",
+          "date": "2026-11-28",
+          "dateTo": "2026-11-29"
+        },
+        "title": "《富爸爸》读书分享会",
+        "entity": "6885313873212",
+        "address": "上海黄浦",
+        "time": "11/01 周日 ~ 11/29 周日",
+        "scopeLabel": "Maddog Coffee 生气小狗咖啡 · 同城 · 未核实同区或距离 · 2026-11-28 至 2026-11-29",
+        "scope": "city",
+        "events": [
+          {
+            "title": "《富爸爸》读书分享会",
+            "time": "11/01 周日 ~ 11/29 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "从AI上半场的结束，看下半场的个人学习与发展｜如何衡量真正的进步？站在产业、技术、教育三维视角，读懂 AI 时代的长期成长逻辑",
+            "time": "11/28 周六 ~ 12/27 周日",
+            "location": "上海普陀"
+          },
+          {
+            "title": "Olga姐姐x卡尼酱：失败了会怎样？不会嘛！《我敢从零开始》发布会",
+            "time": "后天 14:00",
+            "location": "上海虹口"
+          },
+          {
+            "title": "A²M 讲座 | 【拾书问字】千帆过尽，终见星光——勒让提的百年等待",
+            "time": "明天 14:00",
+            "location": "上海浦东"
+          },
+          {
+            "title": "OPC创业搞钱交流会",
+            "time": "11/29 周日 ~ 12/27 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "许宪春来上财：下一波产业红利在哪，听前国家统计局副局长怎么讲?",
+            "time": "明天 14:00",
+            "location": "上海杨浦"
+          },
+          {
+            "title": "她的四季歌——上海女诗人专场诗会（上）",
+            "time": "明天 14:00",
+            "location": "上海普陀"
+          },
+          {
+            "title": "AIWork自动化办公技术沙龙 - AI赋能测试专场",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "FACTION 26/27电影上海首映式",
+            "time": "后天 13:30",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "赤道象限｜AI内容与工具应用出海闭门沙龙",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "OPC搞钱派 Vol.42 I OPC 创新创业大赛",
+            "time": "明天 13:30",
+            "location": "上海虹口"
+          },
+          {
+            "title": "【AI全域获客】企业家项目对接会",
+            "time": "11/28 周六 ~ 12/31 周四",
+            "location": "上海闵行"
+          }
+        ],
+        "media": false
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "coffee-card.png",
+    "widths": []
+  },
+  "firstEvents": {
+    "file": "coffee-first-events.png",
+    "widths": []
+  },
+  "switchMs": 10941,
+  "other": {
+    "links": [
+      {
+        "from": "dianping.search",
+        "field": "name",
+        "to": "xiaohongshu.search",
+        "param": "keyword",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "dianping.search",
+        "field": "place",
+        "to": "huodongxing.local-events",
+        "param": "place",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "dianping.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "keyword": "咖啡馆",
+          "city": "上海"
+        },
+        "title": "CocoParty 咖啡·围炉煮茶",
+        "entity": "l5a1NWW5jdfA3Jve",
+        "address": "月星环球港",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "CocoParty 咖啡·围炉煮茶",
+          "place": "{\"name\":\"CocoParty 咖啡·围炉煮茶\",\"city\":\"上海\",\"district\":\"月星环球港\",\"address\":\"\"}"
+        },
+        "title": "Coco party/上海環球港/上海探店",
+        "entity": "6a467d20000000001c0259ce",
+        "match": "name",
+        "matchLabel": "CocoParty 咖啡·围炉煮茶 · 笔记提及店名",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "6a467d20000000001c0259ce"
+        },
+        "title": "Coco party/上海環球港/上海探店",
+        "entity": "6a467d20000000001c0259ce",
+        "media": false
+      },
+      {
+        "id": "huodongxing.local-events",
+        "state": "ready",
+        "count": 12,
+        "selected": 0,
+        "args": {
+          "place": "{\"name\":\"CocoParty 咖啡·围炉煮茶\",\"city\":\"上海\",\"district\":\"月星环球港\",\"address\":\"\"}",
+          "date": "2026-11-28",
+          "dateTo": "2026-11-29"
+        },
+        "title": "《富爸爸》读书分享会",
+        "entity": "6885313873212",
+        "address": "上海黄浦",
+        "time": "11/01 周日 ~ 11/29 周日",
+        "scopeLabel": "CocoParty 咖啡·围炉煮茶 · 同城 · 未核实同区或距离 · 2026-11-28 至 2026-11-29",
+        "scope": "city",
+        "events": [
+          {
+            "title": "《富爸爸》读书分享会",
+            "time": "11/01 周日 ~ 11/29 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "从AI上半场的结束，看下半场的个人学习与发展｜如何衡量真正的进步？站在产业、技术、教育三维视角，读懂 AI 时代的长期成长逻辑",
+            "time": "11/28 周六 ~ 12/27 周日",
+            "location": "上海普陀"
+          },
+          {
+            "title": "Olga姐姐x卡尼酱：失败了会怎样？不会嘛！《我敢从零开始》发布会",
+            "time": "后天 14:00",
+            "location": "上海虹口"
+          },
+          {
+            "title": "A²M 讲座 | 【拾书问字】千帆过尽，终见星光——勒让提的百年等待",
+            "time": "明天 14:00",
+            "location": "上海浦东"
+          },
+          {
+            "title": "OPC创业搞钱交流会",
+            "time": "11/29 周日 ~ 12/27 周日",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "许宪春来上财：下一波产业红利在哪，听前国家统计局副局长怎么讲?",
+            "time": "明天 14:00",
+            "location": "上海杨浦"
+          },
+          {
+            "title": "她的四季歌——上海女诗人专场诗会（上）",
+            "time": "明天 14:00",
+            "location": "上海普陀"
+          },
+          {
+            "title": "AIWork自动化办公技术沙龙 - AI赋能测试专场",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "FACTION 26/27电影上海首映式",
+            "time": "后天 13:30",
+            "location": "上海黄浦"
+          },
+          {
+            "title": "赤道象限｜AI内容与工具应用出海闭门沙龙",
+            "time": "后天 13:30",
+            "location": "上海徐汇"
+          },
+          {
+            "title": "OPC搞钱派 Vol.42 I OPC 创新创业大赛",
+            "time": "明天 13:30",
+            "location": "上海虹口"
+          },
+          {
+            "title": "【AI全域获客】企业家项目对接会",
+            "time": "11/28 周六 ~ 12/31 周四",
+            "location": "上海闵行"
+          }
+        ],
+        "media": false
+      }
+    ]
+  },
+  "otherEvents": {
+    "file": "coffee-other-events.png",
+    "widths": []
+  },
+  "otherBoard": {
+    "file": "coffee-switched.png",
+    "widths": []
+  }
+}

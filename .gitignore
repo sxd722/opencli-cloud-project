@@ -5,3 +5,5 @@ node_modules/
 *.tar.gz
 *.zip
 
+benchmarks/student-flow/local/
+benchmarks/student-flow/__pycache__/

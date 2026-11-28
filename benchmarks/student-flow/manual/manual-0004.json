@@ -1,0 +1,52 @@
+{
+  "id": "manual-0004",
+  "title": "iPhone Duo 的上市需求和实际使用反馈",
+  "today": "2026-11-27",
+  "text": "看看iphone duo的market reception",
+  "textProvenance": "本轮用户原句。此前工作台中提交的是「iphone duo上市reception如何」。",
+  "reference": {
+    "observedRequest": "iphone duo上市reception如何",
+    "lastGeneratedIds": ["google.news", "hackernews.search"],
+    "observedCanvas": {
+      "v": 5,
+      "n": {
+        "news": {"keyword":"iPhone Duo"},
+        "hn.search": {"query":"iPhone Duo reception"},
+        "bili.search": {"keyword":"iphone duo"},
+        "bili.video": {"id":"@bili.search.id"},
+        "bilibili.comments": {"bvid":"@bili.search.id"},
+        "xhs.search": {"keyword":"iphone duo"},
+        "xhs.note": {"id":"@xhs.search.id"},
+        "xiaohongshu.comments": {"note-id":"@xhs.note.id"}
+      }
+    }
+  },
+  "expected": {
+    "status": "approved",
+    "source": "a = google.news(\"\\\"iPhone Duo\\\" preorders demand delivery Apple foldable\")\nb = xiaohongshu.search(\"iPhone Duo 使用体验\")\nc = xiaohongshu.note(b)\nd = xiaohongshu.comments(b)",
+    "compactPlan": {
+      "v": 5,
+      "n": {
+        "news": {
+          "keyword": "\"iPhone Duo\" preorders demand delivery Apple foldable"
+        },
+        "xhs.search": {
+          "keyword": "iPhone Duo 使用体验"
+        },
+        "xhs.note": {
+          "id": "@xhs.search.id"
+        },
+        "xiaohongshu.comments": {
+          "note-id": "@xhs.search.id"
+        }
+      }
+    },
+    "interaction": "换选笔记后更新正文及评论；新闻继续查询同一产品的市场信号。",
+    "acceptance": [
+      "有明确来源且匹配 iPhone Duo 的上市后需求、供应、预购或出货信号。预测须标示为预测。",
+      "至少一条可回查的具体使用评价、优点或痛点；只有讨论数、规格或不相干的标题不足。",
+      "卡片正常取数。引用其他站点和不同形状的等价 Flow 均可通过。有上下游的方案要用真实 ID 并随换选更新。",
+      "核心证据来自卡片本身。前置 web_search 单独记录，不代替缺失的卡片结果。"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "M47",
+    "ms": 5991,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\ns2 = npm.search(\"calendar\")\nd = npm.package(s2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            },
+            {
+              "tool": "npm.search",
+              "args": [
+                "calendar"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 0
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  }
+]

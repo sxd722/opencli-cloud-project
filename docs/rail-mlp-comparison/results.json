@@ -1,0 +1,2639 @@
+{
+  "today": "2026-11-27",
+  "source": "t = 12306.trains(\"北京南\",\"上海\",\"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+  "warmup": {
+    "retrieverMs": 1812.2,
+    "scaleMs": 3216.9,
+    "liveMs": 3408.3
+  },
+  "rows": [
+    {
+      "text": "12月1日从北京南去上海。列一下余票，点到哪趟就看那趟二等座多少钱、沿途停哪些站。",
+      "hits": [
+        "gov-policy.search",
+        "gov-policy.recent",
+        "12306.trains",
+        "xiaohongshu.search",
+        "xiaohongshu.note",
+        "12306.price",
+        "12306.train",
+        "weread.search",
+        "12306.stations",
+        "yahoo-finance.quote",
+        "juejin.hot",
+        "weread.ranking",
+        "bloomberg.markets",
+        "36kr.hot"
+      ],
+      "ranks": [
+        3,
+        6,
+        7
+      ],
+      "recallMs": 12.9,
+      "allRecalled": true,
+      "scale": {
+        "ms": 116.6,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"北京南\", \"上海。列一下余票，点到哪趟就看那趟二等座多少钱、沿途\", \"北京南\")\nb = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海。列一下余票，点到哪趟就看那趟二等座多少钱、沿途",
+          "date": "北京南"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 129.5,
+        "oracle": {
+          "ms": 2.8,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"北京南\", \"上海。列一下余票，点到哪趟就看那趟二等座多少钱、沿途\", \"北京南\")\nb = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "北京南",
+            "to": "上海。列一下余票，点到哪趟就看那趟二等座多少钱、沿途",
+            "date": "北京南"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 59.8,
+        "decision": "clarify.query",
+        "links": [],
+        "tools": [],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 72.7,
+        "oracle": {
+          "ms": 3.1,
+          "decision": "clarify.query",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3577.4,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已提供12月1日北京南→上海的车次余票列表，且所选记录的四项（train_no、from、to、date）绑定到票价与经停查询，可看二等座票价和沿途停站。",
+        "timings": {
+          "retrievalMs": 19,
+          "disclosureMs": 1341,
+          "modelMs": 996,
+          "reviewMs": 1220,
+          "totalMs": 3577
+        },
+        "queries": [
+          "12月1日从北京南去上海。列一下余票，点到哪趟就看那趟二等座多少钱、沿途停哪些站。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "gov-policy.recent",
+          "12306.trains",
+          "xiaohongshu.search",
+          "xiaohongshu.note",
+          "12306.price",
+          "12306.train",
+          "weread.search",
+          "12306.stations",
+          "yahoo-finance.quote",
+          "juejin.hot",
+          "weread.ranking",
+          "bloomberg.markets",
+          "36kr.hot"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    },
+    {
+      "text": "2026-12-01，北京南出发到上海。给我个能切换车次的列表，票价和经停站随我选的车一起变。",
+      "hits": [
+        "gov-policy.recent",
+        "gov-policy.search",
+        "xiaohongshu.search",
+        "xiaohongshu.note",
+        "12306.trains",
+        "12306.train",
+        "bloomberg.markets",
+        "juejin.hot",
+        "12306.price",
+        "weread.search",
+        "weread.ranking",
+        "wttr.current",
+        "juejin.recommend",
+        "eastmoney.kline"
+      ],
+      "ranks": [
+        5,
+        9,
+        6
+      ],
+      "recallMs": 12.7,
+      "allRecalled": true,
+      "scale": {
+        "ms": 29.9,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"，北京南\", \"上海\", \"2026-12-01\")\nb = 12306.price(a)",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "，北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 42.6,
+        "oracle": {
+          "ms": 3.7,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"，北京南\", \"上海\", \"2026-12-01\")\nb = 12306.price(a)",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "，北京南",
+            "to": "上海",
+            "date": "2026-12-01"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 19.5,
+        "decision": "unsupported.capability",
+        "links": [],
+        "tools": [],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 32.2,
+        "oracle": {
+          "ms": 0.6,
+          "decision": "unsupported.capability",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3217.1,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已指定日期2026-12-01、北京南到上海；12306.trains 按站与日期出车次列表，train_no/from/to/date 绑定到 12306.price 与 12306.train，切换车次后票价与经停站随所选记录重读，符合需求。",
+        "timings": {
+          "retrievalMs": 15,
+          "disclosureMs": 1055,
+          "modelMs": 882,
+          "reviewMs": 1264,
+          "totalMs": 3217
+        },
+        "queries": [
+          "2026-12-01，北京南出发到上海。给我个能切换车次的列表，票价和经停站随我选的车一起变。"
+        ],
+        "finalHits": [
+          "gov-policy.recent",
+          "gov-policy.search",
+          "xiaohongshu.search",
+          "xiaohongshu.note",
+          "12306.trains",
+          "12306.train",
+          "bloomberg.markets",
+          "juejin.hot",
+          "12306.price",
+          "weread.search",
+          "weread.ranking",
+          "wttr.current",
+          "juejin.recommend",
+          "eastmoney.kline"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    },
+    {
+      "text": "我要比较北京南去上海的几班高铁，日期12月1号。挑中一班，旁边能看到各席别价格和停站表吗？",
+      "hits": [
+        "12306.trains",
+        "gov-policy.search",
+        "12306.train",
+        "gov-policy.recent",
+        "12306.price",
+        "xiaohongshu.search",
+        "12306.stations",
+        "xiaohongshu.note",
+        "wttr.current",
+        "weread.search",
+        "eastmoney.kline",
+        "weread.ranking",
+        "gitee.trending",
+        "wttr.forecast"
+      ],
+      "ranks": [
+        1,
+        5,
+        3
+      ],
+      "recallMs": 12.6,
+      "allRecalled": true,
+      "scale": {
+        "ms": 21.6,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"的几班高铁，日期12月1\", \"上海的几班高铁，日期12月1\", \"月1\")\nb = 12306.train(a)\nc = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.train",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.train",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.train",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.train",
+            "param": "date"
+          },
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "的几班高铁，日期12月1",
+          "to": "上海的几班高铁，日期12月1",
+          "date": "月1"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 34.2,
+        "oracle": {
+          "ms": 3,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"的几班高铁，日期12月1\", \"上海的几班高铁，日期12月1\", \"月1\")\nb = 12306.train(a)\nc = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.train",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.train",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.train",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.train",
+              "param": "date"
+            },
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.train",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "的几班高铁，日期12月1",
+            "to": "上海的几班高铁，日期12月1",
+            "date": "月1"
+          },
+          "toolsOK": true,
+          "edgesOK": true,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 31.4,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京南去上海\", \"北京南去上海\", \"北京南去上海\", \"北京南去上海\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 44,
+        "oracle": {
+          "ms": 3.2,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京南去上海\", \"北京南去上海\", \"北京南去上海\", \"北京南去上海\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 2692.5,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已按北京南→上海、2026-12-01 查询车次列表，选中车次后由同一行绑定 train_no/区间/日期，可展开各席别票价与沿途停站表，均为只读。",
+        "timings": {
+          "retrievalMs": 14,
+          "disclosureMs": 714,
+          "modelMs": 802,
+          "reviewMs": 1161,
+          "totalMs": 2692
+        },
+        "queries": [
+          "我要比较北京南去上海的几班高铁，日期12月1号。挑中一班，旁边能看到各席别价格和停站表吗？"
+        ],
+        "finalHits": [
+          "12306.trains",
+          "gov-policy.search",
+          "12306.train",
+          "gov-policy.recent",
+          "12306.price",
+          "xiaohongshu.search",
+          "12306.stations",
+          "xiaohongshu.note",
+          "wttr.current",
+          "weread.search",
+          "eastmoney.kline",
+          "weread.ranking",
+          "gitee.trending",
+          "wttr.forecast"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    },
+    {
+      "text": "先别帮我定哪班。十二月一日北京南到上海，给我候选，我自己点开看要花多少钱、中途在哪儿停。",
+      "hits": [
+        "gov-policy.search",
+        "gov-policy.recent",
+        "xiaohongshu.search",
+        "xiaohongshu.note",
+        "juejin.recommend",
+        "weread.search",
+        "juejin.hot",
+        "weread.ranking",
+        "12306.trains",
+        "bloomberg.markets",
+        "36kr.hot",
+        "12306.stations",
+        "gitee.trending",
+        "douban.search"
+      ],
+      "ranks": [
+        9,
+        15,
+        19
+      ],
+      "recallMs": 12.1,
+      "allRecalled": false,
+      "scale": {
+        "ms": 17.1,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"北京南\", \"上海\", \"。\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.trains"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "。"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 29.2,
+        "oracle": {
+          "ms": 2.5,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"北京南\", \"上海\", \"。\")\nb = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "北京南",
+            "to": "上海",
+            "date": "。"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 10.4,
+        "decision": "unsupported.capability",
+        "links": [],
+        "tools": [],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 22.5,
+        "oracle": {
+          "ms": 0.8,
+          "decision": "unsupported.capability",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 4047.7,
+        "tools": [
+          "12306.trains"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": true,
+        "correct": false,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已按北京南→上海、2026-12-01 提供车次候选列表（含车次、时刻、历时、余票），可满足“给候选、不代订”的核心需求；但用户想点开看票价与经停站，本轮仅提供 12306.trains 列表，未包含 12306.price（票价）与 12306.train（经停站）的读取，需后续逐条展开才能看到。",
+        "timings": {
+          "retrievalMs": 13,
+          "disclosureMs": 904,
+          "modelMs": 1400,
+          "reviewMs": 1730,
+          "totalMs": 4048
+        },
+        "queries": [
+          "先别帮我定哪班。十二月一日北京南到上海，给我候选，我自己点开看要花多少钱、中途在哪儿停。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "gov-policy.recent",
+          "xiaohongshu.search",
+          "xiaohongshu.note",
+          "juejin.recommend",
+          "weread.search",
+          "juejin.hot",
+          "weread.ranking",
+          "12306.trains",
+          "bloomberg.markets",
+          "36kr.hot",
+          "12306.stations",
+          "gitee.trending",
+          "douban.search"
+        ],
+        "contracts": [
+          "12306.trains"
+        ]
+      }
+    },
+    {
+      "text": "查 2026年12月1日 北京南→上海。班次、所选班次沿途各站和票价，放在一张卡里。",
+      "hits": [
+        "gov-policy.search",
+        "gov-policy.recent",
+        "12306.trains",
+        "xiaohongshu.note",
+        "12306.stations",
+        "xiaohongshu.search",
+        "yahoo-finance.quote",
+        "12306.price",
+        "bloomberg.markets",
+        "12306.train",
+        "eastmoney.kline",
+        "weread.ranking",
+        "weread.search",
+        "wttr.forecast"
+      ],
+      "ranks": [
+        3,
+        8,
+        10
+      ],
+      "recallMs": 12.4,
+      "allRecalled": true,
+      "scale": {
+        "ms": 12.8,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"查 2026年12月1日 北京南\", \"上海\", \"2026-12-01\")\nb = 12306.price(a)",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "查 2026年12月1日 北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 25.2,
+        "oracle": {
+          "ms": 3.1,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"查 2026年12月1日 北京南\", \"上海\", \"2026-12-01\")\nb = 12306.price(a)",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "查 2026年12月1日 北京南",
+            "to": "上海",
+            "date": "2026-12-01"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 8.5,
+        "decision": "unsupported.capability",
+        "links": [],
+        "tools": [],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 20.9,
+        "oracle": {
+          "ms": 0.9,
+          "decision": "unsupported.capability",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3154.4,
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\ns = 12306.train(t)\np = 12306.price(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已提供北京南→上海、2026-12-01 的车次列表，并通过 train_no 及实际区间绑定下游经停站与票价查询，可在一张卡内展示班次、所选班次沿途各站和票价；日期明确，无需追问。",
+        "timings": {
+          "retrievalMs": 11,
+          "disclosureMs": 768,
+          "modelMs": 988,
+          "reviewMs": 1387,
+          "totalMs": 3154
+        },
+        "queries": [
+          "查 2026年12月1日 北京南→上海。班次、所选班次沿途各站和票价，放在一张卡里。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "gov-policy.recent",
+          "12306.trains",
+          "xiaohongshu.note",
+          "12306.stations",
+          "xiaohongshu.search",
+          "yahoo-finance.quote",
+          "12306.price",
+          "bloomberg.markets",
+          "12306.train",
+          "eastmoney.kline",
+          "weread.ranking",
+          "weread.search",
+          "wttr.forecast"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ]
+      }
+    },
+    {
+      "text": "我 12 月 1 日从北京南去上海，想逐趟看看。切到另一趟时，把沿路停的站和各档车票多少钱也换过去。",
+      "hits": [
+        "gov-policy.search",
+        "gov-policy.recent",
+        "12306.trains",
+        "12306.price",
+        "12306.train",
+        "xiaohongshu.search",
+        "xiaohongshu.note",
+        "12306.stations",
+        "weread.search",
+        "yahoo-finance.quote",
+        "bloomberg.markets",
+        "eastmoney.kline",
+        "weread.ranking",
+        "juejin.hot"
+      ],
+      "ranks": [
+        3,
+        4,
+        5
+      ],
+      "recallMs": 14,
+      "allRecalled": true,
+      "scale": {
+        "ms": 11.2,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"。\", \"上海，\", \"日\")\nb = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "。",
+          "to": "上海，",
+          "date": "日"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 25.2,
+        "oracle": {
+          "ms": 3.3,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"。\", \"上海，\", \"日\")\nb = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "。",
+            "to": "上海，",
+            "date": "日"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 11.1,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 25.1,
+        "oracle": {
+          "ms": 5.1,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3992.2,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已按北京南→上海、2026-12-01 查询车次列表，逐趟切换时下游票价（12306.price）与经停站（12306.train）均由所选记录的 train_no、from、to、date 四项绑定并自动重读，符合“切到另一趟时换过去”的要求；票价需先查余票再取价，经停站为只读。",
+        "timings": {
+          "retrievalMs": 15,
+          "disclosureMs": 1345,
+          "modelMs": 987,
+          "reviewMs": 1644,
+          "totalMs": 3992
+        },
+        "queries": [
+          "我 12 月 1 日从北京南去上海，想逐趟看看。切到另一趟时，把沿路停的站和各档车票多少钱也换过去。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "gov-policy.recent",
+          "12306.trains",
+          "12306.price",
+          "12306.train",
+          "xiaohongshu.search",
+          "xiaohongshu.note",
+          "12306.stations",
+          "weread.search",
+          "yahoo-finance.quote",
+          "bloomberg.markets",
+          "eastmoney.kline",
+          "weread.ranking",
+          "juejin.hot"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    },
+    {
+      "text": "到上海出差，12月1日走，从北京南上车。哪些车还有票？我选好一班后想看看停靠路线和座位价格。",
+      "hits": [
+        "gov-policy.search",
+        "12306.trains",
+        "12306.price",
+        "gov-policy.recent",
+        "xiaohongshu.search",
+        "12306.train",
+        "xiaohongshu.note",
+        "weread.search",
+        "bloomberg.markets",
+        "12306.stations",
+        "juejin.hot",
+        "weread.ranking",
+        "yahoo-finance.quote",
+        "eastmoney.kline"
+      ],
+      "ranks": [
+        2,
+        3,
+        6
+      ],
+      "recallMs": 11.6,
+      "allRecalled": true,
+      "scale": {
+        "ms": 10.6,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"到上海出差，12月1\", \"北京南\", \"到上海出差，12月1\")\nb = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "到上海出差，12月1",
+          "to": "北京南",
+          "date": "到上海出差，12月1"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 22.2,
+        "oracle": {
+          "ms": 3.1,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"到上海出差，12月1\", \"北京南\", \"到上海出差，12月1\")\nb = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "到上海出差，12月1",
+            "to": "北京南",
+            "date": "到上海出差，12月1"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 11.5,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 23.1,
+        "oracle": {
+          "ms": 4.9,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3264.9,
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\ns = 12306.train(t)\np = 12306.price(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已按北京南→上海、2026-12-01 查余票，余票列表含各席别余量；下游经停与票价均绑定所选车次的 train_no 及实际区间、日期，可满足选车后查看停靠路线和座位价格。",
+        "timings": {
+          "retrievalMs": 16,
+          "disclosureMs": 958,
+          "modelMs": 934,
+          "reviewMs": 1356,
+          "totalMs": 3265
+        },
+        "queries": [
+          "到上海出差，12月1日走，从北京南上车。哪些车还有票？我选好一班后想看看停靠路线和座位价格。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "12306.trains",
+          "12306.price",
+          "gov-policy.recent",
+          "xiaohongshu.search",
+          "12306.train",
+          "xiaohongshu.note",
+          "weread.search",
+          "bloomberg.markets",
+          "12306.stations",
+          "juejin.hot",
+          "weread.ranking",
+          "yahoo-finance.quote",
+          "eastmoney.kline"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ]
+      }
+    },
+    {
+      "text": "做个选车小卡：北京南 / 上海 / 2026-12-01。上面翻车次，下面跟着显示所选车的价目表与停站顺序。",
+      "hits": [
+        "12306.trains",
+        "12306.train",
+        "12306.price",
+        "gov-policy.recent",
+        "gov-policy.search",
+        "eastmoney.index-board",
+        "eastmoney.kline",
+        "weread.ranking",
+        "12306.stations",
+        "xiaohongshu.note",
+        "xiaohongshu.search",
+        "eastmoney.quote",
+        "bloomberg.markets",
+        "weread.search"
+      ],
+      "ranks": [
+        2,
+        3,
+        1
+      ],
+      "recallMs": 13.8,
+      "allRecalled": true,
+      "scale": {
+        "ms": 19.7,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"上海 / 2026-12-01\", \"上海 / 2026-12-01\", \"2026-12-01\")\nb = 12306.train(a)\nc = 12306.price(a)",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.train",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.train",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.train",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.train",
+            "param": "date"
+          },
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "上海 / 2026-12-01",
+          "to": "上海 / 2026-12-01",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 33.5,
+        "oracle": {
+          "ms": 3.9,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"上海 / 2026-12-01\", \"上海 / 2026-12-01\", \"2026-12-01\")\nb = 12306.train(a)\nc = 12306.price(a)",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.train",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.train",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.train",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.train",
+              "param": "date"
+            },
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.train",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "上海 / 2026-12-01",
+            "to": "上海 / 2026-12-01",
+            "date": "2026-12-01"
+          },
+          "toolsOK": true,
+          "edgesOK": true,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 17.7,
+        "decision": "clarify.query",
+        "links": [],
+        "tools": [],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 31.5,
+        "oracle": {
+          "ms": 0.9,
+          "decision": "clarify.query",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3095.2,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已按北京南→上海、2026-12-01 查询车次列表，下游票价与经停站均绑定所选记录的 train_no 及实际区间、日期，选择变更后自动重读，符合“上翻车次、下显示价目表与停站顺序”的要求。",
+        "timings": {
+          "retrievalMs": 17,
+          "disclosureMs": 824,
+          "modelMs": 896,
+          "reviewMs": 1357,
+          "totalMs": 3095
+        },
+        "queries": [
+          "做个选车小卡：北京南 / 上海 / 2026-12-01。上面翻车次，下面跟着显示所选车的价目表与停站顺序。"
+        ],
+        "finalHits": [
+          "12306.trains",
+          "12306.train",
+          "12306.price",
+          "gov-policy.recent",
+          "gov-policy.search",
+          "eastmoney.index-board",
+          "eastmoney.kline",
+          "weread.ranking",
+          "12306.stations",
+          "xiaohongshu.note",
+          "xiaohongshu.search",
+          "eastmoney.quote",
+          "bloomberg.markets",
+          "weread.search"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    },
+    {
+      "text": "不是只看最快一班。12月1号北京南到上海，把能坐的车列出来，点一班同时查它经过哪些站、二等座卖多少。",
+      "hits": [
+        "gov-policy.search",
+        "gov-policy.recent",
+        "12306.trains",
+        "12306.train",
+        "12306.price",
+        "xiaohongshu.search",
+        "weread.search",
+        "12306.stations",
+        "xiaohongshu.note",
+        "bloomberg.markets",
+        "weread.ranking",
+        "juejin.hot",
+        "gitee.trending",
+        "36kr.hot"
+      ],
+      "ranks": [
+        3,
+        5,
+        4
+      ],
+      "recallMs": 14.1,
+      "allRecalled": true,
+      "scale": {
+        "ms": 12.1,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"只看最快一班。12月1号北京南\", \"上海，把能坐的车列出来，点一\", \"最快一班。12月1\")\nb = 12306.train(a)\nc = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.train",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.train",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.train",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.train",
+            "param": "date"
+          },
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "只看最快一班。12月1号北京南",
+          "to": "上海，把能坐的车列出来，点一",
+          "date": "最快一班。12月1"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 26.2,
+        "oracle": {
+          "ms": 3.3,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"只看最快一班。12月1号北京南\", \"上海，把能坐的车列出来，点一\", \"最快一班。12月1\")\nb = 12306.train(a)\nc = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.train",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.train",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.train",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.train",
+              "param": "date"
+            },
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.train",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "只看最快一班。12月1号北京南",
+            "to": "上海，把能坐的车列出来，点一",
+            "date": "最快一班。12月1"
+          },
+          "toolsOK": true,
+          "edgesOK": true,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 12.6,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 26.7,
+        "oracle": {
+          "ms": 4.1,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3128.8,
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\ns = 12306.train(t)\np = 12306.price(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已按北京南→上海、2026-12-01 查询车次列表（非仅最快一班），并可从所选记录绑定 train_no/from/to/date 读取经停站与二等座票价，核心需求完整可执行。",
+        "timings": {
+          "retrievalMs": 15,
+          "disclosureMs": 834,
+          "modelMs": 892,
+          "reviewMs": 1387,
+          "totalMs": 3129
+        },
+        "queries": [
+          "不是只看最快一班。12月1号北京南到上海，把能坐的车列出来，点一班同时查它经过哪些站、二等座卖多少。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "gov-policy.recent",
+          "12306.trains",
+          "12306.train",
+          "12306.price",
+          "xiaohongshu.search",
+          "weread.search",
+          "12306.stations",
+          "xiaohongshu.note",
+          "bloomberg.markets",
+          "weread.ranking",
+          "juejin.hot",
+          "gitee.trending",
+          "36kr.hot"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ]
+      }
+    },
+    {
+      "text": "想查沿途停站和各席别的价格，跟着我选的那趟车走。查车范围是12月1日从北京南到上海。",
+      "hits": [
+        "gov-policy.search",
+        "12306.trains",
+        "gov-policy.recent",
+        "12306.train",
+        "12306.price",
+        "xiaohongshu.search",
+        "xiaohongshu.note",
+        "12306.stations",
+        "yahoo-finance.quote",
+        "weread.search",
+        "eastmoney.kline",
+        "wttr.current",
+        "weread.ranking",
+        "eastmoney.index-board"
+      ],
+      "ranks": [
+        2,
+        5,
+        4
+      ],
+      "recallMs": 13.4,
+      "allRecalled": true,
+      "scale": {
+        "ms": 9.8,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"。\", \"北京南\", \"的那趟车走。查车范围是12月1\")\nb = 12306.train(a)\nc = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.train",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.train",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.train",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.train",
+            "param": "date"
+          },
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "。",
+          "to": "北京南",
+          "date": "的那趟车走。查车范围是12月1"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 23.2,
+        "oracle": {
+          "ms": 3.1,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"。\", \"北京南\", \"的那趟车走。查车范围是12月1\")\nb = 12306.train(a)\nc = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.train",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.train",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.train",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.train",
+              "param": "date"
+            },
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.train",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "。",
+            "to": "北京南",
+            "date": "的那趟车走。查车范围是12月1"
+          },
+          "toolsOK": true,
+          "edgesOK": true,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 9.2,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京南到上海\", \"北京南到上海\", \"北京南到上海\", \"北京南到上海\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 22.6,
+        "oracle": {
+          "ms": 3.6,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京南到上海\", \"北京南到上海\", \"北京南到上海\", \"北京南到上海\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3051.8,
+        "tools": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\ns = 12306.train(t)\np = 12306.price(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已提供12月1日北京南→上海的车次余票查询，且经停站（12306.train）与各席别票价（12306.price）均通过 train_no、from、to、date 四项绑定到所选车次，随选择变更自动重读，符合“跟着所选那趟车走”的要求。",
+        "timings": {
+          "retrievalMs": 14,
+          "disclosureMs": 736,
+          "modelMs": 844,
+          "reviewMs": 1457,
+          "totalMs": 3052
+        },
+        "queries": [
+          "想查沿途停站和各席别的价格，跟着我选的那趟车走。查车范围是12月1日从北京南到上海。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "12306.trains",
+          "gov-policy.recent",
+          "12306.train",
+          "12306.price",
+          "xiaohongshu.search",
+          "xiaohongshu.note",
+          "12306.stations",
+          "yahoo-finance.quote",
+          "weread.search",
+          "eastmoney.kline",
+          "wttr.current",
+          "weread.ranking",
+          "eastmoney.index-board"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.train",
+          "12306.price"
+        ]
+      }
+    },
+    {
+      "text": "十二月一号北京南出发去上海，先看看有票的车。每换一班，都帮我换成这班的经停清单和车票价格。",
+      "hits": [
+        "gov-policy.search",
+        "gov-policy.recent",
+        "xiaohongshu.search",
+        "12306.trains",
+        "12306.price",
+        "xiaohongshu.note",
+        "12306.train",
+        "weread.search",
+        "juejin.hot",
+        "bloomberg.markets",
+        "weread.ranking",
+        "yahoo-finance.quote",
+        "12306.stations",
+        "36kr.hot"
+      ],
+      "ranks": [
+        4,
+        5,
+        7
+      ],
+      "recallMs": 13.6,
+      "allRecalled": true,
+      "scale": {
+        "ms": 10.5,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"。\", \"上海，先\", \"十二月一\")\nb = 12306.price(a)",
+        "error": "第 1 行：日期无效",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "。",
+          "to": "上海，先",
+          "date": "十二月一"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 24.1,
+        "oracle": {
+          "ms": 2.6,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"。\", \"上海，先\", \"十二月一\")\nb = 12306.price(a)",
+          "error": "第 1 行：日期无效",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "。",
+            "to": "上海，先",
+            "date": "十二月一"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 11.3,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 24.9,
+        "oracle": {
+          "ms": 4.8,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3133.3,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "日期已明确为2026-12-01，北京南→上海车次列表可查；所选车次的经停清单（12306.train）与票价（12306.price）均由同一行绑定车次内部编号及实际区间、日期，切换车次后自动重读，符合“每换一班都换成该班经停和票价”的要求。",
+        "timings": {
+          "retrievalMs": 17,
+          "disclosureMs": 752,
+          "modelMs": 1145,
+          "reviewMs": 1219,
+          "totalMs": 3133
+        },
+        "queries": [
+          "十二月一号北京南出发去上海，先看看有票的车。每换一班，都帮我换成这班的经停清单和车票价格。"
+        ],
+        "finalHits": [
+          "gov-policy.search",
+          "gov-policy.recent",
+          "xiaohongshu.search",
+          "12306.trains",
+          "12306.price",
+          "xiaohongshu.note",
+          "12306.train",
+          "weread.search",
+          "juejin.hot",
+          "bloomberg.markets",
+          "weread.ranking",
+          "yahoo-finance.quote",
+          "12306.stations",
+          "36kr.hot"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    },
+    {
+      "text": "京沪行程，出发站北京南，目的地上海，日期2026-12-01。让我按班次点选，同时读票价和经停。",
+      "hits": [
+        "xiaohongshu.search",
+        "gov-policy.search",
+        "gov-policy.recent",
+        "12306.trains",
+        "xiaohongshu.note",
+        "12306.price",
+        "12306.train",
+        "weread.search",
+        "juejin.hot",
+        "12306.stations",
+        "36kr.hot",
+        "eastmoney.kline",
+        "weread.ranking",
+        "juejin.recommend"
+      ],
+      "ranks": [
+        4,
+        6,
+        7
+      ],
+      "recallMs": 12.6,
+      "allRecalled": true,
+      "scale": {
+        "ms": 10.2,
+        "decision": "STOP",
+        "source": "a = 12306.trains(\"京沪行程，出发站北京南\", \"北京南\", \"2026-12-01\")\nb = 12306.price(a)",
+        "links": [
+          {
+            "from": "12306.trains",
+            "field": "train_no",
+            "to": "12306.price",
+            "param": "train-no"
+          },
+          {
+            "from": "12306.trains",
+            "field": "from",
+            "to": "12306.price",
+            "param": "from"
+          },
+          {
+            "from": "12306.trains",
+            "field": "to",
+            "to": "12306.price",
+            "param": "to"
+          },
+          {
+            "from": "12306.trains",
+            "field": "date",
+            "to": "12306.price",
+            "param": "date"
+          }
+        ],
+        "tools": [
+          "12306.trains",
+          "12306.price"
+        ],
+        "inputs": {
+          "from": "京沪行程，出发站北京南",
+          "to": "北京南",
+          "date": "2026-12-01"
+        },
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 22.8,
+        "oracle": {
+          "ms": 3.9,
+          "decision": "STOP",
+          "source": "a = 12306.trains(\"京沪行程，出发站北京南\", \"北京南\", \"2026-12-01\")\nb = 12306.price(a)",
+          "links": [
+            {
+              "from": "12306.trains",
+              "field": "train_no",
+              "to": "12306.price",
+              "param": "train-no"
+            },
+            {
+              "from": "12306.trains",
+              "field": "from",
+              "to": "12306.price",
+              "param": "from"
+            },
+            {
+              "from": "12306.trains",
+              "field": "to",
+              "to": "12306.price",
+              "param": "to"
+            },
+            {
+              "from": "12306.trains",
+              "field": "date",
+              "to": "12306.price",
+              "param": "date"
+            }
+          ],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.trains",
+            "12306.price"
+          ],
+          "inputs": {
+            "from": "京沪行程，出发站北京南",
+            "to": "北京南",
+            "date": "2026-12-01"
+          },
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "live": {
+        "ms": 10.7,
+        "decision": "STOP",
+        "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+        "error": "第 1 行：日期无效",
+        "links": [],
+        "tools": [
+          "12306.train"
+        ],
+        "inputs": {},
+        "toolsOK": false,
+        "edgesOK": false,
+        "literalsOK": false,
+        "correct": false,
+        "totalMs": 23.3,
+        "oracle": {
+          "ms": 4.6,
+          "decision": "STOP",
+          "source": "a = 12306.train(\"北京\", \"北京\", \"北京\", \"北京\")",
+          "error": "第 1 行：日期无效",
+          "links": [],
+          "givenTools": {
+            "12306.price": "12306.trains",
+            "12306.train": "12306.trains"
+          },
+          "tools": [
+            "12306.train"
+          ],
+          "inputs": {},
+          "toolsOK": false,
+          "edgesOK": false,
+          "literalsOK": false,
+          "correct": false
+        }
+      },
+      "teacher": {
+        "totalMs": 3203.7,
+        "tools": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ],
+        "inputs": {
+          "from": "北京南",
+          "to": "上海",
+          "date": "2026-12-01"
+        },
+        "toolsOK": true,
+        "edgesOK": true,
+        "literalsOK": true,
+        "correct": true,
+        "status": "approved",
+        "source": "t = 12306.trains(\"北京南\", \"上海\", \"2026-12-01\")\np = 12306.price(t)\ns = 12306.train(t)",
+        "model": "deepseek-v4-1-flash-261017",
+        "reason": "已提供北京南→上海、2026-12-01 的列车列表（含车次、时刻、余票），并可按所选班次绑定 train_no 与区间日期读取票价（12306.price）和经停站（12306.train），满足点选班次、读票价与经停的核心需求。",
+        "timings": {
+          "retrievalMs": 15,
+          "disclosureMs": 688,
+          "modelMs": 1204,
+          "reviewMs": 1296,
+          "totalMs": 3204
+        },
+        "queries": [
+          "京沪行程，出发站北京南，目的地上海，日期2026-12-01。让我按班次点选，同时读票价和经停。"
+        ],
+        "finalHits": [
+          "xiaohongshu.search",
+          "gov-policy.search",
+          "gov-policy.recent",
+          "12306.trains",
+          "xiaohongshu.note",
+          "12306.price",
+          "12306.train",
+          "weread.search",
+          "juejin.hot",
+          "12306.stations",
+          "36kr.hot",
+          "eastmoney.kline",
+          "weread.ranking",
+          "juejin.recommend"
+        ],
+        "contracts": [
+          "12306.trains",
+          "12306.price",
+          "12306.train"
+        ]
+      }
+    }
+  ],
+  "checkpoints": {
+    "scale": {
+      "training": 18000,
+      "hash": "c01f2a5ea112984f93d31f2c0264cf5e2ed9e21fd395b1d0aa45cc369f640056"
+    },
+    "live": {
+      "training": 225,
+      "hash": "c01f2a5ea112984f93d31f2c0264cf5e2ed9e21fd395b1d0aa45cc369f640056"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "events-control",
+  "text": "想在上海听音乐，帮我找最近办的音乐活动，给我看活动名字、时间和举办地点，方便我自己挑。",
+  "calls": [
+    {
+      "id": "huodongxing.events",
+      "args": {
+        "city": "上海",
+        "qs": "音乐"
+      },
+      "atMs": 7449,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    }
+  ],
+  "status": "approved",
+  "coverage": "full",
+  "flow": "a = huodongxing.events(\"上海\", \"音乐\")",
+  "plan": {
+    "v": 5,
+    "n": {
+      "huodongxing.events": {}
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "活动行同城活动卡片以城市=上海、关键词=音乐为输入，输出含活动名称(title)、时间(time)、地点(location)，可只读浏览供用户自行挑选，核心需求完整覆盖。",
+  "timings": {
+    "analysisMs": 1262,
+    "retrievalMs": 22,
+    "disclosureMs": 1058,
+    "modelMs": 738,
+    "reviewMs": 1168,
+    "totalMs": 4251
+  },
+  "plannerMs": 4395,
+  "recalled": [
+    "xiaoyuzhou.download",
+    "xiaoyuzhou.podcast",
+    "xiaoyuzhou.podcast-episodes",
+    "xiaohongshu.notifications",
+    "gov-policy.recent",
+    "xiaohongshu.draft-open",
+    "xiaohongshu.search",
+    "gov-policy.search",
+    "xiaohongshu.whoami",
+    "xiaohongshu.drafts",
+    "huodongxing.events",
+    "xiaohongshu.comments",
+    "spotify.search",
+    "juejin.recommend"
+  ],
+  "firstMs": 7458,
+  "first": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "huodongxing.events",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "音乐"
+        },
+        "title": "11/28 音乐疗愈｜ 身体觉知·声音冥想·疗愈音乐会",
+        "entity": "9888866201900",
+        "address": "上海徐汇",
+        "time": "明天 19:00",
+        "media": false
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "events-control-card.png",
+    "widths": []
+  },
+  "switchMs": 163,
+  "other": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "huodongxing.events",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "city": "上海",
+          "qs": "音乐"
+        },
+        "title": "学音乐的孩子，寒假去英国住进百年音乐学校！活动咨询",
+        "entity": "4880401027700",
+        "address": "线上活动",
+        "time": "12/27 周日",
+        "media": false
+      }
+    ]
+  },
+  "otherBoard": {
+    "file": "events-control-switched.png",
+    "widths": []
+  }
+}

@@ -1,0 +1,762 @@
+{
+  "case": "manual-0002",
+  "conditions": [
+    {
+      "id": "original",
+      "text": "挪德卡莱世界任务一览",
+      "hits": [
+        "wikipedia.page",
+        "bloomberg.main",
+        "weread.search",
+        "douban.subject",
+        "36kr.search",
+        "douban.search",
+        "wikipedia.summary",
+        "bilibili.video",
+        "juejin.recommend",
+        "wikipedia.search",
+        "36kr.news",
+        "bbc.news",
+        "36kr.hot",
+        "bloomberg.tech"
+      ],
+      "retrievalMs": 8.1,
+      "rawRanks": {
+        "wikipedia.search": 10,
+        "bilibili.search": 24,
+        "xiaohongshu.search": 23,
+        "bilibili.video": 8
+      },
+      "deployed": {
+        "natural": {
+          "inferenceMs": 105.8,
+          "decision": "unsupported.capability",
+          "graph": {
+            "nodes": [],
+            "links": []
+          },
+          "tools": [],
+          "toolHits": 0,
+          "edgeHits": 0,
+          "exact": false
+        },
+        "givenTools": {
+          "inferenceMs": 18,
+          "decision": "unsupported.capability",
+          "graph": {
+            "nodes": [],
+            "links": []
+          },
+          "tools": [],
+          "toolHits": 0,
+          "edgeHits": 0,
+          "exact": false
+        }
+      },
+      "scale18k": {
+        "natural": {
+          "inferenceMs": 115.3,
+          "decision": "STOP",
+          "graph": {
+            "nodes": [
+              {
+                "id": "36kr.search",
+                "inputs": [
+                  {
+                    "param": "query",
+                    "value": "德卡莱"
+                  }
+                ]
+              }
+            ],
+            "links": []
+          },
+          "source": "a = 36kr.search(\"德卡莱\")",
+          "tools": [
+            "36kr.search"
+          ],
+          "toolHits": 0,
+          "edgeHits": 0,
+          "exact": false
+        },
+        "givenTools": {
+          "inferenceMs": 23.2,
+          "decision": "STOP",
+          "graph": {
+            "nodes": [
+              {
+                "id": "xiaohongshu.search",
+                "inputs": [
+                  {
+                    "param": "keyword",
+                    "value": "德卡莱"
+                  }
+                ]
+              }
+            ],
+            "links": []
+          },
+          "source": "a = xiaohongshu.search(\"德卡莱\")",
+          "tools": [
+            "xiaohongshu.search"
+          ],
+          "toolHits": 1,
+          "edgeHits": 0,
+          "exact": false
+        }
+      },
+      "deepseek": [
+        {
+          "ms": 4482.7,
+          "model": "deepseek-v4-1-flash-261017",
+          "status": "approved",
+          "coverage": "partial",
+          "reason": "仅用维基百科搜索“挪德卡莱 世界任务”并取首条词条全文，返回的是百科条目而非世界任务清单；无任务列表、数量或逐条字段，且首条可能不是该主题条目。",
+          "queries": [
+            "挪德卡莱世界任务一览",
+            "搜索游戏《原神》挪德卡莱世界任务列表的攻略或维基页面"
+          ],
+          "finalHits": [
+            "wikipedia.page",
+            "bloomberg.main",
+            "weread.search",
+            "douban.subject",
+            "36kr.search",
+            "douban.search",
+            "wikipedia.summary",
+            "bilibili.video",
+            "juejin.recommend",
+            "wikipedia.search",
+            "36kr.news",
+            "bbc.news",
+            "36kr.hot",
+            "bloomberg.tech",
+            "wikidata.search",
+            "gitee.search",
+            "chess.games",
+            "tvmaze.search",
+            "nuget.search",
+            "archive.search",
+            "wikidata.entity"
+          ],
+          "contracts": [
+            "wikipedia.search",
+            "wikipedia.page",
+            "bilibili.video"
+          ],
+          "source": "a = wikipedia.search(\"挪德卡莱 世界任务\", \"zh\")\nb = wikipedia.page(a)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "wikipedia.search",
+                "inputs": [
+                  {
+                    "param": "query",
+                    "value": "挪德卡莱 世界任务"
+                  },
+                  {
+                    "param": "lang",
+                    "value": "zh"
+                  }
+                ]
+              },
+              {
+                "id": "wikipedia.page",
+                "inputs": []
+              }
+            ],
+            "links": [
+              {
+                "from": "wikipedia.search",
+                "field": "title",
+                "to": "wikipedia.page",
+                "param": "title"
+              }
+            ]
+          },
+          "tools": [
+            "wikipedia.search",
+            "wikipedia.page"
+          ],
+          "toolHits": 1,
+          "edgeHits": 0,
+          "exact": false
+        },
+        {
+          "ms": 5518,
+          "model": "deepseek-v4-1-flash-261017",
+          "status": "approved",
+          "coverage": "partial",
+          "reason": "仅用维基百科搜索“挪德卡莱 世界任务”并取首条词条全文，返回的是百科条目而非世界任务清单；无游戏数据库或任务列表来源，无法保证覆盖全部任务，且首条结果可能并非该主题。",
+          "queries": [
+            "挪德卡莱世界任务一览",
+            "搜索游戏《原神》挪德卡莱地区世界任务列表的攻略资料或百科条目"
+          ],
+          "finalHits": [
+            "wikipedia.page",
+            "bloomberg.main",
+            "weread.search",
+            "douban.subject",
+            "36kr.search",
+            "douban.search",
+            "wikipedia.summary",
+            "bilibili.video",
+            "juejin.recommend",
+            "wikipedia.search",
+            "36kr.news",
+            "bbc.news",
+            "36kr.hot",
+            "bloomberg.tech",
+            "chess.games",
+            "gitee.search",
+            "arxiv.search",
+            "wikidata.search",
+            "chess.stats",
+            "archive.search"
+          ],
+          "contracts": [
+            "wikipedia.search",
+            "wikipedia.page",
+            "bilibili.video"
+          ],
+          "source": "a = wikipedia.search(\"挪德卡莱 世界任务\", \"zh\")\nb = wikipedia.page(a)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "wikipedia.search",
+                "inputs": [
+                  {
+                    "param": "query",
+                    "value": "挪德卡莱 世界任务"
+                  },
+                  {
+                    "param": "lang",
+                    "value": "zh"
+                  }
+                ]
+              },
+              {
+                "id": "wikipedia.page",
+                "inputs": []
+              }
+            ],
+            "links": [
+              {
+                "from": "wikipedia.search",
+                "field": "title",
+                "to": "wikipedia.page",
+                "param": "title"
+              }
+            ]
+          },
+          "tools": [
+            "wikipedia.search",
+            "wikipedia.page"
+          ],
+          "toolHits": 1,
+          "edgeHits": 0,
+          "exact": false
+        },
+        {
+          "ms": 4903.3,
+          "model": "deepseek-v4-1-flash-261017",
+          "status": "approved",
+          "coverage": "partial",
+          "reason": "仅用维基百科搜索“挪德卡莱 世界任务”并取首条词条全文，未提供任务列表/分类筛选，无法保证得到完整世界任务一览；且该主题在维基百科可能无对应条目。",
+          "queries": [
+            "挪德卡莱世界任务一览",
+            "搜索游戏《原神》挪德卡莱世界任务列表的攻略资料（游戏wiki或攻略站）"
+          ],
+          "finalHits": [
+            "wikipedia.page",
+            "bloomberg.main",
+            "weread.search",
+            "douban.subject",
+            "36kr.search",
+            "douban.search",
+            "wikipedia.summary",
+            "bilibili.video",
+            "juejin.recommend",
+            "wikipedia.search",
+            "36kr.news",
+            "bbc.news",
+            "36kr.hot",
+            "bloomberg.tech",
+            "chess.games",
+            "chess.stats",
+            "gitee.search",
+            "wikidata.search",
+            "nuget.search",
+            "tvmaze.search"
+          ],
+          "contracts": [
+            "wikipedia.search",
+            "wikipedia.page",
+            "bilibili.video"
+          ],
+          "source": "a = wikipedia.search(\"挪德卡莱 世界任务\", \"zh\")\nb = wikipedia.page(a)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "wikipedia.search",
+                "inputs": [
+                  {
+                    "param": "query",
+                    "value": "挪德卡莱 世界任务"
+                  },
+                  {
+                    "param": "lang",
+                    "value": "zh"
+                  }
+                ]
+              },
+              {
+                "id": "wikipedia.page",
+                "inputs": []
+              }
+            ],
+            "links": [
+              {
+                "from": "wikipedia.search",
+                "field": "title",
+                "to": "wikipedia.page",
+                "param": "title"
+              }
+            ]
+          },
+          "tools": [
+            "wikipedia.search",
+            "wikipedia.page"
+          ],
+          "toolHits": 1,
+          "edgeHits": 0,
+          "exact": false
+        }
+      ],
+      "deepseekGivenTools": {
+        "ms": 1435,
+        "source": "w = wikipedia.search(\"挪德卡莱 世界任务\", \"zh\")\nb = bilibili.search(\"挪德卡莱 世界任务一览\")\nx = xiaohongshu.search(\"挪德卡莱 世界任务\")\nb2 = bilibili.search(w)\nx2 = xiaohongshu.search(w)\nv = bilibili.video(b)\nx3 = xiaohongshu.search(b)\nb3 = bilibili.search(x)\nw2 = wikipedia.search(b, \"zh\")\nw3 = wikipedia.search(x, \"zh\")\nw4 = wikipedia.search(v, \"zh\")\nb4 = bilibili.search(v)\nx4 = xiaohongshu.search(v)",
+        "error": "Flow 要求一到四条声明",
+        "tools": [],
+        "toolHits": 0,
+        "edgeHits": 0,
+        "exact": false
+      },
+      "fixedDisclosure": {
+        "status": "approved",
+        "coverage": "partial",
+        "contracts": [
+          "wikipedia.search",
+          "bilibili.search",
+          "xiaohongshu.search",
+          "bilibili.video"
+        ],
+        "source": "a = bilibili.search(\"挪德卡莱 世界任务\")\nb = xiaohongshu.search(\"挪德卡莱 世界任务\")\nc = wikipedia.search(\"挪德卡莱\", \"zh\")",
+        "reason": "已提供B站、小红书、维基百科三个只读检索，均以“挪德卡莱 世界任务”为关键词，可返回候选视频/笔记/词条。但均为关键词搜索，未按游戏作品或任务类别过滤，结果可能混入无关内容；且无专门的世界任务清单来源，无法保证一览完整。",
+        "graph": {
+          "nodes": [
+            {
+              "id": "bilibili.search",
+              "inputs": [
+                {
+                  "param": "keyword",
+                  "value": "挪德卡莱 世界任务"
+                }
+              ]
+            },
+            {
+              "id": "xiaohongshu.search",
+              "inputs": [
+                {
+                  "param": "keyword",
+                  "value": "挪德卡莱 世界任务"
+                }
+              ]
+            },
+            {
+              "id": "wikipedia.search",
+              "inputs": [
+                {
+                  "param": "query",
+                  "value": "挪德卡莱"
+                },
+                {
+                  "param": "lang",
+                  "value": "zh"
+                }
+              ]
+            }
+          ],
+          "links": []
+        },
+        "ms": 5555,
+        "exact": false
+      }
+    },
+    {
+      "id": "explicit",
+      "text": "我想看挪德卡莱世界任务一览。用中文维基百科查“挪德卡莱”，在 B 站搜“挪德卡莱世界任务”。我切换视频时，打开这条视频的详情，同时用它的标题去小红书搜图文笔记。",
+      "hits": [
+        "bilibili.search",
+        "bilibili.video",
+        "douban.subject",
+        "douban.search",
+        "wikipedia.page",
+        "gitee.search",
+        "wikidata.search",
+        "bloomberg.main",
+        "tvmaze.search",
+        "hackernews.show",
+        "wikipedia.summary",
+        "xiaohongshu.search",
+        "gov-policy.search",
+        "gitee.trending"
+      ],
+      "retrievalMs": 21.3,
+      "rawRanks": {
+        "wikipedia.search": 15,
+        "bilibili.search": 1,
+        "xiaohongshu.search": 12,
+        "bilibili.video": 2
+      },
+      "deployed": {
+        "natural": {
+          "inferenceMs": 60.2,
+          "decision": "unsupported.capability",
+          "graph": {
+            "nodes": [],
+            "links": []
+          },
+          "tools": [],
+          "toolHits": 0,
+          "edgeHits": 0,
+          "exact": false
+        },
+        "givenTools": {
+          "inferenceMs": 0.6,
+          "decision": "unsupported.capability",
+          "graph": {
+            "nodes": [],
+            "links": []
+          },
+          "tools": [],
+          "toolHits": 0,
+          "edgeHits": 0,
+          "exact": false
+        }
+      },
+      "scale18k": {
+        "natural": {
+          "inferenceMs": 77.3,
+          "decision": "STOP",
+          "graph": {
+            "nodes": [
+              {
+                "id": "bilibili.search",
+                "inputs": [
+                  {
+                    "param": "keyword",
+                    "value": "德卡莱世界任务一览。用中文维基百科查“挪德卡莱"
+                  }
+                ]
+              },
+              {
+                "id": "bilibili.video",
+                "inputs": []
+              }
+            ],
+            "links": [
+              {
+                "from": "bilibili.search",
+                "field": "id",
+                "to": "bilibili.video",
+                "param": "id"
+              }
+            ]
+          },
+          "source": "a = bilibili.search(\"德卡莱世界任务一览。用中文维基百科查“挪德卡莱\")\nb = bilibili.video(a)",
+          "tools": [
+            "bilibili.search",
+            "bilibili.video"
+          ],
+          "toolHits": 2,
+          "edgeHits": 1,
+          "exact": false
+        },
+        "givenTools": {
+          "inferenceMs": 24.4,
+          "decision": "STOP",
+          "graph": {
+            "nodes": [
+              {
+                "id": "wikipedia.search",
+                "inputs": [
+                  {
+                    "param": "query",
+                    "value": "文"
+                  },
+                  {
+                    "param": "lang",
+                    "value": "德卡莱世界"
+                  }
+                ]
+              },
+              {
+                "id": "xiaohongshu.search",
+                "inputs": [
+                  {
+                    "param": "keyword",
+                    "value": "图"
+                  }
+                ]
+              }
+            ],
+            "links": []
+          },
+          "source": "a = wikipedia.search(\"文\", \"德卡莱世界\")\nb = xiaohongshu.search(\"图\")",
+          "tools": [
+            "wikipedia.search",
+            "xiaohongshu.search"
+          ],
+          "toolHits": 2,
+          "edgeHits": 0,
+          "exact": false
+        }
+      },
+      "deepseek": [
+        {
+          "ms": 3252,
+          "model": "deepseek-v4-1-flash-261017",
+          "status": "approved",
+          "coverage": "full",
+          "reason": "维基百科按“挪德卡莱”取全文、B站按“挪德卡莱世界任务”搜索，视频详情随所选视频BV号联动，小红书以该视频标题为关键词检索，均与请求一致；仅小红书为关键词搜索而非严格作者/内容过滤，属候选召回。",
+          "queries": [
+            "我想看挪德卡莱世界任务一览。用中文维基百科查“挪德卡莱”，在 B 站搜“挪德卡莱世界任务”。我切换视频时，打开这条视频的详情，同时用它的标题去小红书搜图文笔记。"
+          ],
+          "finalHits": [
+            "bilibili.search",
+            "bilibili.video",
+            "douban.subject",
+            "douban.search",
+            "wikipedia.page",
+            "gitee.search",
+            "wikidata.search",
+            "bloomberg.main",
+            "tvmaze.search",
+            "hackernews.show",
+            "wikipedia.summary",
+            "xiaohongshu.search",
+            "gov-policy.search",
+            "gitee.trending"
+          ],
+          "contracts": [
+            "wikipedia.page",
+            "bilibili.search",
+            "bilibili.video",
+            "xiaohongshu.search"
+          ],
+          "source": "w = wikipedia.page(\"挪德卡莱\")\nb = bilibili.search(\"挪德卡莱世界任务\")\nv = bilibili.video(b)\nx = xiaohongshu.search(v)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "wikipedia.page",
+                "inputs": [
+                  {
+                    "param": "title",
+                    "value": "挪德卡莱"
+                  }
+                ]
+              },
+              {
+                "id": "bilibili.search",
+                "inputs": [
+                  {
+                    "param": "keyword",
+                    "value": "挪德卡莱世界任务"
+                  }
+                ]
+              },
+              {
+                "id": "bilibili.video",
+                "inputs": []
+              },
+              {
+                "id": "xiaohongshu.search",
+                "inputs": []
+              }
+            ],
+            "links": [
+              {
+                "from": "bilibili.search",
+                "field": "id",
+                "to": "bilibili.video",
+                "param": "id"
+              },
+              {
+                "from": "bilibili.video",
+                "field": "title",
+                "to": "xiaohongshu.search",
+                "param": "keyword"
+              }
+            ]
+          },
+          "tools": [
+            "wikipedia.page",
+            "bilibili.search",
+            "bilibili.video",
+            "xiaohongshu.search"
+          ],
+          "toolHits": 3,
+          "edgeHits": 1,
+          "exact": false
+        }
+      ],
+      "deepseekGivenTools": {
+        "ms": 985.2,
+        "source": "wiki = wikipedia.search(\"挪德卡莱\", \"zh\")\nbili = bilibili.search(\"挪德卡莱世界任务\")\nvideo = bilibili.video(bili)\nxhs = xiaohongshu.search(video.title)",
+        "error": "第 4 行：参数分隔符无效",
+        "tools": [],
+        "toolHits": 0,
+        "edgeHits": 0,
+        "exact": false
+      },
+      "fixedDisclosure": {
+        "status": "approved",
+        "coverage": "full",
+        "contracts": [
+          "wikipedia.search",
+          "bilibili.search",
+          "xiaohongshu.search",
+          "bilibili.video"
+        ],
+        "source": "w = wikipedia.search(\"挪德卡莱\", \"zh\")\nb = bilibili.search(\"挪德卡莱世界任务\")\nv = bilibili.video(b)\nx = xiaohongshu.search(v)",
+        "reason": "已提供维基百科中文搜索“挪德卡莱”、B站搜索“挪德卡莱世界任务”、B站视频详情（按所选视频BV号绑定）及以该视频标题为关键词的小红书图文检索，切换视频时详情与小红书搜索随标题联动，符合请求。",
+        "graph": {
+          "nodes": [
+            {
+              "id": "wikipedia.search",
+              "inputs": [
+                {
+                  "param": "query",
+                  "value": "挪德卡莱"
+                },
+                {
+                  "param": "lang",
+                  "value": "zh"
+                }
+              ]
+            },
+            {
+              "id": "bilibili.search",
+              "inputs": [
+                {
+                  "param": "keyword",
+                  "value": "挪德卡莱世界任务"
+                }
+              ]
+            },
+            {
+              "id": "bilibili.video",
+              "inputs": []
+            },
+            {
+              "id": "xiaohongshu.search",
+              "inputs": []
+            }
+          ],
+          "links": [
+            {
+              "from": "bilibili.search",
+              "field": "id",
+              "to": "bilibili.video",
+              "param": "id"
+            },
+            {
+              "from": "bilibili.video",
+              "field": "title",
+              "to": "xiaohongshu.search",
+              "param": "keyword"
+            }
+          ]
+        },
+        "ms": 2404,
+        "exact": false
+      }
+    }
+  ],
+  "checkpoints": {
+    "deployed": {
+      "training": 225,
+      "hash": "c01f2a5ea112984f93d31f2c0264cf5e2ed9e21fd395b1d0aa45cc369f640056"
+    },
+    "scale18k": {
+      "training": 18000,
+      "hash": "c01f2a5ea112984f93d31f2c0264cf5e2ed9e21fd395b1d0aa45cc369f640056"
+    }
+  },
+  "directTitleControl": {
+    "text": "我想看挪德卡莱世界任务一览。用中文维基百科查“挪德卡莱”，在 B 站搜“挪德卡莱世界任务”。我切换视频时，打开这条视频的详情，同时用它的标题去小红书搜图文笔记。 小红书直接读取 B 站搜索列表中选中行的标题，与取视频详情并行；即使详情没加载出来，也能查笔记。",
+    "fixedDisclosure": {
+      "status": "approved",
+      "coverage": "full",
+      "contracts": [
+        "wikipedia.search",
+        "bilibili.search",
+        "xiaohongshu.search",
+        "bilibili.video"
+      ],
+      "source": "w = wikipedia.search(\"挪德卡莱\", \"zh\")\nb = bilibili.search(\"挪德卡莱世界任务\")\nv = bilibili.video(b)\nx = xiaohongshu.search(b)",
+      "reason": "四个只读节点齐备：维基百科按“挪德卡莱”中文检索、B站按“挪德卡莱世界任务”搜索、B站详情由列表选中行 id 绑定、小红书由列表选中行 title 绑定且与详情并行，切换视频时两者随选中行更新，符合用户要求。",
+      "graph": {
+        "nodes": [
+          {
+            "id": "wikipedia.search",
+            "inputs": [
+              {
+                "param": "query",
+                "value": "挪德卡莱"
+              },
+              {
+                "param": "lang",
+                "value": "zh"
+              }
+            ]
+          },
+          {
+            "id": "bilibili.search",
+            "inputs": [
+              {
+                "param": "keyword",
+                "value": "挪德卡莱世界任务"
+              }
+            ]
+          },
+          {
+            "id": "bilibili.video",
+            "inputs": []
+          },
+          {
+            "id": "xiaohongshu.search",
+            "inputs": []
+          }
+        ],
+        "links": [
+          {
+            "from": "bilibili.search",
+            "field": "id",
+            "to": "bilibili.video",
+            "param": "id"
+          },
+          {
+            "from": "bilibili.search",
+            "field": "title",
+            "to": "xiaohongshu.search",
+            "param": "keyword"
+          }
+        ]
+      },
+      "ms": 5413,
+      "exact": true
+    }
+  }
+}

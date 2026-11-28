@@ -1,0 +1,120 @@
+{
+  "text": "帮我在 npm 挑几个解析 YAML 的库，点开看版本和许可证",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "npm_inspect",
+    "tool": "npm.package",
+    "toolScore": 0.588,
+    "toolMargin": 0.054,
+    "cuj": "npm_inspect",
+    "cujScore": 0.793,
+    "cujMargin": 0.386,
+    "toolAgreement": 0.588,
+    "tools": [
+      {
+        "id": "npm.package",
+        "score": 0.588
+      },
+      {
+        "id": "mdn.search",
+        "score": 0.534
+      },
+      {
+        "id": "npm.downloads",
+        "score": 0.522
+      },
+      {
+        "id": "nuget.package",
+        "score": 0.514
+      },
+      {
+        "id": "npm.search",
+        "score": 0.482
+      }
+    ],
+    "cujs": [
+      {
+        "id": "npm_inspect",
+        "site": "npm",
+        "score": 0.7932742191156706
+      }
+    ],
+    "trialMs": 5433
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 5525,
+  "planMs": 8264,
+  "status": "approved",
+  "reason": "npm.search 可按关键词检索 YAML 解析库候选，npm.package 通过 name 联动读取所选包的版本与许可证，满足“挑几个库并查看版本和许可证”的只读需求。",
+  "fixed": "npm_inspect",
+  "selected": [
+    "npm_inspect"
+  ],
+  "applied": [
+    "npm_inspect"
+  ],
+  "cujs": [
+    {
+      "id": "npm_inspect",
+      "site": "npm",
+      "score": 0.7932742191156706
+    }
+  ],
+  "source": "a = npm.search(\"YAML parser\")\nb = npm.package(a)",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 3,
+    "n": {
+      "npm.search": {
+        "query": "YAML parser"
+      },
+      "npm.package": {
+        "name": "@npm.search.name"
+      }
+    }
+  },
+  "readyMs": 14093,
+  "nodes": [
+    {
+      "id": "npm.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "YAML parser"
+      },
+      "value": "yaml-eslint-parser"
+    },
+    {
+      "id": "npm.package",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "name": "yaml-eslint-parser"
+      },
+      "value": "yaml-eslint-parser"
+    }
+  ],
+  "switched": [
+    {
+      "id": "npm.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "YAML parser"
+      },
+      "value": "node-yaml"
+    },
+    {
+      "id": "npm.package",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "name": "node-yaml"
+      },
+      "value": "node-yaml"
+    }
+  ]
+}

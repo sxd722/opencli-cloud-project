@@ -1,0 +1,114 @@
+{
+  "text": "今年可折叠手机上市以后，大家到底买不买账？",
+  "mode": "flow",
+  "preflight": {
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "smzdm.search",
+    "toolScore": 0.455,
+    "toolMargin": 0.111,
+    "cuj": "quote_chart",
+    "cujScore": 0.236,
+    "cujMargin": 0.063,
+    "toolAgreement": 0.322,
+    "tools": [
+      {
+        "id": "smzdm.search",
+        "score": 0.455
+      },
+      {
+        "id": "coingecko.global",
+        "score": 0.344
+      },
+      {
+        "id": "eastmoney.quote",
+        "score": 0.322
+      },
+      {
+        "id": "coingecko.top",
+        "score": 0.303
+      },
+      {
+        "id": "coingecko.exchanges",
+        "score": 0.303
+      }
+    ],
+    "cujs": [],
+    "trialMs": 15
+  },
+  "questions": [
+    "2026年可折叠手机（含苹果首款折叠机）的销量、出货量和市场接受度实际表现如何？",
+    "购买2026年新款折叠手机的用户实际体验和评价如何，大家买不买账？"
+  ],
+  "webQuery": "2026年 可折叠手机 销量 市场反馈",
+  "intentMs": 9013,
+  "planMs": 15295,
+  "status": "approved",
+  "reason": "已提供Google News关键词新闻检索（出货/销量报道）与小红书按关键词搜笔记→读正文→读评论的链路，可覆盖市场表现与部分用户反馈；但缺少36kr、什么值得买等来源，且小红书仅按关键词召回，未按机型/作者过滤，候选可能含非2026新款折叠机的笔记，评论也仅限所选单条笔记，群体反馈覆盖有限。",
+  "selected": [],
+  "applied": [],
+  "cujs": [
+    {
+      "id": "xhs_discuss",
+      "site": "xiaohongshu",
+      "score": 0.7054742282490731
+    }
+  ],
+  "source": "g = google.news(\"foldable smartphone shipments 2026 sales\")\nx = xiaohongshu.search(\"折叠屏手机 使用体验\")\nn = xiaohongshu.note(x)\nc = xiaohongshu.comments(n)",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 5,
+    "n": {
+      "news": {
+        "keyword": "foldable smartphone shipments 2026 sales"
+      },
+      "xhs.search": {
+        "keyword": "折叠屏手机 使用体验"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      },
+      "xiaohongshu.comments": {
+        "note-id": "@xhs.note.id"
+      }
+    }
+  },
+  "readyMs": 38751,
+  "nodes": [
+    {
+      "id": "google.news",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "keyword": "foldable smartphone shipments 2026 sales"
+      },
+      "value": "Global Foldable Shipments to Hit 100-million Cumulative Milestone by End of 2026 - Counterpoint Research"
+    },
+    {
+      "id": "xiaohongshu.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "keyword": "折叠屏手机 使用体验"
+      },
+      "value": "宽屏折叠手机的问题万万没想到是这个啊"
+    },
+    {
+      "id": "xiaohongshu.note",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "id": "6b07ac95000000001603e1c8"
+      },
+      "value": "宽屏折叠手机的问题万万没想到是这个啊"
+    },
+    {
+      "id": "xiaohongshu.comments",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "note-id": "6b07ac95000000001603e1c8"
+      }
+    }
+  ]
+}

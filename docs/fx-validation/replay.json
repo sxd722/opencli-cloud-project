@@ -1,0 +1,36 @@
+{
+  "text": "我要计算人民币换多少加元",
+  "reason": "已按 CNYCAD=X 读取人民币兑加元汇率，卡片会显示单位汇率并提供可输入金额的换算器，可直接完成换算；注意报价可能取整到两位小数。",
+  "hits": [
+    "yahoo-finance.quote",
+    "12306.price",
+    "coingecko.exchanges",
+    "eastmoney.quote",
+    "eastmoney.index-board",
+    "coingecko.top",
+    "eastmoney.kline",
+    "36kr.hot",
+    "bloomberg.economics",
+    "xiaohongshu.note",
+    "coingecko.coin",
+    "coingecko.global",
+    "12306.stations",
+    "weread.ranking"
+  ],
+  "contracts": [
+    "yahoo-finance.quote"
+  ],
+  "source": "q = yahoo-finance.quote(\"CNYCAD=X\")",
+  "reads": [
+    {
+      "id": "yahoo-finance.quote",
+      "args": {
+        "symbol": "CNYCAD=X"
+      },
+      "refresh": false
+    }
+  ],
+  "before": "≈ 0.21 CAD",
+  "after": "≈ 210 CAD",
+  "errors": []
+}

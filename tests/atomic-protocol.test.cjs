@@ -52,7 +52,7 @@ test('defaults are omitted; manifest contract is pinned', () => {
   const copy = json(catalog);
   copy[0].args[0].def='CHANGED';
   assert.throws(()=>protocol.encode(p,copy),/manifest 已变化/);
-  assert.throws(()=>protocol.decode({v:5,n:{}},catalog),/协议版本/);
+  assert.throws(()=>protocol.decode({v:8,n:{}},catalog),/协议版本/);
 });
 
 test('literal @ values, custom sizes, manual grouping, and affixes survive round-trip', () => {

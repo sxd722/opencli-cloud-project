@@ -1,0 +1,46 @@
+[
+  {
+    "root": 0,
+    "selected": "卡拉比-丘流形",
+    "args": {
+      "title": "卡拉比-丘流形",
+      "lang": "zh"
+    },
+    "title": "卡拉比-丘流形",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%8B%89%E6%AF%94-%E4%B8%98%E6%B5%81%E5%BD%A2",
+    "articleLength": 5124,
+    "renderedLength": 5121,
+    "links": [
+      {
+        "from": "wikipedia.search",
+        "field": "title",
+        "to": "wikipedia.page",
+        "param": "title",
+        "prefix": "",
+        "suffix": ""
+      }
+    ]
+  },
+  {
+    "root": 1,
+    "selected": "里奇平坦流形",
+    "args": {
+      "title": "里奇平坦流形",
+      "lang": "zh"
+    },
+    "title": "里奇平坦流形",
+    "url": "https://zh.wikipedia.org/wiki/%E9%87%8C%E5%A5%87%E5%B9%B3%E5%9D%A6%E6%B5%81%E5%BD%A2",
+    "articleLength": 171,
+    "renderedLength": 171,
+    "links": [
+      {
+        "from": "wikipedia.search",
+        "field": "title",
+        "to": "wikipedia.page",
+        "param": "title",
+        "prefix": "",
+        "suffix": ""
+      }
+    ]
+  }
+]

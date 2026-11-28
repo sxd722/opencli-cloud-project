@@ -1,0 +1,226 @@
+{
+  "id": "coffee",
+  "text": "这个周末想在上海找个咖啡馆坐坐，看看小红书上店里的实拍，再找找选中那家店附近有什么周末活动。",
+  "calls": [
+    {
+      "id": "xiaohongshu.search",
+      "args": {
+        "keyword": "上海 咖啡馆 探店"
+      },
+      "atMs": 11916,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "6ab7873d000000000100a63e"
+      },
+      "atMs": 22226,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "huodongxing.events",
+      "args": {
+        "city": "上海",
+        "qs": "上海花30r可以呆一整天的地方（18家🧾"
+      },
+      "atMs": 25443,
+      "http": 502
+    },
+    {
+      "id": "xiaohongshu.note",
+      "args": {
+        "id": "6afac8d50000000025009ec1"
+      },
+      "atMs": 35588,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "huodongxing.events",
+      "args": {
+        "city": "上海",
+        "qs": "不在巴黎，在上海！！新开的vintage咖啡馆！"
+      },
+      "atMs": 38890,
+      "http": 502
+    }
+  ],
+  "status": "approved",
+  "coverage": "partial",
+  "flow": "a = xiaohongshu.search(\"上海 咖啡馆 探店\")\nb = xiaohongshu.note(a)\nc = huodongxing.events(b, \"上海\")",
+  "plan": {
+    "v": 5,
+    "n": {
+      "xhs.search": {
+        "keyword": "上海 咖啡馆 探店"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      },
+      "huodongxing.events": {
+        "qs": "@xhs.note.title"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "小红书检索仅以“上海 咖啡馆 探店”为关键词，未按店铺/作者过滤，候选可能含非目标店笔记；笔记详情可看实拍但需逐条展开。活动行仅传城市=上海，qs 绑定的是笔记标题（如“XX咖啡馆探店”），并非“附近”地理范围，也无周末日期筛选，因此只能得到以标题为关键词的上海活动，无法保证是选中店铺附近的本周末活动。",
+  "timings": {
+    "analysisMs": 1429,
+    "retrievalMs": 2379,
+    "disclosureMs": 981,
+    "modelMs": 1207,
+    "reviewMs": 1910,
+    "totalMs": 7914
+  },
+  "plannerMs": 8023,
+  "recalled": [
+    "dianping.search",
+    "huodongxing.events",
+    "xiaohongshu.search",
+    "xiaohongshu.feed",
+    "xiaohongshu.whoami",
+    "ctrip.hotel-search",
+    "xiaohongshu.draft-open",
+    "xiaohongshu.drafts",
+    "xiaohongshu.user",
+    "gov-policy.search",
+    "xiaohongshu.comments",
+    "ctrip.search",
+    "xiaohongshu.liked",
+    "ctrip.hotel-suggest",
+    "xiaohongshu.note",
+    "xiaohongshu.download"
+  ],
+  "firstMs": 25451,
+  "first": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "title",
+        "to": "huodongxing.events",
+        "param": "qs",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "keyword": "上海 咖啡馆 探店"
+        },
+        "title": "上海花30r可以呆一整天的地方（18家🧾",
+        "entity": "6ab7873d000000000100a63e",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "6ab7873d000000000100a63e"
+        },
+        "title": "上海花30r可以呆一整天的地方（18家🧾",
+        "entity": "6ab7873d000000000100a63e",
+        "media": false
+      },
+      {
+        "id": "huodongxing.events",
+        "state": "empty",
+        "count": 0,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "上海花30r可以呆一整天的地方（18家🧾"
+        },
+        "title": "",
+        "media": false
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "coffee-card.png",
+    "widths": []
+  },
+  "switchMs": 13209,
+  "other": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "title",
+        "to": "huodongxing.events",
+        "param": "qs",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "keyword": "上海 咖啡馆 探店"
+        },
+        "title": "不在巴黎，在上海！！新开的vintage咖啡馆！",
+        "entity": "6afac8d50000000025009ec1",
+        "media": false
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "id": "6afac8d50000000025009ec1"
+        },
+        "title": "不在巴黎，在上海！！新开的vintage咖啡馆！",
+        "entity": "6afac8d50000000025009ec1",
+        "media": false
+      },
+      {
+        "id": "huodongxing.events",
+        "state": "empty",
+        "count": 0,
+        "selected": 0,
+        "args": {
+          "city": "上海",
+          "qs": "不在巴黎，在上海！！新开的vintage咖啡馆！"
+        },
+        "title": "",
+        "media": false
+      }
+    ]
+  },
+  "otherBoard": {
+    "file": "coffee-switched.png",
+    "widths": []
+  }
+}

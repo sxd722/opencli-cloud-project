@@ -1,0 +1,623 @@
+[
+  {
+    "text": "帮我在 npm 挑几个解析 YAML 的库，点开看版本和许可证",
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "npm_inspect",
+    "tool": "npm.package",
+    "toolScore": 0.588,
+    "toolMargin": 0.054,
+    "cuj": "npm_inspect",
+    "cujScore": 0.793,
+    "cujMargin": 0.386,
+    "toolAgreement": 0.588,
+    "tools": [
+      {
+        "id": "npm.package",
+        "score": 0.588
+      },
+      {
+        "id": "mdn.search",
+        "score": 0.534
+      },
+      {
+        "id": "npm.downloads",
+        "score": 0.522
+      },
+      {
+        "id": "nuget.package",
+        "score": 0.514
+      },
+      {
+        "id": "npm.search",
+        "score": 0.482
+      }
+    ],
+    "cujs": [
+      {
+        "id": "npm_inspect",
+        "site": "npm",
+        "score": 0.7932742191156706
+      }
+    ]
+  },
+  {
+    "text": "明天从北京南到上海虹桥，高铁票多少钱、沿途停哪几站？",
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "rail_fares",
+    "tool": "ctrip.flight",
+    "toolScore": 0.468,
+    "toolMargin": 0.008,
+    "cuj": "rail_fares",
+    "cujScore": 0.631,
+    "cujMargin": 0.284,
+    "toolAgreement": 0.46,
+    "tools": [
+      {
+        "id": "ctrip.flight",
+        "score": 0.468
+      },
+      {
+        "id": "12306.trains",
+        "score": 0.46
+      },
+      {
+        "id": "gov-policy.recent",
+        "score": 0.446
+      },
+      {
+        "id": "gov-policy.search",
+        "score": 0.441
+      },
+      {
+        "id": "12306.train",
+        "score": 0.377
+      }
+    ],
+    "cujs": [
+      {
+        "id": "rail_fares",
+        "site": "12306",
+        "score": 0.6305847870569354
+      }
+    ]
+  },
+  {
+    "text": "在B站找手冲咖啡教程，打开一个看看",
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "bilibili.hot",
+    "toolScore": 0.453,
+    "toolMargin": 0.005,
+    "cuj": "bili_watch",
+    "cujScore": 0.466,
+    "cujMargin": 0.047,
+    "toolAgreement": 0.378,
+    "tools": [
+      {
+        "id": "bilibili.hot",
+        "score": 0.453
+      },
+      {
+        "id": "bilibili.following",
+        "score": 0.448
+      },
+      {
+        "id": "12306.stations",
+        "score": 0.426
+      },
+      {
+        "id": "dianping.shop",
+        "score": 0.416
+      },
+      {
+        "id": "bilibili.me",
+        "score": 0.404
+      }
+    ],
+    "cujs": [
+      {
+        "id": "bili_watch",
+        "site": "bilibili",
+        "score": 0.4664295430418687
+      }
+    ]
+  },
+  {
+    "text": "今年可折叠手机上市以后，大家到底买不买账？",
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "smzdm.search",
+    "toolScore": 0.455,
+    "toolMargin": 0.111,
+    "cuj": "quote_chart",
+    "cujScore": 0.236,
+    "cujMargin": 0.063,
+    "toolAgreement": 0.322,
+    "tools": [
+      {
+        "id": "smzdm.search",
+        "score": 0.455
+      },
+      {
+        "id": "coingecko.global",
+        "score": 0.344
+      },
+      {
+        "id": "eastmoney.quote",
+        "score": 0.322
+      },
+      {
+        "id": "coingecko.top",
+        "score": 0.303
+      },
+      {
+        "id": "coingecko.exchanges",
+        "score": 0.303
+      }
+    ],
+    "cujs": []
+  },
+  {
+    "text": "周末去上海喝咖啡，想看门店实拍，顺便找附近的活动",
+    "route": "reason",
+    "reason": "单一命中不足以解释附加条件",
+    "tool": "gov-policy.search",
+    "toolScore": 0.388,
+    "toolMargin": 0.009,
+    "cuj": "local_shop",
+    "cujScore": 0.387,
+    "cujMargin": 0.023,
+    "toolAgreement": 0.371,
+    "tools": [
+      {
+        "id": "gov-policy.search",
+        "score": 0.388
+      },
+      {
+        "id": "huodongxing.events",
+        "score": 0.379
+      },
+      {
+        "id": "dianping.search",
+        "score": 0.371
+      },
+      {
+        "id": "gov-policy.recent",
+        "score": 0.358
+      },
+      {
+        "id": "smzdm.search",
+        "score": 0.355
+      }
+    ],
+    "cujs": []
+  },
+  {
+    "text": "给我找猫",
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "lichess.top",
+    "toolScore": 0.312,
+    "toolMargin": 0.022,
+    "cuj": "douban_film",
+    "cujScore": 0.262,
+    "cujMargin": 0.007,
+    "toolAgreement": 0,
+    "tools": [
+      {
+        "id": "lichess.top",
+        "score": 0.312
+      },
+      {
+        "id": "weread.search",
+        "score": 0.29
+      },
+      {
+        "id": "toutiao.hot",
+        "score": 0.282
+      },
+      {
+        "id": "tvmaze.search",
+        "score": 0.276
+      },
+      {
+        "id": "tvmaze.show",
+        "score": 0.259
+      }
+    ],
+    "cujs": []
+  },
+  {
+    "text": "上海明后天会下雨吗",
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "city_weather",
+    "tool": "wttr.current",
+    "toolScore": 0.488,
+    "toolMargin": 0.039,
+    "cuj": "city_weather",
+    "cujScore": 0.435,
+    "cujMargin": 0.273,
+    "toolAgreement": 0.45,
+    "tools": [
+      {
+        "id": "wttr.current",
+        "score": 0.488
+      },
+      {
+        "id": "wttr.forecast",
+        "score": 0.45
+      },
+      {
+        "id": "xiaoyuzhou.episode",
+        "score": 0.391
+      },
+      {
+        "id": "gov-policy.recent",
+        "score": 0.387
+      },
+      {
+        "id": "gov-policy.search",
+        "score": 0.369
+      }
+    ],
+    "cujs": [
+      {
+        "id": "city_weather",
+        "site": "wttr",
+        "score": 0.43492899729898093
+      }
+    ]
+  },
+  {
+    "text": "Search YouTube for pottery and read the comments",
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "yt_discuss",
+    "tool": "youtube.search",
+    "toolScore": 0.67,
+    "toolMargin": 0.044,
+    "cuj": "yt_discuss",
+    "cujScore": 0.73,
+    "cujMargin": 0.047,
+    "toolAgreement": 0.67,
+    "tools": [
+      {
+        "id": "youtube.search",
+        "score": 0.67
+      },
+      {
+        "id": "youtube.comments",
+        "score": 0.626
+      },
+      {
+        "id": "youtube.video",
+        "score": 0.569
+      },
+      {
+        "id": "youtube.subscriptions",
+        "score": 0.564
+      },
+      {
+        "id": "youtube.watch-later",
+        "score": 0.552
+      }
+    ],
+    "cujs": [
+      {
+        "id": "yt_discuss",
+        "site": "youtube",
+        "score": 0.7297303851979109
+      },
+      {
+        "id": "yt_watch",
+        "site": "youtube",
+        "score": 0.682695636977654
+      }
+    ]
+  },
+  {
+    "text": "预订酒店并支付",
+    "route": "reason",
+    "reason": "单一命中不足以解释附加条件",
+    "tool": "ctrip.hotel-suggest",
+    "toolScore": 0.733,
+    "toolMargin": 0.006,
+    "cuj": "hotel_dates",
+    "cujScore": 0.68,
+    "cujMargin": 0.344,
+    "toolAgreement": 0.727,
+    "tools": [
+      {
+        "id": "ctrip.hotel-suggest",
+        "score": 0.733
+      },
+      {
+        "id": "ctrip.hotel-search",
+        "score": 0.727
+      },
+      {
+        "id": "ctrip.flight",
+        "score": 0.441
+      },
+      {
+        "id": "12306.trains",
+        "score": 0.344
+      },
+      {
+        "id": "12306.price",
+        "score": 0.318
+      }
+    ],
+    "cujs": [
+      {
+        "id": "hotel_dates",
+        "site": "ctrip",
+        "score": 0.6798180866933148
+      }
+    ]
+  },
+  {
+    "text": "帮我搜一下公钥密码方向的论文，点进去读摘要",
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "wikipedia.page",
+    "toolScore": 0.502,
+    "toolMargin": 0.051,
+    "cuj": "arxiv_read",
+    "cujScore": 0.498,
+    "cujMargin": 0.058,
+    "toolAgreement": 0.376,
+    "tools": [
+      {
+        "id": "wikipedia.page",
+        "score": 0.502
+      },
+      {
+        "id": "wikidata.search",
+        "score": 0.451
+      },
+      {
+        "id": "xiaohongshu.search",
+        "score": 0.441
+      },
+      {
+        "id": "archive.search",
+        "score": 0.434
+      },
+      {
+        "id": "xiaohongshu.creator-note-detail",
+        "score": 0.432
+      }
+    ],
+    "cujs": [
+      {
+        "id": "arxiv_read",
+        "site": "arxiv",
+        "score": 0.49755421326797533
+      },
+      {
+        "id": "xhs_read",
+        "site": "xiaohongshu",
+        "score": 0.43976373326129964
+      }
+    ]
+  },
+  {
+    "text": "去小红书翻一翻云南自驾的路书，看原图",
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "xhs_media",
+    "tool": "xiaohongshu.search",
+    "toolScore": 0.647,
+    "toolMargin": 0.048,
+    "cuj": "xhs_media",
+    "cujScore": 0.622,
+    "cujMargin": 0.089,
+    "toolAgreement": 0.647,
+    "tools": [
+      {
+        "id": "xiaohongshu.search",
+        "score": 0.647
+      },
+      {
+        "id": "xiaohongshu.user",
+        "score": 0.598
+      },
+      {
+        "id": "xiaohongshu.liked",
+        "score": 0.596
+      },
+      {
+        "id": "xiaohongshu.saved",
+        "score": 0.59
+      },
+      {
+        "id": "xiaohongshu.drafts",
+        "score": 0.583
+      }
+    ],
+    "cujs": [
+      {
+        "id": "xhs_media",
+        "site": "xiaohongshu",
+        "score": 0.6222128049175568
+      },
+      {
+        "id": "xhs_read",
+        "site": "xiaohongshu",
+        "score": 0.5332731251244024
+      }
+    ]
+  },
+  {
+    "text": "查欧元兑人民币汇率",
+    "route": "direct",
+    "reason": "原子工具有明确领先",
+    "tool": "yahoo-finance.quote",
+    "toolScore": 0.637,
+    "toolMargin": 0.202,
+    "cuj": "quote_chart",
+    "cujScore": 0.287,
+    "cujMargin": 0.096,
+    "toolAgreement": 0.416,
+    "tools": [
+      {
+        "id": "yahoo-finance.quote",
+        "score": 0.637
+      },
+      {
+        "id": "eastmoney.index-board",
+        "score": 0.435
+      },
+      {
+        "id": "eastmoney.quote",
+        "score": 0.416
+      },
+      {
+        "id": "eastmoney.kline",
+        "score": 0.367
+      },
+      {
+        "id": "36kr.hot",
+        "score": 0.331
+      }
+    ],
+    "cujs": []
+  },
+  {
+    "text": "打开小红书读笔记，但不要看评论",
+    "route": "reason",
+    "reason": "单一命中不足以解释附加条件",
+    "tool": "xiaohongshu.search",
+    "toolScore": 0.595,
+    "toolMargin": 0.021,
+    "cuj": "xhs_discuss",
+    "cujScore": 0.836,
+    "cujMargin": 0.032,
+    "toolAgreement": 0.595,
+    "tools": [
+      {
+        "id": "xiaohongshu.search",
+        "score": 0.595
+      },
+      {
+        "id": "xiaohongshu.note",
+        "score": 0.573
+      },
+      {
+        "id": "xiaohongshu.saved",
+        "score": 0.517
+      },
+      {
+        "id": "xiaohongshu.liked",
+        "score": 0.484
+      },
+      {
+        "id": "xiaohongshu.user",
+        "score": 0.474
+      }
+    ],
+    "cujs": [
+      {
+        "id": "xhs_discuss",
+        "site": "xiaohongshu",
+        "score": 0.8359820538002938
+      },
+      {
+        "id": "xhs_read",
+        "site": "xiaohongshu",
+        "score": 0.8042689741934175
+      }
+    ]
+  },
+  {
+    "text": "我要找篇 ACM 论文，也想知道杭州会不会下雨",
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "gov-policy.recent",
+    "toolScore": 0.504,
+    "toolMargin": 0.023,
+    "cuj": "arxiv_read",
+    "cujScore": 0.433,
+    "cujMargin": 0.041,
+    "toolAgreement": 0.38,
+    "tools": [
+      {
+        "id": "gov-policy.recent",
+        "score": 0.504
+      },
+      {
+        "id": "gov-policy.search",
+        "score": 0.481
+      },
+      {
+        "id": "wttr.current",
+        "score": 0.461
+      },
+      {
+        "id": "wttr.forecast",
+        "score": 0.393
+      },
+      {
+        "id": "weread-official.search",
+        "score": 0.384
+      }
+    ],
+    "cujs": [
+      {
+        "id": "arxiv_read",
+        "site": "arxiv",
+        "score": 0.4334407621612446
+      }
+    ]
+  },
+  {
+    "text": "查小红书的游记，还想找 YouTube 视频",
+    "route": "reason",
+    "reason": "单一命中不足以解释附加条件",
+    "tool": "youtube.video",
+    "toolScore": 0.762,
+    "toolMargin": 0.036,
+    "cuj": "yt_watch",
+    "cujScore": 0.86,
+    "cujMargin": 0.072,
+    "toolAgreement": 0.762,
+    "tools": [
+      {
+        "id": "youtube.video",
+        "score": 0.762
+      },
+      {
+        "id": "youtube.comments",
+        "score": 0.726
+      },
+      {
+        "id": "youtube.search",
+        "score": 0.716
+      },
+      {
+        "id": "youtube.watch-later",
+        "score": 0.706
+      },
+      {
+        "id": "youtube.channel",
+        "score": 0.689
+      }
+    ],
+    "cujs": [
+      {
+        "id": "yt_watch",
+        "site": "youtube",
+        "score": 0.8596218155498065
+      },
+      {
+        "id": "yt_discuss",
+        "site": "youtube",
+        "score": 0.7872120865096157
+      }
+    ]
+  }
+]

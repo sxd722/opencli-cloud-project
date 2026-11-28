@@ -19,7 +19,7 @@ export async function createPreviewServer(directory = join(projectRoot,'dist')) 
   const root = await realpath(directory);
   const inside = path => path === root || path.startsWith(root + sep);
   return http.createServer(async (req,res) => {
-    if(req.url==='/api/planner/plan')return handlePlanner(req,res);
+    if(req.url==='/api/planner/plan'||req.url==='/api/planner/intent')return handlePlanner(req,res);
     if (req.url.startsWith('/api/opencli/')) return handleOpencli(req,res);
     const send = (code,message) => {
       res.writeHead(code,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});

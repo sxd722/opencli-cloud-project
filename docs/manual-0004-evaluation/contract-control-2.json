@@ -1,0 +1,429 @@
+{
+  "name": "contract-control-2",
+  "text": "看看iphone duo的market reception",
+  "calls": [
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.note",
+      "cache": "miss",
+      "count": 1,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.comments",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.note",
+      "cache": "miss",
+      "count": 1,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.comments",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    }
+  ],
+  "plannerMs": 1415,
+  "model": "deepseek-v4-1-flash-261017",
+  "contracts": [
+    "google.news",
+    "xiaohongshu.search",
+    "xiaohongshu.note",
+    "xiaohongshu.comments"
+  ],
+  "source": "news = google.news(\"iPhone Duo market reception\")\nxhs = xiaohongshu.search(\"iPhone Duo 市场反响\")\nnote = xiaohongshu.note(xhs)\ncomments = xiaohongshu.comments(note)",
+  "graph": {
+    "nodes": [
+      {
+        "id": "google.news",
+        "inputs": [
+          {
+            "param": "keyword",
+            "value": "iPhone Duo market reception"
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "inputs": [
+          {
+            "param": "keyword",
+            "value": "iPhone Duo 市场反响"
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "inputs": []
+      },
+      {
+        "id": "xiaohongshu.comments",
+        "inputs": []
+      }
+    ],
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id"
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.comments",
+        "param": "note-id"
+      }
+    ]
+  },
+  "firstMs": 23875,
+  "first": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.comments",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "args": {
+          "keyword": "iPhone Duo market reception"
+        },
+        "rows": [
+          {
+            "title": "iPhone Duo Demand Reportedly Exceeds Apple's Expectations - MacRumors",
+            "source": "MacRumors",
+            "date": "Thu, 22 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPR0VXb0laTi1XX01pWGxLbVpIOHhfM3N6MjFfeXpfdGRBTzhIbVdMREpTVXE1UHl4bm1IMjIyd0tESFR6WlVxZnFyU19ZWG9KbVBPc1pBLUZjTnJNMk16bFlJVzJWUTk1YktseS1iNUxITEtMS2FsOGhETWpNVS1pWXFB?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple bets iPhone Duo can remake foldable market as sales begin - Arizona Digital Free Press",
+            "source": "Arizona Digital Free Press",
+            "date": "Mon, 26 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWXFrWEp6MjZLcXZTaWtsUXBIM2ZEX0JrSHN0SmNBMHhDc0QtRmFFLUxDRGtRVHprSUFId3o2ZWRyQ2FkU1ExTWZpZ3RrUDhKeU41cGdUMlIxdmpIWWtMVFRxR21oRzRlUk1BUUpLWk11bEgxVFN6R3daNXJINmJ3bTM0QU9rX3pZNnpaYmpNY0NMME5HSndaaG9RNkljTW1zakE?oc=5",
+            "text": ""
+          },
+          {
+            "title": "The iPhone Duo Backfired on Scalpers. The Lesson Is Worse for Apple. - Vocal",
+            "source": "Vocal",
+            "date": "Thu, 05 Nov 2026 05:06:52 GMT",
+            "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaGg3NVcyQUFFNE94dG90RzhqRkhFNDhzWlFoMy1sc1pQUmdXODdaY0p1ZlpuUFQ5c05RUUlXdWJnUUg4cHJqdFM0dkxTYWVpZ3dVbWp1RUlfS3NwTHQ0b2I0VGZWVXFWMjFnbkF1XzdobjRrSG9TRm5RWDlfVHFKQ2FoMEZLWmIxcEYtSHIxU1JDZmc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple (AAPL) Took a Different Pricing Approach with its New iPhones in China - Yahoo Finance",
+            "source": "Yahoo Finance",
+            "date": "Fri, 25 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTHFVajliU0lsamdRR01fbXpINDdaSVJUdnVwVzdWTDJOZ3dlNklhQmZzUjdXM2VsaVFDSWExWUtGUEtTM2hBdnNWTXA2V05NczJyNXZkVDBJU09tcXllLXNGOC1VdGRab3JWOGlyRW5Eb2FEZW4xZ2JWOGtvTnR0bHNIVkNvdWx4TGpNY1lJNlB5ZHlHc0F0T0I0X1lpbUE?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Sticking With This Apple Price Target After Foldable iPhone Duo Reveal - RealMoney Pro",
+            "source": "RealMoney Pro",
+            "date": "Wed, 09 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeU5FRTBBLUM0d2tzb1YzcXQ4SFRwbWJoYmk1MEhCaW0wZXFURkFOdEhXR2VrcThtTXdKR25aYWRmOFI1NEZfNEk5QXJoSndqOE1tcXhSVUhXV0wxb2RXdF8tZ3lBNW1ndTM4UmlQcVhuOGZ6Uk0wUWZVSENScWR1OXFUQlEwS0hNanh5TEl3X2lnTHpsU2FGT24zX080SGkxV1JLXzNVX2pCQQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo shortage eases as resale market heats up in Vietnam - Báo VietNamNet",
+            "source": "Báo VietNamNet",
+            "date": "Sat, 21 Nov 2026 08:25:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnRLVGtZUGFNV2t2dHdzWWZ2WkcxRkpULXdWSV9kRDlITHFoNzRselhUMW4yU3NEX2lRY3duMXhaSTM3ZU5Xd3pYQmFRN0FnTzhWXzJ5c2NROVBucF9LQXhUdjhObUNXV3VkTmNlYkhodXBsaDBmdklaNWdEUFV0djZmcEtjd281TnNfXzlGMktHQ3NqcjczYnNvRENmNFRHeWc?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "args": {
+          "keyword": "iPhone Duo 市场反响"
+        },
+        "rows": [
+          {
+            "id": "6afff8fb000000001803a573",
+            "title": "为什么苹果iPhone Duo热度退得这么快？",
+            "url": "https://www.xiaohongshu.com/search_result/6afff8fb000000001803a573",
+            "text": ""
+          },
+          {
+            "id": "6ade2a72000000002c017871",
+            "title": "iPhone Duo祛魅—补充使用十天感受",
+            "url": "https://www.xiaohongshu.com/search_result/6ade2a72000000002c017871",
+            "text": ""
+          },
+          {
+            "id": "6af5bb11000000002b018aff",
+            "title": "果粉们咋都不说话了",
+            "url": "https://www.xiaohongshu.com/search_result/6af5bb11000000002b018aff",
+            "text": ""
+          },
+          {
+            "id": "6b002308000000001f015bb1",
+            "title": "苹果折叠屏iPhone Duo周销跌破 10 万",
+            "url": "https://www.xiaohongshu.com/search_result/6b002308000000001f015bb1",
+            "text": ""
+          },
+          {
+            "id": "6adb1ce8000000003301fa73",
+            "title": "到底谁在说iPhone duo不好用啊",
+            "url": "https://www.xiaohongshu.com/search_result/6adb1ce8000000003301fa73",
+            "text": ""
+          },
+          {
+            "id": "6aef3287000000000e026396",
+            "title": "iPhone Duo 爆了？还是拉完了？",
+            "url": "https://www.xiaohongshu.com/search_result/6aef3287000000000e026396",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "args": {
+          "id": "6afff8fb000000001803a573"
+        },
+        "rows": [
+          {
+            "id": "6afff8fb000000001803a573",
+            "title": "为什么苹果iPhone Duo热度退得这么快？",
+            "url": "https://www.xiaohongshu.com/explore/6afff8fb000000001803a573",
+            "text": "强如苹果，也支撑不住iPhone Duo的热度了。 10 月 23 日发售，256GB 官网价 15999 元起。 开卖当晚，首批货源加价普遍在 4000 元以上，也有加价七千多元入手的个案。 可不到三天，256GB 在部分补贴平台降到 15799 元，已经低于官网价； 转售市场上，256GB 二手报价溢价只剩两三百元，个别卖家还报得比官价低。 你会为这台苹果折叠屏买单吗，还是觉得再等等第二代？#iPhoneduo #折叠屏 #苹果"
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.comments",
+        "state": "ready",
+        "args": {
+          "note-id": "6afff8fb000000001803a573"
+        },
+        "rows": [
+          {
+            "title": "这里不都说产品力还行吗？我身边只有一个出了问题的。",
+            "text": "这里不都说产品力还行吗？我身边只有一个出了问题的。"
+          },
+          {
+            "title": "买过一次华为puraX ，发誓以后不用折叠屏了，漏夜就是早晚的事",
+            "text": "买过一次华为puraX ，发誓以后不用折叠屏了，漏夜就是早晚的事"
+          },
+          {
+            "title": "主要真发生在自己身上了，给媳妇买的刚刚两周",
+            "text": "主要真发生在自己身上了，给媳妇买的刚刚两周"
+          },
+          {
+            "title": "折叠屏纯多余",
+            "text": "折叠屏纯多余"
+          },
+          {
+            "title": "因为不管换成什么样的手机，老百姓干的不还是那点事刷短视频，聊微信，打手游…",
+            "text": "因为不管换成什么样的手机，老百姓干的不还是那点事刷短视频，聊微信，打手游…"
+          },
+          {
+            "title": "因为贵，等明年618再换",
+            "text": "因为贵，等明年618再换"
+          }
+        ]
+      }
+    ]
+  },
+  "switchMs": 18170,
+  "other": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.comments",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "args": {
+          "keyword": "iPhone Duo market reception"
+        },
+        "rows": [
+          {
+            "title": "iPhone Duo Demand Reportedly Exceeds Apple's Expectations - MacRumors",
+            "source": "MacRumors",
+            "date": "Thu, 22 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPR0VXb0laTi1XX01pWGxLbVpIOHhfM3N6MjFfeXpfdGRBTzhIbVdMREpTVXE1UHl4bm1IMjIyd0tESFR6WlVxZnFyU19ZWG9KbVBPc1pBLUZjTnJNMk16bFlJVzJWUTk1YktseS1iNUxITEtMS2FsOGhETWpNVS1pWXFB?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple bets iPhone Duo can remake foldable market as sales begin - Arizona Digital Free Press",
+            "source": "Arizona Digital Free Press",
+            "date": "Mon, 26 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWXFrWEp6MjZLcXZTaWtsUXBIM2ZEX0JrSHN0SmNBMHhDc0QtRmFFLUxDRGtRVHprSUFId3o2ZWRyQ2FkU1ExTWZpZ3RrUDhKeU41cGdUMlIxdmpIWWtMVFRxR21oRzRlUk1BUUpLWk11bEgxVFN6R3daNXJINmJ3bTM0QU9rX3pZNnpaYmpNY0NMME5HSndaaG9RNkljTW1zakE?oc=5",
+            "text": ""
+          },
+          {
+            "title": "The iPhone Duo Backfired on Scalpers. The Lesson Is Worse for Apple. - Vocal",
+            "source": "Vocal",
+            "date": "Thu, 05 Nov 2026 05:06:52 GMT",
+            "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaGg3NVcyQUFFNE94dG90RzhqRkhFNDhzWlFoMy1sc1pQUmdXODdaY0p1ZlpuUFQ5c05RUUlXdWJnUUg4cHJqdFM0dkxTYWVpZ3dVbWp1RUlfS3NwTHQ0b2I0VGZWVXFWMjFnbkF1XzdobjRrSG9TRm5RWDlfVHFKQ2FoMEZLWmIxcEYtSHIxU1JDZmc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple (AAPL) Took a Different Pricing Approach with its New iPhones in China - Yahoo Finance",
+            "source": "Yahoo Finance",
+            "date": "Fri, 25 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTHFVajliU0lsamdRR01fbXpINDdaSVJUdnVwVzdWTDJOZ3dlNklhQmZzUjdXM2VsaVFDSWExWUtGUEtTM2hBdnNWTXA2V05NczJyNXZkVDBJU09tcXllLXNGOC1VdGRab3JWOGlyRW5Eb2FEZW4xZ2JWOGtvTnR0bHNIVkNvdWx4TGpNY1lJNlB5ZHlHc0F0T0I0X1lpbUE?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Sticking With This Apple Price Target After Foldable iPhone Duo Reveal - RealMoney Pro",
+            "source": "RealMoney Pro",
+            "date": "Wed, 09 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeU5FRTBBLUM0d2tzb1YzcXQ4SFRwbWJoYmk1MEhCaW0wZXFURkFOdEhXR2VrcThtTXdKR25aYWRmOFI1NEZfNEk5QXJoSndqOE1tcXhSVUhXV0wxb2RXdF8tZ3lBNW1ndTM4UmlQcVhuOGZ6Uk0wUWZVSENScWR1OXFUQlEwS0hNanh5TEl3X2lnTHpsU2FGT24zX080SGkxV1JLXzNVX2pCQQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo shortage eases as resale market heats up in Vietnam - Báo VietNamNet",
+            "source": "Báo VietNamNet",
+            "date": "Sat, 21 Nov 2026 08:25:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQnRLVGtZUGFNV2t2dHdzWWZ2WkcxRkpULXdWSV9kRDlITHFoNzRselhUMW4yU3NEX2lRY3duMXhaSTM3ZU5Xd3pYQmFRN0FnTzhWXzJ5c2NROVBucF9LQXhUdjhObUNXV3VkTmNlYkhodXBsaDBmdklaNWdEUFV0djZmcEtjd281TnNfXzlGMktHQ3NqcjczYnNvRENmNFRHeWc?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "args": {
+          "keyword": "iPhone Duo 市场反响"
+        },
+        "rows": [
+          {
+            "id": "6afff8fb000000001803a573",
+            "title": "为什么苹果iPhone Duo热度退得这么快？",
+            "url": "https://www.xiaohongshu.com/search_result/6afff8fb000000001803a573",
+            "text": ""
+          },
+          {
+            "id": "6ade2a72000000002c017871",
+            "title": "iPhone Duo祛魅—补充使用十天感受",
+            "url": "https://www.xiaohongshu.com/search_result/6ade2a72000000002c017871",
+            "text": ""
+          },
+          {
+            "id": "6af5bb11000000002b018aff",
+            "title": "果粉们咋都不说话了",
+            "url": "https://www.xiaohongshu.com/search_result/6af5bb11000000002b018aff",
+            "text": ""
+          },
+          {
+            "id": "6b002308000000001f015bb1",
+            "title": "苹果折叠屏iPhone Duo周销跌破 10 万",
+            "url": "https://www.xiaohongshu.com/search_result/6b002308000000001f015bb1",
+            "text": ""
+          },
+          {
+            "id": "6adb1ce8000000003301fa73",
+            "title": "到底谁在说iPhone duo不好用啊",
+            "url": "https://www.xiaohongshu.com/search_result/6adb1ce8000000003301fa73",
+            "text": ""
+          },
+          {
+            "id": "6aef3287000000000e026396",
+            "title": "iPhone Duo 爆了？还是拉完了？",
+            "url": "https://www.xiaohongshu.com/search_result/6aef3287000000000e026396",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "args": {
+          "id": "6ade2a72000000002c017871"
+        },
+        "rows": [
+          {
+            "id": "6ade2a72000000002c017871",
+            "title": "iPhone Duo祛魅—补充使用十天感受",
+            "url": "https://www.xiaohongshu.com/explore/6ade2a72000000002c017871",
+            "text": "使用一天后的感受： 1、实物外观、做工比网络视频看要精致，算得上精美，这算是意料之外， 2、折痕很快就有了，即使有磨砂膜，依然特定角度可见，目前很轻微，但可以想象1-2月后应该会明显，这个不能有执念，苹果折痕其实和国产几款差不多，只是磨砂膜视觉会有改善，而且这个膜质感不错，比那几款折叠屏质感更好 3、比较沉，沉甸甸的，而且边框很滑，摔机应该是大概率的，建议买AC+ 4、外屏可视面积比苹果pm感觉小很多，外屏让我想起了iPhone4…，有种降级的感觉 5、软件适配很差，很多都… 结论：如果能重新选择，我愿意换一台18pm，不是Duo不好，是实用性和便利性以及性价比上，18pm更好，个人感受，不代表别人 补充5天后感受： 1、很不幸，折痕已经很明显，5天折"
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.comments",
+        "state": "ready",
+        "args": {
+          "note-id": "6ade2a72000000002c017871"
+        },
+        "rows": [
+          {
+            "title": "我也是！我第一天拿到的时候百般不适应，当时因为抢的首发没人多少人讨论这个，所以我怀疑我是不是岁数大了接受不了新事物了，我怕我老了出到10折叠时和当下老人有同样窘境所以逼着自己用，但最近我发现我已经彻底习惯了，除了处理即时消息以外屏幕几乎没合上过，各种大屏刷刷刷，而且这个手机你看多了你会觉得原来的直板机是“一条”的，又细又窄，就像这样：",
+            "text": "我也是！我第一天拿到的时候百般不适应，当时因为抢的首发没人多少人讨论这个，所以我怀疑我是不是岁数大了接受不了新事物了，我怕我老了出到10折叠时和当下老人有同样窘境所以逼着自己用，但最近我发现我已经彻底习惯了，除了处理即时消息以外屏幕几乎没合上过，各种大屏刷刷刷，而且这个手机你看多了你会觉得原来的直板机是“一条”的，又细又窄，就像这样："
+          },
+          {
+            "title": "我退了蹲明年的duo2",
+            "text": "我退了蹲明年的duo2"
+          },
+          {
+            "title": "感觉适合需要戒手机瘾的人",
+            "text": "感觉适合需要戒手机瘾的人"
+          },
+          {
+            "title": "这质感不就是air吗，用了一年多air，摸了一下duo，毫无波澜。更重，指纹，还不如air，等换代再看",
+            "text": "这质感不就是air吗，用了一年多air，摸了一下duo，毫无波澜。更重，指纹，还不如air，等换代再看"
+          },
+          {
+            "title": "如果你没到14天可以退货换18pm的～",
+            "text": "如果你没到14天可以退货换18pm的～"
+          },
+          {
+            "title": "我的感受是，根据个人习惯，没多少机会打开折叠屏。",
+            "text": "我的感受是，根据个人习惯，没多少机会打开折叠屏。"
+          }
+        ]
+      }
+    ]
+  }
+}

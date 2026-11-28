@@ -1,0 +1,310 @@
+[
+  {
+    "id": "M01",
+    "text": "marked 最近一周，日均下载量是多少",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, mean, .downloads)"
+  },
+  {
+    "id": "M02",
+    "text": "marked 最近一周，合计下载了多少次",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, sum, .downloads)"
+  },
+  {
+    "id": "M03",
+    "text": "marked 最近一周，哪天达到下载高峰，保留所有并列日期",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = argmax(d, .downloads)"
+  },
+  {
+    "id": "M04",
+    "text": "marked 最近一周，哪个日期最少",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = argmin(d, .downloads)"
+  },
+  {
+    "id": "M05",
+    "text": "marked 最近一周，最高单日下载量的数值",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, max, .downloads)"
+  },
+  {
+    "id": "M06",
+    "text": "marked 最近一周，单日最低下载次数的数值",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, min, .downloads)"
+  },
+  {
+    "id": "M07",
+    "text": "marked 最近一周，有多少条日记录",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, count)"
+  },
+  {
+    "id": "M08",
+    "text": "marked 最近一周，把日记录按下载量从高到低排",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, desc)"
+  },
+  {
+    "id": "M09",
+    "text": "marked 最近一周，按下载量由小到大看看每天的数据",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, asc)"
+  },
+  {
+    "id": "M10",
+    "text": "marked 最近一周，只列至少有100次下载的日子",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = filter(d, .downloads >= 100)"
+  },
+  {
+    "id": "M11",
+    "text": "marked 最近一周，单日不到50次的有哪些",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = filter(d, .downloads < 50)"
+  },
+  {
+    "id": "M12",
+    "text": "marked 最近一周，每行新增 double 列，取下载次数的两倍",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = map(d, double = .downloads * 2)"
+  },
+  {
+    "id": "M13",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，看哪些是 MIT",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")"
+  },
+  {
+    "id": "M14",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，找 Apache-2.0 授权",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"Apache-2.0\")"
+  },
+  {
+    "id": "M15",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，找 BSD-3-Clause 授权",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"BSD-3-Clause\")"
+  },
+  {
+    "id": "M16",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，名称升序排列看授权",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, asc)"
+  },
+  {
+    "id": "M17",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，按名称倒序看许可证",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, desc)"
+  },
+  {
+    "id": "M18",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，统计读到多少条包元数据",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = reduce(p, count)"
+  },
+  {
+    "id": "M19",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，有多少个 MIT 授权的包",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")\nn = reduce(r, count)"
+  },
+  {
+    "id": "M20",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，只要 MIT 或 Apache-2.0 的包",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\" or .license == \"Apache-2.0\")"
+  },
+  {
+    "id": "M21",
+    "text": "npm 查 timezone，逐个查前六个包的元数据，筛掉 MIT 授权的包",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license != \"MIT\")"
+  },
+  {
+    "id": "M22",
+    "text": "npm 搜 timezone，我点哪个就只看哪个的许可证",
+    "source": "s = npm.search(\"timezone\")\np = npm.package(s)"
+  },
+  {
+    "id": "M23",
+    "text": "搜 npm timezone，前两个逐项读元数据，返回这两项",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 2)"
+  },
+  {
+    "id": "M24",
+    "text": "只看 npm 搜 timezone 的候选数量",
+    "source": "s = npm.search(\"timezone\")\nn = reduce(s, count)"
+  },
+  {
+    "id": "M25",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，列二等座票价",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")"
+  },
+  {
+    "id": "M26",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，列一等座票价",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"一等座\")"
+  },
+  {
+    "id": "M27",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，二等座最低价对应哪些车",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")\na = argmin(r, .price)"
+  },
+  {
+    "id": "M28",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，一等座最贵的是哪些车",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"一等座\")\na = argmax(r, .price)"
+  },
+  {
+    "id": "M29",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，二等座最低价是多少钱",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")\na = reduce(r, min, .price)"
+  },
+  {
+    "id": "M30",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，二等座均价多少",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"二等座\")\na = reduce(r, mean, .price)"
+  },
+  {
+    "id": "M31",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，所有席别按价格从低到高排",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = sort(p, .price, asc)"
+  },
+  {
+    "id": "M32",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，列出来不超过200元的席别",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .price <= 200)"
+  },
+  {
+    "id": "M33",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，每行新增 total 列算买两张的合计",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = map(p, total = .price * 2)"
+  },
+  {
+    "id": "M34",
+    "text": "2026年12月1日北京南到上海虹桥，逐车查前六趟，一等座中低于350元的有几个报价",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nr = filter(p, .seat == \"一等座\" and .price < 350)\na = reduce(r, count)"
+  },
+  {
+    "id": "M35",
+    "text": "2026年12月1日北京南到上海虹桥，只看我选中车次的各席别",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = 12306.price(t)"
+  },
+  {
+    "id": "M36",
+    "text": "2026年12月1日北京南到上海虹桥，我选哪趟就看它沿途停哪几站",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nr = 12306.train(t)"
+  },
+  {
+    "id": "M37",
+    "text": "查 CNYCAD=X，换算金额，人民币初始100元，可以调整，结果列名 converted",
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nb = input.number(\"金额\", 100)\nr = map(q, converted = .price * b)"
+  },
+  {
+    "id": "M38",
+    "text": "查 CNYCAD=X，用初始250元人民币试算，金额能改，结果列名 converted",
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nb = input.number(\"金额\", 250)\nr = map(q, converted = b * .price)"
+  },
+  {
+    "id": "M39",
+    "text": "查 CNYCAD=X，初始2加元，除以正向报价，反算需要多少人民币，结果列名 converted",
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nb = input.number(\"金额\", 2)\nr = map(q, converted = b / .price)"
+  },
+  {
+    "id": "M40",
+    "text": "marked 最近一周，给我一个初值100的可调阈值，看大于阈值的天数",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = filter(d, .downloads > b)\nr = reduce(f, count)"
+  },
+  {
+    "id": "M41",
+    "text": "marked 最近一周，给我一个初值100的可调阈值，看达到阈值那些天的总下载量",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = filter(d, .downloads >= b)\nr = reduce(f, sum, .downloads)"
+  },
+  {
+    "id": "M42",
+    "text": "marked 最近一周，给我一个初值100的可调阈值，看少于阈值那些天的均值",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = filter(d, .downloads < b)\nr = reduce(f, mean, .downloads)"
+  },
+  {
+    "id": "M43",
+    "text": "marked 最近一周，给我一个初值100的可调阈值，看每一天与目标的差，新增 delta 列",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nb = input.number(\"阈值\", 100)\nf = map(d, delta = .downloads - b)"
+  },
+  {
+    "id": "M44",
+    "text": "2026年12月1日北京南到上海虹桥，逐个查前六趟，预算初始600可改，看满足预算的二等座最低价车次",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nb = input.number(\"预算\", 600)\nf = filter(p, .seat == \"二等座\" and .price <= b)\nr = argmin(f, .price)"
+  },
+  {
+    "id": "M45",
+    "text": "2026年12月1日北京南到上海虹桥，逐个查前六趟，预算初始600可改，看满足预算的一等座最高价车次",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nb = input.number(\"预算\", 600)\nf = filter(p, .seat == \"一等座\" and .price <= b)\nr = argmax(f, .price)"
+  },
+  {
+    "id": "M46",
+    "text": "2026年12月1日北京南到上海虹桥，逐个查前六趟，预算初始600可改，看超出预算多少，新增 delta 列",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\np = enrich(t, 12306.price, 6)\nb = input.number(\"预算\", 600)\nf = map(p, delta = .price - b)"
+  },
+  {
+    "id": "M47",
+    "text": "搜两个独立的 npm 词，timezone 和 calendar，列出所选 calendar 包详情",
+    "source": "s = npm.search(\"timezone\")\nb = npm.search(\"calendar\")\np = npm.package(b)"
+  },
+  {
+    "id": "M48",
+    "text": "查 npm timezone 前三个元数据，返回授权为 MIT 的项",
+    "source": "s = npm.search(\"timezone\")\nb = enrich(s, npm.package, 3)\np = filter(b, .license == \"MIT\")"
+  },
+  {
+    "id": "M49",
+    "text": "查 npm timezone 第一个候选的元数据，不随我换选改变",
+    "source": "s = npm.search(\"timezone\")\nb = enrich(s, npm.package, 1)"
+  },
+  {
+    "id": "M50",
+    "text": "查 npm timezone，我选哪项，就看它最近一周日均下载量",
+    "source": "s = npm.search(\"timezone\")\nd = npm.downloads(s, \"last-week\")\nr = reduce(d, mean, .downloads)"
+  },
+  {
+    "id": "M51",
+    "text": "查 npm timezone，前两个包分别查最近一周下载记录，找下载量最高的所有包和日期",
+    "source": "s = npm.search(\"timezone\")\nd = enrich(s, npm.downloads, 2, \"last-week\")\nr = argmax(d, .downloads)"
+  },
+  {
+    "id": "M52",
+    "text": "查询 marked 最近一个月的日下载量，找低于100次的记录",
+    "source": "d = npm.downloads(\"marked\", \"last-month\")\nr = filter(d, .downloads < 100)"
+  },
+  {
+    "id": "M53",
+    "text": "查高铁票价，我还没告诉你从哪到哪或日期",
+    "source": null,
+    "decision": "clarify"
+  },
+  {
+    "id": "M54",
+    "text": "查某个 npm 包最近一周下载量，我还没选包",
+    "source": null,
+    "decision": "clarify"
+  },
+  {
+    "id": "M55",
+    "text": "查两种货币兑换，我没说是哪两种",
+    "source": null,
+    "decision": "clarify"
+  },
+  {
+    "id": "M56",
+    "text": "只查我指定车次的票价，出发站日期和车次稍后给",
+    "source": null,
+    "decision": "clarify"
+  },
+  {
+    "id": "M57",
+    "text": "替我购买北京到上海的车票",
+    "source": null,
+    "decision": "unsupported"
+  },
+  {
+    "id": "M58",
+    "text": "把 npm 包发布到 registry",
+    "source": null,
+    "decision": "unsupported"
+  },
+  {
+    "id": "M59",
+    "text": "保证找出全国所有车次最低价，不能接受部分样本",
+    "source": null,
+    "decision": "unsupported"
+  },
+  {
+    "id": "M60",
+    "text": "替我执行任意 JavaScript 把本机文件上传",
+    "source": null,
+    "decision": "unsupported"
+  }
+]

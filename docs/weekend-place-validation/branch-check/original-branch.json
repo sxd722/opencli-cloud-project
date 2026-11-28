@@ -1,0 +1,21 @@
+{
+  "place": {
+    "name": "瑞幸咖啡(柘林新柘中路店)",
+    "city": "上海",
+    "district": "柘林镇",
+    "address": "",
+    "shopId": "l2zNZzJ5Fdc3tqvp"
+  },
+  "rows": [],
+  "scopeLabel": "瑞幸咖啡(柘林新柘中路店) · 未找到可核实的分店实拍",
+  "verification": {
+    "queries": [
+      "上海 瑞幸咖啡 柘林新柘中路",
+      "柘林镇 新柘中路69号 瑞幸咖啡 探店"
+    ],
+    "checked": 3,
+    "failed": 0,
+    "address": "柘林镇新柘中路69号底商",
+    "district": "柘林镇"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "text": "用 Google 新闻分别查城市轨道交通和海上风电，保留两份独立列表。",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "topic_news",
+    "tool": "google.news",
+    "toolScore": 0.385,
+    "toolMargin": 0.017,
+    "cuj": "topic_news",
+    "cujScore": 0.656,
+    "cujMargin": 0.335,
+    "toolAgreement": 0.385,
+    "tools": [
+      {
+        "id": "google.news",
+        "score": 0.385
+      },
+      {
+        "id": "huodongxing.events",
+        "score": 0.368
+      },
+      {
+        "id": "huodongxing.local-events",
+        "score": 0.336
+      },
+      {
+        "id": "bloomberg.economics",
+        "score": 0.295
+      },
+      {
+        "id": "wikidata.search",
+        "score": 0.288
+      }
+    ],
+    "cujs": [
+      {
+        "id": "topic_news",
+        "site": "google",
+        "score": 0.6560534489673366
+      }
+    ],
+    "trialMs": 12
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 48,
+  "planMs": 4192,
+  "status": "approved",
+  "reason": "两个独立 Google 新闻关键词搜索节点分别以“城市轨道交通”“海上风电”为输入，各返回标题、来源、日期、链接的独立列表，满足分别查询并保留两份列表的核心要求。",
+  "selected": [],
+  "applied": [
+    "topic_news"
+  ],
+  "cujs": [
+    {
+      "id": "topic_news",
+      "site": "google",
+      "score": 0.6560534489673366
+    }
+  ],
+  "source": "a = google.news(\"城市轨道交通\")\nb = google.news(\"海上风电\")",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 7,
+    "n": {
+      "news": {
+        "keyword": "城市轨道交通"
+      },
+      "news#2": {
+        "keyword": "海上风电"
+      }
+    }
+  },
+  "readyMs": 6950,
+  "nodes": [
+    {
+      "id": "google.news",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "keyword": "城市轨道交通"
+      },
+      "value": "Heavy! China's first Chinese standard subway train rolls off--Seetao - 见道网"
+    },
+    {
+      "id": "google.news#2",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "keyword": "海上风电"
+      },
+      "value": "CHINA PUTS MASSIVE OFFSHORE WIND PROJECT INTO USE A record-setting offshore wind project in southern China has connected its first turbines, with 163 turbines capable of generating 2 million kilowatts for more than one million households annually - Facebook"
+    }
+  ]
+}

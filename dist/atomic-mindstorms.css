@@ -1,0 +1,12 @@
+#mindBoard[hidden]{display:none}
+.mind-active .stage>.boardframe,.mind-active .stage>.presets,.mind-active .stage>.plan-section,.mind-active #gallery,.mind-active .stage-top .actions{display:none}
+.mind-active .app{grid-template-columns:minmax(0,960px);justify-content:center}
+.mind-active .catalog,.mind-active .inspector{display:none}
+#mindBoard{padding:clamp(16px,3vw,32px);margin-block:16px;color:var(--ink)}
+#mindControls{display:flex;gap:12px;flex-wrap:wrap}#mindControls label{display:grid;gap:4px;font-size:13px}
+#mindResult section{border-top:1px solid var(--line);padding:10px 0}
+#mindBoard{scroll-margin-top:80px}#mindResult details{margin-top:8px;color:var(--muted)}#mindResult summary{cursor:pointer}
+#mindResult h3{font-size:13px;color:var(--muted);margin:4px 0 8px}
+#mindResult button{display:block;width:100%;margin:3px 0;text-align:left;overflow-wrap:anywhere;padding:6px 10px}
+#mindResult [aria-pressed=true]{border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+#mindCoverage{white-space:pre-wrap;font-size:12px;color:var(--muted)}

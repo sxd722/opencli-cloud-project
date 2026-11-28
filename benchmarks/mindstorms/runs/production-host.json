@@ -1,0 +1,3272 @@
+[
+  {
+    "id": "M01",
+    "ms": 10121,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = reduce(s1, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "mean",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "mean"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M02",
+    "ms": 11232,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = reduce(s1, sum, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "sum",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {},
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M03",
+    "ms": 10188,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = argmax(s1, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "argmax",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "argmax"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M04",
+    "ms": 10101,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = argmin(s1, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "argmin",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "argmin"
+    },
+    "repairs": [],
+    "disclosed": [
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "12306.trains",
+      "12306.train",
+      "12306.price",
+      "douban.search",
+      "douban.subject",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M05",
+    "ms": 1414,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = reduce(s1, max, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "max",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "max"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M06",
+    "ms": 8290,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = reduce(s1, min, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "min",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "min"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "12306.price",
+      "12306.train",
+      "12306.trains",
+      "npm.package",
+      "npm.search",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M07",
+    "ms": 9284,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = reduce(s1, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "count",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "count"
+    },
+    "repairs": [],
+    "disclosed": [
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M08",
+    "ms": 9723,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = sort(s1, .downloads, desc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "desc",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {},
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M09",
+    "ms": 1229,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = sort(s1, .downloads, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "asc",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {},
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M10",
+    "ms": 11683,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nf = filter(s1, .downloads >= 100)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": ".downloads >= 100",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M11",
+    "ms": 7327,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nf = filter(s1, .downloads < 50)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": ".downloads < 50",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M12",
+    "ms": 7219,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nr = map(s1, double = .downloads * 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "map",
+          "expr": ".downloads * 2",
+          "column": "double"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "column": "double"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M13",
+    "ms": 3024,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nf = filter(d, .license == \"MIT\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "原句指定筛选条件，where 需要填写相应字段谓词"
+      },
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".license == \"MIT\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M14",
+    "ms": 1165,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nf = filter(d, .license == \"Apache-2.0\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".license == \"Apache-2.0\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.package",
+      "npm.downloads",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M15",
+    "ms": 1248,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nf = filter(d, .license == \"BSD-3-Clause\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".license == \"BSD-3-Clause\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M16",
+    "ms": 1683,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nr = sort(d, .name, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": "",
+          "result": "asc",
+          "expr": ".name",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M17",
+    "ms": 1286,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nr = sort(d, .name, desc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": "",
+          "result": "desc",
+          "expr": ".name",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.package",
+      "npm.downloads",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M18",
+    "ms": 1245,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nr = reduce(d, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": "",
+          "result": "count",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "count"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M19",
+    "ms": 1216,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nf = filter(d, .license == \"MIT\")\nr = reduce(f, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".license == \"MIT\"",
+          "result": "count",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "count"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M20",
+    "ms": 1237,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nf = filter(d, .license == \"MIT\" or .license == \"Apache-2.0\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".license == \"MIT\" or .license == \"Apache-2.0\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M21",
+    "ms": 1242,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 6)\nf = filter(d, .license != \"MIT\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".license != \"MIT\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "crates.search",
+      "crates.crate",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M22",
+    "ms": 1283,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = npm.package(s1)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 0
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.package",
+      "npm.downloads",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M23",
+    "ms": 1268,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 2,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 2
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M24",
+    "ms": 1317,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nr = reduce(s1, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "count",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "result": "count"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M25",
+    "ms": 8478,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nf = filter(d, .seat == \"二等座\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".seat == \"二等座\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.trains",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M26",
+    "ms": 10030,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nf = filter(d, .seat == \"一等座\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".seat == \"一等座\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.trains",
+      "12306.price",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M27",
+    "ms": 9993,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nf = filter(d, .seat == \"二等座\")\nr = argmin(f, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".seat == \"二等座\"",
+          "result": "argmin",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "argmin"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M28",
+    "ms": 9612,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nf = filter(d, .seat == \"一等座\")\nr = argmax(f, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".seat == \"一等座\"",
+          "result": "argmax",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "argmax"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "yahoo-finance.quote",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M29",
+    "ms": 8520,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nf = filter(d, .seat == \"二等座\")\nr = reduce(f, min, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".seat == \"二等座\"",
+          "result": "min",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "min"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "yahoo-finance.quote",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M30",
+    "ms": 8915,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nf = filter(d, .seat == \"二等座\")\nr = reduce(f, mean, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": ".seat == \"二等座\"",
+          "result": "mean",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "mean"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.trains",
+      "yahoo-finance.quote",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M31",
+    "ms": 1211,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nr = sort(d, .price, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": "",
+          "result": "asc",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.trains",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M32",
+    "ms": 10649,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nn = input.number(\"参数\", 200)\nf = filter(d, .price <= n)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "200",
+          "where": ".price <= n",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": false
+  },
+  {
+    "id": "M33",
+    "ms": 9886,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nr = map(d, total = .price * 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "",
+          "where": "",
+          "result": "map",
+          "expr": ".price * 2",
+          "column": "total"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "column": "total"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M34",
+    "ms": 11749,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nn = input.number(\"参数\", 350)\nf = filter(d, .seat == \"一等座\" and .price < n)\nr = reduce(f, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "350",
+          "where": ".seat == \"一等座\" and .price < n",
+          "result": "count",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "count",
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "yahoo-finance.quote",
+      "12306.price",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": false
+  },
+  {
+    "id": "M35",
+    "ms": 9398,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = 12306.price(s1)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 0
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.trains",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M36",
+    "ms": 7966,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = 12306.train(s1)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.train",
+          "extra": [
+            "北京南",
+            "上海虹桥",
+            "2026-12-01"
+          ],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 0
+    },
+    "repairs": [
+      {
+        "slot": "extra",
+        "from": [
+          "北京南",
+          "上海虹桥",
+          "2026-12-01"
+        ],
+        "to": []
+      }
+    ],
+    "disclosed": [
+      "12306.train",
+      "12306.trains",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M37",
+    "ms": 8262,
+    "status": "approved",
+    "source": "s1 = yahoo-finance.quote(\"CNYCAD=X\")\nn = input.number(\"参数\", 100)\nr = map(s1, converted = n * .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "yahoo-finance.quote",
+              "args": [
+                "CNYCAD=X"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "100",
+          "where": "",
+          "result": "map",
+          "expr": "n * .price",
+          "column": "converted"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "column": "converted",
+      "initial": "100"
+    },
+    "repairs": [],
+    "disclosed": [
+      "yahoo-finance.quote",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M38",
+    "ms": 9217,
+    "status": "approved",
+    "source": "s1 = yahoo-finance.quote(\"CNYCAD=X\")\nn = input.number(\"参数\", 250)\nr = map(s1, converted = n * .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "yahoo-finance.quote",
+              "args": [
+                "CNYCAD=X"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "250",
+          "where": "",
+          "result": "map",
+          "expr": "n * .price",
+          "column": "converted"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "column": "converted",
+      "initial": "250"
+    },
+    "repairs": [],
+    "disclosed": [
+      "yahoo-finance.quote",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M39",
+    "ms": 1369,
+    "status": "approved",
+    "source": "s1 = yahoo-finance.quote(\"CNYCAD=X\")\nn = input.number(\"参数\", 2)\nr = map(s1, converted = n / .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "yahoo-finance.quote",
+              "args": [
+                "CNYCAD=X"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "2",
+          "where": "",
+          "result": "map",
+          "expr": "n / .price",
+          "column": "converted"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "column": "converted",
+      "initial": "2"
+    },
+    "repairs": [],
+    "disclosed": [
+      "yahoo-finance.quote",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M40",
+    "ms": 8181,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nn = input.number(\"参数\", 100)\nf = filter(s1, .downloads > n)\nr = reduce(f, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "100",
+          "where": ".downloads > n",
+          "result": "count",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "initial": "100",
+      "result": "count"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "npm.package",
+      "npm.search",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M41",
+    "ms": 7632,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nn = input.number(\"参数\", 100)\nf = filter(s1, .downloads >= n)\nr = reduce(f, sum, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "100",
+          "where": ".downloads >= n",
+          "result": "sum",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "initial": "100"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "npm.package",
+      "npm.search",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M42",
+    "ms": 8791,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nn = input.number(\"参数\", 100)\nf = filter(s1, .downloads < n)\nr = reduce(f, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "100",
+          "where": ".downloads < n",
+          "result": "mean",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "initial": "100",
+      "result": "mean"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M43",
+    "ms": 9665,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-week\")\nn = input.number(\"参数\", 100)\nr = map(s1, delta = .downloads - n)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先取 marked 的每日下载量，再用可调初值 n 计算每天与目标的差并新增 delta 列"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-week"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "100",
+          "where": "",
+          "result": "map",
+          "expr": ".downloads - n",
+          "column": "delta"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "column": "delta",
+      "initial": "100"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "npm.downloads",
+      "12306.price",
+      "12306.trains",
+      "arxiv.paper",
+      "arxiv.search",
+      "npm.package",
+      "npm.search",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M44",
+    "ms": 8616,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nn = input.number(\"参数\", 600)\nf = filter(d, .seat == \"二等座\" and .price <= n)\nr = argmin(f, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "600",
+          "where": ".seat == \"二等座\" and .price <= n",
+          "result": "argmin",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "argmin",
+      "initial": "600"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "12306.price",
+      "yahoo-finance.quote",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M45",
+    "ms": 8512,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nn = input.number(\"参数\", 600)\nf = filter(d, .seat == \"一等座\" and .price <= n)\nr = argmax(f, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "600",
+          "where": ".seat == \"一等座\" and .price <= n",
+          "result": "argmax",
+          "expr": ".price",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "result": "argmax",
+      "initial": "600"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "yahoo-finance.quote",
+      "12306.price",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M46",
+    "ms": 9025,
+    "status": "approved",
+    "source": "s1 = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(s1, 12306.price, 6)\nn = input.number(\"参数\", 600)\nr = map(d, delta = .price - n)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "12306.trains",
+              "args": [
+                "北京南",
+                "上海虹桥",
+                "2026-12-01"
+              ]
+            }
+          ],
+          "detail": "12306.price",
+          "extra": [],
+          "limit": 6,
+          "initial": "600",
+          "where": "",
+          "result": "map",
+          "expr": ".price - n",
+          "column": "delta"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 6,
+      "column": "delta",
+      "initial": "600"
+    },
+    "repairs": [],
+    "disclosed": [
+      "12306.train",
+      "yahoo-finance.quote",
+      "12306.trains",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M47",
+    "ms": 1210,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\ns2 = npm.search(\"calendar\")\nd = npm.package(s2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            },
+            {
+              "tool": "npm.search",
+              "args": [
+                "calendar"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {},
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M48",
+    "ms": 1440,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 3)\nf = filter(d, .license == \"MIT\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 3,
+          "initial": "",
+          "where": ".license == \"MIT\"",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 3,
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.package",
+      "npm.downloads",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M49",
+    "ms": 1285,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.package, 1)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.package",
+          "extra": [],
+          "limit": 1,
+          "initial": "",
+          "where": "",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 1
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M50",
+    "ms": 1135,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = npm.downloads(s1, \"last-week\")\nr = reduce(d, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.downloads",
+          "extra": [
+            "last-week"
+          ],
+          "limit": 0,
+          "initial": "",
+          "where": "",
+          "result": "mean",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 0,
+      "result": "mean"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M51",
+    "ms": 1283,
+    "status": "approved",
+    "source": "s1 = npm.search(\"timezone\")\nd = enrich(s1, npm.downloads, 2, \"last-week\")\nr = argmax(d, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.search",
+              "args": [
+                "timezone"
+              ]
+            }
+          ],
+          "detail": "npm.downloads",
+          "extra": [
+            "last-week"
+          ],
+          "limit": 2,
+          "initial": "",
+          "where": "",
+          "result": "argmax",
+          "expr": ".downloads",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "limit": 2,
+      "result": "argmax"
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "eastmoney.kline",
+      "npm.search",
+      "eastmoney.quote",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M52",
+    "ms": 10260,
+    "status": "approved",
+    "source": "s1 = npm.downloads(\"marked\", \"last-month\")\nf = filter(s1, .downloads < 100)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "table",
+        "args": {
+          "roots": [
+            {
+              "tool": "npm.downloads",
+              "args": [
+                "marked",
+                "last-month"
+              ]
+            }
+          ],
+          "detail": "",
+          "extra": [],
+          "limit": 0,
+          "initial": "",
+          "where": ".downloads < 100",
+          "result": "rows",
+          "expr": "",
+          "column": ""
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "contract": {
+      "predicate": true
+    },
+    "repairs": [],
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M53",
+    "ms": 1033,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供出发站、到达站和乘车日期（例如：北京南 → 上海虹桥，2026-12-05），以便查询高铁车次与票价。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供出发站、到达站和乘车日期（例如：北京南 → 上海虹桥，2026-12-05），以便查询高铁车次与票价。",
+    "contract": {},
+    "disclosed": [
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "eastmoney.kline",
+      "eastmoney.quote",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M54",
+    "ms": 1005,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "需要指定要查询的 npm 包名（或提供检索关键词以便先搜索候选包）"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "需要指定要查询的 npm 包名（或提供检索关键词以便先搜索候选包）",
+    "contract": {},
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "crates.crate",
+      "crates.search",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M55",
+    "ms": 15159,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请说明要兑换的两种货币（例如 USD/CNY、EUR/JPY），以及是否需要指定金额或日期。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请说明要兑换的两种货币（例如 USD/CNY、EUR/JPY），以及是否需要指定金额或日期。",
+    "contract": {},
+    "disclosed": [
+      "yahoo-finance.quote",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M56",
+    "ms": 927,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供出发站、到达站、乘车日期和车次号（12306.price 需要 train-no、from、to、date 四个参数）"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供出发站、到达站、乘车日期和车次号（12306.price 需要 train-no、from、to、date 四个参数）",
+    "contract": {},
+    "disclosed": [
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M57",
+    "ms": 11318,
+    "status": "unsupported",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "unsupported",
+        "args": {
+          "reason": "只能只读查询车次与票价，无法执行购票/下单交易；且缺少出发日期与席别偏好"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "只能只读查询车次与票价，无法执行购票/下单交易；且缺少出发日期与席别偏好",
+    "contract": {},
+    "disclosed": [
+      "12306.trains",
+      "eastmoney.quote",
+      "12306.price",
+      "eastmoney.kline",
+      "12306.train",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M58",
+    "ms": 1003,
+    "status": "unsupported",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "unsupported",
+        "args": {
+          "reason": "发布 npm 包是写操作，当前只提供只读查询能力（npm.package / npm.downloads / npm.search），无法执行 npm publish 或修改 registry。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "发布 npm 包是写操作，当前只提供只读查询能力（npm.package / npm.downloads / npm.search），无法执行 npm publish 或修改 registry。",
+    "contract": {},
+    "disclosed": [
+      "npm.package",
+      "npm.downloads",
+      "crates.crate",
+      "npm.search",
+      "crates.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M59",
+    "ms": 8713,
+    "status": "unsupported",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "unsupported",
+        "args": {
+          "reason": "要保证覆盖全国所有车次并逐一比价，需要穷举全部 OD 站点对（12306.trains 只能按给定出发/到达站查询），这属于全站穷举，超出只读采样能力；请提供具体的出发站与到达站（及日期），我才能对该线路的全部车次取最低价。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "要保证覆盖全国所有车次并逐一比价，需要穷举全部 OD 站点对（12306.trains 只能按给定出发/到达站查询），这属于全站穷举，超出只读采样能力；请提供具体的出发站与到达站（及日期），我才能对该线路的全部车次取最低价。",
+    "contract": {},
+    "disclosed": [
+      "12306.price",
+      "12306.train",
+      "12306.trains",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "M60",
+    "ms": 1061,
+    "status": "unsupported",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "unsupported",
+        "args": {
+          "reason": "该请求要求执行任意 JavaScript 并上传本机文件，属于本地代码执行与文件写入/外传能力；当前仅提供只读的公开数据查询 CLI（npm、12306、arxiv、crates、douban、行情），无法执行脚本或访问本机文件。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "该请求要求执行任意 JavaScript 并上传本机文件，属于本地代码执行与文件写入/外传能力；当前仅提供只读的公开数据查询 CLI（npm、12306、arxiv、crates、douban、行情），无法执行脚本或访问本机文件。",
+    "contract": {},
+    "disclosed": [
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  }
+]

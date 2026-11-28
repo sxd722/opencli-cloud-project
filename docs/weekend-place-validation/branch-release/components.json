@@ -1,0 +1,99 @@
+[
+  {
+    "key": "xhs_media",
+    "first": {
+      "selected": 0,
+      "sourceId": "6a41e190000000001700937f",
+      "selectedTitle": "陶艺初体验💕竟然还是体力活💪沉浸的一下午",
+      "args": {
+        "note-id": "6a41e190000000001700937f"
+      },
+      "state": "ready",
+      "title": "视频 1",
+      "rows": 2,
+      "cover": false,
+      "video": true
+    },
+    "other": {
+      "selected": 1,
+      "sourceId": "69c221cd000000001a033211",
+      "selectedTitle": "用泥巴做个敞口咖啡杯☕️",
+      "args": {
+        "note-id": "69c221cd000000001a033211"
+      },
+      "state": "ready",
+      "title": "视频 1",
+      "rows": 2,
+      "cover": false,
+      "video": true
+    }
+  },
+  {
+    "key": "xhs_read",
+    "first": {
+      "selected": 0,
+      "sourceId": "6a41e190000000001700937f",
+      "selectedTitle": "陶艺初体验💕竟然还是体力活💪沉浸的一下午",
+      "args": {
+        "id": "6a41e190000000001700937f"
+      },
+      "state": "ready",
+      "title": "陶艺初体验💕竟然还是体力活💪沉浸的一下午",
+      "rows": 1,
+      "description": "正愁上海老下雨不知道去哪里玩，陶艺就很适合打发一下午呀！ 终于体验上了陶艺！ 小时候爱橡皮泥，长大了",
+      "cover": false,
+      "video": false,
+      "sourceUrl": "https://www.xiaohongshu.com/explore/6a41e190000000001700937f",
+      "visibleText": "正愁上海老下雨不知道去哪里玩，陶艺就很适合打发一下午呀！ 终于体验上了陶艺！ 小时候爱橡皮泥，长大了就爱玩泥巴～ 没想到做陶艺还很考验体力，一下午来还是有点小疲"
+    },
+    "other": {
+      "selected": 1,
+      "sourceId": "69c221cd000000001a033211",
+      "selectedTitle": "用泥巴做个敞口咖啡杯☕️",
+      "args": {
+        "id": "69c221cd000000001a033211"
+      },
+      "state": "ready",
+      "title": "用泥巴做个敞口咖啡杯☕️",
+      "rows": 1,
+      "description": "#手作器物 #陶艺家手作 #器物之美 #咖啡杯 #拉坯",
+      "cover": false,
+      "video": false,
+      "sourceUrl": "https://www.xiaohongshu.com/explore/69c221cd000000001a033211",
+      "visibleText": "#手作器物 #陶艺家手作 #器物之美 #咖啡杯 #拉坯"
+    }
+  },
+  {
+    "key": "bili_watch",
+    "first": {
+      "selected": 0,
+      "sourceId": "BV14M411z7cf",
+      "selectedTitle": "陶艺初学者｜陶艺手工店接客教学",
+      "args": {
+        "id": "BV14M411z7cf"
+      },
+      "state": "ready",
+      "title": "陶艺初学者｜陶艺手工店接客教学",
+      "rows": 1,
+      "cover": true,
+      "video": false,
+      "sourceUrl": "https://www.bilibili.com/video/BV14M411z7cf"
+    },
+    "other": {
+      "selected": 1,
+      "sourceId": "BV1w4411c7g7",
+      "selectedTitle": "【陶艺】跟景德镇名师7步学陶艺",
+      "args": {
+        "id": "BV1w4411c7g7"
+      },
+      "state": "ready",
+      "title": "【陶艺】跟景德镇名师7步学陶艺",
+      "rows": 1,
+      "cover": true,
+      "video": false,
+      "sourceUrl": "https://www.bilibili.com/video/BV1w4411c7g7",
+      "player": "https://player.bilibili.com/player.html?autoplay=0&bvid=BV1w4411c7g7",
+      "playerVideoElement": true
+    }
+  }
+]

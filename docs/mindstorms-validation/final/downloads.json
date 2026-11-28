@@ -1,0 +1,42 @@
+{
+  "text": "算 marked 最近一周已读日下载量的平均值",
+  "calls": [
+    {
+      "id": "npm.downloads",
+      "args": {
+        "name": "marked",
+        "period": "last-week"
+      }
+    }
+  ],
+  "errors": [],
+  "planMs": 3989,
+  "status": "approved",
+  "reason": "按本次已读取记录计算",
+  "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, mean, .downloads)",
+  "attempts": [
+    {
+      "name": "daily",
+      "args": {
+        "name": "marked",
+        "period": "last-week"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "provider": "DeepSeek",
+      "diagnostic": "程序缺少“已读日”过滤：原句要求只对已读日（read day）的下载量求平均，而 reduce(d, mean, .downloads) 对整表全部行计算，未按已读日筛选。需补充按已读日过滤（选中行）后再求平均。"
+    },
+    {
+      "name": "daily",
+      "args": {
+        "name": "marked",
+        "period": "last-week"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "provider": "DeepSeek"
+    }
+  ],
+  "readyMs": 5356,
+  "coverage": "npm.downloads · 1/1 次读取成功 · 返回 7 行",
+  "result": "计算结果 · reduce\n18753807.42857143",
+  "back": true
+}

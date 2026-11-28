@@ -1,0 +1,131 @@
+{
+  "text": "今年可折叠手机上市以后，大家到底买不买账？",
+  "mode": "flow",
+  "preflight": {
+    "route": "reason",
+    "reason": "语义分数、领先幅度或工具支持不足",
+    "tool": "smzdm.search",
+    "toolScore": 0.455,
+    "toolMargin": 0.111,
+    "cuj": "quote_chart",
+    "cujScore": 0.236,
+    "cujMargin": 0.063,
+    "toolAgreement": 0.322,
+    "tools": [
+      {
+        "id": "smzdm.search",
+        "score": 0.455
+      },
+      {
+        "id": "coingecko.global",
+        "score": 0.344
+      },
+      {
+        "id": "eastmoney.quote",
+        "score": 0.322
+      },
+      {
+        "id": "coingecko.top",
+        "score": 0.303
+      },
+      {
+        "id": "coingecko.exchanges",
+        "score": 0.303
+      }
+    ],
+    "cujs": [],
+    "trialMs": 4977
+  },
+  "questions": [
+    "2026年可折叠手机（含苹果首款折叠机）的全球出货量、销量和市场增长实际表现如何？",
+    "购买或使用2026年新款折叠手机的用户实际体验和评价如何，大家买不买账？"
+  ],
+  "webQuery": "2026年 可折叠手机 销量 市场反馈",
+  "intentMs": 15276,
+  "planMs": 20377,
+  "status": "approved",
+  "reason": "已提供Google News关键词搜索（出货量/销量报道）与小红书搜索→笔记正文→评论的完整链路，可覆盖市场数据与用户真实反馈；但缺少36kr中文行业数据来源，V2EX社区反馈未接入，且小红书仅按关键词检索，候选可能含非2026款或非购买者内容，无法严格限定机型与时间。",
+  "selected": [],
+  "applied": [
+    "xhs_discuss",
+    "topic_news"
+  ],
+  "cujs": [
+    {
+      "id": "xhs_discuss",
+      "site": "xiaohongshu",
+      "type": "社区图文",
+      "label": "小红书读笔记正文和评论",
+      "score": 0.6965849393045358
+    },
+    {
+      "id": "topic_news",
+      "site": "google",
+      "type": "新闻",
+      "label": "Google 新闻按主题找报道",
+      "score": 0.44365402992760017
+    }
+  ],
+  "source": "g = google.news(\"foldable smartphone shipments 2026 sales\")\nx = xiaohongshu.search(\"折叠屏手机 2026 使用体验\")\nn = xiaohongshu.note(x)\nc = xiaohongshu.comments(n)",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 5,
+    "n": {
+      "news": {
+        "keyword": "foldable smartphone shipments 2026 sales"
+      },
+      "xhs.search": {
+        "keyword": "折叠屏手机 2026 使用体验"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      },
+      "xiaohongshu.comments": {
+        "note-id": "@xhs.note.id"
+      }
+    }
+  },
+  "readyMs": 46819,
+  "nodes": [
+    {
+      "id": "google.news",
+      "state": "error",
+      "count": 0,
+      "args": {
+        "keyword": "foldable smartphone shipments 2026 sales"
+      }
+    },
+    {
+      "id": "xiaohongshu.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "keyword": "折叠屏手机 2026 使用体验"
+      },
+      "value": "2026,你还不敢用折叠屏?"
+    },
+    {
+      "id": "xiaohongshu.note",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "id": "6a1e2ee40000000038023e54"
+      },
+      "value": "2026,你还不敢用折叠屏?"
+    },
+    {
+      "id": "xiaohongshu.comments",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "note-id": "6a1e2ee40000000038023e54"
+      }
+    }
+  ],
+  "trace": "查看工具召回与披露web_search · 2026年 可折叠手机 销量 市场反馈\n集邦咨询预测：2026 年全球折叠手机出货量微增0.5% https://www.ithome.com/1/018/960.htm\n苹果明年逆袭瓜分40%份额！全球折叠屏手机出货量 https://news.mydrivers.com/1/1165/1165419.htm\nAI生產力需求帶動升級2026年摺疊手機市場將成長21% https://www.eettaiwan.com/20260825nt21-foldable-smartphone-market-forecast-2026-apple-samsung-ai/\n研調：2026全球摺疊手機市場出貨年增21% 改善摺痕將成 ... https://hk.finance.yahoo.com/news/%E7%A0%94%E8%AA%BF-2026%E5%85%A8%E7%90%83%E6%91%BA%E7%96%8A%E6%89%8B%E6%A9%9F%E5%B8%82%E5%A0%B4%E5%87%BA%E8%B2%A8%E5%B9%B4%E5%A2%9E21-%E6%94%B9%E5%96%84%E6%91%BA%E7%97%95%E5%B0%87%E6%88%90%E6%8A%80%E8%A1%93%E7%AB%B6%E7%88%AD%E7%84%A6%E9%BB%9E-101931241.html\n已使用网页摘要分析\n试召回 · 4977 ms · 工具 smzdm.search 0.455 · CUJ quote_chart 0.236 · 语义分数、领先幅度或工具支持不足\n第一步 · 来源站点 smzdm、36kr、eastmoney、coingecko、google、dianping、dblp、xiaohongshu、v2ex\n第二步 · 站内命令\n召回 23 个候选：smzdm.search、coingecko.global、eastmoney.quote、coingecko.top、coingecko.exchanges、36kr.news、eastmoney.kline、dianping.shop、coingecko.trending、eastmoney.index-board、coingecko.coin、google.news、36kr.hot、36kr.search、dianping.whoami、dianping.search、xiaohongshu.note、xiaohongshu.comments、xiaohongshu.search、xiaohongshu.download、v2ex.hot、v2ex.topic、v2ex.replies\n本轮展开 4 个工具签名\n2026年可折叠手机（含苹果首款折叠机）的全球出货量、销量和市场增长实际表现如何？ → google、36kr → google.news、36kr.search、36kr.news、36kr.hot\n购买或使用2026年新款折叠手机的用户实际体验和评价如何，大家买不买账？ → xiaohongshu、v2ex、dianping、dblp → xiaohongshu.download、xiaohongshu.note、xiaohongshu.search、v2ex.replies、v2ex.hot、v2ex.topic、dianping.whoami、dianping.search、dianping.shop、xiaohongshu.comments\n候选 CUJ xhs_discuss、topic_news\n流程匹配 社区图文 · 小红书读笔记正文和评论 0.70、新闻 · Google 新闻按主题找报道 0",
+  "retry": {
+    "http": 200,
+    "count": 6,
+    "elapsedMs": 2823
+  }
+}

@@ -13,7 +13,7 @@ const semanticGroups={
 function componentRole(n){
   if(C[n.id].role)return C[n.id].role;
   const overrides={'npm.downloads':'series','npm.package':'document','crates.crate':'document','wikipedia.summary':'document'};
-  if(overrides[n.id])return overrides[n.id];
+  if(overrides[cliToolId(n.id)])return overrides[cliToolId(n.id)];
   const kinds={quote:'metric',index:'metric',weather:'metric',forecast:'metric',chart:'series',
     trains:'route',stops:'route',fare:'fare',paper:'document',film:'media',video:'media',note:'media',
     news:'feed',hn:'feed',repo:'feed'};
@@ -22,13 +22,14 @@ function componentRole(n){
 function sourceBar(m){
   const stamps=m.nodes.map(n=>liveEntries.get(n.id)?.at).filter(Boolean).sort();
   const stamp=liveMode&&stamps.at(-1);
-  return '<footer class="fu-provenance"><span>'+[...new Set(m.nodes.map(n=>n.id.split('.')[0]))].map(esc).join(' · ')+'</span><small>'+
+  const scope=m.nodes.map(n=>liveEntries.get(n.id)?.scopeLabel||fusionRow(n).matchLabel).filter(Boolean).join(' · ');
+  return (scope?'<div class="fu-location-scope">'+esc(scope)+'</div>':'')+'<footer class="fu-provenance"><span>'+[...new Set(m.nodes.map(n=>n.id.split('.')[0]))].map(esc).join(' · ')+'</span><small>'+
     (stamp?'最近读取 '+esc(new Date(stamp).toLocaleTimeString('zh-CN',{hour12:false})):liveMode?'实时来源':'模拟数据')+'</small></footer>';
 }
 function stateComponent(n){
   const state=status[n.id];
   return '<div data-component="state" class="fu-state" role="status"><span>'+esc(fusionState(n))+'</span>'+
-    (state==='error'?fusionBtn(n,'查看原因与重试'):'')+'</div>';
+    (state==='error'?fusionBtn(n,'查看原因与重试'):state==='blocked'&&downloadCommands.has(cliToolId(n.id))&&liveEntries.get(n.id)?.error?fusionBtn(n,'下载并预览'):'')+'</div>';
 }
 function fusionModel(pack){
   const nodes=pack.items.map(item=>S.nodes.find(n=>n.id===item.id));
@@ -36,8 +37,8 @@ function fusionModel(pack){
   const roots=nodes.filter(n=>!edges.some(l=>l.to===n.id));
   const degree=n=>edges.filter(l=>l.from===n.id).length;
   const driver=[...roots].sort((a,b)=>degree(b)-degree(a)||S.nodes.indexOf(a)-S.nodes.indexOf(b))[0]||nodes[0];
-  const has=id=>ids.has(id), options=[];
-  const quote=nodes.find(n=>n.id==='eastmoney.quote');
+  const has=id=>nodes.some(n=>cliToolId(n.id)===id), options=[];
+  const quote=nodes.find(n=>cliToolId(n.id)==='eastmoney.quote');
   const pair=String(quote?.args?.symbols||'').split(/[,，]/).map(x=>x.trim().toUpperCase()).filter(Boolean);
   const intent=fusionIntent.get(S)||'';
   if(pair.length===2&&pair[0]!==pair[1])options.push('versus');
@@ -61,11 +62,17 @@ const fusionTitle=(r,n)=>r.displayTitle||r.title||r.company||r.name||r.package||
 const fusionText=r=>r.abstract||r.extract||r.summary||r.description||r.snippet||r.facts||'';
 const fusionBtn=(n,label)=>'<button class="fu-source" data-detail="'+esc(n.id)+'">'+esc(label||C[n.id].label)+' ↗</button>';
 function fusionList(n,limit){
-  return fusionRows(n).slice(0,limit).map((r,i)=>'<button data-select="'+n.id+'" data-index="'+i+'" aria-pressed="'+(i===n.selected)+'">'+esc(r.code&&r.to?r.code+' · '+r.to:fusionTitle(r,n))+'</button>').join('');
+  return fusionRows(n).slice(0,limit).map((r,i)=>{
+    const cover=liveMode&&liveArtwork(n.id,r);
+    const thumb=cover?'<img class="fu-list-thumb" data-pending-src="'+esc(cover)+'" alt="" decoding="async" referrerpolicy="no-referrer">':'';
+    return '<button data-select="'+n.id+'" data-index="'+i+'" aria-pressed="'+(i===n.selected)+'">'+thumb+esc(r.code&&r.to?r.code+' · '+r.to:fusionTitle(r,n))+'</button>';
+  }).join('');
 }
 function fusionSection(n,wide){
   const rows=fusionRows(n),r=fusionRow(n);
   if(!rows.length)return '<section class="fu-section">'+fusionBtn(n)+stateComponent(n)+'</section>';
+  const converter=fxCalculator(n,r);
+  if(converter)return '<section class="fu-section">'+fusionBtn(n,'汇率换算')+converter+'</section>';
   if(C[n.id].kind==='index'){
     return '<section class="fu-section fu-indices">'+fusionBtn(n)+rows.slice(0,wide?6:2).map(x=>'<span>'+esc(x.code||x.symbol||x.name)+' <b>'+esc(x.price)+'</b></span>').join('')+'</section>';
   }
@@ -82,13 +89,13 @@ function fusionSection(n,wide){
     (rows.length>1?'<div class="fu-tabs">'+fusionList(n,wide?rows.length:4)+'</div>':'')+'</section>';
 }
 function fusionStage(m,wide){
-  const find=id=>m.nodes.find(n=>n.id===id);
+  const find=id=>m.nodes.find(n=>cliToolId(n.id)===id);
   const d=m.driver,r=fusionRow(d),used=new Set([d.id]);
   const take=n=>{if(n)used.add(n.id);return n?fusionRow(n):{}};
   let body='',title=fusionTitle(r,d),label=C[d.id].label;
   if(m.kind==='hero'){
     const chart=find('npm.downloads')||find('eastmoney.kline'),row=take(chart);
-    const daily=chart?.id==='npm.downloads'?fusionRows(chart).slice().sort((a,b)=>String(a.day).localeCompare(String(b.day))):[];
+    const daily=cliToolId(chart?.id)==='npm.downloads'?fusionRows(chart).slice().sort((a,b)=>String(a.day).localeCompare(String(b.day))):[];
     const values=(daily.length?daily.map(x=>x.downloads):row.values||[]).filter(x=>x!=null&&x!=='').map(Number);
     const last=daily.at(-1),value=last?.downloads??r.price??row.close;
     label=last?daily.length+' 日下载量':(r.symbol||C[(chart||d).id].label);

@@ -1,0 +1,570 @@
+{
+  "name": "case-4",
+  "text": "How has the iPhone Duo been received since launch?",
+  "calls": [
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.note",
+      "cache": "miss",
+      "count": 1,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.comments",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.note",
+      "cache": "miss",
+      "count": 1,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.comments",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    }
+  ],
+  "plannerMs": 16657,
+  "status": "approved",
+  "reason": "已提供 Google News 关键词搜索（英文报道）与小红书关键词搜索→笔记正文→评论的联动链路，可覆盖媒体报道和部分用户口碑。但缺项：36kr/bbc 的搜索与新闻命令未接入，中文销量报道缺失；小红书仅按关键词召回，未按作者或主题过滤，候选可能含非 iPhone Duo 内容；无销量/交付数据源。",
+  "coverage": "partial",
+  "model": "deepseek-v4-1-flash-261017",
+  "branches": [
+    {
+      "question": "iPhone Duo 发布后的媒体报道、销量与交付表现如何？",
+      "capability": "搜索英文新闻报道与行业分析",
+      "evidence": "other",
+      "sources": [
+        {
+          "site": "google",
+          "query": "iPhone Duo review sales reception"
+        },
+        {
+          "site": "36kr",
+          "query": "iPhone Duo 折叠屏 销量"
+        }
+      ],
+      "sites": [
+        "google",
+        "36kr",
+        "bbc"
+      ],
+      "tools": [
+        "google.news",
+        "36kr.search",
+        "36kr.news",
+        "36kr.hot",
+        "bbc.news",
+        "bbc.topic"
+      ],
+      "paths": []
+    },
+    {
+      "question": "实际用户对 iPhone Duo 的使用体验和评价如何？",
+      "capability": "读取用户正文及评论",
+      "evidence": "firsthand",
+      "sources": [
+        {
+          "site": "xiaohongshu",
+          "query": "iPhone Duo 使用感受"
+        }
+      ],
+      "sites": [
+        "xiaohongshu",
+        "toutiao",
+        "dianping"
+      ],
+      "tools": [
+        "xiaohongshu.search",
+        "xiaohongshu.user",
+        "xiaohongshu.liked",
+        "dianping.whoami",
+        "toutiao.hot",
+        "xiaohongshu.note",
+        "xiaohongshu.comments"
+      ],
+      "paths": [
+        [
+          "xiaohongshu.search",
+          "xiaohongshu.note",
+          "xiaohongshu.comments"
+        ]
+      ]
+    }
+  ],
+  "sites": [
+    "bbc",
+    "apple-podcasts",
+    "rfc",
+    "aibase",
+    "weread-official",
+    "google",
+    "toutiao",
+    "dianping",
+    "36kr",
+    "xiaohongshu"
+  ],
+  "hits": [
+    "apple-podcasts.top",
+    "aibase.news",
+    "apple-podcasts.episodes",
+    "bbc.news",
+    "apple-podcasts.search",
+    "36kr.news",
+    "weread-official.search",
+    "dianping.whoami",
+    "bbc.topic",
+    "google.news",
+    "36kr.search",
+    "36kr.hot",
+    "toutiao.hot",
+    "xiaohongshu.notifications",
+    "xiaohongshu.search",
+    "xiaohongshu.user",
+    "xiaohongshu.comments",
+    "xiaohongshu.note",
+    "xiaohongshu.liked",
+    "xiaohongshu.download"
+  ],
+  "analysis": {
+    "intent": "用户想了解 iPhone Duo 自发布以来的市场反响与用户评价，需要事实表现和真实使用口碑。",
+    "objects": "iPhone Duo（苹果首款折叠机）；发布时间与上市后表现",
+    "uses": "Google News 查英文媒体报道与销量/交付事实；Mobile01、Dcard 等中文社区查当事人使用心得与评论",
+    "questions": [
+      {
+        "question": "iPhone Duo 发布后的媒体报道、销量与交付表现如何？",
+        "capability": "搜索英文新闻报道与行业分析",
+        "evidence": "other",
+        "sources": [
+          {
+            "site": "google",
+            "query": "iPhone Duo review sales reception"
+          },
+          {
+            "site": "36kr",
+            "query": "iPhone Duo 折叠屏 销量"
+          }
+        ]
+      },
+      {
+        "question": "实际用户对 iPhone Duo 的使用体验和评价如何？",
+        "capability": "读取用户正文及评论",
+        "evidence": "firsthand",
+        "sources": [
+          {
+            "site": "xiaohongshu",
+            "query": "iPhone Duo 使用感受"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      "搜索英文新闻报道与行业分析",
+      "读取用户正文及评论"
+    ],
+    "photoSubject": "topic",
+    "needs": [],
+    "query": "iPhone Duo 发布 评价",
+    "sources": [
+      {
+        "title": "【實測】iPhone Duo 使用心得：如果有Pro 等級的相機 - INSIDE",
+        "url": "https://www.inside.com.tw/article/42995-iphone-duo-review",
+        "snippet": "【實測】iPhone Duo 使用心得：如果有Pro 等級的相機，我可能會愛不釋手 · 最令人驚豔的是電池續航力，戶外遊戲也不燙手 · 開始喜歡在手機上看動畫、讀漫畫 ..."
+      },
+      {
+        "title": "外媒iPhone Duo實測開箱！11大優缺點一次看，蘋果首款 ...",
+        "url": "https://tw.news.yahoo.com/%E5%A4%96%E5%AA%92iphone-duo%E5%AF%A6%E6%B8%AC%E9%96%8B%E7%AE%B1-11%E5%A4%A7%E5%84%AA%E7%BC%BA%E9%BB%9E-%E6%AC%A1%E7%9C%8B-%E8%98%8B%E6%9E%9C%E9%A6%96%E6%AC%BE%E6%8A%98%E7%96%8A%E6%A9%9F%E8%A9%B2%E4%B8%8D%E8%A9%B2%E5%85%A5%E5%9D%91-105500031.html",
+        "snippet": "一、機身略重但手感扎實：即便外螢幕僅為5.4吋的小巧尺寸，Duo的重量仍超過iPhone 18 Pro Max。雖然配備鋁合金邊框的三星Galaxy Z Fold 8，在口袋裡感覺更 ..."
+      },
+      {
+        "title": "iPhone DUO值得買嗎？",
+        "url": "https://www.mobile01.com/topicdetail.php?f=383&t=7316090",
+        "snippet": ""
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 4679,
+    "analysisMs": 7393
+  },
+  "contracts": [
+    "google.news",
+    "xiaohongshu.search",
+    "xiaohongshu.note",
+    "xiaohongshu.comments"
+  ],
+  "source": "g = google.news(\"iPhone Duo review sales reception\")\nx = xiaohongshu.search(\"iPhone Duo 使用感受\")\nn = xiaohongshu.note(x)\nc = xiaohongshu.comments(n)",
+  "plan": {
+    "v": 5,
+    "n": {
+      "news": {
+        "keyword": "iPhone Duo review sales reception"
+      },
+      "xhs.search": {
+        "keyword": "iPhone Duo 使用感受"
+      },
+      "xhs.note": {
+        "id": "@xhs.search.id"
+      },
+      "xiaohongshu.comments": {
+        "note-id": "@xhs.note.id"
+      }
+    }
+  },
+  "firstMs": 36921,
+  "first": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.comments",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo review sales reception"
+        },
+        "rows": [
+          {
+            "title": "iPhone Duo review: Proof that foldables don't have to suck - AppleInsider",
+            "source": "AppleInsider",
+            "date": "Fri, 30 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTjdZZC1GR25hMkg4eHdBM2oycDFEbjhHTmtxaThyRlduUFIyaUo1SU1XNXBCNmZPUWtnX19mQmhxLXhHYUdpOTZSVXVRTm1IRHZiTDRSSG1kVXhoekdxZnEzVHNTQlJaWFRaYy1laDZuNTBISnN6clNMYUZuSUxjVzNZOFJ6TmZoZEw0S3ZHdXQ0ZWpnLXZnOXo3NW5rWHBm?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Is the iPhone Duo really a failure? The numbers tell a surprising story - PhoneArena",
+            "source": "PhoneArena",
+            "date": "Sat, 07 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ2x4WndtSHZta2Vxd3MwemlNbThlM3VNSUtwNFJNQlFNSlpaamREdG8wV293WVVGR2ZobFFTb2g5SmpxcjFzemYweFBMUldHTmtGaGI4eUVpZ0t1Nk9Mc3hpa01lamQ5Z1IxMEY1UWZkRmlCeFhBcEdpcTQyTkphVmFJbGM3U0VkMjJGQmpFVFRrMUtMQkc1NUFEbkIwamg0VmFDa3JmQXZuWC1VVGRUTQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Best iPhone in 2026: The Duo Is Out, but Should You Buy It? - CNET",
+            "source": "CNET",
+            "date": "Fri, 13 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBzVUM3b0lqalJhbFJlY05hakZFOUt5YlBpX3FXdXdtRDk3LVlPbzZvQk96RUF0YVRqMVVGN2stX2ZnNHpJNTVPQlFVOGtESDZ2LTVyeS1KbUU?oc=5",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo review: The good, the bad and the buggy - NBC News",
+            "source": "NBC News",
+            "date": "Thu, 22 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdkpKMjRkMDhmNmY2c3VBcXB3a2RmNHROUE5mRTFjVHhqVGY4Y2dRNHY5UVFlRmJncEVPc3hoM0M0aTR0NnpQR2NPX0dldnNsWDRIOHJjMjBTT3kwSUJ5Q0ZSbEZ6dHRKaHE4M285Rm9aV183T3VkaGtUNkk1YVpNZEo0Mnc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple bets iPhone Duo can remake foldable market as sales begin - The Spokesman-Review",
+            "source": "The Spokesman-Review",
+            "date": "Thu, 22 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVW9mNEVIbVV0WWRnNTdsNmZ2T0VYS3ZNLUxuQnpIUHNKVWszOHlaTkh5ajFCVFJEM1B5T1Y2dEkyejdkM21TTUVvZDc2TkNzc2dQaEFqUzhSenNweFNZcWlZM0xKWGR5T2Q4c2hGVUpKMUpSX0l2d2FRVE5EOUdVcGpCNVQyaFVleDVIU1AzTko4SVI5ZkU5endxQ3FDZw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "I Tried Apple’s New Foldable iPhone Duo. Here’s How It Compares. | Reviews by Wirecutter - The New York Times",
+            "source": "The New York Times",
+            "date": "Thu, 10 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPOXl3UVFleWltQ0o5QkRITzE4emI0aTBZZlBXNlVfV1EyZGxQU0pldDEzTEsySU1Sb2xSYVlKMFQ1MXpOMGFtZ2hqNkZoeVd3bG1QUlhPQng5XzlySF9KODFxd1VyMWxnOFdHNXJwNUlGeFFvWnNkRWhaQ0g3VUVjMFpPLXE1T0p2NWlYclNUWTdHeDZ6Tm5z?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo 使用感受"
+        },
+        "rows": [
+          {
+            "id": "6b0321dc000000002a00ece5",
+            "title": "用了一个月，给买了和考虑买Duo的朋友的建议",
+            "url": "https://www.xiaohongshu.com/search_result/6b0321dc000000002a00ece5",
+            "text": ""
+          },
+          {
+            "id": "6af55d01000000002501f849",
+            "title": "各位iPhone duo使用一个月感觉咋样了？",
+            "url": "https://www.xiaohongshu.com/search_result/6af55d01000000002501f849",
+            "text": ""
+          },
+          {
+            "id": "6ade2a72000000002c017871",
+            "title": "iPhone Duo祛魅—补充使用十天感受",
+            "url": "https://www.xiaohongshu.com/search_result/6ade2a72000000002c017871",
+            "text": ""
+          },
+          {
+            "id": "6b0012ab000000002a0281a9",
+            "title": "iPhone Duo适配越来越成熟了😍",
+            "url": "https://www.xiaohongshu.com/search_result/6b0012ab000000002a0281a9",
+            "text": ""
+          },
+          {
+            "id": "6af483bf000000002a028d5c",
+            "title": "iPhone Duo自用半个月，不打算用了",
+            "url": "https://www.xiaohongshu.com/search_result/6af483bf000000002a028d5c",
+            "text": ""
+          },
+          {
+            "id": "6b057bd10000000025010c13",
+            "title": "用了半个月iPhone Duo感觉很爽，但是",
+            "url": "https://www.xiaohongshu.com/search_result/6b057bd10000000025010c13",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "id": "6b0321dc000000002a00ece5"
+        },
+        "rows": [
+          {
+            "id": "6b0321dc000000002a00ece5",
+            "title": "用了一个月，给买了和考虑买Duo的朋友的建议",
+            "url": "https://www.xiaohongshu.com/explore/6b0321dc000000002a00ece5",
+            "text": "关于优点：新鲜感，直板机每年换 iCloud 资料导完，感觉所有的图标和数据原封不动的在那，just be there...真的感觉没有新鲜感，Duo让我找到了当年 iPhone X 的感觉。内屏抗反射真的很不错，室内比室外，比起对比度精准性下降，我更喜欢抗光线的处理。但是这个屏快速滑动流信息手指会有点涩。续航比较惊喜，在期望内。 最大优点就是精致，我承认我是个装货，我一个男生都觉得小方块握在手里挺可爱，像个小卡包！钛合金亮面拿出去辨识度太高了，社交属性max，连学校门口卖糖葫芦的大叔在我付款的时候夸我一句手机看起来好漂亮多少钱。随时随地被朋友问是不是新的折叠屏后把玩看展开闭合动画n次 缺点： eSIM卡转卡太麻烦 超重！比max还重 外屏太小了，本来"
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.comments",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "note-id": "6b0321dc000000002a00ece5"
+        },
+        "rows": [
+          {
+            "title": "转eSIM其实并不麻烦，小营业厅也能做，我县城搜了一个最近的，那哥们不会弄，现打电话问的，在营业厅的时间也没超过五分钟。",
+            "text": "转eSIM其实并不麻烦，小营业厅也能做，我县城搜了一个最近的，那哥们不会弄，现打电话问的，在营业厅的时间也没超过五分钟。"
+          },
+          {
+            "title": "能装是硬道理，本来也打算退了，忽然灵机一动可以用作备用机，等软件完全适配后再用做主力机，准备去开一个移动小号，装起来再说，外壳上选用半包即可，图某某品牌的一款个人非常满意",
+            "text": "能装是硬道理，本来也打算退了，忽然灵机一动可以用作备用机，等软件完全适配后再用做主力机，准备去开一个移动小号，装起来再说，外壳上选用半包即可，图某某品牌的一款个人非常满意"
+          },
+          {
+            "title": "意思就是现在的电话卡不能插嘛请问",
+            "text": "意思就是现在的电话卡不能插嘛请问"
+          },
+          {
+            "title": "本来还想买官方壳现在更迷茫了",
+            "text": "本来还想买官方壳现在更迷茫了"
+          },
+          {
+            "title": "买了后悔了 为了它每天都在焦虑 太重太不方便",
+            "text": "买了后悔了 为了它每天都在焦虑 太重太不方便"
+          },
+          {
+            "title": "能单手操作吗",
+            "text": "能单手操作吗"
+          }
+        ]
+      }
+    ]
+  },
+  "switchMs": 17974,
+  "other": {
+    "links": [
+      {
+        "from": "xiaohongshu.search",
+        "field": "id",
+        "to": "xiaohongshu.note",
+        "param": "id",
+        "prefix": "",
+        "suffix": ""
+      },
+      {
+        "from": "xiaohongshu.note",
+        "field": "id",
+        "to": "xiaohongshu.comments",
+        "param": "note-id",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo review sales reception"
+        },
+        "rows": [
+          {
+            "title": "iPhone Duo review: Proof that foldables don't have to suck - AppleInsider",
+            "source": "AppleInsider",
+            "date": "Fri, 30 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTjdZZC1GR25hMkg4eHdBM2oycDFEbjhHTmtxaThyRlduUFIyaUo1SU1XNXBCNmZPUWtnX19mQmhxLXhHYUdpOTZSVXVRTm1IRHZiTDRSSG1kVXhoekdxZnEzVHNTQlJaWFRaYy1laDZuNTBISnN6clNMYUZuSUxjVzNZOFJ6TmZoZEw0S3ZHdXQ0ZWpnLXZnOXo3NW5rWHBm?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Is the iPhone Duo really a failure? The numbers tell a surprising story - PhoneArena",
+            "source": "PhoneArena",
+            "date": "Sat, 07 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ2x4WndtSHZta2Vxd3MwemlNbThlM3VNSUtwNFJNQlFNSlpaamREdG8wV293WVVGR2ZobFFTb2g5SmpxcjFzemYweFBMUldHTmtGaGI4eUVpZ0t1Nk9Mc3hpa01lamQ5Z1IxMEY1UWZkRmlCeFhBcEdpcTQyTkphVmFJbGM3U0VkMjJGQmpFVFRrMUtMQkc1NUFEbkIwamg0VmFDa3JmQXZuWC1VVGRUTQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Best iPhone in 2026: The Duo Is Out, but Should You Buy It? - CNET",
+            "source": "CNET",
+            "date": "Fri, 13 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBzVUM3b0lqalJhbFJlY05hakZFOUt5YlBpX3FXdXdtRDk3LVlPbzZvQk96RUF0YVRqMVVGN2stX2ZnNHpJNTVPQlFVOGtESDZ2LTVyeS1KbUU?oc=5",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo review: The good, the bad and the buggy - NBC News",
+            "source": "NBC News",
+            "date": "Thu, 22 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdkpKMjRkMDhmNmY2c3VBcXB3a2RmNHROUE5mRTFjVHhqVGY4Y2dRNHY5UVFlRmJncEVPc3hoM0M0aTR0NnpQR2NPX0dldnNsWDRIOHJjMjBTT3kwSUJ5Q0ZSbEZ6dHRKaHE4M285Rm9aV183T3VkaGtUNkk1YVpNZEo0Mnc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple bets iPhone Duo can remake foldable market as sales begin - The Spokesman-Review",
+            "source": "The Spokesman-Review",
+            "date": "Thu, 22 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVW9mNEVIbVV0WWRnNTdsNmZ2T0VYS3ZNLUxuQnpIUHNKVWszOHlaTkh5ajFCVFJEM1B5T1Y2dEkyejdkM21TTUVvZDc2TkNzc2dQaEFqUzhSenNweFNZcWlZM0xKWGR5T2Q4c2hGVUpKMUpSX0l2d2FRVE5EOUdVcGpCNVQyaFVleDVIU1AzTko4SVI5ZkU5endxQ3FDZw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "I Tried Apple’s New Foldable iPhone Duo. Here’s How It Compares. | Reviews by Wirecutter - The New York Times",
+            "source": "The New York Times",
+            "date": "Thu, 10 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPOXl3UVFleWltQ0o5QkRITzE4emI0aTBZZlBXNlVfV1EyZGxQU0pldDEzTEsySU1Sb2xSYVlKMFQ1MXpOMGFtZ2hqNkZoeVd3bG1QUlhPQng5XzlySF9KODFxd1VyMWxnOFdHNXJwNUlGeFFvWnNkRWhaQ0g3VUVjMFpPLXE1T0p2NWlYclNUWTdHeDZ6Tm5z?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "selected": 1,
+        "args": {
+          "keyword": "iPhone Duo 使用感受"
+        },
+        "rows": [
+          {
+            "id": "6b0321dc000000002a00ece5",
+            "title": "用了一个月，给买了和考虑买Duo的朋友的建议",
+            "url": "https://www.xiaohongshu.com/search_result/6b0321dc000000002a00ece5",
+            "text": ""
+          },
+          {
+            "id": "6af55d01000000002501f849",
+            "title": "各位iPhone duo使用一个月感觉咋样了？",
+            "url": "https://www.xiaohongshu.com/search_result/6af55d01000000002501f849",
+            "text": ""
+          },
+          {
+            "id": "6ade2a72000000002c017871",
+            "title": "iPhone Duo祛魅—补充使用十天感受",
+            "url": "https://www.xiaohongshu.com/search_result/6ade2a72000000002c017871",
+            "text": ""
+          },
+          {
+            "id": "6b0012ab000000002a0281a9",
+            "title": "iPhone Duo适配越来越成熟了😍",
+            "url": "https://www.xiaohongshu.com/search_result/6b0012ab000000002a0281a9",
+            "text": ""
+          },
+          {
+            "id": "6af483bf000000002a028d5c",
+            "title": "iPhone Duo自用半个月，不打算用了",
+            "url": "https://www.xiaohongshu.com/search_result/6af483bf000000002a028d5c",
+            "text": ""
+          },
+          {
+            "id": "6b057bd10000000025010c13",
+            "title": "用了半个月iPhone Duo感觉很爽，但是",
+            "url": "https://www.xiaohongshu.com/search_result/6b057bd10000000025010c13",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.note",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "id": "6af55d01000000002501f849"
+        },
+        "rows": [
+          {
+            "id": "6af55d01000000002501f849",
+            "title": "各位iPhone duo使用一个月感觉咋样了？",
+            "url": "https://www.xiaohongshu.com/explore/6af55d01000000002501f849",
+            "text": "首先是虚拟卡比较费事，尤其是第一批从运营商手里拿货的，必须要被运营商先激活（自己预定到货的不用），因为一个月内（按照30天计算，短期那种跨月不算）仅限激活两张，我是10月23号拿到货的，所以我这种双卡的，得等一个月才能激活第二张，不然就算运营商的卡消除了也激活不了第二张。然后就是软件，目前主要使用的如抖音、美团、还有我的网易云都没适配，其他的视频、购物、聊天、音乐APP都适配了，另外就是在线看电影是真爽，尤其上传4K资源到网盘。#Iphoneduo #iPhone #ios #手机 #iPhone18 #新手机 #一起聊数码"
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.comments",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "note-id": "6af55d01000000002501f849"
+        },
+        "rows": [
+          {
+            "title": "已适配",
+            "text": "已适配"
+          },
+          {
+            "title": "真的用过duo的 百分之90以上肯定都回不去直板机了，太赞了",
+            "text": "真的用过duo的 百分之90以上肯定都回不去直板机了，太赞了"
+          },
+          {
+            "title": "我觉得挺好的啊，不知道为什么中文网上都是事故，差点退了，反正身边小伙伴用的都不错，本来还买了个直板机以防万一，现在直板机反而在吃灰",
+            "text": "我觉得挺好的啊，不知道为什么中文网上都是事故，差点退了，反正身边小伙伴用的都不错，本来还买了个直板机以防万一，现在直板机反而在吃灰"
+          },
+          {
+            "title": "爱不释手，用不回去直板机了",
+            "text": "爱不释手，用不回去直板机了"
+          },
+          {
+            "title": "唯独的缺点没有人脸识别",
+            "text": "唯独的缺点没有人脸识别"
+          },
+          {
+            "title": "大家有没有打电话听筒炸麦电流麦的情况",
+            "text": "大家有没有打电话听筒炸麦电流麦的情况"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "route": "/",
+    "first": [
+      {
+        "id": "npm.search",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.search#2",
+        "selected": 0,
+        "value": "react-day-picker"
+      },
+      {
+        "id": "npm.package",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.package#2",
+        "selected": 0,
+        "value": "react-day-picker"
+      }
+    ],
+    "after": [
+      {
+        "id": "npm.search",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.search#2",
+        "selected": 1,
+        "value": "react-date-picker"
+      },
+      {
+        "id": "npm.package",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.package#2",
+        "selected": 0,
+        "value": "react-date-picker"
+      }
+    ],
+    "imported": [
+      {
+        "id": "npm.search",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.search#2",
+        "selected": 1,
+        "value": "react-date-picker"
+      },
+      {
+        "id": "npm.package",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.package#2",
+        "selected": 0,
+        "value": "react-date-picker"
+      }
+    ],
+    "compact": {
+      "v": 7,
+      "n": {
+        "npm.search": {
+          "query": "markdown parser"
+        },
+        "npm.search#2": {
+          "query": "date picker"
+        },
+        "npm.package": {
+          "name": "@npm.search.name"
+        },
+        "npm.package#2": {
+          "name": "@npm.search#2.name"
+        }
+      }
+    },
+    "calls": [
+      {
+        "id": "npm.search",
+        "args": {
+          "query": "markdown parser"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.search",
+        "args": {
+          "query": "date picker"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.package",
+        "args": {
+          "name": "marked"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.package",
+        "args": {
+          "name": "react-day-picker"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.package",
+        "args": {
+          "name": "react-date-picker"
+        },
+        "refresh": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "route": "/OpenCLI-Atomic-Composer.html",
+    "first": [
+      {
+        "id": "npm.search",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.search#2",
+        "selected": 0,
+        "value": "react-day-picker"
+      },
+      {
+        "id": "npm.package",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.package#2",
+        "selected": 0,
+        "value": "react-day-picker"
+      }
+    ],
+    "after": [
+      {
+        "id": "npm.search",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.search#2",
+        "selected": 1,
+        "value": "react-date-picker"
+      },
+      {
+        "id": "npm.package",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.package#2",
+        "selected": 0,
+        "value": "react-date-picker"
+      }
+    ],
+    "imported": [
+      {
+        "id": "npm.search",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.search#2",
+        "selected": 1,
+        "value": "react-date-picker"
+      },
+      {
+        "id": "npm.package",
+        "selected": 0,
+        "value": "marked"
+      },
+      {
+        "id": "npm.package#2",
+        "selected": 0,
+        "value": "react-date-picker"
+      }
+    ],
+    "compact": {
+      "v": 7,
+      "n": {
+        "npm.search": {
+          "query": "markdown parser"
+        },
+        "npm.search#2": {
+          "query": "date picker"
+        },
+        "npm.package": {
+          "name": "@npm.search.name"
+        },
+        "npm.package#2": {
+          "name": "@npm.search#2.name"
+        }
+      }
+    },
+    "calls": [
+      {
+        "id": "npm.search",
+        "args": {
+          "query": "markdown parser"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.search",
+        "args": {
+          "query": "date picker"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.package",
+        "args": {
+          "name": "marked"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.package",
+        "args": {
+          "name": "react-day-picker"
+        },
+        "refresh": false
+      },
+      {
+        "id": "npm.package",
+        "args": {
+          "name": "react-date-picker"
+        },
+        "refresh": false
+      }
+    ],
+    "errors": []
+  }
+]

@@ -6,7 +6,7 @@
   <meta name="description" content="把真实 OpenCLI 能力装配成 50px 原子网格上的融合卡片。透光材质、深浅主题、二维布局和可重放的精简模型计划。">
   <title>OpenCLI · Glass Composer</title>
   <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('opencli-atomic-appearance')||'{}').theme||'dark'}catch(e){}</script>
-  <link rel="stylesheet" href="atomic-base.css">
+  <link rel="stylesheet" href="atomic-base.css"><link rel="stylesheet" href="atomic-mindstorms.css">
   <link rel="stylesheet" href="atomic-material.css">
   <link rel="stylesheet" href="atomic-fusion.css">
   <link rel="stylesheet" href="atomic-personas.css">
@@ -41,14 +41,17 @@
           <option value="watch">自选股复盘</option><option value="papers">新论文速读</option>
           <option value="train">查车次和经停</option><option value="film">周末选片</option>
           <option value="repos">开源项目讨论</option><option value="wiki">百科词条速读</option>
+          <optgroup label="站点复合组件"><option value="xhs_read">小红书 · 搜索与阅读</option><option value="xhs_media">小红书 · 搜索与原图视频</option><option value="bili_watch">B 站 · 搜索与视频详情</option></optgroup>
         </select><button id="clearBtn">清空</button><button id="galleryBtn">组件图鉴</button></div>
       </div>
       <form id="plannerForm" hidden>
         <label for="plannerText">用一句话生成场景</label>
-        <div class="planner-input"><input id="plannerText" class="search" required maxlength="1000" placeholder="想看哪些内容，点选后还想了解什么？"><select id="plannerMode" aria-label="规划方式"><option value="flow" hidden disabled>Flow 自由组合</option><option value="compose">自由组合</option><option value="template" selected>固定模板</option></select><button id="plannerSubmit">生成并运行</button></div>
+        <div class="planner-input"><input id="plannerText" class="search" required maxlength="1000" placeholder="想看哪些内容，点选后还想了解什么？"><select id="plannerMode" aria-label="规划方式"><option value="flow" hidden disabled>Flow 自由组合</option><option value="mindstorms">Mindstorms · 可编程 Flow（实验）</option><option value="hybrid">MLP + DeepSeek 联合规划</option><option value="compose">自由组合</option><option value="template" selected>固定模板</option></select><button id="plannerSubmit">生成并运行</button></div>
         <output id="plannerStatus" aria-live="polite"></output>
+        <div id="plannerIntent" class="muted" hidden></div>
         <details id="plannerTrace" hidden><summary>查看工具召回与披露</summary><pre></pre></details>
       </form>
+      <section id="mindBoard" class="model-panel" hidden><div class="model-panel-head"><h2>Mindstorms 计算结果</h2><div><button id="mindRetry">重新读取</button> <button id="mindBack">返回普通 Flow</button></div></div><div id="mindControls"></div><div id="mindResult"></div><pre id="mindCoverage" aria-live="polite"></pre></section>
       <div class="presets" id="presets"></div>
       <div class="boardframe">
         <div class="boardbar">
@@ -69,11 +72,11 @@
       </div>
       <div class="stage-foot"><span>点击内容查看详情，选择记录触发联动。</span><span id="packInfo" class="mono"></span></div>
       <section class="model-panel" aria-label="端侧模型输出">
-        <div class="model-panel-head"><div><div class="eyebrow">On-device model / Output</div><h2>模型只需给出这一段</h2></div><div class="model-actions"><button id="editModelBtn">编辑并重放</button><button id="copyModelBtn">复制</button></div></div>
+        <div class="model-panel-head"><div><div class="eyebrow">On-device model / Output</div><h2>当前卡片的模型计划</h2></div><div class="model-actions"><select id="modelFormat" aria-label="模型输出格式"><option value="auto">跟随规划方式</option><option value="flow">Flow</option><option value="json">JSON</option></select><button id="editModelBtn">编辑并重放</button><button id="copyModelBtn">复制</button></div></div>
         <p class="model-scenario" id="modelScenario"></p>
         <pre class="model-code" id="modelCode" tabindex="0" aria-label="精简模型计划"></pre>
         <div class="model-meta" id="modelMeta"></div>
-        <div class="model-note">共享词表 v1–v4 · 默认参数和尺寸省略；<code>@节点.字段</code> 读取当前选中记录。主题、坐标、分页由宿主决定。</div>
+        <div class="model-note" id="modelNote"></div>
         <details class="protocol-details"><summary>查看协议与本场景词表</summary><div id="protocolHelp"></div></details>
       </section>
       <details class="layout-details"><summary>宿主如何排布这张卡</summary><div class="layout-explainer"><p><b>先合法，再紧凑，再优化关系。</b>在最多 6×4 格中精确寻找最小可行包络，再用有界优化让联动组件靠近，并减少已有组件移动。</p><p>组件尺寸固定、不旋转。数据刷新只更新内容；增删、改尺寸或改连接才触发布局。放不下时，尽量把相关组件保留在同页，再分页。</p><p class="muted">最小包络可精确求解；关系优化与分页采用启发式，不宣称全局最优。</p></div></details>
@@ -85,6 +88,8 @@
   <div id="dialogRoot"></div>
   <script src="atomic-layout.js"></script>
   <script src="atomic-protocol.js"></script>
+  <script src="atomic-flow.js"></script>
+  <script src="atomic-mindstorms.js"></script>
   <script src="atomic-app.js"></script>
   <script src="atomic-assets.js"></script>
   <script src="atomic-live.js"></script>
@@ -93,6 +98,7 @@
   <script src="atomic-fusion.js"></script>
   <script src="atomic-personas.js"></script>
   <script src="atomic-persona-effects.js"></script>
+  <script src="atomic-mindstorms-host.js"></script>
   <script src="atomic-host.js"></script>
 </body>
 </html>

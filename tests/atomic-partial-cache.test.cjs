@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {join}=require('node:path');
 const vm=require('node:vm');
+require('../dist/atomic-protocol.js');
 
 test('partial and full reviews both deliver the validated plan; clarification and rejection leave it out',async()=>{
   const {reviewDecision}=await import('../scripts/coverage.mjs');
@@ -16,7 +17,7 @@ test('partial and full reviews both deliver the validated plan; clarification an
 
 test('live snapshots respect source TTL, capacity, cancellation and replacement',()=>{
   let now=0;
-  const context=vm.createContext({performance:{now:()=>now},AbortController,
+  const context=vm.createContext({cliToolId:globalThis.AtomicProtocol.toolId,performance:{now:()=>now},AbortController,
     document:{addEventListener(){}},$:()=>({addEventListener(){}})});
   vm.runInContext(readFileSync(join(__dirname,'../dist/atomic-live.js'),'utf8'),context);
   const cache=vm.runInContext('({rememberRead,recallRead,retentionMs,liveEntries,recentReads})',context);

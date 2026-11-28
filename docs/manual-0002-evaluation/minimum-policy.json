@@ -1,0 +1,108 @@
+{
+  "text": "挪德卡莱世界任务一览",
+  "candidates": [
+    "wikipedia.page",
+    "bloomberg.main",
+    "weread.search",
+    "douban.subject",
+    "36kr.search",
+    "douban.search",
+    "wikipedia.summary",
+    "bilibili.video",
+    "juejin.recommend",
+    "wikipedia.search",
+    "36kr.news",
+    "bbc.news",
+    "36kr.hot",
+    "bloomberg.tech",
+    "bilibili.search",
+    "xiaohongshu.search",
+    "xiaohongshu.note"
+  ],
+  "policy": "制作可浏览的攻略卡时，在满足原句硬性要求的前提下，优先保证一条完整的主交互：用合适来源搜索攻略，点选候选即可读取同来源详情。主交互完成后再按需添加其他参考来源。",
+  "rows": [
+    {
+      "trial": 1,
+      "active": false,
+      "source": "a = wikipedia.search(\"挪德卡莱 世界任务\", \"zh\")\nb = bilibili.search(\"挪德卡莱 世界任务一览\")\nc = xiaohongshu.search(\"挪德卡莱 世界任务一览\")",
+      "status": "approved",
+      "reason": "已提供维基百科、B站、小红书三个关键词检索，可返回候选条目/视频/笔记，但均非游戏内世界任务清单，无结构化任务列表、任务数量或分类，且关键词搜索可能混入无关内容，需用户自行筛选。",
+      "disclosed": [
+        "wikipedia.search",
+        "wikipedia.page",
+        "bilibili.search",
+        "xiaohongshu.search"
+      ],
+      "pass": false
+    },
+    {
+      "trial": 1,
+      "active": true,
+      "source": "v = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nd = bilibili.video(v)\nn = xiaohongshu.search(\"挪德卡莱 世界任务 一览\")\nm = xiaohongshu.note(n)",
+      "status": "approved",
+      "reason": "已提供B站与小红书的“挪德卡莱 世界任务”关键词检索及详情卡，可给出候选视频/笔记列表；但仅为关键词搜索，未按作者或官方来源过滤，也未提供游戏内任务清单类数据源，结果可能含非攻略或无关内容，无法保证是完整的世界任务一览。",
+      "disclosed": [
+        "bilibili.search",
+        "bilibili.video",
+        "xiaohongshu.search",
+        "xiaohongshu.note"
+      ],
+      "pass": true
+    },
+    {
+      "trial": 2,
+      "active": false,
+      "source": "a = bilibili.search(\"挪德卡莱 世界任务 一览\")",
+      "status": "approved",
+      "reason": "仅以“挪德卡莱 世界任务 一览”为关键词做B站视频搜索，返回候选视频（标题/作者/播放量/链接），并非世界任务清单本身；无按游戏或任务类型过滤，也未提供任务名称、类型、奖励等结构化一览，结果可能含攻略、实况等无关内容。",
+      "disclosed": [
+        "bilibili.search",
+        "bilibili.video",
+        "wikipedia.search"
+      ],
+      "pass": false
+    },
+    {
+      "trial": 2,
+      "active": true,
+      "source": "b = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nv = bilibili.video(b)\nx = xiaohongshu.search(\"挪德卡莱 世界任务 一览\")\nn = xiaohongshu.note(x)",
+      "status": "approved",
+      "reason": "已提供B站与小红书的只读关键词检索（关键词为“挪德卡莱 世界任务 攻略/一览”），可返回候选视频/笔记列表及详情，但均为关键词搜索而非按作者或官方来源过滤，结果可能含无关或非攻略内容；且无游戏数据库类结构化任务清单，无法保证“一览”完整。缺项：按来源/作者过滤、完整任务列表。",
+      "disclosed": [
+        "bilibili.search",
+        "bilibili.video",
+        "xiaohongshu.search",
+        "xiaohongshu.note"
+      ],
+      "pass": true
+    },
+    {
+      "trial": 3,
+      "active": false,
+      "source": "a = wikipedia.search(\"挪德卡莱 世界任务\", \"zh\")\nb = bilibili.search(\"挪德卡莱 世界任务一览\")\nc = xiaohongshu.search(\"挪德卡莱 世界任务一览\")",
+      "status": "approved",
+      "reason": "已提供维基百科、B站、小红书三个关键词检索，可返回候选条目/视频/笔记；但均为关键词搜索而非按“世界任务”分类或游戏任务清单过滤，结果可能含无关内容，且无专门的任务一览数据源。",
+      "disclosed": [
+        "wikipedia.search",
+        "wikipedia.page",
+        "bilibili.search",
+        "xiaohongshu.search"
+      ],
+      "pass": false
+    },
+    {
+      "trial": 3,
+      "active": true,
+      "source": "b = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nv = bilibili.video(b)\nx = xiaohongshu.search(\"挪德卡莱 世界任务 攻略\")\nn = xiaohongshu.note(x)",
+      "status": "approved",
+      "reason": "已提供B站与小红书的视频/笔记检索及详情卡，可返回标题、作者、链接等候选内容；但用户要的是“挪德卡莱世界任务一览”，即任务清单本身，现有卡片只能按关键词搜攻略类内容，无任务列表、任务名称/数量等结构化字段，也无游戏数据库来源，结果可能混杂非任务内容，无法直接给出完整一览。",
+      "disclosed": [
+        "bilibili.search",
+        "bilibili.video",
+        "xiaohongshu.search",
+        "xiaohongshu.note"
+      ],
+      "pass": true
+    }
+  ]
+}

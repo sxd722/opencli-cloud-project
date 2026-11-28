@@ -4,6 +4,8 @@ const {mkdirSync,writeFileSync}=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const cases=[
+  {id:'rail-date',q:'从北京南去天津，点一趟车看二等座多少钱。',stop:'clarify',reason:/日期|哪一?天|几[月号]/},
+  {id:'rail-fare',q:'从北京南去天津，点一趟车看二等座多少钱。乘车日期是明天。',root:'12306.trains',child:'12306.price',field:'train_no',param:'train-no',fare:true},
   {id:'fan',extra:true,q:'npm 上处理时区的包有点多，搜 timezone 吧。我想一边翻候选，一边看当前包的许可证和它最近一个月每天的下载走势。',root:'npm.search',child:'npm.downloads',field:'name',param:'name',fan:true},
   {id:'dual',extra:true,q:'JS 和 Rust 两边做二维码的库我都想翻翻，统一搜 qrcode，两个列表各看各的就好。',root:'npm.search',child:'crates.search',independent:true},
   {id:'week',q:'帮我逛下 npm 里的 csv 包。点哪个，就让我一眼看出来它过去七天的下载量怎么走。',root:'npm.search',child:'npm.downloads',field:'name',param:'name',trend:true},
@@ -48,7 +50,7 @@ async function capture(locator,file){
 async function exercise(p,c,r){
   await p.goto(process.env.COMPOSER_URL||'http://127.0.0.1:8083/');
   await p.waitForFunction(()=>liveMode);await p.locator('#surfaceMode').selectOption('raw');await p.locator('#clearBtn').click();
-  await p.locator('#plannerMode').selectOption('flow');
+  await p.locator('#plannerMode').selectOption(process.env.PLANNER_MODE||'flow');
   await p.locator('#plannerText').fill(c.q);
   const calls=[];p.on('request',req=>{if(req.url().endsWith('/api/opencli/run'))calls.push(req.postDataJSON().id)});
   const pending=p.waitForResponse(res=>res.url().endsWith('/api/planner/plan'),{timeout:160000});
@@ -56,7 +58,8 @@ async function exercise(p,c,r){
   const result=await (await pending).json();
   await p.waitForFunction(()=>!document.querySelector('#plannerSubmit').disabled);
   Object.assign(r,{status:result.status,coverage:result.coverage,reason:result.reason||result.error,model:result.model,
-    flow:result.source,repairs:result.repairs,planMs:result.timings?.totalMs,calls});
+    flow:result.source,repairs:result.repairs,planMs:result.timings?.totalMs,calls,
+    recalled:result.discovery?.hits.map(h=>h.id),disclosed:result.discovery?.contracts.map(c=>c.id),routing:result.routing});
   if(c.stop||result.status!=='approved'){
     await p.locator('#plannerForm').screenshot({path:path.join(dest,c.id+'.png')});
     assert.equal(result.status,c.stop??'approved');assert.match(result.reason,c.reason);
@@ -115,6 +118,21 @@ async function exercise(p,c,r){
   if(c.excerpt)assert.ok(r.second.readingHeight>=25&&r.second.excerpt&&r.second.visible.includes(r.second.excerpt.slice(0,16)),'卡面缺少摘要');
   if(c.license)assert.ok(r.second.license&&r.second.visible.includes(r.second.license),'卡面缺少许可证');
   if(c.fare)assert.ok(r.second.fare&&r.second.visible.includes(String(r.second.fare))&&r.second.visible.includes('二等'),'卡面缺少二等座价格');
+  if(c.id==='rail-fare'){
+    const other=await p.evaluate(id=>results[id].findIndex(row=>row.train_no!==results[id][0].train_no),c.root);
+    assert.ok(other>=1,'需要不同内部编号的车次来验证切换');
+    await p.locator('[data-focus="'+c.root+'"]').click();await p.locator('[data-detail="'+c.root+'"]').click();
+    await p.locator('[data-detail-select="'+c.root+'"][data-index="'+other+'"]').click();
+    await p.keyboard.press('Escape');await settle(p);
+    r.otherTrain=await snapshot(p,c);
+    assert.notEqual(r.first.selected,r.otherTrain.selected);
+    assert.equal(r.otherTrain.state[c.child],'ready');
+    assert.equal(r.otherTrain.bound,r.otherTrain.selected);
+    for(const key of ['from','to','date'])assert.equal(r.otherTrain.childArgs[key],r.otherTrain.segment[key]);
+    assert.ok(r.otherTrain.fare&&r.otherTrain.visible.includes(String(r.otherTrain.fare)));
+    assert.deepEqual(await geom(p),before);
+    await capture(board,path.join(dest,c.id+'-other.png'));
+  }
 }
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "M03",
+    "slot": "result",
+    "wrong": "max",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M04",
+    "slot": "result",
+    "wrong": "min",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M05",
+    "slot": "result",
+    "wrong": "argmax",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M06",
+    "slot": "result",
+    "wrong": "argmin",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M13",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M14",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M15",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M16",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M17",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M18",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M19",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M20",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M21",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M22",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M23",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M25",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M26",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M27",
+    "slot": "result",
+    "wrong": "min",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M27",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M28",
+    "slot": "result",
+    "wrong": "max",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M28",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M29",
+    "slot": "result",
+    "wrong": "argmin",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M29",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M30",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M31",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M32",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M33",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M34",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M35",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M36",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M44",
+    "slot": "result",
+    "wrong": "min",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M44",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M45",
+    "slot": "result",
+    "wrong": "max",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M45",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M46",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M47",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M48",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M49",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M50",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M51",
+    "slot": "result",
+    "wrong": "max",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "M51",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N01",
+    "slot": "result",
+    "wrong": "argmax",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N02",
+    "slot": "result",
+    "wrong": "max",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N03",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N04",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N05",
+    "slot": "limit",
+    "wrong": 3,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N06",
+    "slot": "result",
+    "wrong": "min",
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N06",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  },
+  {
+    "id": "N08",
+    "slot": "limit",
+    "wrong": 0,
+    "without": false,
+    "with": true
+  }
+]

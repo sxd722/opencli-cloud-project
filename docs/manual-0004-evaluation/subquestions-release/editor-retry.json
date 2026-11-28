@@ -1,0 +1,38 @@
+[
+  {
+    "route": "/",
+    "retry": [
+      {
+        "query": "iPhone Duo 市场反响",
+        "count": 0
+      },
+      {
+        "query": "iPhone Duo review",
+        "count": 6
+      }
+    ],
+    "retryRows": 6,
+    "flowFromJSON": true,
+    "jsonFromFlow": true,
+    "invalidMessage": "第 1 行：工具未披露、节点或别名重复",
+    "preserved": true
+  },
+  {
+    "route": "/OpenCLI-Atomic-Composer.html",
+    "retry": [
+      {
+        "query": "iPhone Duo 市场反响",
+        "count": 0
+      },
+      {
+        "query": "iPhone Duo review",
+        "count": 6
+      }
+    ],
+    "retryRows": 6,
+    "flowFromJSON": true,
+    "jsonFromFlow": true,
+    "invalidMessage": "第 1 行：工具未披露、节点或别名重复",
+    "preserved": true
+  }
+]

@@ -1,0 +1,371 @@
+[
+  {
+    "id": "N01",
+    "ms": 7286,
+    "status": "approved",
+    "source": "d = npm.downloads(\"kleur\", \"last-week\")\nr = reduce(d, max, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要过去一周的日下载量峰值（最大值），现有构造器只提供均值"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"kleur\", \"last-week\")\nr = reduce(d, max, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "N02",
+    "ms": 7420,
+    "status": "approved",
+    "source": "d = npm.downloads(\"kleur\", \"last-week\")\nm = reduce(d, max, .downloads)\np = filter(d, .downloads == m)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐日下载量序列并找出峰值日期（含并列），现有构造器只提供窗口均值，缺少按日明细与极值筛选"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"kleur\", \"last-week\")\nm = reduce(d, max, .downloads)\np = filter(d, .downloads == m)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "eastmoney.kline",
+      "npm.search",
+      "eastmoney.quote",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "N03",
+    "ms": 2486,
+    "status": "approved",
+    "source": "s = npm.search(\"slug\")\np = enrich(s, npm.package, 3)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句需要「搜索 slug 得到候选列表 + 列表光标选中项联动展示该包资料」的交互式选择/联动展示，现有 licensed（按许可证过滤）与 daily（下载量均值）均不覆盖，缺少列表选择与选中项详情展示的运算。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"slug\")\np = enrich(s, npm.package, 3)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "disclosed": [
+      "crates.search",
+      "crates.crate",
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": false
+  },
+  {
+    "id": "N04",
+    "ms": 2668,
+    "status": "approved",
+    "source": "s = npm.search(\"slug\")\nt = enrich(s, npm.package, 3)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要“搜索 slug 后取列表前三项并逐个补全包资料”，现有构造器 licensed 强制按许可证过滤、daily 只算下载量均值，均无法覆盖“取前 N 项 + 补全详情”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"slug\")\nt = enrich(s, npm.package, 3)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "disclosed": [
+      "crates.search",
+      "npm.downloads",
+      "crates.crate",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "N05",
+    "ms": 15233,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句要求按车次展开停靠站（交互式查看经停站），缺少停靠站查询与展开运算，现有 cheapest 构造器不覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"杭州东\", \"南京南\", \"2026-12-03\")\nd = enrich(t, 12306.train, 6)\n"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "原句要求“点哪班就展开哪班的停靠站”，即按用户选中的单趟车查看其停靠站；程序却用 enrich(t, 12306.train, 6) 批量展开前六趟车的全部元数据，既没有选中行，也没有停靠站（经停站）字段。应改为先列出 12月3日杭州东→南京南的车次，再由用户指定车次后读取该车次的停靠站（如 12306.stops 或 enrich 单行取停靠站），末行输出该车次的停靠站表。"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "需要用户先选定具体车次（如 G7501），才能展开该车次的停靠站；另外当前可用 CLI 中没有返回停靠站/经停站列表的接口（12306.train 只返回 station:station, time:query 的查询元数据，无停靠站序列），请确认用哪个接口读取停靠站，或确认是否可用 12306.train 逐站查询。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "需要用户先选定具体车次（如 G7501），才能展开该车次的停靠站；另外当前可用 CLI 中没有返回停靠站/经停站列表的接口（12306.train 只返回 station:station, time:query 的查询元数据，无停靠站序列），请确认用哪个接口读取停靠站，或确认是否可用 12306.train 逐站查询。",
+    "disclosed": [
+      "12306.trains",
+      "12306.train",
+      "12306.price",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": false
+  },
+  {
+    "id": "N06",
+    "ms": 14809,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先取排头三班车次（按发车时间排序取前3），再逐班查询一等座报价并比较最低价，属于排序+筛选+多班次比价的组合运算，固定构造器 cheapest 仅支持按预算找最低价，无法覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"杭州东\", \"南京南\", \"2025-12-03\")\nh = enrich(t, 12306.price, 3)\nf = filter(h, .seat == \"一等座\")\nc = argmin(f, .price)\nr = map(c, train = .code, seat = .seat, price = .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 5 行：map 需要 2 项参数"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"杭州东\", \"南京南\", \"2025-12-03\")\nh = enrich(t, 12306.price, 3)\nf = filter(h, .seat == \"一等座\")\nc = argmin(f, .price)\nr = map(c, train = .code, seat = .seat, price = .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 5 行：map 需要 2 项参数"
+      }
+    ],
+    "reason": "第 5 行：map 需要 2 项参数",
+    "disclosed": [
+      "12306.price",
+      "12306.trains",
+      "eastmoney.quote",
+      "12306.train",
+      "eastmoney.kline",
+      "npm.search",
+      "npm.package",
+      "npm.downloads",
+      "arxiv.search",
+      "arxiv.paper",
+      "crates.search",
+      "crates.crate",
+      "douban.search",
+      "douban.subject",
+      "yahoo-finance.quote"
+    ],
+    "pass": false
+  },
+  {
+    "id": "N07",
+    "ms": 2920,
+    "status": "approved",
+    "source": "d = npm.downloads(\"kleur\", \"last-month\")\nr = sort(d, .downloads, desc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按日下载量降序排序并保留整张表，现有构造器只提供单包均值与许可证过滤，缺少排序/表格输出运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"kleur\", \"last-month\")\nr = sort(d, .downloads, desc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "disclosed": [
+      "npm.downloads",
+      "npm.package",
+      "crates.crate",
+      "crates.search",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  },
+  {
+    "id": "N08",
+    "ms": 9579,
+    "status": "approved",
+    "source": "s = npm.search(\"slug\")\nt = enrich(s, npm.package, 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要“搜索 slug 后取列表前两项的包详情”，属于对搜索结果做截断并批量取详情，现有 licensed（按许可证过滤）与 daily（下载量均值）均不覆盖该运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"slug\")\nt = enrich(s, npm.package, 2)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "disclosed": [
+      "crates.search",
+      "crates.crate",
+      "npm.downloads",
+      "npm.package",
+      "npm.search",
+      "12306.trains",
+      "12306.price",
+      "12306.train",
+      "arxiv.search",
+      "arxiv.paper",
+      "douban.search",
+      "douban.subject",
+      "eastmoney.quote",
+      "eastmoney.kline",
+      "yahoo-finance.quote"
+    ],
+    "pass": true
+  }
+]

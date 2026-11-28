@@ -1,0 +1,36 @@
+{
+  "id": "manual-0003",
+  "title": "Calabi–Yau 流形的中文维基词条与全文",
+  "today": "2026-11-27",
+  "text": "在中文维基查卡拉比丘流形，点选相关词条时读它的全文。",
+  "textProvenance": "根据当前画布和用户提出的手动添加全文场景整理。原输入框为空，无法恢复上次提交的自然语言原句。",
+  "reference": {
+    "source": "a = wikipedia.search(\"卡拉比丘流形\", \"zh\")",
+    "compactPlan": {
+      "v": 2,
+      "n": {
+        "wiki.search": {
+          "query": "卡拉比丘流形",
+          "lang": "zh"
+        }
+      }
+    }
+  },
+  "expected": {
+    "status": "approved",
+    "source": "a = wikipedia.search(\"卡拉比丘流形\", \"zh\")\nb = wikipedia.page(a)",
+    "compactPlan": {
+      "v": 4,
+      "n": {
+        "wiki.search": {
+          "query": "卡拉比丘流形",
+          "lang": "zh"
+        },
+        "wikipedia.page": {
+          "title": "@wiki.search.title"
+        }
+      }
+    },
+    "interaction": "手动添加百科全文或重放此 Flow 后，使用当前搜索记录的精确标题和中文站点读取全文。切换词条后标题、来源 URL 和正文同步更新。"
+  }
+}

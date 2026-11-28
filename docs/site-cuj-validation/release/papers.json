@@ -1,0 +1,95 @@
+{
+  "text": "帮我在 arXiv 找图神经网络方向的文献，选一篇展开摘要",
+  "mode": "template",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "arxiv_read",
+    "tool": "arxiv.recent",
+    "toolScore": 0.667,
+    "toolMargin": 0.043,
+    "cuj": "arxiv_read",
+    "cujScore": 0.851,
+    "cujMargin": 0.435,
+    "toolAgreement": 0.623,
+    "tools": [
+      {
+        "id": "arxiv.recent",
+        "score": 0.667
+      },
+      {
+        "id": "arxiv.paper",
+        "score": 0.623
+      },
+      {
+        "id": "arxiv.search",
+        "score": 0.62
+      },
+      {
+        "id": "arxiv.author",
+        "score": 0.541
+      },
+      {
+        "id": "archive.search",
+        "score": 0.413
+      }
+    ],
+    "cujs": [
+      {
+        "id": "arxiv_read",
+        "site": "arxiv",
+        "score": 0.8507074046723575
+      }
+    ],
+    "trialMs": 13
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 69,
+  "planMs": 3461,
+  "status": "approved",
+  "reason": "按关键词检索 arXiv 并默认展开首条论文摘要，检索与详情读取均为只读且字段覆盖标题、作者、日期、分类、摘要等需求。",
+  "recipe": "arxiv_read",
+  "applied": [
+    "arxiv_read"
+  ],
+  "cujs": [
+    {
+      "id": "arxiv_read",
+      "site": "arxiv",
+      "score": 0.8507074046723575
+    }
+  ],
+  "plan": {
+    "v": 1,
+    "n": {
+      "ax.search": {
+        "query": "graph neural network"
+      },
+      "ax.paper": {
+        "id": "@ax.search.id"
+      }
+    }
+  },
+  "readyMs": 11341,
+  "nodes": [
+    {
+      "id": "arxiv.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "graph neural network"
+      },
+      "value": "A Tutorial about Random Neural Networks in Supervised Learning"
+    },
+    {
+      "id": "arxiv.paper",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "id": "1609.04846"
+      },
+      "value": "A Tutorial about Random Neural Networks in Supervised Learning"
+    }
+  ]
+}

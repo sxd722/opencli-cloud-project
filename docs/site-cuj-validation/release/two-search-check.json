@@ -1,0 +1,103 @@
+{
+  "text": "用 Google 新闻分别查城市轨道交通和海上风电，保留两份独立列表。",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "topic_news",
+    "tool": "google.news",
+    "toolScore": 0.385,
+    "toolMargin": 0.017,
+    "cuj": "topic_news",
+    "cujScore": 0.656,
+    "cujMargin": 0.335,
+    "toolAgreement": 0.385,
+    "tools": [
+      {
+        "id": "google.news",
+        "score": 0.385
+      },
+      {
+        "id": "huodongxing.events",
+        "score": 0.368
+      },
+      {
+        "id": "huodongxing.local-events",
+        "score": 0.336
+      },
+      {
+        "id": "bloomberg.economics",
+        "score": 0.295
+      },
+      {
+        "id": "wikidata.search",
+        "score": 0.288
+      }
+    ],
+    "cujs": [
+      {
+        "id": "topic_news",
+        "site": "google",
+        "type": "新闻",
+        "label": "Google 新闻按主题找报道",
+        "score": 0.6560534489673366
+      }
+    ],
+    "trialMs": 13
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 55,
+  "planMs": 4642,
+  "status": "approved",
+  "reason": "两个独立 google.news 节点分别以“城市轨道交通”“海上风电”为关键词，返回标题、来源、日期、链接的新闻列表，满足两份独立列表的核心需求；仅关键词检索，未限定站点或时间范围。",
+  "fallback": "需要分别检索两个不同主题（城市轨道交通、海上风电）并保留两份独立列表，固定流程只能覆盖单一主题的一次检索",
+  "selected": [],
+  "applied": [
+    "topic_news"
+  ],
+  "cujs": [
+    {
+      "id": "topic_news",
+      "site": "google",
+      "type": "新闻",
+      "label": "Google 新闻按主题找报道",
+      "score": 0.6560534489673366
+    }
+  ],
+  "source": "a = google.news(\"城市轨道交通\")\nb = google.news(\"海上风电\")",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 7,
+    "n": {
+      "news": {
+        "keyword": "城市轨道交通"
+      },
+      "news#2": {
+        "keyword": "海上风电"
+      }
+    }
+  },
+  "readyMs": 9549,
+  "nodes": [
+    {
+      "id": "google.news",
+      "state": "ready",
+      "count": 2,
+      "args": {
+        "keyword": "城市轨道交通"
+      },
+      "value": "Heavy! China's first Chinese standard subway train rolls off--Seetao - 见道网"
+    },
+    {
+      "id": "google.news#2",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "keyword": "海上风电"
+      },
+      "value": "CHINA PUTS MASSIVE OFFSHORE WIND PROJECT INTO USE A record-setting offshore wind project in southern China has connected its first turbines, with 163 turbines capable of generating 2 million kilowatts for more than one million households annually - Facebook"
+    }
+  ],
+  "trace": "查看工具召回与披露试召回 · 13 ms · 工具 google.news 0.385 · CUJ topic_news 0.656 · 流程语义和工具召回一致\n第一步 · 来源站点 google、huodongxing、bloomberg、gitee、wikidata\n第二步 · 站内命令\n召回 13 个候选：google.news、huodongxing.events、huodongxing.local-events、bloomberg.economics、wikidata.search、bloomberg.markets、wikidata.entity、bloomberg.tech、gitee.trending、bloomberg.main、gitee.search、bloomberg.businessweek、bloomberg.industries\n本轮展开 1 个工具签名\n候选 CUJ topic_news\n流程匹配 新闻 · Google 新闻按主题找报道 0.66\n固定 CUJ 转为自由组合 · 需要分别检索两个不同主题（城市轨道交通、海上风电）并保留两份独立列表，固定流程只能覆盖单一主题的一次检索\n已验证流程 topic_news\ngoogle.news（输入：keyword；输出：title、source、url）\ngoogle.news 候选顺序：google.news\ngoogle.news#2 候选顺序：google.news#2\nFlow 原文\na = google.news(\"城市轨道交通\")\nb = google.news(\"海上风电\")\n意图分析 13 ms · 召回 0 ms · 选工具 1920 ms · 规划 1030 ms · 复核 1592 ms"
+}

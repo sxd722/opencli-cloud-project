@@ -1,0 +1,191 @@
+{
+  "id": "video",
+  "text": "想在家学做日式蛋包饭，在 YouTube 帮我找几个教学视频，换一条就看它的封面和视频详情。",
+  "calls": [
+    {
+      "id": "youtube.search",
+      "args": {
+        "query": "日式蛋包饭 教学"
+      },
+      "atMs": 13026,
+      "http": 200,
+      "cache": "miss",
+      "count": 6
+    },
+    {
+      "id": "youtube.video",
+      "args": {
+        "url": "https://www.youtube.com/watch?v=Vh62I2lJ86c"
+      },
+      "atMs": 19211,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    },
+    {
+      "id": "youtube.video",
+      "args": {
+        "url": "https://www.youtube.com/watch?v=cwbv5P1HxjM"
+      },
+      "atMs": 26258,
+      "http": 200,
+      "cache": "miss",
+      "count": 1
+    }
+  ],
+  "status": "approved",
+  "coverage": "full",
+  "flow": "s = youtube.search(\"日式蛋包饭 教学\")\nv = youtube.video(s)",
+  "plan": {
+    "v": 5,
+    "n": {
+      "youtube.search": {
+        "query": "日式蛋包饭 教学"
+      },
+      "youtube.video": {
+        "url": "@youtube.search.watchUrl"
+      }
+    }
+  },
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "搜索“日式蛋包饭 教学”返回候选视频列表，选中项通过 watchUrl 绑定到视频详情，可查看封面与详情；切换选择后自动重读，符合需求。",
+  "timings": {
+    "analysisMs": 1416,
+    "retrievalMs": 29,
+    "disclosureMs": 862,
+    "modelMs": 839,
+    "reviewMs": 1021,
+    "totalMs": 4168
+  },
+  "plannerMs": 4251,
+  "recalled": [
+    "youtube.feed",
+    "youtube.video",
+    "xiaohongshu.download",
+    "youtube.comments",
+    "youtube.channel",
+    "youtube.search",
+    "youtube.transcript",
+    "youtube.watch-later",
+    "youtube.playlist",
+    "youtube.whoami",
+    "douban.subject",
+    "homebrew.cask",
+    "youtube.subscriptions",
+    "xiaohongshu.feed",
+    "bilibili.search",
+    "bilibili.video"
+  ],
+  "firstMs": 19247,
+  "first": {
+    "links": [
+      {
+        "from": "youtube.search",
+        "field": "watchUrl",
+        "to": "youtube.video",
+        "param": "url",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "youtube.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 0,
+        "args": {
+          "query": "日式蛋包饭 教学"
+        },
+        "title": "【1mintips】做蛋包飯為何都失敗？？仔細看，照著捲，三步驟成功做出圓滾滾蛋包！人氣蛋包飯，劃一刀，香濃蛋液撲鼻而來！必學家庭料理～",
+        "entity": "Vh62I2lJ86c",
+        "media": true
+      },
+      {
+        "id": "youtube.video",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "url": "https://www.youtube.com/watch?v=Vh62I2lJ86c"
+        },
+        "title": "【1mintips】做蛋包飯為何都失敗？？仔細看，照著捲，三步驟成功做出圓滾滾蛋包！人氣蛋包飯，劃一刀，香濃蛋液撲鼻而來！必學家庭料理～",
+        "entity": "Vh62I2lJ86c",
+        "media": true
+      }
+    ]
+  },
+  "firstBoard": {
+    "file": "video-card.png",
+    "widths": [
+      1280,
+      480,
+      480,
+      480,
+      480,
+      480
+    ]
+  },
+  "firstMedia": {
+    "file": "video-first.png",
+    "widths": [
+      1280
+    ]
+  },
+  "switchMs": 6279,
+  "other": {
+    "links": [
+      {
+        "from": "youtube.search",
+        "field": "watchUrl",
+        "to": "youtube.video",
+        "param": "url",
+        "prefix": "",
+        "suffix": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": "youtube.search",
+        "state": "ready",
+        "count": 6,
+        "selected": 1,
+        "args": {
+          "query": "日式蛋包饭 教学"
+        },
+        "title": "正宗日式蛋包饭教学，会流心还好吃，每一口都超幸福！【马壮实Maxkitchen】",
+        "entity": "cwbv5P1HxjM",
+        "media": true
+      },
+      {
+        "id": "youtube.video",
+        "state": "ready",
+        "count": 1,
+        "selected": 0,
+        "args": {
+          "url": "https://www.youtube.com/watch?v=cwbv5P1HxjM"
+        },
+        "title": "正宗日式蛋包饭教学，会流心还好吃，每一口都超幸福！【马壮实Maxkitchen】",
+        "entity": "cwbv5P1HxjM",
+        "media": true
+      }
+    ]
+  },
+  "otherMedia": {
+    "file": "video-other.png",
+    "widths": [
+      1280
+    ]
+  },
+  "otherBoard": {
+    "file": "video-switched.png",
+    "widths": [
+      1280,
+      480,
+      480,
+      480,
+      480,
+      480
+    ]
+  }
+}

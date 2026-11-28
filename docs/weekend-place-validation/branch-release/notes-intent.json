@@ -1,0 +1,23 @@
+{
+  "text": "在小红书搜陶艺工作室的笔记，点一篇读正文。",
+  "status": "approved",
+  "sites": [
+    "xiaohongshu",
+    "arxiv",
+    "juejin",
+    "toutiao",
+    "openalex"
+  ],
+  "components": [
+    "xhs_read",
+    "xhs_media"
+  ],
+  "selectedComponents": [],
+  "contracts": [
+    "xiaohongshu.search",
+    "xiaohongshu.note"
+  ],
+  "flow": "a = xiaohongshu.search(\"陶艺工作室\")\nb = xiaohongshu.note(a)",
+  "reason": "已提供小红书按“陶艺工作室”关键词检索笔记的列表（含标题、作者、点赞、时间、链接），并将所选笔记ID绑定到笔记详情命令读取正文，符合检索加单篇阅读的目标；默认选中第一条，切换后自动重读。",
+  "ms": 10604
+}

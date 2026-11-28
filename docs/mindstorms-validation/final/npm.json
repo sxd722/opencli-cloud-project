@@ -1,0 +1,81 @@
+{
+  "text": "在 npm 搜索 YAML parser，逐个看许可证，只保留 MIT 授权的包",
+  "calls": [
+    {
+      "id": "eastmoney.kline",
+      "args": {
+        "symbol": "NVDA"
+      },
+      "refresh": false
+    },
+    {
+      "id": "google.news",
+      "args": {
+        "keyword": "英伟达"
+      },
+      "refresh": false
+    },
+    {
+      "id": "npm.search",
+      "args": {
+        "query": "YAML parser"
+      }
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "yaml-eslint-parser"
+      }
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "node-yaml"
+      }
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "yamlparser"
+      }
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "yawn-yaml"
+      }
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "yaml-unist-parser"
+      }
+    },
+    {
+      "id": "npm.package",
+      "args": {
+        "name": "node-yaml-parser"
+      }
+    }
+  ],
+  "errors": [],
+  "planMs": 7517,
+  "status": "approved",
+  "reason": "按本次已读取记录计算",
+  "source": "s = npm.search(\"YAML parser\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")",
+  "attempts": [
+    {
+      "name": "licensed",
+      "args": {
+        "query": "YAML parser",
+        "license": "MIT"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "provider": "DeepSeek"
+    }
+  ],
+  "readyMs": 13865,
+  "coverage": "npm.search · 1/1 次读取成功 · 返回 6 行\nnpm.package · 6/6 次读取成功 · 上游 6 行 · 返回 6 行",
+  "result": "计算结果 · filter\nname yaml-eslint-parser · version 2.1.0 · latestVersion 2.1.0 · license MIT\nname node-yaml · version 4.0.1 · latestVersion 4.0.1 · license MIT\nname yawn-yaml · version 3.0.0 · latestVersion 3.0.0 · license MIT\nname yaml-unist-parser · version 3.2.1 · latestVersion 3.2.1 · license MIT\nname node-yaml-parser · version 0.0.9 · latestVersion 0.0.9 · license MIT",
+  "back": true
+}

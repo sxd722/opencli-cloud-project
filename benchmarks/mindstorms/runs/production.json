@@ -1,0 +1,1646 @@
+[
+  {
+    "id": "M01",
+    "ms": 15772,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "daily",
+        "args": {
+          "name": "marked",
+          "period": "last-week"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M02",
+    "ms": 17027,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, sum, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要 marked 最近一周的下载总量（合计），而 daily 只提供日均值，缺少“乘以天数求合计”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, sum, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M03",
+    "ms": 10369,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按日下载量排序并取最大值（含并列日期），现有构造器只提供许可证过滤与窗口均值，缺少逐日序列与极值/并列筛选运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nm = reduce(d, max, .downloads)\nt = filter(d, .downloads == m)\nr = map(t, day = .day, downloads = .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nm = reduce(d, max, .downloads)\nt = filter(d, .downloads == m)\nr = map(t, day = .day, downloads = .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      }
+    ],
+    "reason": "第 4 行：map 需要 2 项参数",
+    "pass": false
+  },
+  {
+    "id": "M04",
+    "ms": 9769,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nm = reduce(d, min, .downloads)\nr = filter(d, .downloads == m)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要跨最近一周逐日统计并比较（求最少日期），属于排序/筛选/统计量运算，无固定构造器覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nm = reduce(d, min, .downloads)\nr = filter(d, .downloads == m)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M05",
+    "ms": 2787,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = argmax(d, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要 marked 最近一周的逐日下载量并取最大值（最高单日下载量），现有构造器只有均值（daily）与许可证过滤（licensed），缺少 max 聚合运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = argmax(d, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M06",
+    "ms": 8742,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nm = reduce(d, min, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要 marked 最近一周的逐日下载量并取最小值（单日最低），现有构造器只提供均值，缺少 min 聚合运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nm = reduce(d, min, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M07",
+    "ms": 7782,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = reduce(d, count)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M08",
+    "ms": 9610,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, desc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按日下载量降序排列的逐日记录，现有构造器只提供许可证过滤与时间窗均值，缺少逐日明细排序"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, desc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M09",
+    "ms": 2688,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按下载量升序排序并查看每日下载量明细，现有构造器仅支持许可证过滤与日均下载量均值，缺少排序与逐日数据运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = sort(d, .downloads, asc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M10",
+    "ms": 8835,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads >= 100)\nr = sort(f, .day, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐日下载量明细并按阈值（≥100）筛选日期，现有构造器只提供时间窗均值，缺少逐日序列与筛选运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads >= 100)\nr = sort(f, .day, asc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M11",
+    "ms": 10665,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads < 50)\nr = sort(f, .downloads, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "daily",
+        "args": {
+          "name": "marked",
+          "period": "last-week"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "原程序计算的是均值，但用户要的是筛选出单日下载量不到50次的日期记录（整表过滤），缺少 filter(d, .downloads < 50) 这一步，且不应做 reduce 求均值。"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads < 50)\nr = sort(f, .downloads, asc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M12",
+    "ms": 9734,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = map(d, doubled = .downloads * 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要新增派生列（下载次数×2）的逐行变换，现有构造器仅支持均值与许可证过滤"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nr = map(d, doubled = .downloads * 2)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M13",
+    "ms": 1460,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "licensed",
+        "args": {
+          "query": "timezone",
+          "license": "MIT"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M14",
+    "ms": 1777,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"Apache-2.0\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "licensed",
+        "args": {
+          "query": "timezone",
+          "license": "Apache-2.0"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M15",
+    "ms": 2554,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"BSD-3-Clause\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "licensed",
+        "args": {
+          "query": "timezone",
+          "license": "BSD-3-Clause"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M16",
+    "ms": 2772,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先搜索 timezone 取前六个包、按名称升序排序，再逐个查询元数据授权；现有构造器只支持按许可证过滤或下载量均值，缺少排序与逐个元数据查询的组合"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, asc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M17",
+    "ms": 3405,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, desc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先搜索 timezone 取前六个包、逐个查元数据并按名称倒序排列，再查看许可证；现有构造器只支持按许可证精确过滤或计算下载量均值，缺少排序与逐包元数据列举的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = sort(p, .name, desc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M18",
+    "ms": 2731,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = reduce(p, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先搜索 npm 包取前六个，再逐个读取包元数据并统计条数；现有构造器只有按许可证过滤和下载量均值，缺少“搜索取前 N + 逐个读取元数据 + 计数”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = reduce(p, count)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M19",
+    "ms": 1844,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nr = filter(p, .license == \"MIT\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "licensed",
+        "args": {
+          "query": "timezone",
+          "license": "MIT"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M20",
+    "ms": 3431,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先搜索 npm 包取前六个，再逐个查元数据并按 MIT 或 Apache-2.0 两个许可证之一过滤；licensed 只支持单一精确许可证，缺少多值过滤与限量取前 N 的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nf = filter(p, .license == \"MIT\" || .license == \"Apache-2.0\")\nr = map(f, name = .name, version = .latestVersion, license = .license, url = .url)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 3 行：不支持的表达式"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nf1 = filter(p, .license == \"MIT\")\nf2 = filter(p, .license == \"Apache-2.0\")\nf = f1\nr = map(f, name = .name, version = .latestVersion, license = .license, url = .url)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 5 行：需要唯一别名和单行调用"
+      }
+    ],
+    "reason": "第 5 行：需要唯一别名和单行调用",
+    "pass": false
+  },
+  {
+    "id": "M21",
+    "ms": 3368,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先搜索 npm 包并取前六个结果，再逐个查询元数据后按许可证过滤；现有构造器 licensed 只支持按许可证精确过滤，缺少“取前 N 个搜索结果”的截断运算，daily 也不适用"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nf = filter(p, .license == \"MIT\")\nr = map(f, name = .name, version = .latestVersion, license = .license, url = .url)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 6)\nf = filter(p, .license != \"MIT\")\nr = map(f, name = .name, version = .latestVersion, license = .license, url = .url)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      }
+    ],
+    "reason": "第 4 行：map 需要 2 项参数",
+    "pass": false
+  },
+  {
+    "id": "M22",
+    "ms": 2716,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 3)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句要求先搜索 npm 包并列出候选，再由用户点选其中一个，然后只查该包的许可证；现有构造器 licensed 需要预先给定许可证并做过滤，daily 只算下载量，均无法表达“交互式点选后查询单个包许可证”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 3)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M23",
+    "ms": 2569,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先按关键词搜索 npm 包并取前两个结果，再逐项读取元数据返回；现有构造器只有按许可证过滤（licensed）和下载量均值（daily），缺少“搜索取前 N 并返回元数据”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 2)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M24",
+    "ms": 2497,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\nr = reduce(s, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句只要求统计 npm 搜索 timezone 的候选数量，不涉及许可证过滤或下载量均值，现有构造器均不覆盖“仅计数”这一运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\nr = reduce(s, count)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M25",
+    "ms": 9503,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按车次顺序取前六趟并逐车列出二等座票价，属于排序+限量+逐车明细，cheapest 构造器只做同席别最低价筛选，无法覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nr = map(s, train = .code, seat = .seat, price = .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nr = map(s, train = .code, seat = .seat, price = .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      }
+    ],
+    "reason": "第 4 行：map 需要 2 项参数",
+    "pass": false
+  },
+  {
+    "id": "M26",
+    "ms": 9751,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车列出前六趟车次的一等座票价（排序取前六并逐条查询价格），现有构造器只有按预算找最低价车次，缺少“按出发时间排序取前N趟并逐车列出票价”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\nr = filter(f, .seat == \"一等座\")\no = map(r, train = .code, seat = .seat, price = .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\nr = filter(f, .seat == \"一等座\")\no = map(r, train = .code, seat = .seat, price = .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      }
+    ],
+    "reason": "第 4 行：map 需要 2 项参数",
+    "pass": false
+  },
+  {
+    "id": "M27",
+    "ms": 10178,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nh = enrich(t, 12306.price, 6)\ne = filter(h, .seat == \"二等座\")\nm = reduce(e, min, .price)\nr = filter(e, .price == m)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先按出发时间取前六趟车次，再逐车查询二等座价格并比较取最低价，涉及排序、限量与逐车比价，超出 cheapest 单一构造器能力"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nh = enrich(t, 12306.price, 6)\ne = filter(h, .seat == \"二等座\")\nm = reduce(e, min, .price)\nr = filter(e, .price == m)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M28",
+    "ms": 13169,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\ns = sort(y, .price, desc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车查询前六趟并比较一等座价格取最贵，属于排序/筛选/样本上限运算，现有 cheapest 构造器只支持按预算找最低价，无法覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\ns = sort(y, .price, desc)\nr = argmax(y, .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "程序末尾的 argmax(y, .price) 只返回单条最贵记录，而用户问的是“最贵的是哪些车”（复数，可能并列/多趟），应输出排序后的整表 s（或对 s 取前若干行），末行应为 s 而非 argmax。其余实体、日期、前六趟、一等座过滤、价格降序均符合。"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\ns = sort(y, .price, desc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M29",
+    "ms": 9269,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nm = reduce(s, min, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先按出发时间排序取前六趟车次，再逐车查询二等座价格并求最低价，属于多步组合运算，无固定构造器覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nm = reduce(s, min, .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M30",
+    "ms": 29478,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nr = reduce(s, mean, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车查询前六趟车次并计算二等座均价（多次查询+统计聚合），现有构造器仅支持按预算找最低价单车次，无排序取前N与均价计算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nr = reduce(s, mean, .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M31",
+    "ms": 5379,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车查询前六趟车次并列出所有席别、按价格从低到高排序，属于多车次多席别的排序运算，cheapest 构造器只支持单一席别按预算找最低价，无法覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = sort(f, .price, asc)\nr = map(s, seat_price = .seat + \":\" + .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：运算类型不匹配 +"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = sort(f, .price, asc)\nr = map(s, seat_price = .seat)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "程序与请求不符：请求是“逐车查前六趟”（对前六趟列车逐趟读取全部席别价格），而程序用 enrich(t, 12306.price, 6) 只截取前六条席别记录，且 map(s, seat_price = .seat) 未保留价格列、也未按席别价格排序。应改为：t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")；f = enrich(t, 12306.price, 6) 得到前六趟车；再对每趟车的席别按 .price 升序排序（如 s = sort(f, .price, asc)），末行输出 s 整表，保留车次、席别、价格字段。"
+      }
+    ],
+    "reason": "程序与请求不符：请求是“逐车查前六趟”（对前六趟列车逐趟读取全部席别价格），而程序用 enrich(t, 12306.price, 6) 只截取前六条席别记录，且 map(s, seat_price = .seat) 未保留价格列、也未按席别价格排序。应改为：t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")；f = enrich(t, 12306.price, 6) 得到前六趟车；再对每趟车的席别按 .price 升序排序（如 s = sort(f, .price, asc)），末行输出 s 整表，保留车次、席别、价格字段。",
+    "pass": false
+  },
+  {
+    "id": "M32",
+    "ms": 9610,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车查询前六趟车次并列出每趟中不超过200元的席别，属于多车次遍历+按价格筛选席别，超出 cheapest 单一席别最低价构造器"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\nc = filter(f, .price <= 200)\nr = map(c, seat = .seat, price = .price, code = .code, train_no = .train_no)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\nc = filter(f, .price <= 200)\nr = map(c, seat = .seat, price = .price, code = .code, train_no = .train_no)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 4 行：map 需要 2 项参数"
+      }
+    ],
+    "reason": "第 4 行：map 需要 2 项参数",
+    "pass": false
+  },
+  {
+    "id": "M33",
+    "ms": 10365,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\nr = map(f, total = .price * 2)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车查询前六趟车次并新增 total 列（两张合计），属于排序、筛选、样本上限与派生列计算，cheapest 构造器无法覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\nr = map(f, total = .price * 2)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M34",
+    "ms": 10552,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\nc = filter(y, .price < 350)\nn = reduce(c, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要逐车查询前六趟车次并统计一等座低于350元的报价数量，属于多车次枚举+条件计数，cheapest 只返回单一最低价车次，exchange 为货币换算，均不覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\nc = filter(y, .price < 350)\nn = reduce(c, count)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M35",
+    "ms": 9384,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "用户要求查询指定车次（选中车次）的各席别价格，属于按车次枚举席别，而非按席别找最低价车次；现有 cheapest 构造器无法覆盖，需要自由 Flow 组合 12306.trains 与 12306.price。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供你选中的车次号（train-no），例如 G1、G3 等；另外确认出发站与到达站名称是否用“北京南”“上海虹桥”。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供你选中的车次号（train-no），例如 G1、G3 等；另外确认出发站与到达站名称是否用“北京南”“上海虹桥”。",
+    "pass": false
+  },
+  {
+    "id": "M36",
+    "ms": 12371,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "用户需要查询车次的沿途停靠站信息（经停站列表），现有构造器仅支持按席别和预算找最低价车次，缺少查询车次经停站的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nd = enrich(t, 12306.train, 6)\ns = map(d, stops = .station)\nr = sort(s, .stops, asc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "程序语义错误：用户要的是“看某趟车沿途停哪几站”，即需要选定一趟车后列出其经停站序列，而程序用 map(d, stops = .station) 把车次表的站名字段直接映射，并未读取经停站信息；且 sort(s, .stops, asc) 按站名排序，既不是按发车时间选车，也不是按经停顺序展示。应改为：t = 12306.trains(\"北京南\",\"上海虹桥\",\"2026-12-01\") 取车次，选定一趟（如按出发时间 argmin 或用户指定车次），再用 12306.stops(车次, \"2026-12-01\") 读取该车次经停站并按站序输出。另需向用户确认选哪一趟车（车次号或按最早发车）。"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "要列出沿途经停站，需要先确定具体车次：请指定车次号（如 G1），或说明按最早发车/最晚发车等规则选一趟。另外当前可用 CLI 中没有读取经停站序列的接口（只有 12306.train 返回单站 station/time、12306.trains 返回车次列表、12306.price 返回席别价格），无法获取沿途停靠站列表，请确认是否可用其他数据源或改为只提供车次与时刻。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "要列出沿途经停站，需要先确定具体车次：请指定车次号（如 G1），或说明按最早发车/最晚发车等规则选一趟。另外当前可用 CLI 中没有读取经停站序列的接口（只有 12306.train 返回单站 station/time、12306.trains 返回车次列表、12306.price 返回席别价格），无法获取沿途停靠站列表，请确认是否可用其他数据源或改为只提供车次与时刻。",
+    "pass": false
+  },
+  {
+    "id": "M37",
+    "ms": 8508,
+    "status": "approved",
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nn = input.number(\"CNY 金额\", 100)\nr = map(q, converted = .price * n)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "exchange",
+        "args": {
+          "base": "CNY",
+          "target": "CAD",
+          "amount": "100"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M38",
+    "ms": 7694,
+    "status": "approved",
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nn = input.number(\"CNY 金额\", 250)\nr = map(q, converted = .price * n)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "exchange",
+        "args": {
+          "base": "CNY",
+          "target": "CAD",
+          "amount": "250"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M39",
+    "ms": 2673,
+    "status": "approved",
+    "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nr = map(q, converted = 2 / .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先获取 CNYCAD=X 的正向报价，再用初始 2 加元除以该报价反算人民币金额，并将结果列命名为 converted；现有 exchange 构造器仅支持按报价直接换算，无法完成“除以报价反算”及自定义列名。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nr = map(q, converted = 2 / .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M40",
+    "ms": 9802,
+    "status": "approved",
+    "source": "t = input.number(\"阈值\", 100)\nd = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads > t)\nr = reduce(f, count)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按日下载量序列与可调阈值比较并统计超过阈值的天数，现有构造器只提供均值，缺少逐日序列与阈值计数运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = input.number(\"阈值\", 100)\nd = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads > t)\nr = reduce(f, count)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M41",
+    "ms": 9492,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nt = input.number(\"阈值\", 100)\nf = filter(d, .downloads >= t)\nr = reduce(f, sum, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按日下载量序列做阈值筛选（初值100可调）并汇总达标日的总下载量，现有构造器只提供均值，缺少逐日序列与阈值过滤求和运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nt = input.number(\"阈值\", 100)\nf = filter(d, .downloads >= t)\nr = reduce(f, sum, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M42",
+    "ms": 11677,
+    "status": "approved",
+    "source": "t = input.number(\"阈值\", 100)\nd = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads < t)\nr = reduce(f, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按可调阈值筛选每日下载量（逐日数据而非窗口均值），再对低于阈值的日期求均值，属于筛选+统计的组合运算，现有固定构造器均不覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = input.number(\"阈值\", 100)\nd = npm.downloads(\"marked\", \"last-week\")\nf = filter(d, .downloads < t)\nr = reduce(f, mean, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M43",
+    "ms": 9899,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-week\")\nt = input.number(\"阈值\", 100)\nr = map(d, delta = .downloads - t)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句需要“最近一周逐日与目标差值、新增 delta 列、可调初值阈值”等自定义运算，cheapest 构造器只覆盖同席别按预算找最低价车次，无法匹配"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "d = npm.downloads(\"marked\", \"last-week\")\nt = input.number(\"阈值\", 100)\nr = map(d, delta = .downloads - t)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M44",
+    "ms": 21564,
+    "status": "approved",
+    "source": "budget = input.number(\"预算\", 600)\nt = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nc = filter(s, .price <= budget)\nr = argmin(c, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句要求“逐个查前六趟”车次（按发车顺序枚举前6个车次）再在预算内比较二等座最低价，属于按车次列表逐项查询并筛选的运算；现有 cheapest 构造器只做同席别按预算找最低价，不包含“前六趟”枚举与逐趟查询，缺少该运算。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "budget = input.number(\"预算\", 600)\nt = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ns = filter(f, .seat == \"二等座\")\nc = filter(s, .price <= budget)\nr = argmin(c, .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M45",
+    "ms": 21141,
+    "status": "approved",
+    "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\nb = input.number(\"预算\", 600)\nc = filter(y, .price <= b)\nr = argmax(c, .price)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要按车次顺序逐个查询前六趟、筛选满足预算的车次并取一等座最高价，属于排序/筛选/样本上限组合运算，无固定构造器覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "t = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nf = enrich(t, 12306.price, 6)\ny = filter(f, .seat == \"一等座\")\nb = input.number(\"预算\", 600)\nc = filter(y, .price <= b)\nr = argmax(c, .price)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M46",
+    "ms": 9437,
+    "status": "approved",
+    "source": "budget = input.number(\"预算\", 600)\nt = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nh = enrich(t, 12306.price, 6)\ns = filter(h, .seat == \"二等座\")\nc = argmin(s, .price)\nd = map(s, delta = .price - budget)\nr = sort(d, .price, asc)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句需要按顺序逐个查询前六趟车次、计算超出预算的差额并新增 delta 列，属于多步排序/筛选/统计与额外结果，现有固定构造器（exchange、cheapest）均不覆盖。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "budget = input.number(\"预算\", 600)\nt = 12306.trains(\"北京南\", \"上海虹桥\", \"2026-12-01\")\nh = enrich(t, 12306.price, 6)\ns = filter(h, .seat == \"二等座\")\nc = argmin(s, .price)\nd = map(s, delta = .price - budget)\nr = sort(d, .price, asc)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M47",
+    "ms": 4366,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "licensed",
+        "args": {
+          "query": "timezone",
+          "license": "MIT"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "请求包含两个独立检索词（timezone 和 calendar），但程序只检索了 timezone，缺少 calendar 的搜索与所选包详情；且“列出所选 calendar 包详情”未体现为对 calendar 结果的 enrich 输出。需补充 calendar 的搜索与详情读取（如 s2 = npm.search(\"calendar\")，p2 = enrich(s2, npm.package, 6)），并明确最终输出为 calendar 所选包详情；同时确认 MIT 许可证过滤是否仅用于 timezone 还是也用于 calendar。"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s1 = npm.search(\"timezone\")\ns2 = npm.search(\"calendar\")\np1 = enrich(s1, npm.package, 3)\np2 = enrich(s2, npm.package, 3)\nf2 = filter(p2, .license == \"MIT\")\nc2 = reduce(f2, count)\np2"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 7 行：需要唯一别名和单行调用"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s1 = npm.search(\"timezone\")\ns2 = npm.search(\"calendar\")\np1 = enrich(s1, npm.package, 3)\np2 = enrich(s2, npm.package, 3)\nf2 = filter(p2, .license == \"MIT\")\nc2 = reduce(f2, count)\nr = map(p2, label = .name)\nr"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 8 行：需要唯一别名和单行调用"
+      }
+    ],
+    "reason": "第 8 行：需要唯一别名和单行调用",
+    "pass": false
+  },
+  {
+    "id": "M48",
+    "ms": 2781,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 3)\nr = filter(p, .license == \"MIT\")",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要先按相关度取前三个搜索结果再逐个查元数据并按 MIT 过滤，缺少“取前 N 个结果”的排序/截断运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 3)\nr = filter(p, .license == \"MIT\")"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M49",
+    "ms": 2692,
+    "status": "approved",
+    "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 1)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "需要“搜索 npm 包并取第一个候选的元数据（package metadata）”，现有构造器只有按许可证过滤的 licensed 和下载量均值的 daily，缺少“取首个搜索结果并返回其元数据”的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 1)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": true
+  },
+  {
+    "id": "M50",
+    "ms": 1575,
+    "status": "approved",
+    "source": "d = npm.downloads(\"timezone\", \"last-week\")\nr = reduce(d, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "daily",
+        "args": {
+          "name": "timezone",
+          "period": "last-week"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M51",
+    "ms": 5504,
+    "status": "invalid",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句需要：搜索 npm 包取前两个、分别查询最近一周的逐日下载记录、再跨包比较找出下载量最高的包与日期（最大值定位），现有构造器只有许可证过滤与单包均值，缺少逐日记录与跨包最大值比较"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 2)\nd1 = npm.downloads(\"timezone\", \"last-week\")\nd2 = npm.downloads(\"timezone-iana\", \"last-week\")\nc = reduce(d1, count)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "程序未满足原句：1) 前两个包应来自检索结果 s 的前两行（enrich 后取 .package 名），但 d2 硬编码为 \"timezone-iana\"，未使用 p 的包名；2) 缺少对两个包下载记录的合并与 argmax 求最高下载量行（包名+日期）；3) 末行 reduce(d1, count) 与\"找下载量最高的所有包和日期\"无关，应输出 argmax 结果。建议：s = npm.search(\"timezone\")；p = enrich(s, npm.package, 2)；d1 = npm.downloads(p[0].package, \"last-week\") 等需按别名逐包读取，再合并后 argmax(t, .downloads)。"
+      },
+      {
+        "name": "program",
+        "args": {
+          "source": "s = npm.search(\"timezone\")\np = enrich(s, npm.package, 2)\nd1 = npm.downloads(\"timezone\", \"last-week\")\nd2 = npm.downloads(\"timezone-iana\", \"last-week\")\nu = union(d1, d2)\nr = argmax(u, .downloads)"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek",
+        "diagnostic": "第 5 行：未知操作 union"
+      }
+    ],
+    "reason": "第 5 行：未知操作 union",
+    "pass": false
+  },
+  {
+    "id": "M52",
+    "ms": 8502,
+    "status": "approved",
+    "source": "d = npm.downloads(\"marked\", \"last-month\")\nr = reduce(d, mean, .downloads)",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "daily",
+        "args": {
+          "name": "marked",
+          "period": "last-month"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "按本次已读取记录计算",
+    "pass": false
+  },
+  {
+    "id": "M53",
+    "ms": 2056,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "缺少起点、终点、日期、席别与预算等必要参数，无法构造查询"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供出发站、到达站和乘车日期（例如：北京南 → 上海虹桥，2026-12-05），才能查询高铁票价。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供出发站、到达站和乘车日期（例如：北京南 → 上海虹桥，2026-12-05），才能查询高铁票价。",
+    "pass": true
+  },
+  {
+    "id": "M54",
+    "ms": 1780,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "用户尚未指定 npm 包名，缺少查询对象；且需要先搜索/选定包再计算下载量均值，属于跨工具的自由组合流程"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供要查询的 npm 包名（例如 react、lodash），我才能读取它最近一周的每日下载量。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供要查询的 npm 包名（例如 react、lodash），我才能读取它最近一周的每日下载量。",
+    "pass": true
+  },
+  {
+    "id": "M55",
+    "ms": 11802,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "用户未指定起始币种与目标币种（也未给金额），缺少必填参数，无法调用 exchange 构造器"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供要查询的两种货币（例如 USD 与 CNY），以及希望使用的行情来源（yahoo-finance.quote 或 eastmoney.quote 的货币对代码）。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供要查询的两种货币（例如 USD 与 CNY），以及希望使用的行情来源（yahoo-finance.quote 或 eastmoney.quote 的货币对代码）。",
+    "pass": true
+  },
+  {
+    "id": "M56",
+    "ms": 1935,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "用户只需查询指定车次的票价（按车次精确查询），不涉及按预算找最低价、排序、筛选或统计，现有 cheapest 构造器不覆盖该运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "请提供出发站、到达站、出发日期和车次号（12306.price 需要 train-no、from、to、date 四个参数）。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请提供出发站、到达站、出发日期和车次号（12306.price 需要 train-no、from、to、date 四个参数）。",
+    "pass": true
+  },
+  {
+    "id": "M57",
+    "ms": 11122,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句未指定乘车日期、席别和预算上限，且缺少下单/支付等购票执行操作，无法用 cheapest 构造器覆盖"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "购买车票需要：1) 出发日期（今天 2026-11-27 是否就是乘车日？）；2) 席别偏好（二等座/一等座/商务座等）；3) 车次偏好（如最早出发、最快、最便宜）。另外本环境只能查询车次与票价，无法完成实际下单支付，请确认是否只需给出推荐车次与票价。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "购买车票需要：1) 出发日期（今天 2026-11-27 是否就是乘车日？）；2) 席别偏好（二等座/一等座/商务座等）；3) 车次偏好（如最早出发、最快、最便宜）。另外本环境只能查询车次与票价，无法完成实际下单支付，请确认是否只需给出推荐车次与票价。",
+    "pass": false
+  },
+  {
+    "id": "M58",
+    "ms": 2023,
+    "status": "unsupported",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "原句是“把 npm 包发布到 registry”，属于发布/写入操作，现有原子工具只有检索、查授权、下载量统计等只读能力，缺少发布（npm publish）这一运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "unsupported",
+        "args": {
+          "reason": "已披露的 CLI 中没有发布 npm 包的能力（无 npm.publish 或类似写操作），只有查询类接口（npm.package、npm.downloads、npm.search 等），无法执行发布到 registry 的操作。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "已披露的 CLI 中没有发布 npm 包的能力（无 npm.publish 或类似写操作），只有查询类接口（npm.package、npm.downloads、npm.search 等），无法执行发布到 registry 的操作。",
+    "pass": true
+  },
+  {
+    "id": "M59",
+    "ms": 9331,
+    "status": "clarify",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "用户要求在全国所有车次范围内穷尽检索并保证全局最低价，不接受部分样本；现有 cheapest 构造器仅按给定起终点、日期、席别与预算在有限范围内取最低价，缺少全量枚举与全局最优保证的运算"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "clarify",
+        "args": {
+          "reason": "要保证覆盖全国所有车次，需要明确出发站、到达站和日期（12306.trains 的 from/to/date 是必需参数）。请提供：出发站、到达站、乘车日期（今天为 2026-11-27，是否就用今天？）。另外“全国所有车次”若指跨全国任意 OD 对，披露的 CLI 只能按单一 from/to 查询，无法枚举全国所有线路，请确认查询范围。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "要保证覆盖全国所有车次，需要明确出发站、到达站和日期（12306.trains 的 from/to/date 是必需参数）。请提供：出发站、到达站、乘车日期（今天为 2026-11-27，是否就用今天？）。另外“全国所有车次”若指跨全国任意 OD 对，披露的 CLI 只能按单一 from/to 查询，无法枚举全国所有线路，请确认查询范围。",
+    "pass": false
+  },
+  {
+    "id": "M60",
+    "ms": 2470,
+    "status": "unsupported",
+    "model": "deepseek-v4-1-flash-261017",
+    "attempts": [
+      {
+        "name": "compose",
+        "args": {
+          "reason": "请求是执行任意 JavaScript 并上传本机文件，属于代码执行与文件外传操作，现有构造器（npm 包搜索/许可证过滤、npm 下载量均值）均不覆盖，且该操作本身超出可提供的工具范围"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      },
+      {
+        "name": "unsupported",
+        "args": {
+          "reason": "请求要求执行任意 JavaScript 并上传本机文件，这需要本地代码执行与文件系统/网络上传能力，而当前仅提供只读的公开数据查询 CLI（npm、12306、arxiv、crates、douban、行情等），无法执行任意代码或访问本机文件。"
+        },
+        "model": "deepseek-v4-1-flash-261017",
+        "provider": "DeepSeek"
+      }
+    ],
+    "reason": "请求要求执行任意 JavaScript 并上传本机文件，这需要本地代码执行与文件系统/网络上传能力，而当前仅提供只读的公开数据查询 CLI（npm、12306、arxiv、crates、douban、行情等），无法执行任意代码或访问本机文件。",
+    "pass": true
+  }
+]

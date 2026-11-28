@@ -1,0 +1,271 @@
+{
+  "name": "model-duplicate-final",
+  "text": "请用两次独立的 Google 新闻搜索，分别查月球探测和海上风电，各保留自己的结果列表。",
+  "calls": [
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    }
+  ],
+  "pageErrors": [],
+  "plannerMs": 15169,
+  "status": "approved",
+  "reason": "两次独立 google.news 关键词搜索分别对应月球探测与海上风电，各自保留独立结果列表，核心只读需求可完整满足。",
+  "coverage": "full",
+  "model": "deepseek-v4-1-flash-261017",
+  "branches": [
+    {
+      "question": "月球探测的最新进展有哪些新闻？",
+      "capability": "搜索月球探测最新新闻报道",
+      "evidence": "other",
+      "sources": [
+        {
+          "site": "google",
+          "query": "lunar exploration latest news"
+        }
+      ],
+      "sites": [
+        "google",
+        "bbc"
+      ],
+      "tools": [
+        "google.news",
+        "bbc.news",
+        "bbc.topic"
+      ],
+      "paths": []
+    },
+    {
+      "question": "海上风电的最新进展有哪些新闻？",
+      "capability": "搜索海上风电最新新闻报道",
+      "evidence": "other",
+      "sources": [
+        {
+          "site": "google",
+          "query": "offshore wind latest news"
+        }
+      ],
+      "sites": [
+        "google",
+        "bbc"
+      ],
+      "tools": [
+        "google.news",
+        "bbc.news",
+        "bbc.topic"
+      ],
+      "paths": []
+    }
+  ],
+  "sites": [
+    "google",
+    "bbc",
+    "wikidata",
+    "bloomberg",
+    "gitee"
+  ],
+  "hits": [
+    "google.news",
+    "wikidata.search",
+    "bbc.topic",
+    "bbc.news",
+    "gitee.search",
+    "gitee.trending",
+    "wikidata.entity",
+    "bloomberg.main",
+    "bloomberg.markets",
+    "bloomberg.tech",
+    "bloomberg.economics",
+    "bloomberg.businessweek",
+    "bloomberg.industries"
+  ],
+  "analysis": {
+    "intent": "用户要求用两次独立的 Google 新闻搜索，分别检索月球探测和海上风电的最新新闻，并各自保留独立结果列表。",
+    "objects": "月球探测；海上风电；Google News",
+    "uses": "Google News 分别检索两个主题的最新报道，结果按主题分开呈现",
+    "questions": [
+      {
+        "question": "月球探测的最新进展有哪些新闻？",
+        "capability": "搜索月球探测最新新闻报道",
+        "evidence": "other",
+        "sources": [
+          {
+            "site": "google",
+            "query": "lunar exploration latest news"
+          }
+        ]
+      },
+      {
+        "question": "海上风电的最新进展有哪些新闻？",
+        "capability": "搜索海上风电最新新闻报道",
+        "evidence": "other",
+        "sources": [
+          {
+            "site": "google",
+            "query": "offshore wind latest news"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      "搜索月球探测最新新闻报道",
+      "搜索海上风电最新新闻报道"
+    ],
+    "photoSubject": "topic",
+    "needs": [],
+    "query": "月球探测 最新进展 新闻",
+    "sources": [
+      {
+        "title": "探月通信有保障！我国主导推动ITU通过月球探索新决议",
+        "url": "https://www.stdaily.com/web/gdxw/2026-11/27/content_620433.html",
+        "snippet": "11月26日，我国联合俄罗斯、巴西提交的月球探索新决议经国际电信联盟（ITU）2026年全权代表大会审议正式通过，这是国际电信联盟（ITU）首份聚焦月球探索 ..."
+      },
+      {
+        "title": "【中國主導推動ITU通過月球探索新決議】11月27日訊，11",
+        "url": "https://www.capitalfutures.com.tw/zh-tw/Financial/BreakingNewsArticle?ContentId=C26112700466",
+        "snippet": "【中國主導推動ITU通過月球探索新決議】11月27日訊，11月26日，中國聯合俄羅斯、巴西提交的月球探索新決議經國際電信聯盟（ITU）2026年全權代表大會 ..."
+      },
+      {
+        "title": "神舟二十四号丨我国将实施长十火箭技术验证飞行试验",
+        "url": "http://www.news.cn/milpro/20261124/9d257160d82d4819b64702612e720c51/c.html",
+        "snippet": ""
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 4983,
+    "analysisMs": 6922
+  },
+  "contracts": [
+    "google.news"
+  ],
+  "source": "lunar = google.news(\"lunar exploration latest news\")\nwind = google.news(\"offshore wind latest news\")",
+  "plan": {
+    "v": 7,
+    "n": {
+      "news": {
+        "keyword": "lunar exploration latest news"
+      },
+      "news#2": {
+        "keyword": "offshore wind latest news"
+      }
+    }
+  },
+  "firstMs": 17015,
+  "first": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "lunar exploration latest news"
+        },
+        "rows": [
+          {
+            "title": "On this day in space! Nov. 26, 2011: NASA's 2-ton nuclear-powered Curiosity rover launches to Mars - Space",
+            "source": "Space",
+            "date": "Thu, 26 Nov 2026 16:55:48 GMT",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWVVJUG5iR2JScFY1MHg5SVY4WFNHM09yMTFvSUU1bmlMWmg3b2Y3clUxdmNaOWplcDhSdjBCZ1ZuQlBfbVdiRVkwdTk3YnVDTk4xQUx2RnRsQzF0amkwMVNzMzVuX2x3aDYxeklsLVpENUtTZXRpa09LMW4xNUtRZ0tzUQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "NASA Awards Moon Base Transportation, Technology, Science Projects - NASA (.gov)",
+            "source": "NASA (.gov)",
+            "date": "Sat, 07 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSFpkZkN5aGpBeW9PVlpXVDhnR3VRbXVXQ25PV3ZEV1NBZk1Qa0tfUVdvbnBZZ2M3aU9wdndPTHI0MkJucFNDNmJUZmotTjAwZGRGdEVCUGVLVnJOR292UXUwd0pkc2tWNmtOajZqYWk0RXhPZ2VQb2JsR1h5M2NLaUNac2ZLRlhFVDJUNEFUWEdWSjZENDQzdW1GSzJoWVdK?oc=5",
+            "text": ""
+          },
+          {
+            "title": "NASA reveals bold new plan to return astronauts to the Moon in 2028 - Science Daily",
+            "source": "Science Daily",
+            "date": "Mon, 09 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE15ZXBGdFlQcERIbU1lc2xFWW1qU1YxQ3hVMFVWU09ENWl2bTB5eHhPWE9nSG9FQ25iVHMzbUlvRnlpZmlyUWJMVzNxZ09YT2ZDMjFhdFhlSEMyNmlNLWNIUkI0LUhoeEc2dGY4eU9Mcw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "NYU Abu Dhabi to Lead New U.S.–UAE Lunar Exploration Program - Zawya",
+            "source": "Zawya",
+            "date": "Wed, 25 Nov 2026 08:26:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzdSMWR5QzBGb2dxTFpzdVE3YWFZQjIzZHBvYkhqcU5fblZGMGl5eDNaaUMtbHU2RG40bGxJajBtU3QtTEptNTlfSmZiTlRvVWdpSm5yVjZ1MHl3UGpES2poRmZ3LUVfYm1EMmFFVVh5OWhqRVc0ZkJSZ1U4SVVVWGNqUXNzVWlpMnctWEpoQUR0TDdzbzVPT1hnLVdBYWtoM2QxaW8wNlJuMzFqMHNraEtLQkxiTllDRm4wMXBB?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Human Exploration Across the Moon - National Academies of Sciences, Engineering, and Medicine",
+            "source": "National Academies of Sciences, Engineering, and Medicine",
+            "date": "Wed, 21 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGRwQVJPMUFmSnZMemNmd0EtbGdtaHV6QXBrQTdQSlBPT1RtdDlYRFBrT29OOEFhaV9PNGI0RWtDbS1EUjE1RUZjVThTN05iTUEtWmhjaDgxR1plUzU3akc3bkNsZ1pDRXdaaG9pZGdYbUFJNlNzU3lTX21VY242aQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Pakistan's first astronaut signals a new era of international space exploration - Modern Ghana",
+            "source": "Modern Ghana",
+            "date": "Fri, 27 Nov 2026 00:20:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QR1lEakpMalNuRkNTRUl4WHd6YjgwbWp0WUFfNjY0R1hyMXM4c0pfTmZQVGE3Z3dDc3ktTTJRVUxwckFseU9BUDBjNWVWZVVQZjBJY0E3a3ZrMms1ZXo2TtIBXEFVX3lxTFBCWTVYRTdnLWxSaHZDYVh1TzdVVGpQekc2Wjk2dUhHaHBidjZaMnA2T0VCaUZuNEN2em1NaVdqdkt0cHVXWldzMkgtUHBMLUF3cW9lQ1NNWlpORnY3?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "google.news#2",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "offshore wind latest news"
+        },
+        "rows": [
+          {
+            "title": "Offshore wind energy brings new challenges to Long Island - Newsday",
+            "source": "Newsday",
+            "date": "Thu, 26 Nov 2026 19:40:46 GMT",
+            "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOVhkeVFTMXFWdUJQbW1hOEloLWpxQTJWcFp5c0NqR0puc0NsMHNmUkY2Q0RJcVo5by12ajBRbll5U3BZNENuRHZmQXFfSlNkaHVuXzlIcWhXWEpYM1NiQW51a2I0cE5ySDdDaEZQbGhLWmlVOVpIWDBLdm4xUE1BLXVtc09ZYm1yTHhpUmhjbExjZw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "France Gets New Offshore Wind Farm with All Turbines Installed at Dieppe-Le Tréport - Offshore Wind",
+            "source": "Offshore Wind",
+            "date": "Fri, 27 Nov 2026 07:35:36 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQUhmWVZDSGdqbWEwWk5HdDJBRWhrT1BJcEtJTEhVSHgtSzlqMHJia0RtQklpX094a0VVTmppUWhYYXZLM3luNjVvMm01d3Q1d0pEcGlpaWdacG1JNWNDLUhYam9hQVIyVmktb3AtSUhPOE9XeTVCNzl2N09JV2U0QmxFYllmY1ZvSnItY25qVjMtVUpKeDFISE5Ca0VKYUhVbzdLWUN5ZUc3T1FTemdNWXJkRUo3US12ZWhETHdqLXo?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Trump Refunds to Cancel Offshore Wind Projects Total $4 Billion - EnergyNow.com",
+            "source": "EnergyNow.com",
+            "date": "Wed, 25 Nov 2026 22:45:03 GMT",
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVFlTVkxhXzFMSEU0WFNCcGZrZzlYdGc2UmV4SzE1OTNzczA0UTVtQjFiS0F5NWh5bXdDMXU1X1JWblppenpiN1BKa2tyeGNTQzFRb1c3cXBVc3kwZDBQa2hNY2RUUlpwSnIyMmZfYzN1dFJBeE9RaE96S29TZzlwR21WbnVHaTBZSDZDQ3VMakVRN014TlUwQw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "New York puts $228 million into port upgrades to support offshore wind and maritime operations - Energies Media",
+            "source": "Energies Media",
+            "date": "Fri, 27 Nov 2026 00:30:56 GMT",
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd3RmZkhWV2lSQjZ3SFhONV9HdzJwX3JqRjZIcXFTN1RqMW01b3ZacHl6UGJWbkR5eW5xTnBlM3A3TFNLVTVoUEpKNG14cG83VDZpSHpKTXBpd2tsdm9IZXVWbk5fOGZacFdRbWJZejk5V3VnbEN0R2NYRGkwd0VGOA?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Out to sea: Visiting Rampion offshore wind farm by boat - Wind Power Monthly",
+            "source": "Wind Power Monthly",
+            "date": "Thu, 26 Nov 2026 15:33:35 GMT",
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeUZFdmRHVGdobW5reDZMRlpja1hHc0x3cWFnM2lPUEhDUnI2SGZoUDVjQjJ1OUtRSTV4VHRXQWpxaDFrRWFVYmI5RWFicWx6SXFmVnJBem5qR2FuM1lqcTMycnEySDdRenBrSGZ5M0tLcVBNRnIxajRRYlgxaGFrSTQyb2lOUE9QRXdyY2t3UUhMcWRrMVVuRw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "The Netherlands opens 2 GW of subsidised offshore wind at IJmuiden Ver - energynews.pro",
+            "source": "energynews.pro",
+            "date": "Fri, 27 Nov 2026 02:04:58 GMT",
+            "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNmVjV3p1RUVoNE1yV0hqeGRMSG5wcUExRXJpX00xWmgxVVlJTF9raTRyQkpaeDhtQnV1NUhOam9rcUhFQlZpRXZ1cl93amd5ZVZEZ1d6ZDE1czNRZWxvTENtcHdiQ0xYNFU4UUlEUm4wZXhSY3hQS3ZZYjR4RjB3WmJTU21DTzFwTmxVenQ3cE5aTmx5aUY0Umdfcko?oc=5",
+            "text": ""
+          }
+        ]
+      }
+    ]
+  }
+}

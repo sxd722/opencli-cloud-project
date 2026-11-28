@@ -1,0 +1,34 @@
+{
+  "text": "查人民币兑加元的汇率，给我一个可调整的人民币金额，初始1000元，算出换到多少加元",
+  "calls": [
+    {
+      "id": "yahoo-finance.quote",
+      "args": {
+        "symbol": "CNYCAD=X"
+      }
+    }
+  ],
+  "errors": [],
+  "planMs": 2205,
+  "status": "approved",
+  "reason": "按本次已读取记录计算",
+  "source": "q = yahoo-finance.quote(\"CNYCAD=X\")\nn = input.number(\"CNY 金额\", 1000)\nr = map(q, converted = .price * n)",
+  "attempts": [
+    {
+      "name": "exchange",
+      "args": {
+        "base": "CNY",
+        "target": "CAD",
+        "amount": "1000"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "provider": "DeepSeek"
+    }
+  ],
+  "readyMs": 30653,
+  "coverage": "yahoo-finance.quote · 1/1 次读取成功 · 返回 1 行",
+  "result": "计算结果 · map\nsymbol CNYCAD=X · company CNY/CAD · name CNY/CAD · price 0.21 · converted 210",
+  "additionalReads": 0,
+  "changed": "计算结果 · map\nsymbol CNYCAD=X · company CNY/CAD · name CNY/CAD · price 0.21 · converted 0.21",
+  "back": true
+}

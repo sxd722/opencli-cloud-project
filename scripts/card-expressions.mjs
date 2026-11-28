@@ -1,40 +1,13 @@
 // Each constructor contains a fixed set of nodes. Only earlier selections can supply inputs.
 import '../dist/atomic-protocol.js';
+import '../dist/atomic-flow.js';
+export const {entityBindings}=globalThis.AtomicFlow;
 const catalog=new Map(globalThis.AtomicProtocol.manifest().map(c=>[c.id,c]));
 const object=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
 const letters='abcd';
 const meanings={query:'搜索词',keyword:'关键词',id:'来源记录 ID',name:'包名',period:'下载统计时间窗',title:'百科词条名',
   lang:'百科语言代码',from:'出发站',to:'到达站',date:'乘车日期 YYYY-MM-DD','train-no':'车次内部编号',category:'arXiv 分类代码',
   language:'编程语言',symbols:'股票代码列表',symbol:'股票代码',group:'市场分组',topic:'新闻栏目',location:'地点',author:'作者'};
-
-// A field can be type-compatible in the offline manifest yet absent in real source rows.
-function outputFor(source,target,arg){
-  if(arg.name==='lang'||arg.name==='language')return;
-  if(arg.type==='doubanId'&&!source.id.startsWith('douban.'))return;
-  if(arg.type==='imdbId'&&!source.id.startsWith('imdb.'))return;
-  if(target.id==='wikipedia.summary'&&arg.name==='title'&&source.id!=='wikipedia.search')return;
-  const fields=source.fields.filter(f=>globalThis.AtomicProtocol.compatible(f.type,arg.type));
-  const exact=fields.find(f=>f.name===arg.name);
-  if(exact)return exact;
-  if(arg.type==='station')return; // An unqualified station cannot stand for both endpoints.
-  if(arg.type==='query'){
-    for(const name of ['company','title','name','station','location','symbol']){
-      const field=fields.find(f=>f.name===name);
-      if(field)return field;
-    }
-    return;
-  }
-  return fields.length===1?fields[0]:undefined;
-}
-
-export function entityBindings(source,target){
-  const links=[];
-  for(const arg of target.args){
-    const field=outputFor(source,target,arg);
-    if(field)links.push({from:source.id,field:field.name,to:target.id,param:arg.name});
-  }
-  return links;
-}
 
 function nodeOptions(nodes,index){
   const target=nodes[index];
@@ -73,6 +46,36 @@ const upstreamLists={
   'arxiv.paper':['arxiv.recent','arxiv.search','arxiv.author'],'crates.crate':['crates.search'],
   'npm.package':['npm.search'],'npm.downloads':['npm.search'],'12306.train':['12306.trains'],'12306.price':['12306.trains']
 };
+
+// A rail detail consumes an opaque identifier and the segment from the same result row.
+export function railSource(id){
+  if(catalog.get(id)?.args.some(a=>a.type==='trainId'))return upstreamLists[id]?.[0];
+}
+
+export function includeRailSources(ids,available,limit){
+  const selected=new Set();
+  for(const id of ids){
+    const source=railSource(id);
+    const group=source&&available.has(source)?[source,id]:[id];
+    if(group.filter(key=>!selected.has(key)).length+selected.size<=limit)
+      for(const key of group)selected.add(key);
+    if(selected.size===limit)break;
+  }
+  return [...selected];
+}
+
+export function checkRailInputs(graph,request){
+  for(const node of graph.nodes){
+    const native=AtomicProtocol.toolId(node.id),source=railSource(native);
+    if(!source)continue;
+    const expected=entityBindings(catalog.get(source),catalog.get(native));
+    const incoming=graph.links.filter(e=>e.to===node.id);
+    if(incoming.some(({from})=>AtomicProtocol.toolId(from)===source&&expected.every(edge=>incoming.some(e=>e.from===from&&e.field===edge.field&&e.param===edge.param))))continue;
+    const literal=node.inputs.find(i=>i.param==='train-no')?.value;
+    if(!incoming.length&&typeof literal==='string'&&/^\d[A-Z0-9]{11}$/i.test(literal)&&request?.match(/[A-Z0-9]+/gi)?.includes(literal))continue;
+    throw Error(node.id+' 需要绑定车次余票的所选记录（内部编号、出发站、到达站、日期），或使用用户提供的完整内部编号和区间。');
+  }
+}
 
 function sourceFirst(ids){
   const pending=ids.slice(),ordered=[];

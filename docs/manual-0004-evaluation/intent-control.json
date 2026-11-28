@@ -1,0 +1,166 @@
+{
+  "name": "intent-control",
+  "text": "看看iphone duo的market reception。我想分开看两件事：上市后有没有人抢订、交货要等多久，以及实际买家用了一段时间后喜欢什么、抱怨什么。点一条体验能读到原话。",
+  "calls": [
+    {
+      "id": "apple-podcasts.search",
+      "cache": "miss",
+      "count": 2,
+      "http": 200
+    },
+    {
+      "id": "google.news",
+      "error": "ok: false\nerror:\n  code: NOT_FOUND\n  message: No news articles found\n  help: Try a different keyword or region\n  exitCode: 1",
+      "http": 502
+    },
+    {
+      "id": "smzdm.search",
+      "cache": "miss",
+      "count": 0,
+      "http": 200
+    }
+  ],
+  "plannerMs": 22436,
+  "status": "approved",
+  "reason": "可用 Google News 关键词搜索覆盖预订热度与交期新闻，但仅按关键词召回，无法保证只含 iPhone Duo 或区分抢订/交期；smzdm 与播客搜索只是关键词匹配，不能保证是实际买家长期体验，也无“点开一条读原话”的详情读取；豆瓣海报图集与需求无关。",
+  "coverage": "partial",
+  "model": "deepseek-v4-1-flash-261017",
+  "sites": [
+    "smzdm",
+    "dianping",
+    "huodongxing",
+    "google",
+    "eastmoney",
+    "apple-podcasts",
+    "rfc",
+    "36kr",
+    "bbc",
+    "douban"
+  ],
+  "hits": [
+    "dianping.shop",
+    "smzdm.search",
+    "dianping.search",
+    "eastmoney.quote",
+    "huodongxing.events",
+    "dianping.whoami",
+    "huodongxing.local-events",
+    "apple-podcasts.top",
+    "google.news",
+    "eastmoney.kline",
+    "eastmoney.index-board",
+    "apple-podcasts.episodes",
+    "apple-podcasts.search",
+    "bbc.topic",
+    "douban.photos"
+  ],
+  "analysis": {
+    "intent": "用户想了解 iPhone Duo 的市场反响，并拆成两块：上市后的预订热度与交货等待时间，以及实际用户长期使用后的好评与抱怨，且希望点开一条体验能读到原话。",
+    "objects": "iPhone Duo；上市/预购时间（2026年10月16日预购、10月23日供货）；预订售罄与交期（延至2027年1月、后续缩短至12月中下旬）；追加订单与产能；实际买家长期使用体验（优点、抱怨、原话）",
+    "uses": "用户给出的雅虎财经、新浪、Apple 新闻室、biggo 等网页摘要用于预购售罄、交期变化与产能追加的线索，但属不可信资料，需以实际工具核实；用户未指定平台，体验原话来源为可选，需实际检索核实",
+    "photoSubject": "topic",
+    "needs": [
+      {
+        "kind": "photos",
+        "site": "any"
+      }
+    ],
+    "queries": [
+      "查 iPhone Duo 预购售罄与官网交货时间",
+      "查 iPhone Duo 上市后交期缩短与追加订单",
+      "搜 iPhone Duo 用户长期使用体验评价",
+      "搜 iPhone Duo 买家抱怨与缺点原话",
+      "搜 iPhone Duo 实际用户好评原话"
+    ],
+    "query": "iPhone Duo 上市 预订 交货时间",
+    "sources": [
+      {
+        "title": "慢一步等到明年！蘋果iPhone Duo部分預購交期延至2027年 ...",
+        "url": "https://hk.finance.yahoo.com/news/%E6%85%A2-%E6%AD%A5%E7%AD%89%E5%88%B0%E6%98%8E%E5%B9%B4-%E8%98%8B%E6%9E%9Ciphone-duo%E9%83%A8%E5%88%86%E9%A0%90%E8%B3%BC%E4%BA%A4%E6%9C%9F%E5%BB%B6%E8%87%B32027%E5%B9%B41%E6%9C%88-125310466.html",
+        "snippet": "Oct 16, 2026 — 蘋果首款摺疊手機iPhone Duo開放預購後迅速售罄，部分訂單交期已延至2027年1月。 預購幾分鐘內，線上商店兩種配色與256GB至2TB全容量版本交期皆延後； ..."
+      },
+      {
+        "title": "iPhone Duo折叠屏手机的实际交货周期是多久？",
+        "url": "https://cj.sina.cn/articles/view/7879848900/1d5acf3c406803dobs?froms=ggmp",
+        "snippet": "iPhone Duo折叠屏手机的实际交货周期在上市一个月内明显缩短——预购初期下单需等到2027年1月下旬，而到11月下旬，官网发货时间已提前至12月中下旬， ..."
+      },
+      {
+        "title": "Apple 發表iPhone Duo - Apple (台灣)",
+        "url": "https://www.apple.com/tw/newsroom/2026/09/apple-unveils-iphone-duo/",
+        "snippet": "iPhone Duo 有兩款精緻選色：星光白色和夜空色。將於10 月16 日(星期五) 開放預訂，10 月23 日(星期五) 開始供貨。 Apple CEO John Ternus 表示 ..."
+      },
+      {
+        "title": "iPhone Duo交期排到明年1月底蘋果傳追加三成訂單、出貨上 ...",
+        "url": "https://finance.biggo.com.tw/news/ed6eca39-a330-45d0-9a1b-b51db85b0410",
+        "snippet": "蘋果首款摺疊手機iPhone Duo上市後供貨吃緊，部分網路訂單交期已排到明年1月底。供應鏈訊息指出，蘋果已要求加速生產並追加約三成訂單，未來12個月出 ..."
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 6129,
+    "analysisMs": 9989
+  },
+  "contracts": [
+    "google.news",
+    "smzdm.search",
+    "apple-podcasts.search",
+    "douban.photos"
+  ],
+  "source": "n = google.news(\"iPhone Duo 预订 售罄 交货 等待时间\")\ns = smzdm.search(\"iPhone Duo 使用体验 评价\")\np = apple-podcasts.search(\"iPhone Duo 使用体验\")",
+  "plan": {
+    "v": 5,
+    "n": {
+      "news": {
+        "keyword": "iPhone Duo 预订 售罄 交货 等待时间"
+      },
+      "smzdm.search": {
+        "query": "iPhone Duo 使用体验 评价"
+      },
+      "apple-podcasts.search": {
+        "query": "iPhone Duo 使用体验"
+      }
+    }
+  },
+  "firstMs": 28637,
+  "first": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "error",
+        "args": {
+          "keyword": "iPhone Duo 预订 售罄 交货 等待时间"
+        },
+        "rows": []
+      },
+      {
+        "id": "smzdm.search",
+        "state": "empty",
+        "args": {
+          "query": "iPhone Duo 使用体验 评价"
+        },
+        "rows": []
+      },
+      {
+        "id": "apple-podcasts.search",
+        "state": "ready",
+        "args": {
+          "query": "iPhone Duo 使用体验"
+        },
+        "rows": [
+          {
+            "id": 1896794361,
+            "title": "多平台内容维护过程中围绕流量提升功能展开的使用体验与变化分析",
+            "url": "https://podcasts.apple.com/us/podcast/%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%86%85%E5%AE%B9%E7%BB%B4%E6%8A%A4%E8%BF%87%E7%A8%8B%E4%B8%AD%E5%9B%B4%E7%BB%95%E6%B5%81%E9%87%8F%E6%8F%90%E5%8D%87%E5%8A%9F%E8%83%BD%E5%B1%95%E5%BC%80%E7%9A%84%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C%E4%B8%8E%E5%8F%98%E5%8C%96%E5%88%86%E6%9E%90/id1896794361?uo=4",
+            "text": ""
+          },
+          {
+            "id": 1528053800,
+            "title": "白兵電台",
+            "url": "https://podcasts.apple.com/us/podcast/%E7%99%BD%E5%85%B5%E9%9B%BB%E5%8F%B0/id1528053800?uo=4",
+            "text": ""
+          }
+        ]
+      }
+    ]
+  }
+}

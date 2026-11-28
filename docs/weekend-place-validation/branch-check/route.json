@@ -1,0 +1,105 @@
+{
+  "id": "route",
+  "text": "我在安排上海周末约会，先挑咖啡店；换一家时，小红书探店照片和周边本周末能去的线下活动也跟着换。",
+  "calls": [],
+  "visibleAnalysisMs": 9123,
+  "intentText": "意图 · 用户在上海安排周末约会，先选咖啡店；换店时需同步更新该店的小红书探店实拍照片，以及该店周边本周末可去的线下活动。\n对象 · 上海；咖啡店（候选：集雅/GATHERING Coffee、冬隅茶亭、Are Lab Coffee、ye coffee、kubrick、Coffee Spot、三又二分之一3½、Blacksheep Espresso 等）；周末日期；店铺周边位置\n来源与用途 · 公开网页摘要仅用于列出候选咖啡店名称与大致区域，不作为照片或活动依据；小红书负责探店实拍图集；本地活动信息源负责按选中店铺周边位置与本周六日日期查线下活动；具体店址与活动需实际工具核实。",
+  "status": "invalid",
+  "flow": "c = xiaohongshu.search(\"上海 咖啡店 探店\")\np = xiaohongshu.download(c)\ne = huodongxing.local-events(\"上海\", \"2026-11-28\", \"2026-11-29\")",
+  "model": "deepseek-v4-1-flash-261017",
+  "reason": "第 3 行：周边活动需要绑定已选地点",
+  "analysis": {
+    "intent": "用户在上海安排周末约会，先选咖啡店；换店时需同步更新该店的小红书探店实拍照片，以及该店周边本周末可去的线下活动。",
+    "objects": "上海；咖啡店（候选：集雅/GATHERING Coffee、冬隅茶亭、Are Lab Coffee、ye coffee、kubrick、Coffee Spot、三又二分之一3½、Blacksheep Espresso 等）；周末日期；店铺周边位置",
+    "uses": "公开网页摘要仅用于列出候选咖啡店名称与大致区域，不作为照片或活动依据；小红书负责探店实拍图集；本地活动信息源负责按选中店铺周边位置与本周六日日期查线下活动；具体店址与活动需实际工具核实。",
+    "needs": [
+      {
+        "kind": "photos",
+        "site": "xiaohongshu"
+      },
+      {
+        "kind": "dated-local-events",
+        "site": "any"
+      }
+    ],
+    "queries": [
+      "小红书 上海 咖啡店 探店 实拍 图集",
+      "按选中咖啡店名称 查小红书 店内实拍照片",
+      "按选中咖啡店位置 查周边 本周末 线下活动",
+      "上海 本周末 咖啡店 周边 活动 日期"
+    ],
+    "query": "上海 咖啡店 探店 推荐",
+    "sources": [
+      {
+        "title": "18間讓人想一去再去的上海咖啡廳",
+        "url": "https://my.trip.com/moments/detail/shanghai-2-152058734?locale=zh-MY",
+        "snippet": "1. 集雅- Jiya / GATHERING Coffee · 2. 冬隅茶亭- Dongyu Chating · 3. Are Lab Coffee · 4. ye coffee · 5. kubrick · 6. 看得到風景的咖啡館- Kandedao ..."
+      },
+      {
+        "title": "2026 推介12 間上海文藝Café！從夢幻芭蕾風",
+        "url": "https://www.voguehk.com/zh/article/art-lifestyle/shanghai-cafe/",
+        "snippet": "位於上海靜安區的Coffee Spot，隱藏於私人小區之中，卻擁有令人難忘的魅力。店內以一豆三喝為概念，讓顧客體驗以相同的咖啡豆卻沖煮出帶來不一樣的風味。"
+      },
+      {
+        "title": "咖啡懶人包〓 上海咖啡廳越有名越好喝嗎? 這次我們累積跑 ...",
+        "url": "https://www.instagram.com/p/DYrmxIZD7JF/",
+        "snippet": "Instagram · adcafe_790+ likes  ·  6 months ago"
+      },
+      {
+        "title": "精選8間上海精品咖啡店：法租界老洋房內品味特調咖啡",
+        "url": "https://www.tatlerasia.com/dining/drinks/cafe-coffee-shops-shanghai-zh-hant",
+        "snippet": "精選上海精品咖啡店#1：三又二分之一3½ · 精選上海精品咖啡店#2：Blacksheep Espresso · 精選上海精品咖啡店#3：Coffee Spot · 精選上海精品咖啡店#4： ..."
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 4969,
+    "analysisMs": 8710
+  },
+  "sites": [
+    "xiaohongshu",
+    "huodongxing",
+    "smzdm",
+    "gov-policy",
+    "dianping",
+    "ctrip",
+    "juejin",
+    "weread",
+    "dockerhub"
+  ],
+  "components": [
+    "xhs_read",
+    "xhs_media"
+  ],
+  "disclosed": [
+    "xiaohongshu.search",
+    "xiaohongshu.download",
+    "huodongxing.local-events"
+  ],
+  "timings": {
+    "analysisMs": 8710,
+    "retrievalMs": 55,
+    "disclosureMs": 924,
+    "modelMs": 1139,
+    "reviewMs": 0,
+    "totalMs": 10829
+  },
+  "plannerMs": 10903,
+  "recalled": [
+    "ctrip.hotel-search",
+    "huodongxing.events",
+    "ctrip.hotel-suggest",
+    "xiaohongshu.search",
+    "huodongxing.local-events",
+    "xiaohongshu.comments",
+    "xiaohongshu.drafts",
+    "xiaohongshu.notifications",
+    "xiaohongshu.whoami",
+    "xiaohongshu.draft-open",
+    "smzdm.search",
+    "xiaohongshu.saved",
+    "gov-policy.search",
+    "xiaohongshu.feed",
+    "xiaohongshu.note",
+    "xiaohongshu.download"
+  ]
+}

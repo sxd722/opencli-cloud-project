@@ -42,14 +42,36 @@ new MutationObserver(changes=>{
   for(const asset of mediaAssets)if(asset.tagName!=='IMG'&&!asset.isConnected&&!asset.paused)asset.pause();
   if(changed)trimAssets();
 }).observe(document.body,{childList:true,subtree:true});
+function assetURL(value){
+  if(typeof value!=='string')return null;
+  if(/^\/api\/opencli\/media\/[a-f0-9-]{36}$/.test(value))return URL.parse(value,location.origin);
+  return URL.parse(value);
+}
 function playableAsset(row){
   for(const [tag,values] of [['video',[row.video_url,row.videoUrl]],['audio',[row.audio_url,row.audioUrl]]]){
     for(const value of values){
       if(typeof value!=='string')continue;
-      const u=URL.parse(value);
+      const u=assetURL(value);
       if(u&&['https:','http:'].includes(u.protocol)&&!u.username&&!u.password)
         return '<'+tag+' controls playsinline preload="metadata" class="fu-player" data-pending-src="'+esc(u.href)+'"></'+tag+'>';
     }
   }
-  return '';
+  let embed;
+  if(/^[A-Za-z0-9_-]{11}$/.test(row.youtubeId||''))embed='https://www.youtube-nocookie.com/embed/'+row.youtubeId;
+  else if(/^BV[A-Za-z0-9]{10}$/.test(row.bvid||''))embed='https://player.bilibili.com/player.html?autoplay=0&bvid='+row.bvid;
+  else if(/^[A-Za-z0-9]{22}$/.test(row.spotifyId||''))embed='https://open.spotify.com/embed/track/'+row.spotifyId;
+  if(!embed)return '';
+  const cover=artworkURL(row);
+  return '<button type="button" class="live-embed" data-media-embed="'+esc(embed)+'">'+(cover?'<img data-pending-src="'+esc(cover)+'" referrerpolicy="no-referrer" alt="">':'')+'<span>▶ '+(row.spotifyId?'试听歌曲':'播放视频')+'</span></button>';
 }
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-media-embed]');
+  if(!button)return;
+  const url=URL.parse(button.dataset.mediaEmbed);
+  if(!url||url.protocol!=='https:'||!['player.bilibili.com','www.youtube-nocookie.com','open.spotify.com'].includes(url.hostname))return;
+  event.stopPropagation();
+  const frame=document.createElement('iframe');
+  frame.className='live-embed';frame.title=button.textContent.trim();frame.allowFullscreen=true;
+  frame.allow='encrypted-media; fullscreen; picture-in-picture';frame.src=url.href;
+  button.replaceWith(frame);
+},true);

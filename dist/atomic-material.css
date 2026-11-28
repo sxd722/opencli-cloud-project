@@ -585,3 +585,18 @@ textarea.model-code { resize: vertical; min-height: 106px; }
 [data-tile="npm.downloads"]:has(.spark) .tile-headline {
   display:block; flex:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+
+.live-detail-cover,.live-embed{display:block;width:100%;max-width:640px;margin:8px auto;border:0;border-radius:10px}
+.live-detail-cover{max-height:320px;object-fit:contain}
+.live-embed{position:relative;aspect-ratio:16/9;overflow:hidden;background:#16191e;color:white}
+.live-embed img{width:100%;height:100%;object-fit:cover}
+.live-embed span{position:absolute;inset:auto auto 10px 10px;padding:5px 10px;border-radius:12px;background:#17191ce6;color:white}
+.fu-list-thumb{width:26px;height:22px;object-fit:cover;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+.live-filmstrip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.live-filmstrip button{flex:0 0 58px;height:58px;padding:2px;border-radius:7px}
+.live-filmstrip img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.live-filmstrip [aria-pressed="true"]{outline:2px solid var(--accent,currentColor);outline-offset:-2px}
+
+.wiki-fulltext{white-space:pre-line;line-height:1.7;margin:12px 0;overflow-wrap:anywhere}
+
+.fu-location-scope{padding:6px 12px;font-size:12px;line-height:1.4;border-top:1px solid currentColor} #plannerIntent{white-space:pre-line;line-height:1.55}

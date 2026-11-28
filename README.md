@@ -1,5 +1,7 @@
 # OpenCLI Glass Composer · 云主机 / Codex 接手版
 
+[当前能力与端到端案例](docs/COMPOSER-CAPABILITIES.md)
+
 ## 本机真实模式
 
 「载入日常场景…」提供自选股复盘、新论文速读、车次经停、周末选片、开源项目讨论和维基百科速读。可编辑的短计划位于 `examples/everyday/`，运行 `npm run build:standalone` 同步到模块版与单文件版。真实联动和本地模型测试见[场景可行性评估](docs/everyday-evaluation.md)。

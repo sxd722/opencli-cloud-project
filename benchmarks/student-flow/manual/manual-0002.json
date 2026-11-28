@@ -1,0 +1,36 @@
+{
+  "id": "manual-0002",
+  "title": "挪德卡莱世界任务：搜索并浏览 B 站攻略视频",
+  "today": "2026-11-27",
+  "text": "挪德卡莱世界任务一览",
+  "expected": {
+    "status": "approved",
+    "source": "b = bilibili.search(\"挪德卡莱世界任务\")\nv = bilibili.video(b)",
+    "compactPlan": {
+      "v": 1,
+      "n": {
+        "bili.search": {"keyword": "挪德卡莱世界任务"},
+        "bili.video": {"id": "@bili.search.id"}
+      }
+    },
+    "interaction": "搜索主题相关的 B 站视频，详情随列表所选视频的 BV 号更新。",
+    "optional": {
+      "wikipedia.search": "可以补充地区背景。",
+      "xiaohongshu.search": "可以补充其他用户发布的攻略笔记。"
+    }
+  },
+  "reference": {
+    "status": "approved",
+    "source": "a = wikipedia.search(\"挪德卡莱\", \"zh\")\nb = bilibili.search(\"挪德卡莱世界任务\")\nc = xiaohongshu.search(b)\nd = bilibili.video(b)",
+    "compactPlan": {
+      "v": 2,
+      "n": {
+        "wiki.search": {"query": "挪德卡莱", "lang": "zh"},
+        "bili.search": {"keyword": "挪德卡莱世界任务"},
+        "xhs.search": {"keyword": "@bili.search.title"},
+        "bili.video": {"id": "@bili.search.id"}
+      }
+    },
+    "interaction": "中文百科独立查地区名。切换 B 站搜索结果时，用所选视频的 ID 读详情，用该视频标题作为小红书笔记的搜索词。"
+  }
+}

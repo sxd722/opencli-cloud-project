@@ -1,0 +1,158 @@
+{
+  "text": "帮我在 npm 挑几个解析 YAML 的库，点开看版本和许可证",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "tool": "npm.package",
+    "toolScore": 0.588,
+    "toolMargin": 0.054,
+    "cuj": "npm_inspect",
+    "cujScore": 0.793,
+    "cujMargin": 0.386,
+    "toolAgreement": 0.588,
+    "tools": [
+      {
+        "id": "npm.package",
+        "score": 0.588
+      },
+      {
+        "id": "mdn.search",
+        "score": 0.534
+      },
+      {
+        "id": "npm.downloads",
+        "score": 0.522
+      },
+      {
+        "id": "nuget.package",
+        "score": 0.514
+      },
+      {
+        "id": "npm.search",
+        "score": 0.482
+      }
+    ],
+    "cujs": [
+      {
+        "id": "npm_inspect",
+        "site": "npm",
+        "score": 0.7932742191156706
+      }
+    ],
+    "trialMs": 5147
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 5187,
+  "planMs": 10935,
+  "status": "approved",
+  "reason": "npm.search 可按关键词检索 YAML 解析库候选，列表含版本与许可证；npm.package 按所选包名读取最新版本和许可证详情，输入已绑定上游 name，支持“挑几个并点开看版本和许可证”的只读目标。",
+  "selected": [],
+  "applied": [
+    "npm_inspect"
+  ],
+  "cujs": [
+    {
+      "id": "npm_inspect",
+      "site": "npm",
+      "score": 0.7932742191156706
+    }
+  ],
+  "source": "a = npm.search(\"yaml parser\")\nb = npm.search(\"yaml\")\nc = npm.package(a)\nd = npm.package(b)",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 7,
+    "n": {
+      "npm.search": {
+        "query": "yaml parser"
+      },
+      "npm.search#2": {
+        "query": "yaml"
+      },
+      "npm.package": {
+        "name": "@npm.search.name"
+      },
+      "npm.package#2": {
+        "name": "@npm.search#2.name"
+      }
+    }
+  },
+  "readyMs": 24324,
+  "nodes": [
+    {
+      "id": "npm.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "yaml parser"
+      },
+      "value": "yaml-eslint-parser"
+    },
+    {
+      "id": "npm.search#2",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "yaml"
+      },
+      "value": "yaml"
+    },
+    {
+      "id": "npm.package",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "name": "yaml-eslint-parser"
+      },
+      "value": "yaml-eslint-parser"
+    },
+    {
+      "id": "npm.package#2",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "name": "yaml"
+      },
+      "value": "yaml"
+    }
+  ],
+  "switched": [
+    {
+      "id": "npm.search",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "yaml parser"
+      },
+      "value": "node-yaml"
+    },
+    {
+      "id": "npm.search#2",
+      "state": "ready",
+      "count": 6,
+      "args": {
+        "query": "yaml"
+      },
+      "value": "yaml"
+    },
+    {
+      "id": "npm.package",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "name": "node-yaml"
+      },
+      "value": "node-yaml"
+    },
+    {
+      "id": "npm.package#2",
+      "state": "ready",
+      "count": 1,
+      "args": {
+        "name": "yaml"
+      },
+      "value": "yaml"
+    }
+  ]
+}

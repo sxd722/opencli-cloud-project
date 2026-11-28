@@ -1166,6 +1166,6 @@ return {sheet:(group,id)=>{activeSheetTabs[group]=id},mediaSheet,face(theme,m,wi
   const chips=m.nodes.map(n=>fusionBtn(n)).join('');
   const unavailable=m.nodes.filter(n=>status[n.id]!=='ready').map(n=>'<div>'+esc(C[n.id].label)+stateComponent(n)+'</div>').join('');
   return '<div class="mv-surface" data-persona="'+theme+'" data-skeleton="'+layouts[m.kind]+'"><div class="mv-design">'+markup+'</div></div>'+
-    choices+'<div class="mv-sources">'+chips+'</div>'+unavailable+(wide&&media?playableAsset(fusionRow(media)):'')+sourceBar(m);
+    choices+m.nodes.map(n=>fxCalculator(n,fusionRow(n))).join('')+'<div class="mv-sources">'+chips+'</div>'+unavailable+(wide&&media?playableAsset(fusionRow(media)):'')+sourceBar(m);
 }};
 })();

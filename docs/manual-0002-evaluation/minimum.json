@@ -1,0 +1,466 @@
+[
+  {
+    "condition": "original",
+    "trial": 1,
+    "text": "挪德卡莱世界任务一览",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "wikipedia.page",
+      "bloomberg.main",
+      "weread.search",
+      "douban.subject",
+      "36kr.search",
+      "douban.search",
+      "wikipedia.summary",
+      "bilibili.video",
+      "juejin.recommend",
+      "wikipedia.search",
+      "36kr.news",
+      "bbc.news",
+      "36kr.hot",
+      "bloomberg.tech",
+      "bilibili.search",
+      "xiaohongshu.search",
+      "xiaohongshu.note"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "xiaohongshu.search",
+      "wikipedia.search"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务\")\nb = xiaohongshu.search(\"挪德卡莱 世界任务\")\nc = wikipedia.search(\"挪德卡莱\", \"zh\")",
+    "reason": "三个来源均以“挪德卡莱 世界任务”等关键词做通用搜索，未按游戏/任务类型过滤，也未提供任务清单类结构化字段（任务名、类型、前置条件、奖励等），结果可能混入攻略视频、笔记与无关词条；仅能作为候选参考，无法给出完整世界任务一览。",
+    "plan": {
+      "v": 2,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务"
+        },
+        "xhs.search": {
+          "keyword": "挪德卡莱 世界任务"
+        },
+        "wiki.search": {
+          "query": "挪德卡莱",
+          "lang": "zh"
+        }
+      }
+    },
+    "topic": true,
+    "bound": false,
+    "pass": false,
+    "ms": 10417
+  },
+  {
+    "condition": "interaction",
+    "trial": 1,
+    "text": "挪德卡莱世界任务一览。我想翻攻略，挑中一条就看它的详情。",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "bloomberg.main",
+      "gitee.search",
+      "wikipedia.page",
+      "wikipedia.summary",
+      "douban.search",
+      "juejin.recommend",
+      "bilibili.search",
+      "wikidata.search",
+      "packagist.search",
+      "tvmaze.search",
+      "dockerhub.search",
+      "weread.search",
+      "nuget.search",
+      "arxiv.search",
+      "douban.subject",
+      "bilibili.video",
+      "xiaohongshu.search"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "bilibili.video"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nb = bilibili.video(a)",
+    "reason": "搜索用关键词“挪德卡莱 世界任务 攻略”召回视频候选，选中后按视频ID读取详情，符合“挑一条看详情”的流程；但关键词搜索未按作者或合集过滤，候选可能混入非攻略或无关视频，且不保证覆盖全部世界任务条目。",
+    "plan": {
+      "v": 1,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务 攻略"
+        },
+        "bili.video": {
+          "id": "@bili.search.id"
+        }
+      }
+    },
+    "topic": true,
+    "bound": true,
+    "pass": true,
+    "ms": 7507
+  },
+  {
+    "condition": "minimum",
+    "trial": 1,
+    "text": "挪德卡莱世界任务一览。主要想看 B 站攻略视频，点哪个就看哪个的详情。其他来源有相关内容再补充。",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "bilibili.video",
+      "bilibili.search",
+      "douban.subject",
+      "tvmaze.search",
+      "gitee.search",
+      "github-trending.repos",
+      "gitee.trending",
+      "tvmaze.show",
+      "hackernews.show",
+      "hackernews.top",
+      "wikidata.search",
+      "bloomberg.tech",
+      "douban.search",
+      "bbc.topic",
+      "bloomberg.main",
+      "xiaohongshu.search",
+      "xiaohongshu.note"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "bilibili.video",
+      "xiaohongshu.search"
+    ],
+    "source": "b = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nv = bilibili.video(b)\nx = xiaohongshu.search(\"挪德卡莱 世界任务\")",
+    "reason": "B站搜索+详情联动可用，但搜索仅以“挪德卡莱 世界任务 攻略”为关键词，未按作者或攻略系列过滤，候选可能含无关视频；小红书仅关键词检索，属补充来源，未提供“世界任务一览”的完整清单。",
+    "plan": {
+      "v": 1,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务 攻略"
+        },
+        "bili.video": {
+          "id": "@bili.search.id"
+        },
+        "xhs.search": {
+          "keyword": "挪德卡莱 世界任务"
+        }
+      }
+    },
+    "topic": true,
+    "bound": true,
+    "pass": true,
+    "ms": 5742
+  },
+  {
+    "condition": "original",
+    "trial": 2,
+    "text": "挪德卡莱世界任务一览",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "wikipedia.page",
+      "bloomberg.main",
+      "weread.search",
+      "douban.subject",
+      "36kr.search",
+      "douban.search",
+      "wikipedia.summary",
+      "bilibili.video",
+      "juejin.recommend",
+      "wikipedia.search",
+      "36kr.news",
+      "bbc.news",
+      "36kr.hot",
+      "bloomberg.tech",
+      "bilibili.search",
+      "xiaohongshu.search",
+      "xiaohongshu.note"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "xiaohongshu.search",
+      "wikipedia.search"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务\")\nb = xiaohongshu.search(\"挪德卡莱 世界任务\")\nc = wikipedia.search(\"挪德卡莱\", \"zh\")",
+    "reason": "三个来源均以“挪德卡莱 世界任务”作关键词检索，可返回候选视频/笔记/词条，但无任何按游戏任务清单或任务分类的结构化数据源，也无“一览”式完整列表；结果仅为关键词召回，可能混入攻略、杂谈等非任务条目，且不保证覆盖全部世界任务。",
+    "plan": {
+      "v": 2,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务"
+        },
+        "xhs.search": {
+          "keyword": "挪德卡莱 世界任务"
+        },
+        "wiki.search": {
+          "query": "挪德卡莱",
+          "lang": "zh"
+        }
+      }
+    },
+    "topic": true,
+    "bound": false,
+    "pass": false,
+    "ms": 8379
+  },
+  {
+    "condition": "interaction",
+    "trial": 2,
+    "text": "挪德卡莱世界任务一览。我想翻攻略，挑中一条就看它的详情。",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "bloomberg.main",
+      "gitee.search",
+      "wikipedia.page",
+      "wikipedia.summary",
+      "douban.search",
+      "juejin.recommend",
+      "bilibili.search",
+      "wikidata.search",
+      "packagist.search",
+      "tvmaze.search",
+      "dockerhub.search",
+      "weread.search",
+      "nuget.search",
+      "arxiv.search",
+      "douban.subject",
+      "bilibili.video",
+      "xiaohongshu.search"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "bilibili.video",
+      "xiaohongshu.search",
+      "wikipedia.search"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nb = bilibili.video(a)",
+    "reason": "已提供B站视频搜索（关键词“挪德卡莱 世界任务 攻略”）与视频详情，详情随所选视频的BV号联动，可满足“挑一条看详情”。但搜索仅按关键词召回，未按作者或合集过滤，候选可能混入非攻略或无关视频；且结果只是候选，不保证覆盖全部世界任务，缺少任务清单/攻略条目这类结构化一览。",
+    "plan": {
+      "v": 1,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务 攻略"
+        },
+        "bili.video": {
+          "id": "@bili.search.id"
+        }
+      }
+    },
+    "topic": true,
+    "bound": true,
+    "pass": true,
+    "ms": 13456
+  },
+  {
+    "condition": "minimum",
+    "trial": 2,
+    "text": "挪德卡莱世界任务一览。主要想看 B 站攻略视频，点哪个就看哪个的详情。其他来源有相关内容再补充。",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "bilibili.video",
+      "bilibili.search",
+      "douban.subject",
+      "tvmaze.search",
+      "gitee.search",
+      "github-trending.repos",
+      "gitee.trending",
+      "tvmaze.show",
+      "hackernews.show",
+      "hackernews.top",
+      "wikidata.search",
+      "bloomberg.tech",
+      "douban.search",
+      "bbc.topic",
+      "bloomberg.main",
+      "xiaohongshu.search",
+      "xiaohongshu.note"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "bilibili.video"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nb = bilibili.video(a)",
+    "reason": "B站搜索+详情联动可用，能按关键词列出候选并点选查看详情；但仅以“挪德卡莱 世界任务 攻略”作关键词搜索，未按作者或任务名过滤，候选可能含无关视频；且无其他来源补充，也未提供任务清单本身。",
+    "plan": {
+      "v": 1,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务 攻略"
+        },
+        "bili.video": {
+          "id": "@bili.search.id"
+        }
+      }
+    },
+    "topic": true,
+    "bound": true,
+    "pass": true,
+    "ms": 6797
+  },
+  {
+    "condition": "original",
+    "trial": 3,
+    "text": "挪德卡莱世界任务一览",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "wikipedia.page",
+      "bloomberg.main",
+      "weread.search",
+      "douban.subject",
+      "36kr.search",
+      "douban.search",
+      "wikipedia.summary",
+      "bilibili.video",
+      "juejin.recommend",
+      "wikipedia.search",
+      "36kr.news",
+      "bbc.news",
+      "36kr.hot",
+      "bloomberg.tech",
+      "bilibili.search",
+      "xiaohongshu.search",
+      "xiaohongshu.note",
+      "tvmaze.search"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "xiaohongshu.search",
+      "wikipedia.search"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务\")\nb = xiaohongshu.search(\"挪德卡莱 世界任务\")\nc = wikipedia.search(\"挪德卡莱\", \"zh\")",
+    "reason": "三个来源均以“挪德卡莱 世界任务”等关键词做通用检索，未按游戏/任务类别过滤，也未提供任务清单类结构化字段（任务名、类型、前置条件、奖励等），结果可能混入攻略视频、笔记与百科消歧义条目，无法保证是完整的世界任务一览。",
+    "plan": {
+      "v": 2,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务"
+        },
+        "xhs.search": {
+          "keyword": "挪德卡莱 世界任务"
+        },
+        "wiki.search": {
+          "query": "挪德卡莱",
+          "lang": "zh"
+        }
+      }
+    },
+    "topic": true,
+    "bound": false,
+    "pass": false,
+    "ms": 6562
+  },
+  {
+    "condition": "interaction",
+    "trial": 3,
+    "text": "挪德卡莱世界任务一览。我想翻攻略，挑中一条就看它的详情。",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "bloomberg.main",
+      "gitee.search",
+      "wikipedia.page",
+      "wikipedia.summary",
+      "douban.search",
+      "juejin.recommend",
+      "bilibili.search",
+      "wikidata.search",
+      "packagist.search",
+      "tvmaze.search",
+      "dockerhub.search",
+      "weread.search",
+      "nuget.search",
+      "arxiv.search",
+      "douban.subject",
+      "bilibili.video",
+      "xiaohongshu.search"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "bilibili.video",
+      "xiaohongshu.search"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nb = bilibili.video(a)",
+    "reason": "已提供B站关键词搜索“挪德卡莱 世界任务 攻略”的候选列表，并可按选中视频的BV号联动读取视频详情，满足“挑一条看详情”。但搜索仅按关键词匹配，未按作者或合集/任务系列过滤，候选可能混入非挪德卡莱世界任务攻略的视频；且未提供任务清单类结构化字段（如任务名、章节），无法保证一览完整。",
+    "plan": {
+      "v": 1,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务 攻略"
+        },
+        "bili.video": {
+          "id": "@bili.search.id"
+        }
+      }
+    },
+    "topic": true,
+    "bound": true,
+    "pass": true,
+    "ms": 15676
+  },
+  {
+    "condition": "minimum",
+    "trial": 3,
+    "text": "挪德卡莱世界任务一览。主要想看 B 站攻略视频，点哪个就看哪个的详情。其他来源有相关内容再补充。",
+    "model": "deepseek-v4-1-flash-261017",
+    "status": "approved",
+    "coverage": "partial",
+    "firstHits": [
+      "bilibili.video",
+      "bilibili.search",
+      "douban.subject",
+      "tvmaze.search",
+      "gitee.search",
+      "github-trending.repos",
+      "gitee.trending",
+      "tvmaze.show",
+      "hackernews.show",
+      "hackernews.top",
+      "wikidata.search",
+      "bloomberg.tech",
+      "douban.search",
+      "bbc.topic",
+      "bloomberg.main",
+      "xiaohongshu.search",
+      "xiaohongshu.note"
+    ],
+    "recalled": true,
+    "disclosed": [
+      "bilibili.search",
+      "bilibili.video"
+    ],
+    "source": "a = bilibili.search(\"挪德卡莱 世界任务 攻略\")\nb = bilibili.video(a)",
+    "reason": "B站搜索+详情联动可用，但搜索仅以“挪德卡莱 世界任务 攻略”为关键词，未按作者或任务名过滤，候选可能含无关视频；且无其他来源补充，也未提供任务清单本身。",
+    "plan": {
+      "v": 1,
+      "n": {
+        "bili.search": {
+          "keyword": "挪德卡莱 世界任务 攻略"
+        },
+        "bili.video": {
+          "id": "@bili.search.id"
+        }
+      }
+    },
+    "topic": true,
+    "bound": true,
+    "pass": true,
+    "ms": 4333
+  }
+]

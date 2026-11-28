@@ -1,0 +1,357 @@
+{
+  "name": "case-1",
+  "text": "看看iphone duo的market reception",
+  "calls": [
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "36kr.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    }
+  ],
+  "plannerMs": 16719,
+  "status": "approved",
+  "reason": "已提供 Google News、36氪关键词搜索（可覆盖销量/出货/价格/供货的报道候选）和小红书关键词笔记检索（可覆盖用户体验候选），但缺少 V2EX 按主题搜索与正文/评论读取（v2ex.hot 仅热门榜，无法按“iPhone Duo 使用体验”定位原帖，也无 v2ex.topic/replies 展开），因此用户评价与“裂痕门”反馈只能靠小红书关键词候选，无法读取评论；且所有结果均为关键词召回，可能混入其他产品内容，未按实体过滤。",
+  "coverage": "partial",
+  "model": "deepseek-v4-1-flash-261017",
+  "branches": [
+    {
+      "question": "iPhone Duo 上市后的销量、出货量、价格走势和供货情况等市场表现如何？",
+      "capability": "搜索行业报道与市场研究机构数据",
+      "sources": [
+        {
+          "site": "google",
+          "query": "iPhone Duo foldable sales shipments market reception"
+        },
+        {
+          "site": "36kr",
+          "query": "iPhone Duo 销量 出货 折叠屏"
+        }
+      ],
+      "sites": [
+        "google",
+        "36kr",
+        "wikidata"
+      ],
+      "tools": [
+        "google.news",
+        "36kr.search",
+        "36kr.news",
+        "36kr.hot",
+        "wikidata.search",
+        "wikidata.entity"
+      ]
+    },
+    {
+      "question": "iPhone Duo 的实际用户使用体验和评价如何（含裂痕门等问题反馈）？",
+      "capability": "读取用户正文及评论",
+      "sources": [
+        {
+          "site": "v2ex",
+          "query": "iPhone Duo 使用体验"
+        },
+        {
+          "site": "xiaohongshu",
+          "query": "iPhone Duo 真实体验 裂痕"
+        }
+      ],
+      "sites": [
+        "v2ex",
+        "xiaohongshu",
+        "toutiao",
+        "dianping"
+      ],
+      "tools": [
+        "v2ex.hot",
+        "v2ex.topic",
+        "v2ex.replies",
+        "xiaohongshu.search",
+        "xiaohongshu.user",
+        "xiaohongshu.liked",
+        "dianping.whoami",
+        "toutiao.hot"
+      ]
+    }
+  ],
+  "sites": [
+    "smzdm",
+    "36kr",
+    "bbc",
+    "eastmoney",
+    "dianping",
+    "google",
+    "wikidata",
+    "toutiao",
+    "v2ex",
+    "xiaohongshu"
+  ],
+  "hits": [
+    "eastmoney.index-board",
+    "eastmoney.quote",
+    "dianping.shop",
+    "smzdm.search",
+    "36kr.news",
+    "google.news",
+    "v2ex.hot",
+    "36kr.search",
+    "bbc.news",
+    "eastmoney.kline",
+    "bbc.topic",
+    "toutiao.hot",
+    "36kr.hot",
+    "dianping.whoami",
+    "wikidata.search",
+    "xiaohongshu.search",
+    "v2ex.topic",
+    "v2ex.replies",
+    "xiaohongshu.liked",
+    "xiaohongshu.user",
+    "wikidata.entity",
+    "xiaohongshu.note",
+    "xiaohongshu.download"
+  ],
+  "analysis": {
+    "intent": "用户想了解 iPhone Duo 上市后的市场反响，需要区分事实表现（销量、供货、价格、机构数据）与真实用户评价（使用体验、问题反馈）。",
+    "objects": "iPhone Duo（苹果折叠屏手机）；2026年上市；首月价格、出货量、裂痕门、供货情况",
+    "uses": "Google News 检索英文媒体报道与机构数据，获取销量、出货、价格与供货等事实表现；中文社区（如 V2EX、小红书）检索用户原文及评论，获取真实使用评价与问题反馈。",
+    "questions": [
+      {
+        "question": "iPhone Duo 上市后的销量、出货量、价格走势和供货情况等市场表现如何？",
+        "capability": "搜索行业报道与市场研究机构数据",
+        "sources": [
+          {
+            "site": "google",
+            "query": "iPhone Duo foldable sales shipments market reception"
+          },
+          {
+            "site": "36kr",
+            "query": "iPhone Duo 销量 出货 折叠屏"
+          }
+        ]
+      },
+      {
+        "question": "iPhone Duo 的实际用户使用体验和评价如何（含裂痕门等问题反馈）？",
+        "capability": "读取用户正文及评论",
+        "sources": [
+          {
+            "site": "v2ex",
+            "query": "iPhone Duo 使用体验"
+          },
+          {
+            "site": "xiaohongshu",
+            "query": "iPhone Duo 真实体验 裂痕"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      "搜索行业报道与市场研究机构数据",
+      "读取用户正文及评论"
+    ],
+    "photoSubject": "topic",
+    "needs": [],
+    "query": "iPhone Duo 市场反响",
+    "sources": [
+      {
+        "title": "iPhone Duo大降價，黃牛們天塌了",
+        "url": "https://hao.cnyes.com/post/280272",
+        "snippet": "蘋果iPhone Duo 上市首月即遭遇價格腰斬，第三方平台價格已低於官價約1500 元，導致大量囤貨黃牛面臨20 萬起跳的虧損。分析顯示，該機因內屏開裂、 ..."
+      },
+      {
+        "title": "iPhone Duo今年估售600萬台，這個規模反映了什麼市場特徵?",
+        "url": "https://www.cmoney.tw/forum/readmo/7594d413-b01f-42f9-9274-8f1168766edd",
+        "snippet": "若沒有iPhone Duo，IDC 估計今年摺疊屏出貨量可能下滑，代表蘋果的加入具有明顯的市場拉動效果；但這種拉動更像是把原本分散的需求集中起來，而非瞬間放大到大眾市場。對 ..."
+      },
+      {
+        "title": "iPhone Duo遇「裂痕門」買氣旺狂缺貨！特納斯曝 - udn科技玩家",
+        "url": "https://tech.udn.com/tech/story/123151/9853437",
+        "snippet": "重點一：iPhone Duo爆發裂痕門仍熱賣，市場需求超出蘋果供貨能力。 重點二：特納斯表示目前仍供應吃緊，恢復正常供貨時間表尚未確定。 重點三：部分機型因 ..."
+      },
+      {
+        "title": "市調機構看好蘋果iPhone Duo！推估首年出貨500萬台市佔直逼 ...",
+        "url": "https://3c.ltn.com.tw/news/68210",
+        "snippet": "Nov 8, 2026 — ... 市場研究機構集邦科技指出，iPhone Duo 於2026 首年出貨量將衝上500 萬台規模，預計取得摺疊手機市場24.8% 市佔率。"
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 4488,
+    "analysisMs": 7745
+  },
+  "contracts": [
+    "google.news",
+    "36kr.search",
+    "v2ex.hot",
+    "xiaohongshu.search"
+  ],
+  "source": "g = google.news(\"iPhone Duo foldable sales shipments market reception\")\nk = 36kr.search(\"iPhone Duo 销量 出货 折叠屏\")\nx = xiaohongshu.search(\"iPhone Duo 真实体验 裂痕\")",
+  "plan": {
+    "v": 4,
+    "n": {
+      "news": {
+        "keyword": "iPhone Duo foldable sales shipments market reception"
+      },
+      "36kr.search": {
+        "query": "iPhone Duo 销量 出货 折叠屏"
+      },
+      "xhs.search": {
+        "keyword": "iPhone Duo 真实体验 裂痕"
+      }
+    }
+  },
+  "firstMs": 20446,
+  "first": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo foldable sales shipments market reception"
+        },
+        "rows": [
+          {
+            "title": "Apple (AAPL) Took a Different Pricing Approach with its New iPhones in China - Yahoo Finance",
+            "source": "Yahoo Finance",
+            "date": "Fri, 25 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTHFVajliU0lsamdRR01fbXpINDdaSVJUdnVwVzdWTDJOZ3dlNklhQmZzUjdXM2VsaVFDSWExWUtGUEtTM2hBdnNWTXA2V05NczJyNXZkVDBJU09tcXllLXNGOC1VdGRab3JWOGlyRW5Eb2FEZW4xZ2JWOGtvTnR0bHNIVkNvdWx4TGpNY1lJNlB5ZHlHc0F0T0I0X1lpbUE?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple jumps into foldable market with iPhone Duo - The Manila Times",
+            "source": "The Manila Times",
+            "date": "Sat, 24 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbWZjaWg1MjhXV0VXRW15VDVVY0NHNnN1S19MRExMMDhaTVQ1OFJrazhBNV9keUxmSHVhMVEtM3ZqZ0RqTUt4VDhsTFBXNGJ5NnJNV3ctTWRQRXFLWEpxZDY3ZVdpalVLWGhOakRTdkpneUNsVk11NURaY29kbnhQeXFmYWtsWkdXQzgxYXpsZDhiTkNNU1pBbEs2bDlRYkgtUVZTU1BQNWlVNkNyckFTVE04RXViNEhaVzktTm530gHDAUFVX3lxTE5yYXBvZ0xmaC1uWHJTS2dMeF9BZUFlbGxnRmF0bGVjYlB6Qy1UNm5GQTZfRGFpWG9XTnRUZUdLU3piV1dtWWV5cXp5YXJ4WF9CNkg2b1hMc2hfRWpha0JPdXRYa2N3N19kdTVpOTBON0pSVmM4YlI2dUt6UklLR3dIbWJpbWVPMnA5dGdoYzI5NEpYM1lidE5jTkxUM3VKMDl2akZzQmtaNGgwa3hEaGFYX05JQjBPN2g5dm9yb0FtOEd5SQ?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple Falls 0.4% Pre-Market as First Foldable iPhone Duo Goes on Sale; IDC Expects 2027 Global Lead in Shipments and Sales - TradingKey",
+            "source": "TradingKey",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWlE3THBsWWY0UUtaSnVZZV93ZjU1Y2ZoUHBRQ01ENWRfYldDTFQtVlB4Y2NZc1Jub3U3a0VqTUgwLTNfNFlMRU1PWTVVTG5MMThsbTBFOGF5bTRyaDRXS2V5ejd2RDM0SDE0akFCNkhWREFZbEV0bVQ5V1g5d2M1ZlNQOWpFdmpNdHRRaUk0d1o0Q0tJb2NwcXdSaGNIVkhN?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple launches into foldable market as iPhone Duo sales begin - Dawn",
+            "source": "Dawn",
+            "date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE01SElFb0t6S0lhR09UdHRBcDNISXRmaTYwQlZwMjQzMVFOdE84QUIxbnJ1N1g2QlNQbWloblJ4WmdiX0NkWWM0Yw?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Foldable Phone Market Share Statistics: iPhone Duo vs Z Fold 8 - Memeburn",
+            "source": "Memeburn",
+            "date": "Wed, 23 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUT0hZbXNuUXY4VzFnU1N0ejhRRGxqSi1TWk9FOTl0TVN0NEtqMzJ2RExEeVVNNFdqTmlFaWszR3p0QjR3OVk1cGU2MmVMazYwcUNidC1LZFJhYXdSa0FNdmVfQmwyTUJaaWxaTlpwZVkteFE?oc=5",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo Sold Out? Jan. 22 Quote, No Restock Date [2026] - shattered.io",
+            "source": "shattered.io",
+            "date": "Thu, 05 Nov 2026 04:18:14 GMT",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWTFtREFsR1FwbnVUMVhuWDVLazNpYXhJUEZBSlc2ZzBxN1VHV1dDLTFRYi1HZXBhR1l5T1FuTmd0RjYtQmdNb1JQMjlCRkRCTmxKdTdRRGhCVXpsLWtWakhsbW9PWUF6TkM4UDVjTDRMT3Zka3FMX2gxbzdqZmNlZVN0MXc?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "36kr.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "query": "iPhone Duo 销量 出货 折叠屏"
+        },
+        "rows": [
+          {
+            "title": "理想：毛利率闪电 “回血”，销量却还在卡壳？",
+            "url": "https://36kr.com/p/4086511740614535",
+            "text": ""
+          },
+          {
+            "title": "电脑销量跌两成、AI服务器涨三倍，PC厂商要靠“机房”续命了？",
+            "url": "https://36kr.com/p/4086539707553664",
+            "text": ""
+          },
+          {
+            "title": "从\"智能编码\"到\"效能治理\"，极狐GitLab 以 Duo + TokenLab 双引擎重构 AI 时代研发底座",
+            "url": "https://36kr.com/p/4085272764787334",
+            "text": ""
+          },
+          {
+            "title": "理想汽车三季报：销量回来了，利润还没回来",
+            "url": "https://36kr.com/p/4085277979612800",
+            "text": ""
+          },
+          {
+            "title": "销量上天，股价落地，上市车企的“比惨大会”",
+            "url": "https://36kr.com/p/4085018028763782",
+            "text": ""
+          },
+          {
+            "title": "60万吨绿氨等不来订单，1.0024亿元把规矩改了，绿氢补贴从此只认销量",
+            "url": "https://36kr.com/p/4083312260667009",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo 真实体验 裂痕"
+        },
+        "rows": [
+          {
+            "id": "6af81f0f000000002602773b",
+            "title": "iPhone duo 裂了。",
+            "url": "https://www.xiaohongshu.com/search_result/6af81f0f000000002602773b",
+            "text": ""
+          },
+          {
+            "id": "6aead4a4000000000d028000",
+            "title": "iPhone Duo首摔即碎，幸好有…",
+            "url": "https://www.xiaohongshu.com/search_result/6aead4a4000000000d028000",
+            "text": ""
+          },
+          {
+            "id": "6ade406b000000002c010029",
+            "title": "没想到啊没想到iPhoneduo",
+            "url": "https://www.xiaohongshu.com/search_result/6ade406b000000002c010029",
+            "text": ""
+          },
+          {
+            "id": "6adc73470000000033012491",
+            "title": "iPhoneDuo刚到手屏幕就裂了？修一下近8000元",
+            "url": "https://www.xiaohongshu.com/search_result/6adc73470000000033012491",
+            "text": ""
+          },
+          {
+            "id": "6ade0ae8000000002a032a46",
+            "title": "iPhone Duo内屏真的爆了那么多吗？",
+            "url": "https://www.xiaohongshu.com/search_result/6ade0ae8000000002a032a46",
+            "text": ""
+          },
+          {
+            "id": "6afa2e5b0000000023012f2c",
+            "title": "iphone duo 折叠内屏这就断啦？它犯太岁不是",
+            "url": "https://www.xiaohongshu.com/search_result/6afa2e5b0000000023012f2c",
+            "text": ""
+          }
+        ]
+      }
+    ]
+  }
+}

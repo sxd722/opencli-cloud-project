@@ -1,0 +1,401 @@
+{
+  "name": "case-2",
+  "text": "iPhone Duo 上市之后卖得怎么样？买来用的人都怎么评价？",
+  "calls": [
+    {
+      "id": "36kr.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "v2ex.hot",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "google.news",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    },
+    {
+      "id": "xiaohongshu.search",
+      "cache": "miss",
+      "count": 6,
+      "http": 200
+    }
+  ],
+  "plannerMs": 17104,
+  "status": "approved",
+  "reason": "销量侧可用 Google News 与 36氪 关键词检索，能拿到报道标题/来源/日期；但用户评价侧仅小红书关键词搜索（可读笔记正文），V2EX 只接了热门主题列表，未按“iPhone Duo 体验”检索、也无主题正文与评论读取，无法覆盖真实使用者评价；且无按作者/账号过滤，候选可能含非购买者内容。",
+  "coverage": "partial",
+  "model": "deepseek-v4-1-flash-261017",
+  "branches": [
+    {
+      "question": "iPhone Duo 上市后卖得怎么样（销量、市占、出货量）？",
+      "capability": "搜索行业与市场销量报道",
+      "sources": [
+        {
+          "site": "google",
+          "query": "iPhone Duo sales market share foldable"
+        },
+        {
+          "site": "36kr",
+          "query": "iPhone Duo 销量"
+        }
+      ],
+      "sites": [
+        "google",
+        "36kr",
+        "smzdm"
+      ],
+      "tools": [
+        "google.news",
+        "36kr.search",
+        "36kr.news",
+        "36kr.hot",
+        "smzdm.search"
+      ]
+    },
+    {
+      "question": "买来用的人对 iPhone Duo 的真实评价如何？",
+      "capability": "读取用户正文及评论",
+      "sources": [
+        {
+          "site": "xiaohongshu",
+          "query": "iPhone Duo 使用体验"
+        },
+        {
+          "site": "v2ex",
+          "query": "iPhone Duo 体验"
+        }
+      ],
+      "sites": [
+        "xiaohongshu",
+        "v2ex",
+        "toutiao",
+        "dianping"
+      ],
+      "tools": [
+        "xiaohongshu.search",
+        "xiaohongshu.liked",
+        "xiaohongshu.user",
+        "v2ex.hot",
+        "v2ex.topic",
+        "v2ex.replies",
+        "dianping.whoami",
+        "toutiao.hot"
+      ]
+    }
+  ],
+  "sites": [
+    "smzdm",
+    "apple-podcasts",
+    "google",
+    "eastmoney",
+    "36kr",
+    "toutiao",
+    "dianping",
+    "xiaohongshu",
+    "v2ex"
+  ],
+  "hits": [
+    "smzdm.search",
+    "apple-podcasts.top",
+    "eastmoney.quote",
+    "apple-podcasts.search",
+    "apple-podcasts.episodes",
+    "google.news",
+    "dianping.shop",
+    "eastmoney.kline",
+    "eastmoney.index-board",
+    "dianping.whoami",
+    "36kr.news",
+    "v2ex.hot",
+    "36kr.hot",
+    "v2ex.latest",
+    "xiaohongshu.search",
+    "36kr.search",
+    "toutiao.hot",
+    "v2ex.topic",
+    "v2ex.replies",
+    "xiaohongshu.liked",
+    "xiaohongshu.user",
+    "xiaohongshu.note",
+    "xiaohongshu.download"
+  ],
+  "analysis": {
+    "intent": "用户想了解 iPhone Duo 上市后的实际销量表现，以及购买使用者的真实评价，需要分别找销量数据和用户反馈。",
+    "objects": "iPhone Duo（苹果首款折叠手机，2026年上市）；日本、中国等市场；销量、市占率、出货量、用户评价",
+    "uses": "Google News 找销量与市占报道；中文社区（小红书、V2EX）找用户原文与评论评价",
+    "questions": [
+      {
+        "question": "iPhone Duo 上市后卖得怎么样（销量、市占、出货量）？",
+        "capability": "搜索行业与市场销量报道",
+        "sources": [
+          {
+            "site": "google",
+            "query": "iPhone Duo sales market share foldable"
+          },
+          {
+            "site": "36kr",
+            "query": "iPhone Duo 销量"
+          }
+        ]
+      },
+      {
+        "question": "买来用的人对 iPhone Duo 的真实评价如何？",
+        "capability": "读取用户正文及评论",
+        "sources": [
+          {
+            "site": "xiaohongshu",
+            "query": "iPhone Duo 使用体验"
+          },
+          {
+            "site": "v2ex",
+            "query": "iPhone Duo 体验"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      "搜索行业与市场销量报道",
+      "读取用户正文及评论"
+    ],
+    "photoSubject": "topic",
+    "needs": [],
+    "query": "iPhone Duo 销量 评价",
+    "sources": [
+      {
+        "title": "iPhone Duo最暢銷蘋果日本折疊機市佔逾4成、居冠",
+        "url": "https://tw.stock.yahoo.com/news/iphone-duo%E6%9C%80%E6%9A%A2%E9%8A%B7-%E8%98%8B%E6%9E%9C%E6%97%A5%E6%9C%AC%E6%8A%98%E7%96%8A%E6%A9%9F%E5%B8%82%E4%BD%94%E9%80%BE4%E6%88%90-%E5%B1%85%E5%86%A0-013400695.html",
+        "snippet": "蘋果(Apple)首款折疊款機種「iPhone Duo」成為日本最暢銷折疊智慧手機，也讓蘋果在日本折疊智慧手機市場上、拿下逾4成市佔率，力壓南韓三星電子、躍居龍頭 ..."
+      },
+      {
+        "title": "市調機構看好蘋果iPhone Duo！推估首年出貨500萬台市佔直逼 ...",
+        "url": "https://3c.ltn.com.tw/news/68210",
+        "snippet": "Nov 8, 2026 — iPhone Duo 於2026 首年出貨量將衝上500 萬台規模，預計取得摺疊手機市場24.8% 市佔率。 … 加速技術規格提升與成本下降。"
+      },
+      {
+        "title": "iPhone Duo 晚了11 天開賣，還能衝進中國雙11 手機銷量第9 ...",
+        "url": "https://www.facebook.com/goodskang/posts/iphone-duo-%E6%99%9A%E4%BA%86-11-%E5%A4%A9%E9%96%8B%E8%B3%A3%E9%82%84%E8%83%BD%E8%A1%9D%E9%80%B2%E4%B8%AD%E5%9C%8B%E9%9B%99-11-%E6%89%8B%E6%A9%9F%E9%8A%B7%E9%87%8F%E7%AC%AC-9-%E5%90%8D-%E9%9B%99-11-%E5%BE%9E-1012-%E5%B0%B1%E9%96%8B%E5%A7%8B%E7%AE%97%E9%80%99%E6%94%AF%E6%91%BA%E7%96%8A-iphone-%E5%88%B0-1023-%E6%89%8D%E9%96%8B%E8%B3%A3%E7%AD%89/1581828753751202/",
+        "snippet": "整體手機銷量年減17%，Apple 也少了8%，但仍是銷量第一的品牌。這個8% 算的是全部iPhone，不是Duo。 … 統計（2026/10/12–11/13）。產品畫 面：Apple。"
+      }
+    ],
+    "searchWarning": "",
+    "searchMs": 7883,
+    "analysisMs": 10890
+  },
+  "contracts": [
+    "google.news",
+    "36kr.search",
+    "xiaohongshu.search",
+    "v2ex.hot"
+  ],
+  "source": "g = google.news(\"iPhone Duo sales market share foldable\")\nk = 36kr.search(\"iPhone Duo 销量\")\nx = xiaohongshu.search(\"iPhone Duo 使用体验\")\nv = v2ex.hot()",
+  "plan": {
+    "v": 4,
+    "n": {
+      "news": {
+        "keyword": "iPhone Duo sales market share foldable"
+      },
+      "36kr.search": {
+        "query": "iPhone Duo 销量"
+      },
+      "xhs.search": {
+        "keyword": "iPhone Duo 使用体验"
+      },
+      "v2ex.hot": {}
+    }
+  },
+  "firstMs": 20751,
+  "first": {
+    "links": [],
+    "nodes": [
+      {
+        "id": "google.news",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo sales market share foldable"
+        },
+        "rows": [
+          {
+            "title": "The Galaxy Z Fold 8 helps Samsung reach new foldable market heights, but Apple's supremacy is near - PhoneArena",
+            "source": "PhoneArena",
+            "date": "Wed, 11 Nov 2026 08:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGdHZHYybVBTVFVUblRTR2xLNDlQSnA4SmVZeWMwSnVFN3dRdkY4Z2tVSjFvUk1JQXI0a1FFaVRSVzVEYVpGZU82NF85eUhldXVCOGVsMWtnUDdRNHpXY2tLcVVFLVgwc2dUTzNzUEV3TWhyTEJyNVdmRVdpc2VZWU5wV0p4d0lJVnZWZjhJT3d6ZDJDUWYzdm5iOVdCdkV2a2VmMWtwZnZSazV5blVUY0Y1ZXpaSW9qOG00WA?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple's iPhone Duo Takes Japan's Foldable Crown With 43.4% Share in October - BigGo Finance",
+            "source": "BigGo Finance",
+            "date": "Fri, 20 Nov 2026 02:25:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE13OEVSZ0tXM3I1OVVTYU1rZFZFczNtRGhKa1lkYjltSlZsNEU5b2h1TGlHRmtGUExyQ0ZybDc5ZzhpZld6bUFHdU1mZ3pkN21Md0FLM09Ma0I2c0xpOHQ4WndhVWNKWFVvdVFRVm5SdVdZQlBabWc?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Wall Street analysts predict Apple iPhone Duo will be a top seller, despite being heavy and costing up to $3,200 - Yahoo Finance",
+            "source": "Yahoo Finance",
+            "date": "Thu, 10 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdkhNaDY1bEcxV0dCRWRHRjNoUWRGVDc5eHlBM01PUVh5Z2FFZVowQ1ZEbWtYRlMtNlUyNG9ZZjR0RVhZbjkxN0tLWXdyS0hXVXE2TnFXaUl5UTA0Ym5vMlYxT2tJRjBJYVQzbjdPa1M4V1JaWUVTdHpVUWJIT2FxRWpmSVZ2dG9oU3kzUmFreThEdm16QVZMWk55dWZ3bzVM?oc=5",
+            "text": ""
+          },
+          {
+            "title": "iPhone Duo Expected to Capture Nearly 25% of Foldable Smartphone Market in 2026 as Apple’s First Foldable Drives Supply Chain Upgrades, Says TrendForce - TrendForce",
+            "source": "TrendForce",
+            "date": "Thu, 10 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zSkpaUV9QSnU5M1kzakVKM0oxU3hXR0pCLVpDZEVrMnItTUZZTmNfcGo1RkZVX3VqRUpxQkpnWDd6aVZqTlRYYkc0ZlZoWWc1ZHY2WjlPcTFINXktZkxjUUdIX0V5Q21JcEw1eGxRWXY?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Apple’s Biggest Battleground for Foldable Phones Is China - WSJ",
+            "source": "WSJ",
+            "date": "Thu, 01 Oct 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYmV6T04xRklqUXZDVWhLdGNSOVcwbGYtc1g3amtFclJ0VF9iT1NvZ3RUcGxSZjBCZUJVOFBQWllSNmV2Q2M0ekhJV0xmMGgzRURjQkp2cjc3eWQzSkc4Y3lTellQQ1pOSWtPaHB2YzhXYXFic3Fsak5BQXdtdVBWZElZNE01SllMdUlWSVlSOVYweFRCM3NsSFhGYi1acDJSVG5sbA?oc=5",
+            "text": ""
+          },
+          {
+            "title": "Can Apple’s New iPhones Really Change Smartphones Forever? - Forbes",
+            "source": "Forbes",
+            "date": "Sat, 19 Sep 2026 07:00:00 GMT",
+            "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQM3ItdFpJdlZnLW85amVDNHEwVENHY29mekN2X3YydXpCTEZrU2dOclRUNUp0NmhPclB1R2xzcWNzT05XQmllZTR5ZXNsaEtoRldBNkhianU3M0V1bG9wTnRRWFdqbDFLTENLOWkwdmlhQVcwRkNUUWt6LWNNOE1qVlItQzNxSHhLanYxYXg2ZzM4NllYZUpKRUNoWlVPY2xkOUhLb0J3?oc=5",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "36kr.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "query": "iPhone Duo 销量"
+        },
+        "rows": [
+          {
+            "title": "理想：毛利率闪电 “回血”，销量却还在卡壳？",
+            "url": "https://36kr.com/p/4086511740614535",
+            "text": ""
+          },
+          {
+            "title": "电脑销量跌两成、AI服务器涨三倍，PC厂商要靠“机房”续命了？",
+            "url": "https://36kr.com/p/4086539707553664",
+            "text": ""
+          },
+          {
+            "title": "从\"智能编码\"到\"效能治理\"，极狐GitLab 以 Duo + TokenLab 双引擎重构 AI 时代研发底座",
+            "url": "https://36kr.com/p/4085272764787334",
+            "text": ""
+          },
+          {
+            "title": "理想汽车三季报：销量回来了，利润还没回来",
+            "url": "https://36kr.com/p/4085277979612800",
+            "text": ""
+          },
+          {
+            "title": "销量上天，股价落地，上市车企的“比惨大会”",
+            "url": "https://36kr.com/p/4085018028763782",
+            "text": ""
+          },
+          {
+            "title": "60万吨绿氨等不来订单，1.0024亿元把规矩改了，绿氢补贴从此只认销量",
+            "url": "https://36kr.com/p/4083312260667009",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "xiaohongshu.search",
+        "state": "ready",
+        "selected": 0,
+        "args": {
+          "keyword": "iPhone Duo 使用体验"
+        },
+        "rows": [
+          {
+            "id": "6af55d01000000002501f849",
+            "title": "各位iPhone duo使用一个月感觉咋样了？",
+            "url": "https://www.xiaohongshu.com/search_result/6af55d01000000002501f849",
+            "text": ""
+          },
+          {
+            "id": "6aed4f7d000000002a03c1cb",
+            "title": "05 Duo12天高强度使用体会",
+            "url": "https://www.xiaohongshu.com/search_result/6aed4f7d000000002a03c1cb",
+            "text": ""
+          },
+          {
+            "id": "6af483bf000000002a028d5c",
+            "title": "iPhone Duo自用半个月，不打算用了",
+            "url": "https://www.xiaohongshu.com/search_result/6af483bf000000002a028d5c",
+            "text": ""
+          },
+          {
+            "id": "6b0012ab000000002a0281a9",
+            "title": "iPhone Duo适配越来越成熟了😍",
+            "url": "https://www.xiaohongshu.com/search_result/6b0012ab000000002a0281a9",
+            "text": ""
+          },
+          {
+            "id": "6b057bd10000000025010c13",
+            "title": "用了半个月iPhone Duo感觉很爽，但是",
+            "url": "https://www.xiaohongshu.com/search_result/6b057bd10000000025010c13",
+            "text": ""
+          },
+          {
+            "id": "6aedf3fb000000000901d35f",
+            "title": "iPhone Duo 使用一周感受",
+            "url": "https://www.xiaohongshu.com/search_result/6aedf3fb000000000901d35f",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "v2ex.hot",
+        "state": "ready",
+        "selected": 0,
+        "args": {},
+        "rows": [
+          {
+            "id": 1260059,
+            "title": "2026 赣南脐橙给 v 友抽几箱",
+            "url": "https://www.v2ex.com/t/1260059",
+            "text": ""
+          },
+          {
+            "id": 1260212,
+            "title": "周五好，大家周末打算干啥",
+            "url": "https://www.v2ex.com/t/1260212",
+            "text": ""
+          },
+          {
+            "id": 1260196,
+            "title": "网传 Hysteria 的多名代码贡献者已经被抓",
+            "url": "https://www.v2ex.com/t/1260196",
+            "text": ""
+          },
+          {
+            "id": 1260233,
+            "title": "其他模型真的好用，我又何必折腾 Claude 呢",
+            "url": "https://www.v2ex.com/t/1260233",
+            "text": ""
+          },
+          {
+            "id": 1260241,
+            "title": "有人从 codex 弃坑转到 Antigravity 的没",
+            "url": "https://www.v2ex.com/t/1260241",
+            "text": ""
+          },
+          {
+            "id": 1260279,
+            "title": "求推荐: 怎么解决家庭超轻量的看电影/动画片需求",
+            "url": "https://www.v2ex.com/t/1260279",
+            "text": ""
+          }
+        ]
+      }
+    ]
+  }
+}

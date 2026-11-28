@@ -1,0 +1,40 @@
+{
+  "text": "查人民币兑加元的汇率，给我一个可调整的人民币金额，初始1000元，算出换到多少加元",
+  "calls": [
+    {
+      "id": "eastmoney.kline",
+      "args": {
+        "symbol": "NVDA"
+      },
+      "refresh": false
+    },
+    {
+      "id": "google.news",
+      "args": {
+        "keyword": "英伟达"
+      },
+      "refresh": false
+    }
+  ],
+  "errors": [],
+  "planMs": 2524,
+  "status": "invalid",
+  "reason": "第 3 行：需要唯一别名和单行调用",
+  "attempts": [
+    {
+      "name": "program",
+      "args": {
+        "source": "cny = input.number(\"人民币金额\", 1000)\nq = yahoo-finance.quote(\"CNYCAD=X\")\nr = enrich(q, site.command, 6)\nout = map(r, 加元金额 = .price * cny)\nout"
+      },
+      "diagnostic": "第 3 行：未披露的读取 site.command"
+    },
+    {
+      "name": "program",
+      "args": {
+        "source": "cny = input.number(\"人民币金额\", 1000)\nfx = yahoo-finance.quote(\"CNYCAD=X\")\nrate = fx.price\ncad = map(fx, 加元 = .price * cny)\ncad"
+      },
+      "diagnostic": "第 3 行：需要唯一别名和单行调用"
+    }
+  ],
+  "error": "第 3 行：需要唯一别名和单行调用"
+}

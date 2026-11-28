@@ -1,0 +1,4 @@
+a = google.news("\"iPhone Duo\" preorders demand delivery Apple foldable")
+b = xiaohongshu.search("iPhone Duo 使用体验")
+c = xiaohongshu.note(b)
+d = xiaohongshu.comments(b)

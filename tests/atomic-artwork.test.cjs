@@ -3,13 +3,14 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
+require('../dist/atomic-protocol.js');
 
 test('artwork follows the selected linked video and falls back for absent or invalid media',()=>{
   const videoId='bilibili.video',searchId='bilibili.search';
   const thumbnail='http://i1.hdslb.com/bfs/archive/frame.jpg';
   const link={from:searchId,field:'id',to:videoId,param:'id'};
   const scope=vm.createContext({
-    URL,S:{links:[link]},results:{[videoId]:[{id:'BV1',thumbnail}]},status:{[videoId]:'ready'},
+    URL,cliToolId:globalThis.AtomicProtocol.toolId,S:{links:[link]},results:{[videoId]:[{id:'BV1',thumbnail}]},status:{[videoId]:'ready'},
     document:{addEventListener(){}},$:()=>({addEventListener(){}})
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/atomic-live.js'),'utf8'),scope);

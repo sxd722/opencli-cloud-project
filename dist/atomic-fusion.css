@@ -169,3 +169,7 @@
 .fu-matrix dt {grid-column:2;grid-row:1;text-align:center;font-size:11px;color:var(--fu-muted)}
 .fu-matrix dd {margin:0;text-align:left;grid-row:1;font-variant-numeric:tabular-nums}
 .fu-matrix dd:last-child {text-align:right;grid-column:3}
+.fx-calculator { display: grid; gap: .45rem; }
+.fx-calculator label { display: flex; gap: .6rem; align-items: center; }
+.fx-calculator input { width: 8em; max-width: 60%; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .4rem; padding: .25rem .4rem; }
+.fx-calculator output { font-weight: 650; font-variant-numeric: tabular-nums; }

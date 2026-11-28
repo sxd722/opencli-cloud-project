@@ -1,0 +1,92 @@
+{
+  "text": "上海明后天会下雨吗",
+  "mode": "flow",
+  "preflight": {
+    "route": "direct",
+    "reason": "流程语义和工具召回一致",
+    "preferredJourney": "city_weather",
+    "tool": "wttr.current",
+    "toolScore": 0.488,
+    "toolMargin": 0.039,
+    "cuj": "city_weather",
+    "cujScore": 0.435,
+    "cujMargin": 0.273,
+    "toolAgreement": 0.45,
+    "tools": [
+      {
+        "id": "wttr.current",
+        "score": 0.488
+      },
+      {
+        "id": "wttr.forecast",
+        "score": 0.45
+      },
+      {
+        "id": "xiaoyuzhou.episode",
+        "score": 0.391
+      },
+      {
+        "id": "gov-policy.recent",
+        "score": 0.387
+      },
+      {
+        "id": "gov-policy.search",
+        "score": 0.369
+      }
+    ],
+    "cujs": [
+      {
+        "id": "city_weather",
+        "site": "wttr",
+        "type": "天气",
+        "label": "按城市查天气预报",
+        "score": 0.43492899729898093
+      }
+    ],
+    "trialMs": 11
+  },
+  "questions": [],
+  "webQuery": "",
+  "intentMs": 74,
+  "planMs": 3321,
+  "status": "approved",
+  "reason": "已用 wttr.forecast 按“上海”取未来3天预报，覆盖11-28、11-29，但输出字段只有 description 等文字描述，无降水概率/降水量字段，无法直接给出“是否下雨”的量化结论，只能依据描述文字判断。",
+  "fixed": "city_weather",
+  "selected": [
+    "city_weather"
+  ],
+  "applied": [
+    "city_weather"
+  ],
+  "cujs": [
+    {
+      "id": "city_weather",
+      "site": "wttr",
+      "type": "天气",
+      "label": "按城市查天气预报",
+      "score": 0.43492899729898093
+    }
+  ],
+  "source": "a = wttr.forecast(\"上海\")",
+  "selectionMode": "flow",
+  "plan": {
+    "v": 1,
+    "n": {
+      "forecast": {
+        "location": "上海"
+      }
+    }
+  },
+  "readyMs": 5491,
+  "nodes": [
+    {
+      "id": "wttr.forecast",
+      "state": "ready",
+      "count": 3,
+      "args": {
+        "location": "上海"
+      }
+    }
+  ],
+  "trace": "查看工具召回与披露试召回 · 11 ms · 工具 wttr.current 0.488 · CUJ city_weather 0.435 · 流程语义和工具召回一致\n第一步 · 来源站点 wttr、gov-policy、huodongxing、weread、xiaoyuzhou\n第二步 · 站内命令\n召回 12 个候选：wttr.current、wttr.forecast、xiaoyuzhou.episode、gov-policy.recent、gov-policy.search、xiaoyuzhou.podcast-episodes、xiaoyuzhou.podcast、xiaoyuzhou.download、huodongxing.events、huodongxing.local-events、weread.search、weread.ranking\n本轮展开 1 个工具签名\n候选 CUJ city_weather\n模型选用 CUJ city_weather\n流程匹配 天气 · 按城市查天气预报 0.43\n宿主按固定 CUJ 填槽装配 city_weather\n已验证流程 city_weather\nwttr.forecast（输入：location；输出：location、date）\nwttr.forecast 候选顺序：wttr.forecast\nFlow 原文\na = wttr.forecast(\"上海\")\n意图分析 11 ms · 召回 0 ms · 选工具 780 ms · 规划 0 ms · 复核 2429 ms"
+}
